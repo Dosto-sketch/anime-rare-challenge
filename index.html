@@ -475,6 +475,12 @@ body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; 
 .brand-wrap { gap: 10px; }
 .emblem { width: 52px; height: 52px; filter: drop-shadow(2px 2px 0 var(--ink)); }
 .op-logo { width: 58px; height: 58px; object-fit: contain; }
+.emblem-plate {
+  display: inline-flex; align-items: center; justify-content: center;
+  background: #fff; border: var(--line) solid var(--ink); border-radius: 10px;
+  padding: 5px 8px; box-shadow: 3px 3px 0 var(--ink); flex: none;
+}
+.emblem-plate img { max-height: 38px; max-width: 170px; width: auto; height: auto; object-fit: contain; display: block; }
 .game-card .gc-icon .op-logo { width: 100%; height: 100%; filter: none; }
 .brand { font-size: 2rem; letter-spacing: 0; }
 .brand small { font-size: .76rem; padding: 1px 9px; margin-top: 5px; }
@@ -545,6 +551,13 @@ h1 { font-size: clamp(1.95rem, 5vw, 2.55rem); letter-spacing: 0; }
   transition: transform .2s cubic-bezier(.2,.8,.3,1);
 }
 .game-card:hover .gc-icon { transform: scale(1.09) rotate(-5deg); }
+.gc-logo {
+  display: flex; align-items: center; justify-content: flex-start; margin-bottom: auto;
+  background: #fff; border: var(--line) solid var(--ink); border-radius: 10px;
+  padding: 5px 9px; box-shadow: 3px 3px 0 rgba(23,18,12,.32);
+  align-self: flex-start; max-width: 100%;
+}
+.gc-logo img { max-height: 34px; max-width: 100%; width: auto; height: auto; object-fit: contain; }
 
 /* controls */
 .names:has(> .field:only-child) { grid-template-columns: 1fr; }
@@ -594,8 +607,10 @@ body[data-game="hub"] footer { color: #b9aee0; }
 
 @media (max-width: 460px) {
   .sheet { border-radius: 16px; padding: 16px 14px; gap: 15px; }
-  .brand { font-size: 1.7rem; }
+  .brand { font-size: 1.55rem; }
   .emblem { width: 44px; height: 44px; }
+  .emblem-plate { padding: 4px 6px; }
+  .emblem-plate img { max-height: 28px; max-width: 110px; }
   .game-card { min-height: 112px; }
   .game-card b { font-size: 1.3rem; }
 }
@@ -805,7 +820,6 @@ body[data-game="hub"] footer { color: #b9aee0; }
 
 <script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
 <script>
-const OP_EMBLEM = '<img class="emblem op-logo" src="one-piece-logo.png" alt="" aria-hidden="true">';
 // ---------- Data: 9 questions, each with many valid answers and an estimated pick rate (%) ----------
 const BB = ["blackbeard","black beard","teach","marshall d teach","تيتش","مارشال دي تيتش","مارشال تيتش","بلاك بيرد","بلاكبيرد","اللحيه السوداء","اللحية السوداء","ذو اللحية السوداء"];
 const WB = ["whitebeard","white beard","edward newgate","newgate","نيوجيت","ادوارد نيوجيت","وايت بيرد","وايتبيرد","اللحيه البيضاء","اللحية البيضاء","ذو اللحية البيضاء"];
@@ -2538,7 +2552,10 @@ const EMBLEMS = {
   fb: `<svg class="emblem" viewBox="0 0 100 100" aria-hidden="true"><g stroke="#15110c" stroke-width="3" stroke-linejoin="round"><circle cx="50" cy="50" r="44" fill="#fff"/><path d="M50 34 L64 44 L59 61 L41 61 L36 44Z" fill="#15110c"/><path d="M50 34 L50 10 M64 44 L86 36 M59 61 L72 80 M41 61 L28 80 M36 44 L14 36" fill="none"/><path d="M38 9 L50 10 L61 9 M86 36 L92 52 M72 80 L62 92 M28 80 L38 92 M14 36 L8 52" fill="none" stroke-width="2.5"/></g></svg>`,
 };
 const CATS = [["anime", "أنميات"], ["series", "مسلسلات"], ["sports", "رياضة"]];
-const GAMES = {
+const LOGOS = {
+  op: "one-piece-logo.png", aot: "logo-aot.png", naruto: "logo-naruto.png", hxh: "logo-hxh.png",
+  got: "logo-got.png", hotd: "logo-hotd.png", bb: "logo-bb.png", fb: "logo-fb.png"
+};const GAMES = {
   op: {
     id: "op", cat: "anime", name: "ون بيس", title: "تحدي ون بيس النادر", tagline: "كل ما كانت إجابتك أندر، كانت مكافأتك أعلى",
     hero: "هل تعرف ون بيس فعلًا؟", sfx: "ドン!!", questions: OP_QUESTIONS, store: "op-rare-best", ph: ["لوفي", "زورو"],
@@ -2701,7 +2718,7 @@ function selectGame(id) {
 function applyTheme(id) {
   document.body.dataset.game = id;
   const g = GAMES[id];
-  document.getElementById("emblem").innerHTML = id === "op" ? OP_EMBLEM : EMBLEMS[id] || EMBLEMS.hub;
+  document.getElementById("emblem").innerHTML = id === "hub" ? EMBLEMS.hub : `<span class="emblem-plate"><img src="${LOGOS[id]}" alt=""></span>`;
   document.getElementById("brand").innerHTML = g ? `${esc(g.title)}<small>${esc(g.tagline)}</small>` : `تحدي الإجابة<small>اختر لعبتك، والإجابة الأندر تكسب</small>`;
   document.title = g ? g.title : "تحدي الإجابة";
 }
@@ -2713,7 +2730,7 @@ function hubScreen() {
   const best = g => { try { return +localStorage.getItem(g.store) || 0; } catch { return 0; } };
   const card = g => `
         <button class="game-card" data-id="${g.id}" style="--c1:${g.colors[0]};--c2:${g.colors[1]}">
-          <span class="gc-icon">${g.id === "op" ? OP_EMBLEM : EMBLEMS[g.id]}</span>
+          <span class="gc-logo"><img src="${LOGOS[g.id]}" alt="" loading="lazy"></span>
           <b>${esc(g.name)}</b>
           <span class="gc-meta">${g.questions.length} سؤال${best(g) ? ` · أفضل نتيجة ${best(g)}` : ""}</span>
         </button>`;
