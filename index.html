@@ -419,6 +419,10 @@ body[data-game="fb"] footer { color: #fff; }
 
 @media (prefers-reduced-motion: reduce) { .deco * { animation: none !important; } }
 
+/* sound toggle */
+.nav-sound { font: inherit; font-size: 1.05rem; line-height: 1; cursor: pointer; background: #fff; color: var(--ink); border: 3px solid var(--ink); border-radius: 999px; width: 40px; height: 36px; box-shadow: 3px 3px 0 var(--ink); }
+.nav-sound:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+.nav-sound:focus-visible { outline: 3px solid var(--straw); outline-offset: 2px; }
 /* back button in the header (hidden on the game list) */
 .nav-back { font: inherit; font-weight: 700; font-size: .95rem; cursor: pointer; background: #fff; color: var(--ink); border: 3px solid var(--ink); border-radius: 999px; padding: 4px 14px; box-shadow: 3px 3px 0 var(--ink); }
 .nav-back:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
@@ -640,6 +644,7 @@ body[data-game="hub"] footer { color: #b9aee0; }
     </div>
     <div class="hud" id="hud"></div>
     <button class="nav-back" id="nav-back" type="button">→ رجوع</button>
+    <button class="nav-sound" id="nav-sound" type="button" aria-label="الأصوات"></button>
   </header>
   <main id="app"></main>
   <footer>النسب تقديرية لمدى شيوع كل إجابة بين المعجبين · لعبة معجبين غير رسمية</footer>
@@ -2699,6 +2704,35 @@ function findAnswer(Q, input) {
 }
 const pointsFor = pct => 100 - pct;
 
+// ---------- Sound effects: short tones made in the browser (no audio files) ----------
+let AC = null;
+let soundOn = (() => { try { return localStorage.getItem("rare-sound") !== "off"; } catch { return true; } })();
+function audioCtx() {
+  if (!AC) { const C = window.AudioContext || window.webkitAudioContext; if (!C) return null; AC = new C(); }
+  if (AC.state === "suspended") AC.resume();
+  return AC;
+}
+function tone(freq, at, dur, { type = "triangle", vol = .18, slide = 0 } = {}) {
+  const a = audioCtx(); if (!a) return;
+  const t = a.currentTime + at, o = a.createOscillator(), g = a.createGain();
+  o.type = type; o.frequency.setValueAtTime(freq, t);
+  if (slide) o.frequency.exponentialRampToValueAtTime(freq * slide, t + dur);
+  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .015); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  o.connect(g).connect(a.destination); o.start(t); o.stop(t + dur + .05);
+}
+const SFX = {
+  correct() { tone(660, 0, .14); tone(990, .1, .24); },
+  rare() { [784, 988, 1175, 1568].forEach((f, i) => tone(f, i * .07, .22, { vol: .15 })); tone(2093, .3, .45, { type: "sine", vol: .09 }); },
+  wrong() { tone(233, 0, .22, { type: "sawtooth", vol: .08, slide: .75 }); tone(175, .17, .34, { type: "sawtooth", vol: .08, slide: .7 }); },
+  win() { [523, 659, 784, 1047].forEach((f, i) => tone(f, i * .12, .26, { vol: .16 })); [784, 1047, 1319].forEach(f => tone(f, .52, .8, { vol: .1 })); },
+  end() { [523, 659, 784].forEach((f, i) => tone(f, i * .11, .24, { vol: .14 })); },
+  lose() { [392, 370, 349, 311].forEach((f, i) => tone(f, i * .22, .32, { vol: .12 })); },
+  click() { tone(880, 0, .07, { type: "sine", vol: .12 }); },
+};
+let lastSfx = "";
+function sfx(name) { lastSfx = name; if (soundOn) { try { SFX[name](); } catch {} } }
+
+
 // ---------- Switching games ----------
 function prepGame(g) {
   if (g.allNames) return;
@@ -3352,6 +3386,8 @@ function reveal() {
     </div>
     <div class="row end"><button class="btn" id="next">${last ? "شوف النتيجة النهائية" : "السؤال التالي"}</button></div>
   </section>`;
+  const mine = S.answers.find(a => a.p === 0);
+  if (mine) sfx(mine.idx >= 0 ? (Q.a[mine.idx][2] <= 5 ? "rare" : "correct") : "wrong");
   const btn = app.querySelector("#next");
   btn.focus();
   btn.onclick = () => {
@@ -3375,9 +3411,11 @@ function finish() {
     const prev = bestSolo();
     const s = ps[0].score;
     headline = s > prev && prev > 0 ? "رقم قياسي جديد!" : "مستواك: " + rankFor(s);
+    sfx(s > prev && prev > 0 ? "win" : "end");
     saveBest(s);
   } else {
     headline = tie ? "تعادل على المركز الأول! محتاجين جولة ثانية" : `${esc(ps.find(p => p.score === max).name)} ${G.winner}`;
+    sfx(tie ? "end" : ps[0].score === max ? "win" : "lose");
   }
   const rows = S.history.map((h, i) => {
     const Q = QUESTIONS.find(q => q.q === h.q);
@@ -3437,6 +3475,10 @@ document.getElementById("nav-back").onclick = () => {
   }
   if (S) home(); else if (screen === "home") hubScreen(); else home();
 };
+const soundBtn = document.getElementById("nav-sound");
+const showSound = () => { soundBtn.textContent = soundOn ? "🔊" : "🔇"; soundBtn.title = soundOn ? "إيقاف الأصوات" : "تشغيل الأصوات"; soundBtn.setAttribute("aria-pressed", String(soundOn)); };
+soundBtn.onclick = () => { soundOn = !soundOn; try { localStorage.setItem("rare-sound", soundOn ? "on" : "off"); } catch {} showSound(); sfx("click"); };
+showSound();
 hubScreen();
 </script>
 
