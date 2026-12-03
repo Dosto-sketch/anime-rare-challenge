@@ -588,6 +588,31 @@ h1 { font-size: clamp(1.95rem, 5vw, 2.55rem); letter-spacing: 0; }
 .game-card[data-id="got"]:hover { border-color: #e0b869; }
 .game-card[data-id="got"]:focus-visible { outline-color: #e8c478; }
 
+/* One Piece: the logo rides the dark sea on the card itself */
+.game-card[data-id="op"] {
+  border-color: #e8b23a;
+  background: #050a14 url("op-card.jpg") center 48% / 92% auto no-repeat;
+  box-shadow: 5px 5px 0 var(--ink), inset 0 0 0 2px rgba(255,207,31,.35);
+  justify-content: space-between;
+}
+.game-card[data-id="op"]::after {
+  background:
+    linear-gradient(180deg, rgba(3,7,16,.88) 0%, rgba(3,7,16,.42) 20%, rgba(3,7,16,.02) 38%, rgba(3,7,16,.12) 60%, rgba(3,7,16,.9) 100%),
+    radial-gradient(120% 80% at 50% 0%, rgba(46,169,234,.22), transparent 62%);
+}
+.game-card[data-id="op"]::before { display: none; }
+.game-card[data-id="op"] .gc-logo { display: none; }
+.game-card[data-id="op"] b {
+  color: #ffcf1f; font-size: 1.5rem;
+  -webkit-text-stroke: 1.4px #0a0803;
+  text-shadow: 0 2px 0 rgba(0,0,0,.7), 0 0 18px rgba(255,207,31,.5);
+}
+.game-card[data-id="op"] .gc-meta {
+  background: rgba(4,9,18,.82); border: 1px solid rgba(255,207,31,.65); color: #ffe6a8;
+}
+.game-card[data-id="op"]:hover { border-color: #ffcf1f; }
+.game-card[data-id="op"]:focus-visible { outline-color: #ffd24a; }
+
 /* controls */
 .names:has(> .field:only-child) { grid-template-columns: 1fr; }
 .btn {
