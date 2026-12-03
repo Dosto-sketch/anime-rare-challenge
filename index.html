@@ -419,6 +419,11 @@ body[data-game="fb"] footer { color: #fff; }
 
 @media (prefers-reduced-motion: reduce) { .deco * { animation: none !important; } }
 
+/* back button in the header (hidden on the game list) */
+.nav-back { font: inherit; font-weight: 700; font-size: .95rem; cursor: pointer; background: #fff; color: var(--ink); border: 3px solid var(--ink); border-radius: 999px; padding: 4px 14px; box-shadow: 3px 3px 0 var(--ink); }
+.nav-back:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+.nav-back:focus-visible { outline: 3px solid var(--straw); outline-offset: 2px; }
+body[data-game="hub"] .nav-back { display: none; }
 /* Wanted poster on the final screen */
 .final-scores.many { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
 .final-scores.many .wanted { padding: 10px 8px; }
@@ -473,6 +478,7 @@ body[data-game="fb"] footer { color: #fff; }
       <div class="brand" id="brand">تحدي الإجابة<small>اختر لعبتك، والإجابة الأندر تكسب</small></div>
     </div>
     <div class="hud" id="hud"></div>
+    <button class="nav-back" id="nav-back" type="button">→ رجوع</button>
   </header>
   <main id="app"></main>
   <footer>النسب تقديرية لمدى شيوع كل إجابة بين المعجبين · لعبة معجبين غير رسمية</footer>
@@ -3248,6 +3254,15 @@ function finish() {
   app.querySelector("#menu").onclick = home;
 }
 
+// Back: in a round (solo or online) ask first, then go to this game's menu; from a game's menu go to the game list.
+document.getElementById("nav-back").onclick = () => {
+  if (screen === "hub") return;
+  if (S && screen !== "finish") {
+    const msg = S.online ? "تبي تطلع من الغرفة؟" : "تبي توقف الجولة؟ نتيجتها بتضيع.";
+    if (!confirm(msg)) return;
+  }
+  if (S) home(); else if (screen === "home") hubScreen(); else home();
+};
 hubScreen();
 </script>
 
