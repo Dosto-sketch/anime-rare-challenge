@@ -637,6 +637,77 @@ h1 { font-size: clamp(1.95rem, 5vw, 2.55rem); letter-spacing: 0; }
 .game-card[data-id="fb"]:hover { border-color: #d9f57c; }
 .game-card[data-id="fb"]:focus-visible { outline-color: #d9f57c; }
 
+/* Breaking Bad: the element logo glows out of the smoke */
+.game-card[data-id="bb"] {
+  border-color: #86c93f;
+  background: #0b1606 url("bb-card.jpg") center 50% / cover no-repeat;
+  box-shadow: 5px 5px 0 var(--ink), inset 0 0 0 2px rgba(134,201,63,.32);
+  justify-content: flex-end;
+}
+.game-card[data-id="bb"]::after {
+  background: linear-gradient(180deg, rgba(5,12,3,.55) 0%, rgba(5,12,3,.05) 30%, rgba(5,12,3,.1) 55%, rgba(5,12,3,.78) 88%, rgba(5,12,3,.92) 100%);
+}
+.game-card[data-id="bb"]::before { display: none; }
+.game-card[data-id="bb"] .gc-logo { display: none; }
+.game-card[data-id="bb"] b {
+  color: #d9f77f; font-size: 1.5rem;
+  -webkit-text-stroke: 1.4px #06130a;
+  text-shadow: 0 2px 0 rgba(0,0,0,.7), 0 0 16px rgba(150,220,60,.4);
+}
+.game-card[data-id="bb"] .gc-meta {
+  background: rgba(5,14,4,.82); border: 1px solid rgba(134,201,63,.6); color: #e2f7b4;
+}
+.game-card[data-id="bb"]:hover { border-color: #9fe04f; }
+.game-card[data-id="bb"]:focus-visible { outline-color: #9fe04f; }
+
+/* Hunter x Hunter: the wordmark on a dark forest */
+.game-card[data-id="hxh"] {
+  border-color: #ffd54a;
+  background: #07180d url("hxh-card.jpg") center 50% / cover no-repeat;
+  box-shadow: 5px 5px 0 var(--ink), inset 0 0 0 2px rgba(255,213,74,.32);
+  justify-content: flex-end;
+}
+.game-card[data-id="hxh"]::after {
+  background: linear-gradient(180deg, rgba(3,12,6,.45) 0%, rgba(3,12,6,.02) 32%, rgba(3,12,6,.08) 58%, rgba(3,12,6,.82) 90%, rgba(3,12,6,.94) 100%);
+}
+.game-card[data-id="hxh"]::before { display: none; }
+.game-card[data-id="hxh"] .gc-logo { display: none; }
+.game-card[data-id="hxh"] b {
+  color: #ffe15a; font-size: 1.5rem;
+  -webkit-text-stroke: 1.4px #0a0f05;
+  text-shadow: 0 2px 0 rgba(0,0,0,.7), 0 0 16px rgba(255,213,74,.45);
+}
+.game-card[data-id="hxh"] .gc-meta {
+  background: rgba(4,16,8,.84); border: 1px solid rgba(255,213,74,.6); color: #fff3b0;
+}
+.game-card[data-id="hxh"]:hover { border-color: #ffe37a; }
+.game-card[data-id="hxh"]:focus-visible { outline-color: #ffe37a; }
+
+/* House of the Dragon: the poster with the HBO mark removed */
+.game-card[data-id="hotd"] {
+  border-color: #a3252c;
+  background: #120607 url("hotd-card.jpg") center 50% / cover no-repeat;
+  box-shadow: 5px 5px 0 var(--ink), inset 0 0 0 2px rgba(200,16,46,.32);
+  justify-content: space-between;
+}
+.game-card[data-id="hotd"]::after {
+  background:
+    linear-gradient(180deg, rgba(8,3,3,.9) 0%, rgba(8,3,3,.5) 18%, rgba(8,3,3,.03) 38%, rgba(8,3,3,.08) 58%, rgba(8,3,3,.82) 100%),
+    radial-gradient(120% 80% at 50% 0%, rgba(190,30,30,.18), transparent 62%);
+}
+.game-card[data-id="hotd"]::before { display: none; }
+.game-card[data-id="hotd"] .gc-logo { display: none; }
+.game-card[data-id="hotd"] b {
+  color: #f3cf8a; font-size: 1.5rem;
+  -webkit-text-stroke: 1.4px #120505;
+  text-shadow: 0 2px 0 rgba(0,0,0,.7), 0 0 16px rgba(220,120,70,.45);
+}
+.game-card[data-id="hotd"] .gc-meta {
+  background: rgba(12,4,4,.82); border: 1px solid rgba(200,90,70,.55); color: #f6dfb0;
+}
+.game-card[data-id="hotd"]:hover { border-color: #d24a4a; }
+.game-card[data-id="hotd"]:focus-visible { outline-color: #e07a6a; }
+
 /* controls */
 .names:has(> .field:only-child) { grid-template-columns: 1fr; }
 .btn {
