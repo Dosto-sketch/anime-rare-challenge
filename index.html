@@ -613,6 +613,30 @@ h1 { font-size: clamp(1.95rem, 5vw, 2.55rem); letter-spacing: 0; }
 .game-card[data-id="op"]:hover { border-color: #ffcf1f; }
 .game-card[data-id="op"]:focus-visible { outline-color: #ffd24a; }
 
+/* Football: the match photo fills the card, name rests on the pitch */
+.game-card[data-id="fb"] {
+  border-color: #c9e265;
+  background: #0a1208 url("fb-card.jpg") center 42% / cover no-repeat;
+  box-shadow: 5px 5px 0 var(--ink), inset 0 0 0 2px rgba(201,226,101,.35);
+  justify-content: flex-end;
+}
+.game-card[data-id="fb"]::after {
+  background:
+    linear-gradient(180deg, rgba(4,10,4,.72) 0%, rgba(4,10,4,.18) 26%, rgba(4,10,4,.06) 48%, rgba(4,10,4,.72) 82%, rgba(4,10,4,.92) 100%);
+}
+.game-card[data-id="fb"]::before { display: none; }
+.game-card[data-id="fb"] .gc-logo { display: none; }
+.game-card[data-id="fb"] b {
+  color: #eaffd0; font-size: 1.5rem;
+  -webkit-text-stroke: 1.4px #06130a;
+  text-shadow: 0 2px 0 rgba(0,0,0,.7), 0 0 16px rgba(120,220,90,.35);
+}
+.game-card[data-id="fb"] .gc-meta {
+  background: rgba(5,14,7,.82); border: 1px solid rgba(201,226,101,.6); color: #dff3b8;
+}
+.game-card[data-id="fb"]:hover { border-color: #d9f57c; }
+.game-card[data-id="fb"]:focus-visible { outline-color: #d9f57c; }
+
 /* controls */
 .names:has(> .field:only-child) { grid-template-columns: 1fr; }
 .btn {
