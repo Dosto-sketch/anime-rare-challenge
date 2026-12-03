@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="تحديات أسئلة: أنميات (ون بيس، هجوم العمالقة، ناروتو، هنتر × هنتر)، مسلسلات (صراع العروش، آل التنين، بريكنغ باد) وكرة القدم. الإجابة الأندر تعطيك نقاط أكثر. العب لحالك أو أونلاين مع أصحابك.">
-<title>تحديات الإجابة النادرة</title>
+<title>تحدي الإجابة</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -470,7 +470,7 @@ body[data-game="fb"] footer { color: #fff; }
         <path d="M30 37 C30 14 70 14 70 37Z" fill="#3a2a1a" stroke="#2a1d10" stroke-width="3"/>
         <path d="M30.5 32 C40 35 60 35 69.5 32 L70 37 C60 40 40 40 30 37Z" fill="#ffcf1f"/>
       </svg></span>
-      <div class="brand" id="brand">تحديات الإجابة النادرة<small>اختر لعبتك، والإجابة الأندر تكسب</small></div>
+      <div class="brand" id="brand">تحدي الإجابة<small>اختر لعبتك، والإجابة الأندر تكسب</small></div>
     </div>
     <div class="hud" id="hud"></div>
   </header>
@@ -2550,8 +2550,8 @@ function applyTheme(id) {
   document.body.dataset.game = id;
   const g = GAMES[id];
   document.getElementById("emblem").innerHTML = id === "op" ? OP_EMBLEM : EMBLEMS[id] || EMBLEMS.hub;
-  document.getElementById("brand").innerHTML = g ? `${esc(g.title)}<small>${esc(g.tagline)}</small>` : `تحديات الإجابة النادرة<small>اختر لعبتك، والإجابة الأندر تكسب</small>`;
-  document.title = g ? g.title : "تحديات الإجابة النادرة";
+  document.getElementById("brand").innerHTML = g ? `${esc(g.title)}<small>${esc(g.tagline)}</small>` : `تحدي الإجابة<small>اختر لعبتك، والإجابة الأندر تكسب</small>`;
+  document.title = g ? g.title : "تحدي الإجابة";
 }
 
 function hubScreen() {
@@ -2567,7 +2567,7 @@ function hubScreen() {
   app.innerHTML = `
   <section class="sheet pop">
     <p class="eyebrow">اختر لعبتك</p>
-    <h1>تحديات الإجابة النادرة</h1>
+    <h1>تحدي الإجابة</h1>
     <p class="muted">كل لعبة ٩ أسئلة، وكل سؤال له إجابات صحيحة كثيرة. كل ما كانت إجابتك أندر، أخذت نقاط أكثر. العب لحالك، أو أونلاين مع لين ٤ من أصحابك.</p>
     ${CATS.map(([cat, label]) => `
     <div class="cat">
