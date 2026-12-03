@@ -563,6 +563,31 @@ h1 { font-size: clamp(1.95rem, 5vw, 2.55rem); letter-spacing: 0; }
 }
 .gc-logo img { max-height: 34px; max-width: 100%; width: auto; height: auto; object-fit: contain; }
 
+/* Game of Thrones: full-bleed cinematic card with the Iron Throne */
+.game-card[data-id="got"] {
+  border-color: #b8893f;
+  background: #150a0b url("got-card.jpg") center 46% / cover no-repeat;
+  box-shadow: 5px 5px 0 var(--ink), inset 0 0 0 2px rgba(232,196,120,.35);
+  justify-content: space-between;
+}
+.game-card[data-id="got"]::after {
+  background:
+    linear-gradient(180deg, rgba(8,4,4,.92) 0%, rgba(8,4,4,.52) 20%, rgba(8,4,4,.04) 40%, rgba(8,4,4,.14) 58%, rgba(8,4,4,.88) 100%),
+    radial-gradient(120% 80% at 50% 0%, rgba(150,20,20,.22), transparent 62%);
+}
+.game-card[data-id="got"]::before { display: none; }
+.game-card[data-id="got"] .gc-logo { display: none; }
+.game-card[data-id="got"] b {
+  color: #f4dba6; font-size: 1.5rem;
+  -webkit-text-stroke: 1.4px #0a0503;
+  text-shadow: 0 2px 0 rgba(0,0,0,.7), 0 0 16px rgba(240,180,90,.4);
+}
+.game-card[data-id="got"] .gc-meta {
+  background: rgba(14,7,7,.8); border: 1px solid rgba(226,185,112,.6); color: #f8e9c8;
+}
+.game-card[data-id="got"]:hover { border-color: #e0b869; }
+.game-card[data-id="got"]:focus-visible { outline-color: #e8c478; }
+
 /* controls */
 .names:has(> .field:only-child) { grid-template-columns: 1fr; }
 .btn {
