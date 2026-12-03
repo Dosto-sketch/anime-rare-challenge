@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="تحديات أسئلة أنمي: ون بيس، هجوم العمالقة، ناروتو، دراغون بول. الإجابة الأندر تعطيك نقاط أكثر. العب لحالك أو أونلاين مع أصحابك.">
-<title>تحديات الأنمي النادرة</title>
+<meta name="description" content="تحديات أسئلة: أنميات (ون بيس، هجوم العمالقة، ناروتو، هنتر × هنتر)، مسلسلات (صراع العروش، آل التنين، بريكنغ باد) وكرة القدم. الإجابة الأندر تعطيك نقاط أكثر. العب لحالك أو أونلاين مع أصحابك.">
+<title>تحديات الإجابة النادرة</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -322,7 +322,8 @@ footer { color: var(--ink); font-weight: 700; }
 
 /* decorations only show on their own game */
 .deco { display: none; position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
-body[data-game="aot"] .deco-aot, body[data-game="naruto"] .deco-naruto, body[data-game="db"] .deco-db, body[data-game="hub"] .deco-hub { display: block; }
+body[data-game="aot"] .deco-aot, body[data-game="naruto"] .deco-naruto, body[data-game="hub"] .deco-hub,
+body[data-game="hxh"] .deco-hxh, body[data-game="got"] .deco-got, body[data-game="hotd"] .deco-hotd, body[data-game="bb"] .deco-bb, body[data-game="fb"] .deco-fb { display: block; }
 body:not([data-game="op"]) .ocean, body:not([data-game="op"]) .katana, body:not([data-game="op"]) .sky { display: none; }
 body:not([data-game="op"]) { padding-bottom: 120px; }
 body:not([data-game="op"]) .don { color: #fff; }
@@ -361,16 +362,60 @@ body[data-game="naruto"]::before { -webkit-mask-image: none; mask-image: none; b
 .deco-naruto .kunai { position: absolute; top: 20vh; right: max(3vw, calc((100vw - 640px) / 4 - 30px)); height: 52vh; transform: rotate(-14deg); filter: drop-shadow(4px 6px 0 rgba(21,17,12,.3)); }
 @media (max-width: 999px) { .deco-naruto .kunai { display: none; } }
 
-/* Dragon Ball: bright sky, rocky plateaus and a charging energy orb */
-body[data-game="db"] { --red: #ff6a00; --straw: #ffd400; background: linear-gradient(180deg, #4fb6f5 0%, #8fd3f7 45%, #ffe2a3 80%, #ffbf69 100%) fixed; }
-body[data-game="db"]::before { -webkit-mask-image: none; mask-image: none; background: repeating-conic-gradient(from 0deg at 50% 110%, rgba(255,255,255,.12) 0 4deg, transparent 4deg 12deg); }
-.deco-db .rocks { position: absolute; bottom: 0; left: 0; right: 0; height: 200px; }
-.deco-db .orb { position: absolute; top: 24vh; right: max(3vw, calc((100vw - 640px) / 4 - 70px)); width: 150px; height: 150px; border-radius: 50%;
-  background: radial-gradient(circle at 40% 35%, #fff 0 12%, #aef0ff 30%, #36a3f0 60%, rgba(30,127,214,0) 72%);
-  box-shadow: 0 0 40px 18px rgba(120,210,255,.55); animation: charge 2.2s ease-in-out infinite; }
-.deco-db .orb::after { content: ""; position: absolute; inset: -26px; border-radius: 50%; border: 3px dashed rgba(255,255,255,.7); animation: spin 6s linear infinite; }
-@keyframes charge { 0%,100% { transform: scale(1); } 50% { transform: scale(1.08); box-shadow: 0 0 60px 26px rgba(120,210,255,.7); } }
-@media (max-width: 999px) { .deco-db .orb { display: none; } }
+/* categories on the hub */
+.cat { display: flex; flex-direction: column; gap: 10px; }
+.cat-title { font-size: 1.35rem; display: flex; align-items: center; gap: 10px; }
+.cat-title::after { content: ""; flex: 1; height: 3px; background: var(--ink); border-radius: 2px; opacity: .8; }
+.game-card[data-id="fb"] b { color: #fff; }
+.don:empty { display: none; }
+.hero:has(.don:empty) { padding-inline-end: 0; }
+
+/* Hunter x Hunter: bright meadow and drifting card suits */
+body[data-game="hxh"] { --red: #1f8a3b; --straw: #ffe15a; background: linear-gradient(180deg, #7ed0f0 0%, #b9e6f5 45%, #d8f0b0 75%, #8fcf6a 100%) fixed; }
+body[data-game="hxh"]::before { -webkit-mask-image: none; mask-image: none; background: radial-gradient(circle at 12% 14%, #fff6c8 0 36px, #ffe16a 37px 44px, #15110c 45px 47px, transparent 48px); }
+.deco-hxh .hills { position: absolute; bottom: 0; left: 0; right: 0; height: 170px; }
+.deco-hxh .suit { position: absolute; font-size: 42px; color: #fff; -webkit-text-stroke: 2px #15110c; animation: drift-up 14s linear infinite; opacity: .9; }
+.deco-hxh .suit:nth-child(1) { left: 6%; animation-delay: -2s; color: #e8331f; } .deco-hxh .suit:nth-child(2) { left: 18%; animation-delay: -9s; }
+.deco-hxh .suit:nth-child(3) { left: 80%; animation-delay: -5s; color: #e8331f; } .deco-hxh .suit:nth-child(4) { left: 92%; animation-delay: -12s; }
+@keyframes drift-up { 0% { transform: translateY(105vh) rotate(0); } 100% { transform: translateY(-15vh) rotate(360deg); } }
+
+/* Game of Thrones: cold northern sky, snow and a dark castle line */
+body[data-game="got"] { --red: #7a1c1c; --straw: #e9e4d6; background: linear-gradient(180deg, #16222d 0%, #2c4256 40%, #6f8aa0 75%, #c9d6df 100%) fixed; }
+body[data-game="got"]::before { -webkit-mask-image: none; mask-image: none; background: radial-gradient(ellipse 50% 25% at 80% 15%, rgba(200,225,255,.25), transparent 70%); }
+body[data-game="got"] footer, body[data-game="hotd"] footer { color: #f1ecff; }
+.deco-got .castle { position: absolute; bottom: 0; left: 0; right: 0; height: 180px; }
+.deco-got .snow, .deco-hotd .ember { position: absolute; top: -10px; width: 8px; height: 8px; border-radius: 50%; background: #fff; box-shadow: 0 0 6px #fff; animation: snow 12s linear infinite; }
+.deco-got .snow:nth-child(1) { left: 5%; } .deco-got .snow:nth-child(2) { left: 15%; animation-delay: -4s; animation-duration: 15s; }
+.deco-got .snow:nth-child(3) { left: 28%; animation-delay: -8s; } .deco-got .snow:nth-child(4) { left: 44%; animation-delay: -2s; animation-duration: 14s; }
+.deco-got .snow:nth-child(5) { left: 58%; animation-delay: -6s; } .deco-got .snow:nth-child(6) { left: 71%; animation-delay: -10s; animation-duration: 16s; }
+.deco-got .snow:nth-child(7) { left: 84%; animation-delay: -3s; } .deco-got .snow:nth-child(8) { left: 95%; animation-delay: -7s; animation-duration: 13s; }
+@keyframes snow { 0% { transform: translate(0, 0); } 50% { transform: translate(30px, 55vh); } 100% { transform: translate(-10px, 110vh); } }
+
+/* House of the Dragon: deep red night with rising embers */
+body[data-game="hotd"] { --red: #c8102e; --straw: #f2b84a; background: linear-gradient(180deg, #0f0404 0%, #3a0b08 45%, #7a1a10 80%, #b8401c 100%) fixed; }
+body[data-game="hotd"]::before { -webkit-mask-image: none; mask-image: none; background: radial-gradient(ellipse 70% 30% at 50% 100%, rgba(255,140,40,.35), transparent 70%); }
+.deco-hotd .peaks { position: absolute; bottom: 0; left: 0; right: 0; height: 170px; }
+.deco-hotd .ember { top: auto; bottom: -10px; width: 6px; height: 6px; background: #ffb02e; box-shadow: 0 0 10px 3px #ff6a00; animation: ember 7s ease-in infinite; }
+.deco-hotd .ember:nth-child(1) { left: 8%; } .deco-hotd .ember:nth-child(2) { left: 20%; animation-delay: -2s; } .deco-hotd .ember:nth-child(3) { left: 33%; animation-delay: -4s; }
+.deco-hotd .ember:nth-child(4) { left: 47%; animation-delay: -1s; } .deco-hotd .ember:nth-child(5) { left: 62%; animation-delay: -5s; } .deco-hotd .ember:nth-child(6) { left: 76%; animation-delay: -3s; }
+.deco-hotd .ember:nth-child(7) { left: 88%; animation-delay: -6s; } .deco-hotd .ember:nth-child(8) { left: 95%; animation-delay: -2.5s; }
+@keyframes ember { 0% { transform: translate(0, 0) scale(1); opacity: 0; } 10% { opacity: 1; } 100% { transform: translate(-40px, -100vh) scale(.3); opacity: 0; } }
+
+/* Breaking Bad: desert sky, mesas and a rolling tumbleweed */
+body[data-game="bb"] { --red: #2e7d32; --straw: #f4d35e; background: linear-gradient(180deg, #6fb3e0 0%, #a9d4ee 40%, #f1d9a0 75%, #d9a35e 100%) fixed; }
+body[data-game="bb"]::before { -webkit-mask-image: none; mask-image: none; background: radial-gradient(circle at 85% 14%, #fff7d0 0 44px, #ffd84a 45px 54px, #15110c 55px 57px, transparent 58px); }
+.deco-bb .desert { position: absolute; bottom: 0; left: 0; right: 0; height: 190px; }
+.deco-bb .weed { position: absolute; bottom: 40px; width: 54px; height: 54px; border-radius: 50%; border: 3px dashed #7a5528; box-shadow: inset 0 0 0 6px rgba(122,85,40,.35); animation: roll 16s linear infinite; }
+@keyframes roll { 0% { left: -80px; transform: rotate(0) translateY(0); } 25% { transform: rotate(-360deg) translateY(-18px); } 50% { transform: rotate(-720deg) translateY(0); } 100% { left: 105%; transform: rotate(-1440deg) translateY(0); } }
+
+/* Football: a striped pitch with field lines and a bouncing ball */
+body[data-game="fb"] { --red: #1565c0; --straw: #ffeb3b; background: repeating-linear-gradient(180deg, #2e9a48 0 90px, #36a852 90px 180px) fixed; }
+body[data-game="fb"]::before { -webkit-mask-image: none; mask-image: none; background: none; }
+body[data-game="fb"] footer { color: #fff; }
+.deco-fb .lines { position: absolute; inset: 0; width: 100%; height: 100%; }
+.deco-fb .ball { position: absolute; bottom: 40px; right: max(3vw, calc((100vw - 640px) / 4 - 40px)); width: 84px; height: 84px; animation: bounce 1.4s cubic-bezier(.3,0,.6,1) infinite alternate; }
+@keyframes bounce { 0% { transform: translateY(0) rotate(0); } 100% { transform: translateY(-46vh) rotate(200deg); } }
+@media (max-width: 999px) { .deco-fb .ball { display: none; } }
 
 @media (prefers-reduced-motion: reduce) { .deco * { animation: none !important; } }
 
@@ -425,7 +470,7 @@ body[data-game="db"]::before { -webkit-mask-image: none; mask-image: none; backg
         <path d="M30 37 C30 14 70 14 70 37Z" fill="#3a2a1a" stroke="#2a1d10" stroke-width="3"/>
         <path d="M30.5 32 C40 35 60 35 69.5 32 L70 37 C60 40 40 40 30 37Z" fill="#ffcf1f"/>
       </svg></span>
-      <div class="brand" id="brand">تحديات الأنمي النادرة<small>اختر أنميك، والإجابة الأندر تكسب</small></div>
+      <div class="brand" id="brand">تحديات الإجابة النادرة<small>اختر لعبتك، والإجابة الأندر تكسب</small></div>
     </div>
     <div class="hud" id="hud"></div>
   </header>
@@ -533,14 +578,31 @@ body[data-game="db"]::before { -webkit-mask-image: none; mask-image: none; backg
     <path d="M-20 170 L10 100 L40 170Z" fill="#3d8a34"/><path d="M30 170 L60 63 L90 170Z" fill="#2f6b2a"/><path d="M80 170 L110 86 L140 170Z" fill="#3d8a34"/><path d="M130 170 L160 49 L190 170Z" fill="#2f6b2a"/><path d="M180 170 L210 72 L240 170Z" fill="#3d8a34"/><path d="M230 170 L260 95 L290 170Z" fill="#2f6b2a"/><path d="M280 170 L310 58 L340 170Z" fill="#3d8a34"/><path d="M330 170 L360 81 L390 170Z" fill="#2f6b2a"/><path d="M380 170 L410 44 L440 170Z" fill="#3d8a34"/><path d="M430 170 L460 67 L490 170Z" fill="#2f6b2a"/><path d="M480 170 L510 90 L540 170Z" fill="#3d8a34"/><path d="M530 170 L560 53 L590 170Z" fill="#2f6b2a"/><path d="M580 170 L610 76 L640 170Z" fill="#3d8a34"/><path d="M630 170 L660 99 L690 170Z" fill="#2f6b2a"/><path d="M680 170 L710 62 L740 170Z" fill="#3d8a34"/><path d="M730 170 L760 85 L790 170Z" fill="#2f6b2a"/><path d="M780 170 L810 48 L840 170Z" fill="#3d8a34"/><path d="M830 170 L860 71 L890 170Z" fill="#2f6b2a"/><path d="M880 170 L910 94 L940 170Z" fill="#3d8a34"/><path d="M930 170 L960 57 L990 170Z" fill="#2f6b2a"/><path d="M980 170 L1010 80 L1040 170Z" fill="#3d8a34"/><path d="M1030 170 L1060 43 L1090 170Z" fill="#2f6b2a"/><path d="M1080 170 L1110 66 L1140 170Z" fill="#3d8a34"/><path d="M1130 170 L1160 89 L1190 170Z" fill="#2f6b2a"/><path d="M1180 170 L1210 52 L1240 170Z" fill="#3d8a34"/><path d="M1230 170 L1260 75 L1290 170Z" fill="#2f6b2a"/><path d="M1280 170 L1310 98 L1340 170Z" fill="#3d8a34"/><path d="M1330 170 L1360 61 L1390 170Z" fill="#2f6b2a"/><path d="M1380 170 L1410 84 L1440 170Z" fill="#3d8a34"/><path d="M1430 170 L1460 47 L1490 170Z" fill="#2f6b2a"/><path d="M1480 170 L1510 70 L1540 170Z" fill="#3d8a34"/><path d="M1530 170 L1560 93 L1590 170Z" fill="#2f6b2a"/><path d="M1580 170 L1610 56 L1640 170Z" fill="#3d8a34"/><path d="M1630 170 L1660 79 L1690 170Z" fill="#2f6b2a"/>
     <rect x="0" y="150" width="1600" height="20" fill="#24531f"/></g></svg>
 </div>
-<div class="deco deco-db" aria-hidden="true">
-  <span class="orb"></span>
-  <svg class="rocks" viewBox="0 0 1600 200" preserveAspectRatio="xMidYMax slice"><g stroke="#15110c" stroke-width="3" stroke-linejoin="round">
-    <path d="M40 200 L60 70 L180 60 L200 200Z" fill="#c9844a"/><path d="M60 70 L180 60 L176 82 L64 92Z" fill="#e0a466"/>
-    <path d="M330 200 L350 110 L430 104 L450 200Z" fill="#b8733d"/>
-    <path d="M1180 200 L1200 50 L1340 44 L1360 200Z" fill="#c9844a"/><path d="M1200 50 L1340 44 L1336 66 L1204 74Z" fill="#e0a466"/>
-    <path d="M1420 200 L1436 120 L1520 116 L1540 200Z" fill="#b8733d"/>
-    <path d="M0 175 C300 160 600 185 900 170 C1200 160 1400 180 1600 168 V200 H0Z" fill="#8fbf5a"/></g></svg>
+
+<div class="deco deco-hxh" aria-hidden="true">
+  <span class="suit">♥</span><span class="suit">♠</span><span class="suit">♦</span><span class="suit">♣</span>
+  <svg class="hills" viewBox="0 0 1600 170" preserveAspectRatio="xMidYMax slice"><g stroke="#15110c" stroke-width="3"><path d="M0 120 C200 40 400 40 600 110 C800 30 1000 30 1200 105 C1350 50 1500 60 1600 100 V170 H0Z" fill="#5fb04a"/><path d="M0 150 C300 110 600 160 900 130 C1200 110 1400 150 1600 135 V170 H0Z" fill="#3f8f34"/></g></svg>
+</div>
+<div class="deco deco-got" aria-hidden="true">
+  <span class="snow"></span><span class="snow"></span><span class="snow"></span><span class="snow"></span><span class="snow"></span><span class="snow"></span><span class="snow"></span><span class="snow"></span>
+  <svg class="castle" viewBox="0 0 2400 180" preserveAspectRatio="xMidYMax slice"><g stroke="#0b1016" stroke-width="3"><rect x="0" y="70" width="40" height="26" fill="#1c2630"/><rect x="70" y="70" width="40" height="26" fill="#1c2630"/><rect x="140" y="70" width="40" height="26" fill="#1c2630"/><rect x="210" y="70" width="40" height="26" fill="#1c2630"/><rect x="280" y="70" width="40" height="26" fill="#1c2630"/><rect x="350" y="70" width="40" height="26" fill="#1c2630"/><rect x="420" y="70" width="40" height="26" fill="#1c2630"/><rect x="490" y="70" width="40" height="26" fill="#1c2630"/><rect x="560" y="70" width="40" height="26" fill="#1c2630"/><rect x="630" y="70" width="40" height="26" fill="#1c2630"/><rect x="700" y="70" width="40" height="26" fill="#1c2630"/><rect x="770" y="70" width="40" height="26" fill="#1c2630"/><rect x="840" y="70" width="40" height="26" fill="#1c2630"/><rect x="910" y="70" width="40" height="26" fill="#1c2630"/><rect x="980" y="70" width="40" height="26" fill="#1c2630"/><rect x="1050" y="70" width="40" height="26" fill="#1c2630"/><rect x="1120" y="70" width="40" height="26" fill="#1c2630"/><rect x="1190" y="70" width="40" height="26" fill="#1c2630"/><rect x="1260" y="70" width="40" height="26" fill="#1c2630"/><rect x="1330" y="70" width="40" height="26" fill="#1c2630"/><rect x="1400" y="70" width="40" height="26" fill="#1c2630"/><rect x="1470" y="70" width="40" height="26" fill="#1c2630"/><rect x="1540" y="70" width="40" height="26" fill="#1c2630"/><rect x="1610" y="70" width="40" height="26" fill="#1c2630"/><rect x="1680" y="70" width="40" height="26" fill="#1c2630"/><rect x="1750" y="70" width="40" height="26" fill="#1c2630"/><rect x="1820" y="70" width="40" height="26" fill="#1c2630"/><rect x="1890" y="70" width="40" height="26" fill="#1c2630"/><rect x="1960" y="70" width="40" height="26" fill="#1c2630"/><rect x="2030" y="70" width="40" height="26" fill="#1c2630"/><rect x="2100" y="70" width="40" height="26" fill="#1c2630"/><rect x="2170" y="70" width="40" height="26" fill="#1c2630"/><rect x="2240" y="70" width="40" height="26" fill="#1c2630"/><rect x="2310" y="70" width="40" height="26" fill="#1c2630"/><rect x="2380" y="70" width="40" height="26" fill="#1c2630"/><rect x="0" y="94" width="2400" height="86" fill="#1c2630"/><rect x="150" y="20" width="90" height="160" fill="#18212a"/><path d="M142 24 L195 -14 L248 24Z" fill="#141c24"/><rect x="188" y="70" width="14" height="22" rx="7" fill="#ffcc66" stroke="none"/><rect x="700" y="20" width="90" height="160" fill="#18212a"/><path d="M692 24 L745 -14 L798 24Z" fill="#141c24"/><rect x="738" y="70" width="14" height="22" rx="7" fill="#ffcc66" stroke="none"/><rect x="1300" y="20" width="90" height="160" fill="#18212a"/><path d="M1292 24 L1345 -14 L1398 24Z" fill="#141c24"/><rect x="1338" y="70" width="14" height="22" rx="7" fill="#ffcc66" stroke="none"/><rect x="1900" y="20" width="90" height="160" fill="#18212a"/><path d="M1892 24 L1945 -14 L1998 24Z" fill="#141c24"/><rect x="1938" y="70" width="14" height="22" rx="7" fill="#ffcc66" stroke="none"/></g></svg>
+</div>
+<div class="deco deco-hotd" aria-hidden="true">
+  <span class="ember"></span><span class="ember"></span><span class="ember"></span><span class="ember"></span><span class="ember"></span><span class="ember"></span><span class="ember"></span><span class="ember"></span>
+  <svg class="peaks" viewBox="0 0 1600 170" preserveAspectRatio="xMidYMax slice"><g stroke="#0a0202" stroke-width="3"><path d="M0 170 L120 60 L220 120 L360 20 L500 110 L640 50 L780 130 L920 40 L1060 115 L1200 30 L1340 100 L1480 55 L1600 120 V170Z" fill="#1d0705"/><path d="M0 170 L200 110 L420 150 L700 100 L1000 150 L1300 105 L1600 145 V170Z" fill="#2c0a07"/></g></svg>
+</div>
+<div class="deco deco-bb" aria-hidden="true">
+  <span class="weed"></span>
+  <svg class="desert" viewBox="0 0 1600 190" preserveAspectRatio="xMidYMax slice"><g stroke="#15110c" stroke-width="3" stroke-linejoin="round">
+    <path d="M60 190 L90 70 L300 62 L330 190Z" fill="#c9773d"/><path d="M90 70 L300 62 L296 84 L94 92Z" fill="#e09a5c"/>
+    <path d="M1150 190 L1176 90 L1420 84 L1450 190Z" fill="#b8692f"/><path d="M1176 90 L1420 84 L1416 104 L1180 110Z" fill="#d88a4c"/>
+    <path d="M0 160 C400 140 800 175 1200 150 C1400 140 1500 160 1600 152 V190 H0Z" fill="#e2b56f"/>
+    <path d="M520 160 V100 C520 88 540 88 540 100 V160 M520 130 H500 V112 C500 104 510 104 510 112 M540 120 H560 V104 C560 96 570 96 570 104" fill="none" stroke="#2f6b2a" stroke-width="10" stroke-linecap="round"/>
+    <path d="M960 156 V112 C960 102 976 102 976 112 V156" fill="none" stroke="#2f6b2a" stroke-width="10" stroke-linecap="round"/></g></svg>
+</div>
+<div class="deco deco-fb" aria-hidden="true">
+  <svg class="lines" preserveAspectRatio="none"><rect x="4%" y="3%" width="92%" height="94%" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="4"/><line x1="4%" y1="50%" x2="96%" y2="50%" stroke="rgba(255,255,255,.55)" stroke-width="4"/><circle cx="50%" cy="50%" r="90" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="4"/><circle cx="50%" cy="50%" r="6" fill="rgba(255,255,255,.7)"/></svg>
+  <svg class="ball" viewBox="0 0 100 100"><g stroke="#15110c" stroke-width="3" stroke-linejoin="round"><circle cx="50" cy="50" r="44" fill="#fff"/><path d="M50 34 L64 44 L59 61 L41 61 L36 44Z" fill="#15110c"/><path d="M50 34 L50 10 M64 44 L86 36 M59 61 L72 80 M41 61 L28 80 M36 44 L14 36" fill="none"/><path d="M38 9 L50 10 L61 9 M86 36 L92 52 M72 80 L62 92 M28 80 L38 92 M14 36 L8 52" fill="none" stroke-width="2.5"/></g></svg>
 </div>
 <div class="ocean" aria-hidden="true">
   <div class="w w1"></div>
@@ -1681,185 +1743,652 @@ const NARUTO_QUESTIONS = [
   ]},
 ];
 
-const GOKU = ["goku","son goku","kakarot","kakarotto","غوكو","جوكو","قوكو","سون غوكو","كاكاروت"];
-const VEGETA = ["vegeta","فيجيتا","فيجيتا","بيجيتا","فيجيتو الامير"];
-const GOHAN = ["gohan","son gohan","غوهان","جوهان","قوهان"];
-const GOTEN = ["goten","son goten","غوتين","جوتين","قوتين"];
-const TRUNKS = ["trunks","ترانكس","ترنكس"];
-const PICCOLO = ["piccolo","picolo","بيكولو","بيكلو"];
-const KRILLIN = ["krillin","kuririn","كريلين","كوريرين","كريلن"];
-const FRIEZA = ["frieza","freeza","freezer","فريزا","فريزر","فريزا"];
-const CELL = ["cell","سيل"];
-const BUU = ["buu","majin buu","boo","بو","ماجين بو"];
-const BROLY = ["broly","برولي","برولى"];
-const JIREN = ["jiren","جيرين","جيرن"];
-const BEERUS = ["beerus","bills","بيروس","بيرس","اله الدمار"];
-const WHIS = ["whis","ويس","ويز"];
-const BULMA = ["bulma","بولما"];
-const YAMCHA = ["yamcha","يامتشا","يامشا","يامتشا"];
-const TIEN = ["tien","tenshinhan","تين","تينشينهان","تنشنهان"];
-const ROSHI = ["roshi","master roshi","kame sennin","روشي","المعلم روشي","السلحفاه الحكيمه","موتن روشي"];
-const ZAMASU = ["zamasu","زاماسو"];
-const RADITZ = ["raditz","راديتز","راديتس"];
-const A17 = ["17","android 17","lapis","اندرويد 17","الاندرويد 17","17 الاندرويد"];
-const A18 = ["18","android 18","lazuli","اندرويد 18","الاندرويد 18"];
-const KINGKAI = ["king kai","kaio","kaiosama","الملك كاي","كايو","كاي ساما"];
+const GON = ["gon","gon freecss","غون","جون","قون","غون فريكس"];
+const KILLUA = ["killua","killua zoldyck","كيلوا","كيلوا زولديك","كيلو"];
+const KURAPIKA = ["kurapika","كورابيكا","كورابيكا"];
+const LEORIO = ["leorio","ليوريو","ليوريو بارادنايت"];
+const HISOKA = ["hisoka","هيسوكا"];
+const CHROLLO = ["chrollo","chrollo lucilfer","كرولو","كلورو","كرولو لوسيلفر"];
+const ILLUMI = ["illumi","illumi zoldyck","ايلومي","ايلومي زولديك"];
+const NETERO = ["netero","isaac netero","نيتيرو","نيتيرو الرئيس","الرئيس نيتيرو"];
+const GING = ["ging","ging freecss","جينغ","غينغ","جينج"];
+const BISKY = ["biscuit","bisky","biscuit krueger","بيسكت","بيسكي","بيسكويت"];
+const MERUEM = ["meruem","the king","ميرويم","الملك","مالك النمل"];
+const PITOU = ["pitou","neferpitou","نيفربيتو","بيتو"];
+const POUF = ["pouf","shaiapouf","شايابوف","بوف"];
+const YOUPI = ["youpi","menthuthuyoupi","يوبي","منثوثويوبي"];
+const ALLUKA = ["alluka","alluka zoldyck","الوكا","ألوكا"];
+const WING = ["wing","وينغ","وينج"];
+const SENRITSU = ["senritsu","سينريتسو"];
+const PARISTON = ["pariston","pariston hill","باريستون"];
+const GENTHRU = ["genthru","bomber","جينثرو","البومبر","المفجر"];
 
-const DB_QUESTIONS = [
-  { q: "اذكر فردًا من عائلة غوكو", a: [
-    ["غوهان","Gohan",25,GOHAN], ["غوتين","Goten",18,GOTEN], ["تشي تشي","Chi-Chi",15,["chichi","chi-chi","chi chi","تشي تشي","شي شي"]],
-    ["باردوك","Bardock",10,["bardock","باردوك"]], ["راديتز","Raditz",10,RADITZ], ["بان","Pan",8,["pan","بان"]],
-    ["غيني","Gine",5,["gine","غيني","جيني"]], ["فيديل","Videl",4,["videl","فيديل"]], ["غوكو جونيور","Goku Jr.",3,["goku jr","غوكو جونيور"]],
-    ["ملك الثيران","Ox-King",2,["ox king","gyumao","ملك الثيران","ملك الثور"]],
+const HXH_QUESTIONS = [
+  { q: "اذكر واحدًا من الأصدقاء الأربعة الأساسيين", a: [
+    ["غون","Gon",30,GON], ["كيلوا","Killua",30,KILLUA], ["كورابيكا","Kurapika",20,KURAPIKA], ["ليوريو","Leorio",20,LEORIO],
   ]},
-  { q: "اذكر محاربًا من السايان", a: [
-    ["غوكو","Goku",25,GOKU], ["فيجيتا","Vegeta",22,VEGETA], ["برولي","Broly",10,BROLY], ["غوهان","Gohan",10,GOHAN],
-    ["ترانكس","Trunks",8,TRUNKS], ["غوتين","Goten",6,GOTEN], ["راديتز","Raditz",6,RADITZ], ["نابا","Nappa",5,["nappa","نابا"]],
-    ["باردوك","Bardock",4,["bardock","باردوك"]], ["كالي","Kale",2,["kale","كالي"]], ["كوليفلا","Caulifla",2,["caulifla","كوليفلا"]],
+  { q: "اذكر عضوًا في عصابة العناكب (فرقة الأشباح)", a: [
+    ["كرولو","Chrollo",20,CHROLLO], ["هيسوكا","Hisoka",15,HISOKA], ["فيتان","Feitan",10,["feitan","فيتان"]],
+    ["فينكس","Phinks",8,["phinks","فينكس"]], ["نوبوناغا","Nobunaga",8,["nobunaga","نوبوناغا","نوبوناجا"]], ["ماتشي","Machi",8,["machi","ماتشي","ماشي"]],
+    ["شالنارك","Shalnark",7,["shalnark","شالنارك"]], ["باكونودا","Pakunoda",6,["pakunoda","باكونودا"]], ["أوفوغين","Uvogin",6,["uvogin","uvo","اوفوجين","اوفوغين"]],
+    ["فرانكلين","Franklin",4,["franklin","فرانكلين"]], ["شيزوكو","Shizuku",3,["shizuku","شيزوكو"]], ["بونولينوف","Bonolenov",2,["bonolenov","بونولينوف"]],
+    ["كورتوبي","Kortopi",2,["kortopi","كورتوبي"]], ["كالوتو","Kalluto",1,["kalluto","كالوتو"]],
   ]},
-  { q: "اذكر تحولًا من تحولات السايان", a: [
-    ["سوبر سايان","Super Saiyan",25,["super saiyan","ssj","ssj1","سوبر سايان","السوبر سايان","سوبر سايان 1"]],
-    ["الغريزة الفائقة","Ultra Instinct",15,["ultra instinct","ui","الغريزه الفائقه","الترا انستنكت","الالترا"]],
-    ["سوبر سايان 3","Super Saiyan 3",12,["super saiyan 3","ssj3","سوبر سايان 3","سوبر سايان ثلاثه"]],
-    ["سوبر سايان بلو","Super Saiyan Blue",12,["super saiyan blue","ssb","blue","سوبر سايان بلو","السوبر سايان الازرق","بلو"]],
-    ["سوبر سايان 2","Super Saiyan 2",10,["super saiyan 2","ssj2","سوبر سايان 2","سوبر سايان اثنين"]],
-    ["سوبر سايان غود","Super Saiyan God",10,["super saiyan god","ssg","سوبر سايان غود","سوبر سايان الاله","الاحمر"]],
-    ["القرد العملاق","Great Ape",8,["great ape","oozaru","ozaru","القرد العملاق","اوزارو","الغوريلا"]],
-    ["الأنا الفائقة","Ultra Ego",5,["ultra ego","الانا الفائقه","الترا ايغو"]],
-    ["سوبر سايان 4","Super Saiyan 4",3,["super saiyan 4","ssj4","سوبر سايان 4","سوبر سايان اربعه"]],
+  { q: "اذكر نوعًا من أنواع النين", a: [
+    ["التعزيز","Enhancement",20,["enhancement","enhancer","التعزيز","معزز","المعزز"]],
+    ["التخصص","Specialization",20,["specialization","specialist","التخصص","متخصص","المتخصص"]],
+    ["التحويل","Transmutation",18,["transmutation","transmuter","التحويل","محول","المحول"]],
+    ["البعث","Emission",14,["emission","emitter","البعث","الاطلاق","باعث"]],
+    ["التجسيد","Conjuration",14,["conjuration","conjurer","التجسيد","مجسد","الاستحضار"]],
+    ["التلاعب","Manipulation",14,["manipulation","manipulator","التلاعب","متلاعب","التحكم"]],
   ]},
-  { q: "اذكر هجمة أو تقنية لغوكو", a: [
-    ["كاميهاميها","Kamehameha",40,["kamehameha","كاميهاميها","كاميهامي","كامي هامي ها"]],
-    ["قنبلة الروح","Spirit Bomb",22,["spirit bomb","genki dama","قنبله الروح","قنبله الطاقه","الجينكي داما"]],
-    ["الانتقال الآني","Instant Transmission",12,["instant transmission","teleport","الانتقال الاني","الانتقال اللحظي","النقل الفوري"]],
-    ["كايوكين","Kaioken",12,["kaioken","kaio ken","كايوكين","كايو كين"]],
-    ["قبضة التنين","Dragon Fist",6,["dragon fist","قبضه التنين"]],
-    ["الوميض الشمسي","Solar Flare",4,["solar flare","taiyoken","الوميض الشمسي","التايوكين"]],
-    ["الصورة اللاحقة","Afterimage",4,["afterimage","after image","الصوره اللاحقه","الخيال"]],
+  { q: "اذكر فردًا من عائلة زولديك", a: [
+    ["كيلوا","Killua",25,KILLUA], ["إيلومي","Illumi",20,ILLUMI], ["سيلفا","Silva",12,["silva","silva zoldyck","سيلفا"]],
+    ["زينو","Zeno",10,["zeno","zeno zoldyck","زينو"]], ["ألوكا","Alluka",10,ALLUKA], ["ميلوكي","Milluki",8,["milluki","ميلوكي"]],
+    ["كالوتو","Kalluto",8,["kalluto","كالوتو"]], ["كيكيو","Kikyo",5,["kikyo","كيكيو"]], ["ماها","Maha",2,["maha","ماها"]],
   ]},
-  { q: "اذكر هجمة لفيجيتا", a: [
-    ["فاينل فلاش","Final Flash",30,["final flash","فاينل فلاش","الوميض الاخير"]],
-    ["غاليك غن","Galick Gun",25,["galick gun","galic gun","غاليك غن","جاليك جن","غاليك"]],
-    ["بيغ بانغ أتاك","Big Bang Attack",20,["big bang","big bang attack","بيغ بانغ","بيج بانج"]],
-    ["الانفجار الأخير","Final Explosion",10,["final explosion","الانفجار الاخير","التفجير الذاتي"]],
-    ["فاينل كاميهاميها","Final Kamehameha",5,["final kamehameha","فاينل كاميهاميها"]],
-    ["فاينل شاين","Final Shine",5,["final shine","فاينل شاين"]], ["غاما برست فلاش","Gamma Burst Flash",5,["gamma burst","gamma burst flash","غاما برست"]],
+  { q: "اذكر أحد الحراس الملكيين للملك ميرويم", a: [
+    ["نيفربيتو","Neferpitou",45,PITOU], ["شايابوف","Shaiapouf",30,POUF], ["منثوثويوبي","Menthuthuyoupi",25,YOUPI],
   ]},
-  { q: "اذكر شريرًا أو عدوًا كبيرًا", a: [
-    ["فريزا","Frieza",25,FRIEZA], ["سيل","Cell",20,CELL], ["ماجين بو","Majin Buu",18,BUU], ["برولي","Broly",7,BROLY],
-    ["جيرين","Jiren",6,JIREN], ["زاماسو","Zamasu",6,ZAMASU], ["بيكولو","Piccolo",5,PICCOLO], ["راديتز","Raditz",5,RADITZ],
-    ["مورو","Moro",3,["moro","مورو"]], ["بيبي","Baby",3,["baby","بيبي"]], ["جانيمبا","Janemba",2,["janemba","جانيمبا"]],
+  { q: "اذكر شخصية من قوس نمل الكيميرا", a: [
+    ["ميرويم","Meruem",22,MERUEM], ["نيفربيتو","Neferpitou",14,PITOU], ["كوموغي","Komugi",12,["komugi","كوموغي","كوموجي"]],
+    ["نيتيرو","Netero",12,NETERO], ["شايابوف","Shaiapouf",8,POUF], ["يوبي","Youpi",8,YOUPI], ["ناكل","Knuckle",6,["knuckle","ناكل"]],
+    ["شووت","Shoot",5,["shoot","شوت","شووت"]], ["موريل","Morel",5,["morel","موريل"]], ["كايت","Kite",5,["kite","كايت"]],
+    ["كولت","Colt",3,["colt","كولت"]],
   ]},
-  { q: "اذكر أحد الأندرويدات", a: [
-    ["أندرويد 17","Android 17",25,A17], ["أندرويد 18","Android 18",25,A18], ["أندرويد 16","Android 16",15,["16","android 16","اندرويد 16"]],
-    ["سيل","Cell",12,CELL], ["أندرويد 19","Android 19",8,["19","android 19","اندرويد 19"]],
-    ["الدكتور غيرو","Dr. Gero (20)",8,["gero","dr gero","android 20","20","غيرو","الدكتور غيرو","اندرويد 20"]],
-    ["أندرويد 13","Android 13",4,["13","android 13","اندرويد 13"]], ["أندرويد 21","Android 21",3,["21","android 21","اندرويد 21"]],
+  { q: "اذكر قدرة أو تقنية لغون أو كيلوا", a: [
+    ["جاجانكين","Jajanken",32,["jajanken","jan ken","rock paper scissors","جاجانكين","حجره ورقه مقص","جانكين"]],
+    ["سرعة الإله","Godspeed",22,["godspeed","god speed","سرعه الاله","سرعه البرق"]],
+    ["غون البالغ","Adult Gon",16,["adult gon","gon transformation","غون البالغ","تحول غون","غون الكبير"]],
+    ["الصاعقة","Thunderbolt",12,["thunderbolt","الصاعقه"]], ["ناروكامي","Narukami",8,["narukami","ناروكامي"]],
+    ["اليويو","Yo-yo",6,["yoyo","yo-yo","اليويو","يويو"]], ["صدى الإيقاع","Rhythm Echo",4,["rhythm echo","صدى الايقاع"]],
   ]},
-  { q: "اذكر شكلًا من أشكال ماجين بو", a: [
-    ["بو السمين","Fat Buu",30,["fat buu","good buu","بو السمين","بو الطيب","السمين"]],
-    ["بو الصغير","Kid Buu",30,["kid buu","بو الصغير","بو الطفل","كيد بو"]],
-    ["سوبر بو","Super Buu",25,["super buu","سوبر بو"]], ["بو الشرير","Evil Buu",8,["evil buu","بو الشرير","بو النحيف"]],
-    ["بو بعد الامتصاص","Buuhan / Buutenks",7,["buuhan","buutenks","بوهان","بوتنكس","بو بعد الامتصاص"]],
+  { q: "اذكر شخصية شاركت في امتحان الهنتر", a: [
+    ["غون","Gon",15,GON], ["كيلوا","Killua",15,KILLUA], ["كورابيكا","Kurapika",12,KURAPIKA], ["ليوريو","Leorio",12,LEORIO],
+    ["هيسوكا","Hisoka",12,HISOKA], ["نيتيرو","Netero",8,NETERO], ["تونبا","Tonpa",8,["tonpa","تونبا"]],
+    ["إيلومي","Illumi",6,["illumi","gittarackur","ايلومي","غيتاراكور"]], ["ساتوتس","Satotz",4,["satotz","ساتوتس"]],
+    ["مينشي","Menchi",4,["menchi","مينشي"]], ["هانزو","Hanzo",4,["hanzo","هانزو"]],
   ]},
-  { q: "اذكر عضوًا في فرقة جينيو", a: [
-    ["جينيو","Ginyu",30,["ginyu","captain ginyu","جينيو","الكابتن جينيو"]], ["ريكوم","Recoome",20,["recoome","ريكوم"]],
-    ["غولدو","Guldo",20,["guldo","غولدو","جولدو"]], ["بورتر","Burter",15,["burter","بورتر"]], ["جيس","Jeice",15,["jeice","jeiss","جيس"]],
+  { q: "اذكر عضوًا في جمعية الهنتر", a: [
+    ["نيتيرو","Netero",30,NETERO], ["جينغ","Ging",20,GING], ["باريستون","Pariston",12,PARISTON], ["ليوريو","Leorio",8,LEORIO],
+    ["تشيدل","Cheadle",8,["cheadle","تشيدل"]], ["ميزايستوم","Mizaistom",6,["mizaistom","ميزايستوم"]], ["كانزاي","Kanzai",5,["kanzai","كانزاي"]],
+    ["بوتوباي","Botobai",5,["botobai","بوتوباي"]], ["جينتا","Ginta",3,["ginta","جينتا"]], ["ساتشو","Saccho",3,["saccho","ساتشو"]],
   ]},
-  { q: "اذكر فردًا من عائلة فريزا أو جيشه", a: [
-    ["فريزا","Frieza",30,FRIEZA], ["كولر","Cooler",15,["cooler","كولر"]], ["الملك كولد","King Cold",15,["king cold","cold","الملك كولد","كولد"]],
-    ["زاربون","Zarbon",12,["zarbon","زاربون"]], ["دودوريا","Dodoria",12,["dodoria","دودوريا"]],
-    ["جينيو","Ginyu",8,["ginyu","captain ginyu","جينيو"]], ["كوريزا","Kuriza",3,["kuriza","كوريزا"]],
-    ["تاغوما","Tagoma",3,["tagoma","تاغوما"]], ["تشيلد","Chilled",2,["chilled","تشيلد"]],
+  { q: "اذكر شخصية من قوس جزيرة الجشع", a: [
+    ["بيسكت","Biscuit",25,BISKY], ["جينثرو","Genthru",20,GENTHRU], ["تسيزغيرا","Tsezguerra",12,["tsezguerra","تسيزغيرا","تسيزجيرا"]],
+    ["ريزر","Razor",12,["razor","ريزر","رازور"]], ["جينغ","Ging",8,GING], ["غون","Gon",8,GON], ["كيلوا","Killua",8,KILLUA],
+    ["غوريينو","Goreinu",4,["goreinu","غوريينو"]], ["أبينغاني","Abengane",3,["abengane","ابينغاني"]],
   ]},
-  { q: "اذكر صديقًا لغوكو من دراغون بول الأصلي", a: [
-    ["كريلين","Krillin",25,KRILLIN], ["بولما","Bulma",22,BULMA], ["يامتشا","Yamcha",12,YAMCHA], ["المعلم روشي","Master Roshi",12,ROSHI],
-    ["أولونغ","Oolong",8,["oolong","اولونغ","الخنزير"]], ["تين","Tien",7,TIEN], ["بوار","Puar",6,["puar","بوار"]],
-    ["تشاوزو","Chiaotzu",4,["chiaotzu","chaozu","تشاوزو"]], ["لانش","Launch",4,["launch","lunch","لانش"]],
+  { q: "اذكر معلّمًا درّب شخصية في هنتر", a: [
+    ["بيسكت","Biscuit",25,BISKY], ["وينغ","Wing",25,WING], ["كايت","Kite",12,["kite","كايت"]],
+    ["إيزونافي","Izunavi",12,["izunavi","ايزونافي"]], ["نيتيرو","Netero",10,NETERO], ["جينغ","Ging",8,GING],
+    ["زينو","Zeno",5,["zeno","زينو"]], ["نوف","Knov",3,["knov","نوف"]],
   ]},
-  { q: "اذكر أحد الناميكيين", a: [
-    ["بيكولو","Piccolo",45,PICCOLO], ["كامي","Kami",20,["kami","كامي"]], ["ديندي","Dende",18,["dende","ديندي"]],
-    ["نيل","Nail",8,["nail","نيل"]], ["الشيخ غورو","Guru",6,["guru","grand elder","غورو","الشيخ"]], ["سلاغ","Lord Slug",3,["slug","lord slug","سلاغ"]],
+  { q: "اذكر قدرة نين مشهورة", a: [
+    ["العلكة المطاطية","Bungee Gum",30,["bungee gum","العلكه المطاطيه","البنجي غم","العلكه"]],
+    ["سلسلة السجن","Chain Jail",25,["chain jail","سلسله السجن"]],
+    ["صائد المهارات","Skill Hunter",20,["skill hunter","صائد المهارات","كتاب كرولو"]],
+    ["وقت الإمبراطور","Emperor Time",15,["emperor time","وقت الامبراطور","العين القرمزيه"]],
+    ["بوديساتفا المئة","100-Type Guanyin Bodhisattva",10,["bodhisattva","guanyin","100 type","بوديساتفا","البوديساتفا","تمثال نيتيرو"]],
   ]},
-  { q: "اذكر إلهًا أو ملاكًا أو كائنًا إلهيًا", a: [
-    ["بيروس","Beerus",25,BEERUS], ["ويس","Whis",20,WHIS], ["زينو","Zeno",15,["zeno","zen-oh","زينو","ملك الكل"]],
-    ["الملك كاي","King Kai",12,KINGKAI], ["سوبريم كاي","Supreme Kai",10,["supreme kai","shin","كايوشين","سوبريم كاي","الكاي الاعلى"]],
-    ["شامبا","Champa",6,["champa","شامبا"]], ["فادوس","Vados",5,["vados","فادوس"]], ["الكاهن الأعظم","Grand Priest",5,["grand priest","daishinkan","الكاهن الاعظم"]],
-    ["بيلمود","Belmod",2,["belmod","بيلمود"]],
+  { q: "اذكر سلسلة من سلاسل كورابيكا", a: [
+    ["سلسلة السجن","Chain Jail",30,["chain jail","سلسله السجن"]], ["السلسلة المقدسة","Holy Chain",20,["holy chain","السلسله المقدسه","سلسله الشفاء"]],
+    ["سلسلة الحكم","Judgment Chain",20,["judgment chain","judgement chain","سلسله الحكم","سلسله العقاب"]],
+    ["سلسلة التنقيب","Dowsing Chain",15,["dowsing chain","سلسله التنقيب","سلسله الكشف"]],
+    ["سلسلة السرقة","Stealing Chain",10,["stealing chain","سلسله السرقه"]], ["وقت الإمبراطور","Emperor Time",5,["emperor time","وقت الامبراطور"]],
   ]},
-  { q: "اذكر مقاتلًا شارك في بطولة القوة", a: [
-    ["غوكو","Goku",18,GOKU], ["جيرين","Jiren",15,JIREN], ["فيجيتا","Vegeta",15,VEGETA], ["فريزا","Frieza",10,FRIEZA],
-    ["أندرويد 17","Android 17",10,A17], ["غوهان","Gohan",8,GOHAN], ["كيفلا","Kefla",8,["kefla","caulifla","kale","كيفلا","كوليفلا","كالي"]],
-    ["هيت","Hit",6,["hit","هيت"]], ["توبو","Toppo",5,["toppo","توبو"]], ["ديسبو","Dyspo",3,["dyspo","ديسبو"]], ["بيكولو","Piccolo",2,PICCOLO],
+  { q: "اذكر عضوًا في فريق حراسة عائلة نوسترادا", a: [
+    ["كورابيكا","Kurapika",30,KURAPIKA], ["سينريتسو","Senritsu",25,SENRITSU], ["باشو","Basho",15,["basho","باشو"]],
+    ["سكوالا","Squala",10,["squala","سكوالا"]], ["لينسين","Linssen",8,["linssen","lincein","لينسين"]],
+    ["دالزولين","Dalzollene",8,["dalzollene","دالزولين"]], ["فيزي","Vezze",4,["vezze","فيزي"]],
   ]},
-  { q: "اذكر أحد مقاتلي Z", a: [
-    ["كريلين","Krillin",20,KRILLIN], ["بيكولو","Piccolo",18,PICCOLO], ["غوهان","Gohan",15,GOHAN], ["يامتشا","Yamcha",12,YAMCHA],
-    ["تين","Tien",12,TIEN], ["فيجيتا","Vegeta",10,VEGETA], ["ترانكس","Trunks",6,TRUNKS], ["تشاوزو","Chiaotzu",4,["chiaotzu","chaozu","تشاوزو"]],
-    ["أندرويد 18","Android 18",3,A18],
+  { q: "اذكر مكانًا في عالم هنتر", a: [
+    ["جزيرة الحوت","Whale Island",20,["whale island","جزيره الحوت"]], ["مدينة يورك نيو","York New City",20,["york new","yorknew","يورك نيو","يورك"]],
+    ["جزيرة الجشع","Greed Island",15,["greed island","جزيره الجشع","جريد ايلاند"]], ["برج السماء","Heavens Arena",15,["heavens arena","heaven's arena","برج السماء","ساحه السماء"]],
+    ["جبل كوكورو","Kukuroo Mountain",12,["kukuroo","kukuroo mountain","جبل كوكورو","بيت زولديك"]], ["جمهورية NGL","NGL",8,["ngl","ان جي ال"]],
+    ["مدينة النيزك","Meteor City",6,["meteor city","مدينه النيزك"]], ["غورتو الشرقية","East Gorteau",4,["east gorteau","gorteau","غورتو","جورتو"]],
   ]},
-  { q: "اذكر دمجًا (فيوجن)", a: [
-    ["غوجيتا","Gogeta",30,["gogeta","غوجيتا","جوجيتا"]], ["فيجيتو","Vegito",30,["vegito","vegetto","فيجيتو","بيجيتو"]],
-    ["غوتينكس","Gotenks",25,["gotenks","غوتينكس","جوتنكس"]], ["كيفلا","Kefla",8,["kefla","كيفلا"]],
-    ["زاماسو المدمج","Fused Zamasu",5,["fused zamasu","merged zamasu","زاماسو المدمج"]], ["بيكولو وكامي","Piccolo + Kami",2,["piccolo kami","بيكولو وكامي","بيكولو ونيل"]],
+  { q: "اذكر شخصية من قوس برج السماء", a: [
+    ["غون","Gon",15,GON], ["كيلوا","Killua",15,KILLUA], ["وينغ","Wing",15,WING], ["زوشي","Zushi",15,["zushi","زوشي"]],
+    ["هيسوكا","Hisoka",15,HISOKA], ["كاسترو","Kastro",15,["kastro","castro","كاسترو"]], ["غيدو","Gido",4,["gido","غيدو"]],
+    ["ريلفيلت","Riehlvelt",3,["riehlvelt","ريلفيلت"]], ["ساداسو","Sadaso",3,["sadaso","ساداسو"]],
   ]},
-  { q: "اذكر فردًا من عائلة فيجيتا وبولما", a: [
-    ["فيجيتا","Vegeta",25,VEGETA], ["بولما","Bulma",25,BULMA], ["ترانكس","Trunks",25,TRUNKS], ["بولا","Bulla",12,["bulla","bra","بولا","برا"]],
-    ["الدكتور بريف","Dr. Brief",8,["brief","dr brief","بريف","الدكتور بريف"]], ["تاربل","Tarble",3,["tarble","تاربل"]], ["بانشي","Panchy",2,["panchy","بانشي"]],
+  { q: "اذكر شخصية من قوس الانتخابات", a: [
+    ["جينغ","Ging",15,GING], ["باريستون","Pariston",15,PARISTON], ["ألوكا","Alluka",15,ALLUKA], ["نانيكا","Nanika",10,["nanika","نانيكا"]],
+    ["إيلومي","Illumi",10,ILLUMI], ["ليوريو","Leorio",10,LEORIO], ["كيلوا","Killua",10,KILLUA], ["هيسوكا","Hisoka",8,HISOKA],
+    ["تشيدل","Cheadle",7,["cheadle","تشيدل"]],
   ]},
-  { q: "اذكر مكانًا مشهورًا في دراغون بول", a: [
-    ["غرفة الروح والزمن","Hyperbolic Time Chamber",20,["time chamber","hyperbolic time chamber","غرفه الروح والزمن","غرفه الزمن"]],
-    ["كوكب ناميك","Planet Namek",15,["namek","planet namek","ناميك","كوكب ناميك"]], ["كابسولة كورب","Capsule Corp",15,["capsule corp","capsule corporation","كابسوله كورب","شركه الكبسوله"]],
-    ["بيت كامي","Kame House",15,["kame house","بيت كامي","بيت روشي"]], ["برج كامي","Kami's Lookout",10,["lookout","kami lookout","برج كامي","قصر كامي"]],
-    ["كوكب فيجيتا","Planet Vegeta",9,["planet vegeta","كوكب فيجيتا"]], ["طريق الثعبان","Snake Way",8,["snake way","طريق الثعبان","طريق الافعى"]],
-    ["كوكب الملك كاي","King Kai's Planet",8,["king kai planet","كوكب الملك كاي","كوكب كايو"]],
+  { q: "اذكر شخصية قريبة من كيلوا", a: [
+    ["غون","Gon",35,GON], ["ألوكا","Alluka",25,ALLUKA], ["كناري","Canary",10,["canary","كناري"]], ["نانيكا","Nanika",10,["nanika","نانيكا"]],
+    ["بيسكت","Biscuit",8,BISKY], ["إيكالغو","Ikalgo",7,["ikalgo","ايكالغو","الاخطبوط"]], ["زوشي","Zushi",5,["zushi","زوشي"]],
   ]},
-  { q: "اذكر أداة أو غرضًا مشهورًا", a: [
-    ["كرات التنين","Dragon Balls",25,["dragon balls","dragon ball","كرات التنين","الكرات"]], ["حبة السينزو","Senzu Bean",25,["senzu","senzu bean","سينزو","حبه السينزو","الفاصوليا السحريه"]],
-    ["السكاوتر","Scouter",15,["scouter","سكاوتر","السكاوتر","جهاز قياس القوه"]], ["أقراط البوتارا","Potara Earrings",12,["potara","potara earrings","بوتارا","اقراط البوتارا"]],
-    ["الغيمة الطائرة","Flying Nimbus",12,["nimbus","flying nimbus","kinto un","السحابه","الغيمه الطائره","كينتو اون"]],
-    ["العصا السحرية","Power Pole",8,["power pole","nyoibo","العصا السحريه","العصا"]], ["رادار التنين","Dragon Radar",3,["dragon radar","رادار التنين","الرادار"]],
-  ]},
-  { q: "اذكر تنينًا يحقق الأمنيات", a: [
-    ["شينرون","Shenron",60,["shenron","shenlong","شينرون","شينلونغ"]], ["بورونغا","Porunga",25,["porunga","بورونغا","بورونجا"]],
-    ["سوبر شينرون","Super Shenron",12,["super shenron","سوبر شينرون"]], ["تورونبو","Toronbo",3,["toronbo","تورونبو"]],
-  ]},
-  { q: "اذكر هجمة مشهورة لشخصية غير غوكو وفيجيتا", a: [
-    ["مدفع الشعاع الخاص","Special Beam Cannon",25,["special beam cannon","makankosappo","مدفع الشعاع الخاص","الماكانكوسابو"]],
-    ["قرص التدمير","Destructo Disc",18,["destructo disc","kienzan","قرص التدمير","القرص"]], ["ماسينكو","Masenko",15,["masenko","ماسينكو"]],
-    ["الشعاع الثلاثي","Tri-Beam",12,["tri beam","tri-beam","kikoho","الشعاع الثلاثي"]], ["الوميض الشمسي","Solar Flare",10,["solar flare","taiyoken","الوميض الشمسي"]],
-    ["شعاع الموت","Death Beam",10,["death beam","شعاع الموت"]], ["قبضة الذئب","Wolf Fang Fist",5,["wolf fang fist","قبضه الذئب"]],
-    ["قنبلة منطقة الجحيم","Hellzone Grenade",5,["hellzone grenade","hell zone","قنبله منطقه الجحيم"]],
-  ]},
-  { q: "اذكر شخصية من دراغون بول سوبر", a: [
-    ["بيروس","Beerus",18,BEERUS], ["ويس","Whis",15,WHIS], ["غوكو بلاك","Goku Black",12,["goku black","black","غوكو بلاك","بلاك غوكو"]],
-    ["زاماسو","Zamasu",10,ZAMASU], ["جيرين","Jiren",10,JIREN], ["هيت","Hit",8,["hit","هيت"]], ["برولي","Broly",8,BROLY],
-    ["مورو","Moro",5,["moro","مورو"]], ["غرانولا","Granolah",4,["granolah","غرانولا"]], ["شامبا","Champa",4,["champa","شامبا"]],
-    ["كابا","Cabba",3,["cabba","كابا"]], ["توبو","Toppo",3,["toppo","توبو"]],
-  ]},
-  { q: "اذكر معلّمًا درّب أحد المقاتلين", a: [
-    ["المعلم روشي","Master Roshi",30,ROSHI], ["الملك كاي","King Kai",20,KINGKAI], ["بيكولو","Piccolo",15,PICCOLO], ["ويس","Whis",15,WHIS],
-    ["كورين","Korin",8,["korin","كورين","القط"]], ["كامي","Kami",7,["kami","كامي"]], ["مستر بوبو","Mr. Popo",5,["popo","mr popo","بوبو","مستر بوبو"]],
-  ]},
-  { q: "اذكر جزءًا أو سلسلة من دراغون بول", a: [
-    ["دراغون بول زد","Dragon Ball Z",30,["dbz","dragon ball z","دراغون بول زد","زد"]], ["دراغون بول سوبر","Dragon Ball Super",25,["dbs","dragon ball super","سوبر","دراغون بول سوبر"]],
-    ["دراغون بول","Dragon Ball",15,["dragon ball","db","دراغون بول","الاصلي"]], ["دراغون بول جي تي","Dragon Ball GT",12,["gt","dbgt","dragon ball gt","جي تي"]],
-    ["دراغون بول كاي","Dragon Ball Kai",8,["kai","dragon ball kai","كاي"]], ["دراغون بول دايما","Dragon Ball Daima",5,["daima","dragon ball daima","دايما"]],
-    ["سوبر هيرو","Super Hero",5,["super hero","سوبر هيرو"]],
+  { q: "اذكر شخصية شريرة أو خطيرة في هنتر", a: [
+    ["هيسوكا","Hisoka",22,HISOKA], ["كرولو","Chrollo",15,CHROLLO], ["إيلومي","Illumi",15,ILLUMI], ["ميرويم","Meruem",12,MERUEM],
+    ["نيفربيتو","Neferpitou",12,PITOU], ["جينثرو","Genthru",8,GENTHRU], ["شايابوف","Shaiapouf",6,POUF], ["باريستون","Pariston",6,PARISTON],
+    ["جايرو","Gyro",4,["gyro","جايرو"]],
   ]},
 ];
 
+const JON = ["jon","jon snow","جون","جون سنو","جون سنو","aegon targaryen"];
+const ARYA = ["arya","arya stark","اريا","آريا","اريا ستارك"];
+const SANSA = ["sansa","sansa stark","سانسا","سانسا ستارك"];
+const NED = ["ned","eddard","ned stark","eddard stark","نيد","نيد ستارك","ادارد"];
+const BRAN = ["bran","bran stark","براندون","بران","بران ستارك","الغراب ذو الثلاث عيون"];
+const ROBB = ["robb","robb stark","روب","روب ستارك"];
+const CATELYN = ["catelyn","catelyn stark","كاتلين","كاتلين ستارك"];
+const TYRION = ["tyrion","tyrion lannister","تيريون","تيريون لانستر","العفريت"];
+const CERSEI = ["cersei","cersei lannister","سيرسي","سيرسي لانستر"];
+const JAIME = ["jaime","jaime lannister","kingslayer","جايمي","جيمي لانستر","جايمي لانستر","قاتل الملك"];
+const TYWIN = ["tywin","tywin lannister","تايوين","تايوين لانستر"];
+const JOFFREY = ["joffrey","joffrey baratheon","جوفري","جوفري براثيون"];
+const DANY = ["daenerys","dany","daenerys targaryen","khaleesi","دينيريس","دنيريس","دانيريس","خاليسي","ام التنانين","دينيرس"];
+const ROBERT = ["robert","robert baratheon","روبرت","روبرت براثيون"];
+const STANNIS = ["stannis","stannis baratheon","ستانيس","ستانيس براثيون"];
+const VARYS = ["varys","فاريس","العنكبوت"];
+const LITTLEFINGER = ["littlefinger","petyr baelish","baelish","ليتل فينغر","بيتر بيليش","الاصبع الصغير","بيليش"];
+const HOUND = ["hound","the hound","sandor","sandor clegane","الكلب","ساندور","ساندور كليغان"];
+const MOUNTAIN = ["mountain","the mountain","gregor","gregor clegane","الجبل","غريغور","غريغور كليغان"];
+const BRIENNE = ["brienne","brienne of tarth","برين","براين","برين اوف تارث"];
+const BRONN = ["bronn","برون"];
+const OBERYN = ["oberyn","oberyn martell","red viper","اوبرين","اوبيرين","الافعى الحمراء"];
+const SAM = ["sam","samwell","samwell tarly","سام","سامويل","سامويل تارلي"];
+const JORAH = ["jorah","jorah mormont","جورا","جوراه","جورا مورمونت"];
+const BARRISTAN = ["barristan","barristan selmy","باريستان","باريستان سيلمي"];
+const AEMON = ["aemon","maester aemon","ايمون","المايستر ايمون"];
 
-// ---------- Games: each anime brings its own question bank, look and wording ----------
+const GOT_QUESTIONS = [
+  { q: "اذكر فردًا من عائلة ستارك", a: [
+    ["جون سنو","Jon Snow",22,JON], ["آريا","Arya",20,ARYA], ["سانسا","Sansa",15,SANSA], ["نيد ستارك","Ned Stark",15,NED],
+    ["بران","Bran",10,BRAN], ["روب","Robb",8,ROBB], ["كاتلين","Catelyn",5,CATELYN], ["ريكون","Rickon",3,["rickon","ريكون"]],
+    ["بينجين","Benjen",2,["benjen","بنجين","بينجين"]],
+  ]},
+  { q: "اذكر فردًا من عائلة لانستر", a: [
+    ["تيريون","Tyrion",30,TYRION], ["سيرسي","Cersei",25,CERSEI], ["جايمي","Jaime",22,JAIME], ["تايوين","Tywin",15,TYWIN],
+    ["جوفري","Joffrey",5,JOFFREY], ["كيفان","Kevan",2,["kevan","كيفان"]], ["لانسل","Lancel",1,["lancel","لانسل"]],
+  ]},
+  { q: "اذكر فردًا من عائلة تارغيريان", a: [
+    ["دينيريس","Daenerys",40,DANY], ["فيسيريس","Viserys",15,["viserys","فيسيريس"]], ["جون سنو (إيغون)","Jon Snow / Aegon",10,JON],
+    ["رايغار","Rhaegar",10,["rhaegar","رايغار","ريجار"]], ["الملك المجنون إيريس","Aerys (Mad King)",10,["aerys","mad king","ايريس","الملك المجنون"]],
+    ["المايستر إيمون","Maester Aemon",8,AEMON], ["رايلا","Rhaella",3,["rhaella","رايلا"]], ["إيغون الفاتح","Aegon the Conqueror",4,["aegon the conqueror","conqueror","ايغون الفاتح","الفاتح"]],
+  ]},
+  { q: "اذكر تنينًا من تنانين دينيريس", a: [
+    ["دروغون","Drogon",45,["drogon","دروغون","دروجون"]], ["رايغال","Rhaegal",30,["rhaegal","رايغال","ريجال"]], ["فيسيريون","Viserion",25,["viserion","فيسيريون"]],
+  ]},
+  { q: "اذكر بيتًا نبيلًا (عائلة كبيرة) في ويستروس", a: [
+    ["ستارك","Stark",20,["stark","starks","ستارك"]], ["لانستر","Lannister",20,["lannister","لانستر","لانيستر"]], ["تارغيريان","Targaryen",18,["targaryen","تارغيريان","تارجاريان"]],
+    ["براثيون","Baratheon",12,["baratheon","براثيون","باراثيون"]], ["غريجوي","Greyjoy",8,["greyjoy","غريجوي","جريجوي"]], ["تايريل","Tyrell",8,["tyrell","تايريل"]],
+    ["مارتل","Martell",6,["martell","مارتل"]], ["تَلي","Tully",4,["tully","تلي","تالي"]], ["آرين","Arryn",2,["arryn","ارين"]], ["بولتون","Bolton",2,["bolton","بولتون"]],
+  ]},
+  { q: "اذكر ملكًا أو ملكة جلس على العرش الحديدي", a: [
+    ["روبرت براثيون","Robert Baratheon",25,ROBERT], ["جوفري","Joffrey",22,JOFFREY], ["تومن","Tommen",12,["tommen","تومن"]],
+    ["سيرسي","Cersei",12,CERSEI], ["الملك المجنون إيريس","Aerys",12,["aerys","mad king","ايريس","الملك المجنون"]],
+    ["إيغون الفاتح","Aegon the Conqueror",10,["aegon the conqueror","conqueror","ايغون الفاتح","الفاتح"]],
+    ["فيسيريس الأول","Viserys I",4,["viserys i","viserys","فيسيريس الاول","فيسيريس"]], ["مايغور القاسي","Maegor",3,["maegor","مايغور"]],
+  ]},
+  { q: "اذكر مكانًا في ويستروس أو إيسوس", a: [
+    ["وينترفيل","Winterfell",18,["winterfell","وينترفيل","وينترفل"]], ["كينغز لاندينغ","King's Landing",18,["kings landing","king's landing","كينغز لاندينغ","كينجز لاندنج","مرسى الملك"]],
+    ["الجدار","The Wall",12,["wall","the wall","الجدار","السور"]], ["ميرين","Meereen",8,["meereen","ميرين"]], ["دراغونستون","Dragonstone",8,["dragonstone","دراغونستون","صخره التنين"]],
+    ["كاسترلي روك","Casterly Rock",6,["casterly rock","كاسترلي روك"]], ["برافوس","Braavos",6,["braavos","برافوس"]], ["دورن","Dorne",6,["dorne","دورن"]],
+    ["الجزر الحديدية","Iron Islands",5,["iron islands","الجزر الحديديه"]], ["القلعة السوداء","Castle Black",5,["castle black","القلعه السوداء"]],
+    ["هايغاردن","Highgarden",4,["highgarden","هايغاردن"]], ["ريفرران","Riverrun",2,["riverrun","ريفرران"]], ["هارنهال","Harrenhal",2,["harrenhal","هارنهال"]],
+  ]},
+  { q: "اذكر عضوًا في الحرس الليلي", a: [
+    ["جون سنو","Jon Snow",35,JON], ["سام","Samwell",25,SAM], ["جيور مورمونت","Jeor Mormont",12,["jeor","jeor mormont","lord commander mormont","جيور","جيور مورمونت"]],
+    ["أليسر ثورن","Alliser Thorne",10,["alliser","alliser thorne","اليسر","اليسر ثورن"]], ["بينجين","Benjen",6,["benjen","بنجين","بينجين"]],
+    ["المايستر إيمون","Maester Aemon",6,AEMON], ["بيب","Pyp",3,["pyp","بيب"]], ["غرين","Grenn",3,["grenn","غرين"]],
+  ]},
+  { q: "اذكر مستشارًا أو عضوًا في المجلس الصغير", a: [
+    ["تيريون","Tyrion",20,TYRION], ["ليتل فينغر","Littlefinger",20,LITTLEFINGER], ["فاريس","Varys",20,VARYS],
+    ["بايسل","Pycelle",10,["pycelle","بايسل"]], ["نيد ستارك","Ned Stark",10,NED], ["تايوين","Tywin",8,TYWIN],
+    ["دافوس","Davos",6,["davos","davos seaworth","دافوس"]], ["برون","Bronn",6,BRONN],
+  ]},
+  { q: "اذكر فردًا من عائلة براثيون", a: [
+    ["روبرت","Robert",30,ROBERT], ["ستانيس","Stannis",25,STANNIS], ["رينلي","Renly",20,["renly","رينلي"]], ["جوفري","Joffrey",8,JOFFREY],
+    ["تومن","Tommen",5,["tommen","تومن"]], ["شيرين","Shireen",5,["shireen","شيرين"]], ["ميرسيلا","Myrcella",4,["myrcella","ميرسيلا"]],
+    ["جيندري","Gendry",3,["gendry","جيندري"]],
+  ]},
+  { q: "اذكر فردًا من عائلة غريجوي", a: [
+    ["ثيون","Theon",45,["theon","theon greyjoy","ثيون","ريك"]], ["يارا","Yara",25,["yara","asha","يارا"]],
+    ["يورون","Euron",18,["euron","يورون"]], ["بالون","Balon",12,["balon","بالون"]],
+  ]},
+  { q: "اذكر فردًا من عائلة تايريل", a: [
+    ["مارجري","Margaery",40,["margaery","margery","مارجري","مارغري"]], ["أولينا","Olenna",30,["olenna","queen of thorns","اولينا","ملكه الاشواك"]],
+    ["لوراس","Loras",20,["loras","لوراس"]], ["ميس","Mace",10,["mace","ميس"]],
+  ]},
+  { q: "اذكر شخصية من دورن", a: [
+    ["أوبرين","Oberyn",45,OBERYN], ["إيلاريا","Ellaria",20,["ellaria","ايلاريا"]], ["دوران","Doran",12,["doran","دوران"]],
+    ["أفاعي الرمال","Sand Snakes",10,["sand snakes","obara","tyene","nymeria sand","افاعي الرمال","اوبارا","تايين"]],
+    ["تريستان","Trystane",8,["trystane","تريستان"]], ["آريو هوتاه","Areo Hotah",5,["areo","hotah","اريو","هوتاه"]],
+  ]},
+  { q: "اذكر سيفًا أو سلاحًا مشهورًا", a: [
+    ["الإبرة","Needle",25,["needle","الابره","نيدل"]], ["المخلب الطويل","Longclaw",20,["longclaw","المخلب الطويل","لونغكلو"]],
+    ["الثلج","Ice",12,["ice","الثلج","سيف نيد"]], ["حافظ القسم","Oathkeeper",12,["oathkeeper","حافظ القسم"]],
+    ["خنجر الفاليري","Valyrian Steel Dagger",10,["valyrian dagger","catspaw","dagger","الخنجر","خنجر الفاليري","الخنجر الفاليري"]],
+    ["نحيب الأرملة","Widow's Wail",8,["widow's wail","widows wail","نحيب الارمله"]], ["قلب البلوط","Heartsbane",5,["heartsbane","قلب البلوط"]],
+    ["جالب النور","Lightbringer",5,["lightbringer","جالب النور"]], ["الفجر","Dawn",3,["dawn","الفجر"]],
+  ]},
+  { q: "اذكر شخصية من وراء الجدار", a: [
+    ["إيغريت","Ygritte",25,["ygritte","ايغريت","ايجريت"]], ["تورموند","Tormund",25,["tormund","تورموند"]], ["مانس رايدر","Mance Rayder",18,["mance","mance rayder","مانس","مانس رايدر"]],
+    ["ملك الليل","Night King",12,["night king","ملك الليل"]], ["جيلي","Gilly",8,["gilly","جيلي"]], ["كراستر","Craster",6,["craster","كراستر"]],
+    ["وون وون","Wun Wun",3,["wun wun","وون وون","العملاق"]], ["أوريل","Orell",3,["orell","اوريل"]],
+  ]},
+  { q: "اذكر ذئبًا من ذئاب أبناء ستارك", a: [
+    ["غوست","Ghost",30,["ghost","غوست","الشبح"]], ["نايميريا","Nymeria",22,["nymeria","نايميريا","نيميريا"]],
+    ["غراي ويند","Grey Wind",14,["grey wind","greywind","غراي ويند"]], ["سمر","Summer",12,["summer","سمر","الصيف"]],
+    ["ليدي","Lady",12,["lady","ليدي"]], ["شاغي دوغ","Shaggydog",10,["shaggydog","shaggy dog","شاغي دوغ"]],
+  ]},
+  { q: "اذكر شخصية رافقت دينيريس أو حرستها", a: [
+    ["جورا","Jorah",25,JORAH], ["ميساندي","Missandei",18,["missandei","ميساندي"]], ["غراي وورم","Grey Worm",18,["grey worm","غراي وورم"]],
+    ["باريستان","Barristan",12,BARRISTAN], ["داريو","Daario",10,["daario","داريو"]], ["تيريون","Tyrion",8,TYRION],
+    ["خال دروغو","Khal Drogo",5,["drogo","khal drogo","دروغو","خال دروغو"]], ["فاريس","Varys",4,VARYS],
+  ]},
+  { q: "اذكر فارسًا في الحرس الملكي", a: [
+    ["جايمي","Jaime",30,JAIME], ["الكلب ساندور","The Hound",20,HOUND], ["باريستان","Barristan",15,BARRISTAN], ["الجبل غريغور","The Mountain",12,MOUNTAIN],
+    ["آرثر داين","Arthur Dayne",10,["arthur dayne","dayne","ارثر داين","سيف الصباح"]], ["ميرين ترانت","Meryn Trant",8,["meryn","meryn trant","ميرين ترانت"]],
+    ["لوراس","Loras",5,["loras","لوراس"]],
+  ]},
+  { q: "اذكر محاربًا أو مقاتلًا مشهورًا", a: [
+    ["برين","Brienne",15,BRIENNE], ["الكلب ساندور","The Hound",15,HOUND], ["الجبل غريغور","The Mountain",12,MOUNTAIN], ["جايمي","Jaime",10,JAIME],
+    ["برون","Bronn",10,BRONN], ["أوبرين","Oberyn",10,OBERYN], ["جون سنو","Jon Snow",10,JON], ["آريا","Arya",10,ARYA],
+    ["سيريو فوريل","Syrio Forel",5,["syrio","syrio forel","سيريو","سيريو فوريل"]], ["آرثر داين","Arthur Dayne",3,["arthur dayne","ارثر داين"]],
+  ]},
+  { q: "اذكر دينًا أو إلهًا في عالم المسلسل", a: [
+    ["السبعة","The Seven",25,["the seven","faith of the seven","السبعه","الالهه السبعه"]], ["سيد النور","Lord of Light",25,["lord of light","r'hllor","rhllor","سيد النور","اله النور","رهلور"]],
+    ["الآلهة القديمة","Old Gods",20,["old gods","الالهه القديمه"]], ["الإله ذو الوجوه الكثيرة","Many-Faced God",15,["many faced god","many-faced god","الاله ذو الوجوه","بلا وجه","ذو الوجوه الكثيره"]],
+    ["الإله الغريق","Drowned God",12,["drowned god","الاله الغريق"]], ["الفحل العظيم","Great Stallion",3,["great stallion","الفحل العظيم"]],
+  ]},
+  { q: "اذكر شخصية كانت في الزفاف الأحمر", a: [
+    ["روب ستارك","Robb Stark",30,ROBB], ["كاتلين","Catelyn",25,CATELYN], ["والدر فراي","Walder Frey",18,["walder","walder frey","والدر","والدر فراي"]],
+    ["تاليسا","Talisa",12,["talisa","تاليسا"]], ["روز بولتون","Roose Bolton",10,["roose","roose bolton","روز بولتون"]], ["غراي ويند","Grey Wind",5,["grey wind","غراي ويند"]],
+  ]},
+];
+
+const RHAENYRA = ["rhaenyra","rhaenyra targaryen","راينيرا","رانيرا","رينيرا","راينيرا تارغيريان"];
+const DAEMON = ["daemon","daemon targaryen","دايمون","ديمون","دايمن"];
+const VISERYS = ["viserys","king viserys","viserys i","فيسيريس","الملك فيسيريس"];
+const AEGON2 = ["aegon","aegon ii","ايغون","ايغون الثاني","ايجون"];
+const AEMOND = ["aemond","ايموند","اموند"];
+const ALICENT = ["alicent","alicent hightower","اليسنت","أليسنت","اليسنت هايتاور"];
+const OTTO = ["otto","otto hightower","اوتو","اوتو هايتاور"];
+const CRISTON = ["criston","criston cole","كريستون","كريستون كول"];
+const CORLYS = ["corlys","sea snake","كورليس","ثعبان البحر"];
+const RHAENYS = ["rhaenys","رينيس","راينيس"];
+const JACE = ["jacaerys","jace","جاكيريس","جيس"];
+const LUKE = ["lucerys","luke","لوسيريس","لوك"];
+const HELAENA = ["helaena","هيلينا","هيلاينا"];
+const LARYS = ["larys","larys strong","clubfoot","لاريس","لاريس سترونغ"];
+const LAENA = ["laena","laena velaryon","لاينا","لينا"];
+const BAELA = ["baela","بايلا"];
+const RHAENA = ["rhaena","راينا"];
+const MYSARIA = ["mysaria","white worm","ميساريا","الدوده البيضاء"];
+
+const HOTD_QUESTIONS = [
+  { q: "اذكر فردًا من عائلة تارغيريان في المسلسل", a: [
+    ["راينيرا","Rhaenyra",22,RHAENYRA], ["دايمون","Daemon",20,DAEMON], ["فيسيريس","Viserys",12,VISERYS], ["إيغون الثاني","Aegon II",12,AEGON2],
+    ["إيموند","Aemond",10,AEMOND], ["جاكيريس","Jacaerys",6,JACE], ["هيلينا","Helaena",5,HELAENA], ["لوسيريس","Lucerys",5,LUKE],
+    ["رينيس","Rhaenys",5,RHAENYS], ["بايلا","Baela",2,BAELA], ["راينا","Rhaena",1,RHAENA],
+  ]},
+  { q: "اذكر تنينًا من تنانين المسلسل", a: [
+    ["فهاجار","Vhagar",20,["vhagar","فهاجار","فاغار","فهاغار"]], ["كاراكسيس","Caraxes",18,["caraxes","كاراكسيس","الدوده الدمويه"]],
+    ["سيراكس","Syrax",12,["syrax","سيراكس"]], ["صن فاير","Sunfyre",10,["sunfyre","صن فاير"]], ["ميليس","Meleys",8,["meleys","ميليس","الملكه الحمراء"]],
+    ["فيرماكس","Vermax",6,["vermax","فيرماكس"]], ["أراكس","Arrax",6,["arrax","اراكس"]], ["سي سموك","Seasmoke",6,["seasmoke","سي سموك"]],
+    ["دريم فاير","Dreamfyre",4,["dreamfyre","دريم فاير"]], ["فيرميثور","Vermithor",4,["vermithor","فيرميثور"]],
+    ["سيلفر وينغ","Silverwing",3,["silverwing","سيلفر وينغ"]], ["تيساريون","Tessarion",3,["tessarion","تيساريون"]],
+  ]},
+  { q: "اذكر فردًا من عائلة هايتاور", a: [
+    ["أليسنت","Alicent",40,ALICENT], ["أوتو","Otto",35,OTTO], ["غواين","Gwayne",15,["gwayne","غواين"]], ["أورموند","Ormund",10,["ormund","اورموند"]],
+  ]},
+  { q: "اذكر عضوًا في فريق «الخُضر»", a: [
+    ["أليسنت","Alicent",22,ALICENT], ["إيغون الثاني","Aegon II",18,AEGON2], ["إيموند","Aemond",18,AEMOND], ["أوتو","Otto",15,OTTO],
+    ["كريستون كول","Criston Cole",15,CRISTON], ["لاريس","Larys",6,LARYS], ["هيلينا","Helaena",6,HELAENA],
+  ]},
+  { q: "اذكر عضوًا في فريق «السود»", a: [
+    ["راينيرا","Rhaenyra",28,RHAENYRA], ["دايمون","Daemon",25,DAEMON], ["كورليس","Corlys",10,CORLYS], ["رينيس","Rhaenys",10,RHAENYS],
+    ["جاكيريس","Jacaerys",10,JACE], ["لوسيريس","Lucerys",7,LUKE], ["بايلا","Baela",5,BAELA], ["راينا","Rhaena",3,RHAENA],
+    ["آدم","Addam",2,["addam","addam velaryon","ادم"]],
+  ]},
+  { q: "اذكر فردًا من عائلة فيلاريون", a: [
+    ["كورليس","Corlys",30,CORLYS], ["رينيس","Rhaenys",25,RHAENYS], ["لاينور","Laenor",15,["laenor","لاينور"]], ["لاينا","Laena",12,LAENA],
+    ["جاكيريس","Jacaerys",6,JACE], ["لوسيريس","Lucerys",6,LUKE], ["بايلا","Baela",3,BAELA], ["آدم","Addam",3,["addam","addam velaryon","ادم"]],
+  ]},
+  { q: "اذكر فارسًا في الحرس الملكي", a: [
+    ["كريستون كول","Criston Cole",35,CRISTON], ["الأخوان كارغيل","Arryk & Erryk Cargyll",20,["cargyll","arryk","erryk","كارغيل","اريك","ايريك"]],
+    ["هارولد ويسترلينغ","Harrold Westerling",15,["harrold","westerling","هارولد","ويسترلينغ"]], ["ستيفون داركلين","Steffon Darklyn",10,["steffon","darklyn","ستيفون","داركلين"]],
+    ["لورينت ماربراند","Lorent Marbrand",8,["lorent","marbrand","لورينت","ماربراند"]], ["ريكارد ثورن","Rickard Thorne",6,["rickard thorne","ريكارد ثورن"]],
+    ["ويليس فيل","Willis Fell",6,["willis","willis fell","ويليس"]],
+  ]},
+  { q: "اذكر مكانًا في المسلسل", a: [
+    ["كينغز لاندينغ","King's Landing",25,["kings landing","king's landing","كينغز لاندينغ","مرسى الملك"]], ["دراغونستون","Dragonstone",25,["dragonstone","دراغونستون"]],
+    ["دريفتمارك","Driftmark",12,["driftmark","دريفتمارك"]], ["هارنهال","Harrenhal",12,["harrenhal","هارنهال"]], ["ستورمز إند","Storm's End",8,["storms end","storm's end","ستورمز اند"]],
+    ["أولدتاون","Oldtown",6,["oldtown","اولدتاون"]], ["الستيبستونز","The Stepstones",6,["stepstones","الستيبستونز","الصخور المتدرجه"]],
+    ["حفرة التنانين","Dragonpit",6,["dragonpit","dragon pit","حفره التنانين"]],
+  ]},
+  { q: "اذكر حدثًا أو معركة كبيرة", a: [
+    ["رقصة التنانين","Dance of the Dragons",30,["dance of the dragons","رقصه التنانين","الحرب الاهليه"]],
+    ["الدم والجبن","Blood and Cheese",15,["blood and cheese","الدم والجبن"]], ["معركة روكس ريست","Rook's Rest",15,["rooks rest","rook's rest","روكس ريست"]],
+    ["معركة الستيبستونز","Battle of the Stepstones",12,["battle of the stepstones","stepstones","معركه الستيبستونز"]],
+    ["مقتل لوسيريس فوق ستورمز إند","Death of Lucerys",10,["storms end","death of lucerys","مقتل لوسيريس","موت لوك"]],
+    ["معركة المضيق","Battle of the Gullet",10,["gullet","battle of the gullet","معركه المضيق","الغولت"]],
+    ["معركة فوق عين الإله","Battle above the Gods Eye",8,["gods eye","god's eye","عين الاله"]],
+  ]},
+  { q: "اذكر فردًا من عائلة سترونغ", a: [
+    ["لاريس","Larys",40,LARYS], ["هاروين","Harwin",35,["harwin","harwin strong","هاروين","كاسر العظام"]], ["لايونيل","Lyonel",25,["lyonel","lyonel strong","لايونيل"]],
+  ]},
+  { q: "اذكر زوجة من زوجات دايمون", a: [
+    ["راينيرا","Rhaenyra",45,RHAENYRA], ["لاينا","Laena",35,LAENA], ["ريا رويس","Rhea Royce",20,["rhea","rhea royce","ريا","ريا رويس"]],
+  ]},
+  { q: "اذكر ابنًا أو ابنة لراينيرا", a: [
+    ["جاكيريس","Jacaerys",30,JACE], ["لوسيريس","Lucerys",25,LUKE], ["جوفري","Joffrey",15,["joffrey","جوفري"]],
+    ["إيغون الثالث","Aegon III",12,["aegon iii","aegon the younger","ايغون الثالث","ايغون الصغير"]], ["فيسيريس الثاني","Viserys II",10,["viserys ii","فيسيريس الثاني"]],
+    ["فيسينيا","Visenya",8,["visenya","فيسينيا"]],
+  ]},
+  { q: "اذكر ابنًا أو ابنة لأليسنت", a: [
+    ["إيغون الثاني","Aegon II",35,AEGON2], ["إيموند","Aemond",35,AEMOND], ["هيلينا","Helaena",20,HELAENA], ["دايرون","Daeron",10,["daeron","دايرون"]],
+  ]},
+  { q: "اذكر شخصية من بلاط الملك فيسيريس في البداية", a: [
+    ["فيسيريس","Viserys",25,VISERYS], ["راينيرا","Rhaenyra",15,RHAENYRA], ["دايمون","Daemon",15,DAEMON], ["أوتو","Otto",15,OTTO],
+    ["أليسنت","Alicent",15,ALICENT], ["إيما آرين","Aemma Arryn",8,["aemma","aemma arryn","ايما","ايما ارين"]], ["كورليس","Corlys",7,CORLYS],
+  ]},
+  { q: "اذكر شخصية ثانوية مشهورة في المسلسل", a: [
+    ["ميساريا","Mysaria",20,MYSARIA], ["كريستون كول","Criston Cole",15,CRISTON], ["لاريس","Larys",15,LARYS],
+    ["هاروين","Harwin",10,["harwin","harwin strong","هاروين"]], ["أليس ريفرز","Alys Rivers",10,["alys","alys rivers","اليس","اليس ريفرز"]],
+    ["آدم","Addam",8,["addam","addam velaryon","ادم"]], ["هيو","Hugh",6,["hugh","hugh hammer","هيو"]], ["أولف","Ulf",6,["ulf","ulf white","اولف"]],
+    ["الدم والجبن","Blood & Cheese",10,["blood and cheese","الدم والجبن"]],
+  ]},
+  { q: "اذكر لقبًا مشهورًا في المسلسل", a: [
+    ["بهجة المملكة","Realm's Delight",30,["realm's delight","realms delight","بهجه المملكه","فرحه المملكه"]],
+    ["الأمير المارق","Rogue Prince",30,["rogue prince","الامير المارق","الامير الضال"]],
+    ["الملكة التي لم تكن","Queen Who Never Was",15,["queen who never was","الملكه التي لم تكن"]],
+    ["سيد فلي بوتوم","Lord of Flea Bottom",15,["lord of flea bottom","flea bottom","سيد فلي بوتوم"]],
+    ["ثعبان البحر","Sea Snake",10,["sea snake","ثعبان البحر"]],
+  ]},
+  { q: "اذكر شخصًا ركب التنين فهاجار", a: [
+    ["إيموند","Aemond",50,AEMOND], ["لاينا","Laena",30,LAENA], ["فيسينيا الفاتحة","Visenya",15,["visenya","فيسينيا"]], ["بايلون","Baelon",5,["baelon","بايلون"]],
+  ]},
+  { q: "اذكر بيتًا نبيلًا له دور في المسلسل", a: [
+    ["تارغيريان","Targaryen",25,["targaryen","تارغيريان"]], ["هايتاور","Hightower",20,["hightower","هايتاور"]], ["فيلاريون","Velaryon",18,["velaryon","فيلاريون"]],
+    ["سترونغ","Strong",8,["strong","سترونغ"]], ["براثيون","Baratheon",8,["baratheon","براثيون"]], ["ستارك","Stark",8,["stark","ستارك"]],
+    ["لانستر","Lannister",6,["lannister","لانستر"]], ["آرين","Arryn",4,["arryn","ارين"]], ["تَلي","Tully",3,["tully","تلي"]],
+  ]},
+];
+
+const WALT = ["walter","walter white","walt","heisenberg","والتر","والتر وايت","والت","هايزنبرغ","هايزنبيرغ","مستر وايت"];
+const JESSE = ["jesse","jesse pinkman","pinkman","جيسي","جيسي بينكمان","بينكمان"];
+const SKYLER = ["skyler","skyler white","سكايلر","سكايلار","سكايلر وايت"];
+const WJR = ["walter jr","flynn","walt jr","والتر جونيور","فلين","جونيور"];
+const HANK = ["hank","hank schrader","هانك","هانك شريدر"];
+const MARIE = ["marie","marie schrader","ماري","ماري شريدر"];
+const SAUL = ["saul","saul goodman","jimmy mcgill","سول","سول غودمان","سول جودمان","جيمي ماكغيل"];
+const GUS = ["gus","gus fring","gustavo fring","غاس","غوس","غاس فرينغ","غوستافو"];
+const MIKE = ["mike","mike ehrmantraut","مايك","مايك ارمنتراوت"];
+const TUCO = ["tuco","tuco salamanca","توكو","توكو سالامانكا"];
+const HECTOR = ["hector","hector salamanca","tio","هيكتور","هكتور","تيو","العم هيكتور"];
+const COUSINS = ["cousins","the cousins","twins","leonel","marco","التوائم","ابناء العم","الاخوين"];
+const TODD = ["todd","todd alquist","تود"];
+const JACK = ["jack","jack welker","uncle jack","جاك","العم جاك"];
+const LYDIA = ["lydia","lydia rodarte-quayle","ليديا"];
+const KRAZY8 = ["krazy 8","krazy-8","domingo","كريزي 8","كريزي ايت","دومينغو"];
+const GALE = ["gale","gale boetticher","غيل","جايل"];
+const BADGER = ["badger","بادجر"];
+const PETE = ["skinny pete","pete","سكيني بيت","بيت"];
+const JANE = ["jane","jane margolis","جين","جاين"];
+
+const BB_QUESTIONS = [
+  { q: "اذكر فردًا من عائلة وايت", a: [
+    ["والتر","Walter",35,WALT], ["سكايلر","Skyler",25,SKYLER], ["والتر جونيور","Walter Jr.",25,WJR], ["هولي","Holly",15,["holly","هولي"]],
+  ]},
+  { q: "اذكر شخصية رئيسية في بريكنغ باد", a: [
+    ["والتر وايت","Walter White",25,WALT], ["جيسي","Jesse",25,JESSE], ["سول","Saul",12,SAUL], ["غاس","Gus",12,GUS], ["هانك","Hank",10,HANK],
+    ["مايك","Mike",8,MIKE], ["سكايلر","Skyler",4,SKYLER], ["توكو","Tuco",2,TUCO], ["تود","Todd",2,TODD],
+  ]},
+  { q: "اذكر فردًا من عائلة شريدر", a: [
+    ["هانك","Hank",55,HANK], ["ماري","Marie",45,MARIE],
+  ]},
+  { q: "اذكر عدوًا أو تاجر مخدرات واجهه والتر", a: [
+    ["غاس","Gus",25,GUS], ["توكو","Tuco",18,TUCO], ["التوأمان سالامانكا","The Cousins",12,COUSINS], ["هيكتور","Hector",10,HECTOR],
+    ["جاك","Jack",10,JACK], ["تود","Todd",8,TODD], ["كريزي 8","Krazy-8",8,KRAZY8], ["دون إلاديو","Don Eladio",5,["eladio","don eladio","الاديو","دون الاديو"]],
+    ["ليديا","Lydia",4,LYDIA],
+  ]},
+  { q: "اذكر فردًا من عائلة سالامانكا", a: [
+    ["توكو","Tuco",30,TUCO], ["هيكتور","Hector",30,HECTOR], ["التوأمان ليونيل وماركو","The Cousins",25,COUSINS], ["لالو","Lalo",15,["lalo","لالو"]],
+  ]},
+  { q: "اذكر شخصية تشتغل مع غاس", a: [
+    ["مايك","Mike",35,MIKE], ["غيل","Gale",20,GALE], ["فيكتور","Victor",15,["victor","فيكتور"]], ["تايروس","Tyrus",10,["tyrus","تايروس"]],
+    ["ليديا","Lydia",10,LYDIA], ["ماكس","Max",10,["max","ماكس"]],
+  ]},
+  { q: "اذكر اسمًا مستعارًا أو لقبًا مشهورًا", a: [
+    ["هايزنبرغ","Heisenberg",55,["heisenberg","هايزنبرغ","هايزنبيرغ","هيزنبرغ"]], ["كابتن كوك","Cap'n Cook",15,["capn cook","cap'n cook","captain cook","كابتن كوك"]],
+    ["سول غودمان","Saul Goodman",15,["saul goodman","سول غودمان","جيمي ماكغيل"]], ["رجل الدجاج","The Chicken Man",10,["chicken man","the chicken man","رجل الدجاج"]],
+    ["صاحب الاختفاء","The Disappearer",5,["disappearer","the disappearer","ed","ايد","صاحب الاختفاء"]],
+  ]},
+  { q: "اذكر مكانًا مشهورًا في بريكنغ باد", a: [
+    ["لوس بويوس هيرمانوس","Los Pollos Hermanos",25,["los pollos","pollos hermanos","los pollos hermanos","لوس بويوس","مطعم الدجاج","بويوس"]],
+    ["الكرفان","The RV",15,["rv","the rv","krystal ship","الكرفان","الكرافان","كرفان"]], ["المختبر تحت الأرض","Superlab",12,["superlab","lab","المختبر","المعمل"]],
+    ["مغسلة السيارات","A1A Car Wash",12,["car wash","a1a","مغسله السيارات","المغسله"]], ["بيت عائلة وايت","White Residence",10,["white house","بيت والتر","بيت وايت"]],
+    ["مكتب سول","Saul's Office",8,["saul's office","saul office","مكتب سول"]], ["ألبوكيركي","Albuquerque",8,["albuquerque","البوكيركي","البوكركي"]],
+    ["بيت جيسي","Jesse's House",5,["jesse house","jesse's house","بيت جيسي"]], ["توهاجيلي","To'hajiilee",5,["tohajiilee","to'hajiilee","توهاجيلي","الصحراء"]],
+  ]},
+  { q: "اذكر صديقًا أو شخصًا قريبًا من جيسي", a: [
+    ["بادجر","Badger",25,BADGER], ["سكيني بيت","Skinny Pete",25,PETE], ["كومبو","Combo",15,["combo","كومبو"]], ["جين","Jane",15,JANE],
+    ["أندريا","Andrea",10,["andrea","اندريا"]], ["بروك","Brock",5,["brock","بروك"]], ["إيميليو","Emilio",5,["emilio","ايميليو"]],
+  ]},
+  { q: "اذكر وظيفة أو عملًا اشتغل فيه والتر", a: [
+    ["مدرس كيمياء","Chemistry Teacher",50,["chemistry teacher","teacher","مدرس كيمياء","مدرس","معلم كيمياء","معلم","استاذ كيمياء"]],
+    ["عامل في مغسلة السيارات","Car Wash",25,["car wash","مغسله السيارات","المغسله","عامل مغسله"]],
+    ["صانع مخدرات","Meth Cook",20,["meth cook","cook","طباخ","صانع مخدرات","طبخ"]],
+    ["شريك في غراي ماتر","Gray Matter",5,["gray matter","grey matter","غراي ماتر"]],
+  ]},
+  { q: "اذكر مادة كيميائية لها دور في القصة", a: [
+    ["الميثيلامين","Methylamine",30,["methylamine","ميثيلامين","الميثيلامين"]], ["الريسين","Ricin",25,["ricin","ريسين","الريسين"]],
+    ["حمض الهيدروفلوريك","Hydrofluoric Acid",20,["hydrofluoric acid","acid","hf","الحمض","حمض الهيدروفلوريك","الاسيد"]],
+    ["فولمينات الزئبق","Fulminated Mercury",15,["fulminated mercury","mercury fulminate","الزئبق","فولمينات الزئبق"]],
+    ["غاز الفوسفين","Phosphine Gas",10,["phosphine","phosphine gas","الفوسفين","غاز الفوسفين"]],
+  ]},
+  { q: "اذكر محاميًا أو شخصًا يشتغل عند سول", a: [
+    ["سول","Saul",50,SAUL], ["فرانشيسكا","Francesca",30,["francesca","فرانشيسكا"]], ["هيويل","Huell",20,["huell","هيويل","هيول"]],
+  ]},
+  { q: "اذكر عميلًا في مكافحة المخدرات", a: [
+    ["هانك","Hank",55,HANK], ["غوميز","Gomez",30,["gomez","steven gomez","غوميز"]], ["ميركيرت","Merkert",15,["merkert","george merkert","ميركيرت"]],
+  ]},
+  { q: "اذكر سيارة أو مركبة مشهورة", a: [
+    ["الكرفان","The RV",35,["rv","the rv","الكرفان","الكرافان"]], ["بونتياك أزتك","Pontiac Aztek",30,["aztek","pontiac aztek","ازتك","بونتياك"]],
+    ["كرايسلر 300","Chrysler 300",15,["chrysler","chrysler 300","كرايسلر"]], ["دودج تشالنجر","Dodge Challenger",10,["challenger","dodge challenger","تشالنجر","دودج"]],
+    ["تويوتا جيسي","Jesse's Toyota",5,["toyota","tercel","تويوتا"]], ["سيارة هانك","Hank's Jeep",5,["jeep","hank's jeep","جيب"]],
+  ]},
+  { q: "اذكر عضوًا في عصابة العم جاك", a: [
+    ["جاك","Jack",35,JACK], ["تود","Todd",35,TODD], ["كيني","Kenny",15,["kenny","كيني"]], ["فرانكي","Frankie",10,["frankie","فرانكي"]], ["مات","Matt",5,["matt","مات"]],
+  ]},
+  { q: "اذكر شخصية تظهر في بريكنغ باد وفي «بيتر كول سول»", a: [
+    ["سول","Saul",30,SAUL], ["مايك","Mike",25,MIKE], ["غاس","Gus",15,GUS], ["هيكتور","Hector",10,HECTOR], ["توكو","Tuco",8,TUCO],
+    ["هيويل","Huell",5,["huell","هيويل"]], ["فرانشيسكا","Francesca",4,["francesca","فرانشيسكا"]], ["دون إلاديو","Don Eladio",3,["eladio","don eladio","دون الاديو"]],
+  ]},
+  { q: "اذكر شيئًا مميزًا في شكل والتر أو قصته", a: [
+    ["القبعة السوداء","Pork-pie Hat",30,["hat","pork pie hat","القبعه","قبعه","القبعه السوداء"]], ["الصلع","Bald Head",20,["bald","bald head","الصلع","اصلع","راسه الاصلع"]],
+    ["البيتزا فوق السطح","Pizza on the Roof",15,["pizza","pizza on the roof","البيتزا","البيتزا على السطح"]], ["النظارة","Glasses",15,["glasses","النظاره","نظاره"]],
+    ["اللحية","Goatee",10,["beard","goatee","اللحيه","السكسوكه","لحيه"]], ["الملابس الداخلية","Tighty Whities",10,["underwear","tighty whities","الملابس الداخليه","البوكسر"]],
+  ]},
+  { q: "اذكر شخصية ظهرت في الموسم الأول", a: [
+    ["والتر","Walter",15,WALT], ["جيسي","Jesse",15,JESSE], ["سكايلر","Skyler",12,SKYLER], ["هانك","Hank",12,HANK], ["كريزي 8","Krazy-8",12,KRAZY8],
+    ["إيميليو","Emilio",8,["emilio","ايميليو"]], ["توكو","Tuco",8,TUCO], ["ماري","Marie",6,MARIE], ["والتر جونيور","Walter Jr.",6,WJR],
+    ["غريتشن","Gretchen",4,["gretchen","غريتشن"]], ["إليوت","Elliott",2,["elliott","اليوت"]],
+  ]},
+];
+
+const MESSI = ["messi","lionel messi","leo messi","ميسي","ليونيل ميسي","ليو ميسي"];
+const CR7 = ["cristiano","cristiano ronaldo","cr7","ronaldo","كريستيانو","كريستيانو رونالدو","رونالدو","الدون"];
+const R9 = ["ronaldo nazario","r9","el fenomeno","رونالدو نازاريو","نازاريو","الظاهره","رونالدو البرازيلي"];
+const NEYMAR = ["neymar","neymar jr","نيمار"];
+const RONALDINHO = ["ronaldinho","رونالدينيو","رونالدينهو"];
+const ZIDANE = ["zidane","zinedine zidane","zizou","زيدان","زين الدين زيدان"];
+const BENZEMA = ["benzema","karim benzema","بنزيما","كريم بنزيما"];
+const MBAPPE = ["mbappe","mbappé","kylian mbappe","مبابي","كيليان مبابي"];
+const MODRIC = ["modric","luka modric","مودريتش","لوكا مودريتش"];
+const KAKA = ["kaka","kaká","كاكا"];
+const SALAH = ["salah","mohamed salah","mo salah","صلاح","محمد صلاح","مو صلاح"];
+const MAHREZ = ["mahrez","riyad mahrez","محرز","رياض محرز"];
+const DAWSARI = ["al dawsari","salem al dawsari","salem","الدوسري","سالم الدوسري","سالم"];
+const BEKHAM = ["beckham","david beckham","بيكهام","ديفيد بيكهام"];
+const ROONEY = ["rooney","wayne rooney","روني","واين روني"];
+const KANE = ["kane","harry kane","كين","هاري كين"];
+const NEUER = ["neuer","manuel neuer","نوير","مانويل نوير"];
+const KROOS = ["kroos","toni kroos","كروس","توني كروس"];
+const BOUNOU = ["bounou","bono","yassine bounou","بونو","ياسين بونو"];
+const OWAIS = ["al owais","alowais","mohammed al owais","العويس","محمد العويس"];
+const JABER = ["sami al jaber","al jaber","سامي الجابر","الجابر"];
+const MAJED = ["majed abdullah","majed","ماجد عبدالله","ماجد"];
+const BELLINGHAM = ["bellingham","jude bellingham","بيلينغهام","جود بيلينغهام"];
+const DEMBELE = ["dembele","dembélé","ousmane dembele","ديمبيلي","عثمان ديمبيلي"];
+const BRUNO = ["bruno fernandes","bruno","برونو","برونو فيرنانديز"];
+
+const FB_QUESTIONS = [
+  { q: "اذكر لاعبًا فاز بالكرة الذهبية", a: [
+    ["ميسي","Messi",29,MESSI], ["كريستيانو رونالدو","Cristiano Ronaldo",28,CR7], ["رونالدينيو","Ronaldinho",6,RONALDINHO], ["مودريتش","Modric",6,MODRIC],
+    ["بنزيما","Benzema",6,BENZEMA], ["كاكا","Kaka",5,KAKA], ["زيدان","Zidane",5,ZIDANE], ["رونالدو نازاريو","Ronaldo Nazario",5,R9],
+    ["رودري","Rodri",4,["rodri","رودري"]], ["ديمبيلي","Dembélé",2,DEMBELE], ["فيغو","Figo",1,["figo","فيغو","فيجو"]],
+    ["كانافارو","Cannavaro",1,["cannavaro","كانافارو"]], ["أوين","Owen",1,["owen","michael owen","اوين","مايكل اوين"]], ["شيفتشينكو","Shevchenko",1,["shevchenko","شيفتشينكو"]],
+  ]},
+  { q: "اذكر منتخبًا فاز بكأس العالم (قبل 2026)", a: [
+    ["البرازيل","Brazil",25,["brazil","البرازيل","برازيل"]], ["الأرجنتين","Argentina",22,["argentina","الارجنتين","ارجنتين"]], ["ألمانيا","Germany",18,["germany","المانيا"]],
+    ["فرنسا","France",12,["france","فرنسا"]], ["إيطاليا","Italy",10,["italy","ايطاليا"]], ["إسبانيا","Spain",6,["spain","اسبانيا"]],
+    ["الأوروغواي","Uruguay",4,["uruguay","الاوروغواي","اوروجواي"]], ["إنجلترا","England",3,["england","انجلترا","انكلترا"]],
+  ]},
+  { q: "اذكر ناديًا فاز بدوري أبطال أوروبا", a: [
+    ["ريال مدريد","Real Madrid",35,["real madrid","real","ريال مدريد","الريال","ريال"]], ["برشلونة","Barcelona",15,["barcelona","barca","برشلونه","البرسا"]],
+    ["بايرن ميونخ","Bayern Munich",10,["bayern","bayern munich","بايرن","بايرن ميونخ"]], ["ليفربول","Liverpool",10,["liverpool","ليفربول"]],
+    ["ميلان","AC Milan",8,["milan","ac milan","ميلان"]], ["مانشستر يونايتد","Man United",6,["man united","manchester united","united","مانشستر يونايتد","اليونايتد"]],
+    ["تشيلسي","Chelsea",4,["chelsea","تشيلسي"]], ["إنتر ميلان","Inter",4,["inter","inter milan","انتر","انتر ميلان"]], ["مانشستر سيتي","Man City",3,["man city","manchester city","city","مانشستر سيتي","السيتي"]],
+    ["يوفنتوس","Juventus",2,["juventus","juve","يوفنتوس","اليوفي"]], ["أياكس","Ajax",1,["ajax","اياكس"]], ["بورتو","Porto",1,["porto","بورتو"]],
+    ["باريس سان جيرمان","PSG",1,["psg","paris saint germain","باريس","باريس سان جيرمان","بي اس جي"]],
+  ]},
+  { q: "اذكر لاعبًا لعب لريال مدريد", a: [
+    ["كريستيانو رونالدو","Cristiano Ronaldo",25,CR7], ["زيدان","Zidane",12,ZIDANE], ["بنزيما","Benzema",12,BENZEMA], ["راموس","Ramos",10,["ramos","sergio ramos","راموس","سيرجيو راموس"]],
+    ["مودريتش","Modric",10,MODRIC], ["فينيسيوس","Vinicius",8,["vinicius","vini","vinicius jr","فينيسيوس","فيني"]], ["بيلينغهام","Bellingham",6,BELLINGHAM],
+    ["كاسياس","Casillas",5,["casillas","iker casillas","كاسياس"]], ["راؤول","Raul",5,["raul","راؤول","راول"]], ["مبابي","Mbappé",5,MBAPPE], ["كروس","Kroos",2,KROOS],
+  ]},
+  { q: "اذكر لاعبًا لعب لبرشلونة", a: [
+    ["ميسي","Messi",30,MESSI], ["تشافي","Xavi",10,["xavi","تشافي","شافي"]], ["إنييستا","Iniesta",10,["iniesta","انييستا","انيستا"]], ["رونالدينيو","Ronaldinho",10,RONALDINHO],
+    ["نيمار","Neymar",10,NEYMAR], ["سواريز","Suarez",8,["suarez","luis suarez","سواريز"]], ["لامين يامال","Lamine Yamal",7,["yamal","lamine yamal","يامال","لامين يامال"]],
+    ["بويول","Puyol",5,["puyol","بويول"]], ["ليفاندوفسكي","Lewandowski",5,["lewandowski","ليفاندوفسكي","ليفا"]], ["بيدري","Pedri",3,["pedri","بيدري"]],
+    ["بوسكيتس","Busquets",2,["busquets","بوسكيتس"]],
+  ]},
+  { q: "اذكر ناديًا إنجليزيًا مشهورًا", a: [
+    ["مانشستر يونايتد","Man United",18,["man united","manchester united","united","مانشستر يونايتد","اليونايتد"]], ["ليفربول","Liverpool",18,["liverpool","ليفربول"]],
+    ["تشيلسي","Chelsea",15,["chelsea","تشيلسي"]], ["آرسنال","Arsenal",15,["arsenal","ارسنال","الارسنال"]], ["مانشستر سيتي","Man City",15,["man city","manchester city","city","مانشستر سيتي","السيتي"]],
+    ["توتنهام","Tottenham",8,["tottenham","spurs","توتنهام"]], ["نيوكاسل","Newcastle",4,["newcastle","نيوكاسل"]], ["أستون فيلا","Aston Villa",3,["aston villa","villa","استون فيلا"]],
+    ["إيفرتون","Everton",2,["everton","ايفرتون"]], ["وست هام","West Ham",2,["west ham","وست هام"]],
+  ]},
+  { q: "اذكر ناديًا سعوديًا", a: [
+    ["الهلال","Al Hilal",30,["hilal","al hilal","الهلال","هلال"]], ["النصر","Al Nassr",28,["nassr","al nassr","النصر","نصر"]], ["الاتحاد","Al Ittihad",22,["ittihad","al ittihad","الاتحاد","العميد"]],
+    ["الأهلي","Al Ahli",12,["ahli","al ahli","الاهلي","اهلي"]], ["الشباب","Al Shabab",4,["shabab","al shabab","الشباب"]], ["الاتفاق","Al Ettifaq",2,["ettifaq","al ettifaq","الاتفاق"]],
+    ["التعاون","Al Taawoun",2,["taawoun","al taawoun","التعاون"]],
+  ]},
+  { q: "اذكر لاعبًا عربيًا مشهورًا", a: [
+    ["محمد صلاح","Mohamed Salah",35,SALAH], ["رياض محرز","Riyad Mahrez",15,MAHREZ], ["أشرف حكيمي","Achraf Hakimi",12,["hakimi","achraf hakimi","حكيمي","اشرف حكيمي"]],
+    ["سالم الدوسري","Salem Al-Dawsari",10,DAWSARI], ["محمد أبو تريكة","Aboutrika",8,["aboutrika","abou trika","ابوتريكه","ابو تريكه"]], ["ياسين بونو","Bounou",6,BOUNOU],
+    ["حكيم زياش","Ziyech",5,["ziyech","hakim ziyech","زياش","حكيم زياش"]], ["سامي الجابر","Sami Al-Jaber",5,JABER], ["ماجد عبدالله","Majed Abdullah",4,MAJED],
+  ]},
+  { q: "اذكر حارس مرمى مشهورًا", a: [
+    ["بوفون","Buffon",15,["buffon","gigi buffon","بوفون"]], ["كاسياس","Casillas",15,["casillas","iker casillas","كاسياس"]], ["نوير","Neuer",15,NEUER],
+    ["كورتوا","Courtois",10,["courtois","كورتوا"]], ["أوليفر كان","Oliver Kahn",8,["kahn","oliver kahn","اوليفر كان","كان"]], ["أليسون","Alisson",8,["alisson","اليسون"]],
+    ["ياسين بونو","Bounou",6,BOUNOU], ["دوناروما","Donnarumma",6,["donnarumma","دوناروما"]], ["تير شتيغن","Ter Stegen",6,["ter stegen","تير شتيغن","تيرشتيغن"]],
+    ["محمد العويس","Mohammed Al-Owais",6,OWAIS], ["إيدرسون","Ederson",5,["ederson","ايدرسون"]],
+  ]},
+  { q: "اذكر مدربًا مشهورًا", a: [
+    ["غوارديولا","Guardiola",22,["guardiola","pep","pep guardiola","غوارديولا","بيب","جوارديولا"]], ["مورينيو","Mourinho",18,["mourinho","jose mourinho","مورينيو","مورينهو"]],
+    ["أنشيلوتي","Ancelotti",15,["ancelotti","انشيلوتي"]], ["فيرغسون","Ferguson",15,["ferguson","alex ferguson","sir alex","فيرغسون","السير اليكس"]],
+    ["كلوب","Klopp",12,["klopp","jurgen klopp","كلوب","يورغن كلوب"]], ["زيدان","Zidane",8,ZIDANE], ["سيميوني","Simeone",5,["simeone","سيميوني"]],
+    ["فينغر","Wenger",3,["wenger","arsene wenger","فينغر","ارسين فينغر"]], ["تشافي","Xavi",2,["xavi","تشافي"]],
+  ]},
+  { q: "اذكر بطولة كرة قدم", a: [
+    ["كأس العالم","World Cup",25,["world cup","كاس العالم","المونديال"]], ["دوري أبطال أوروبا","Champions League",25,["champions league","ucl","دوري الابطال","دوري ابطال اوروبا","التشامبيونزليج"]],
+    ["كأس أمم أوروبا","Euro",12,["euro","euros","اليورو","كاس امم اوروبا"]], ["كوبا أمريكا","Copa America",8,["copa america","كوبا امريكا"]],
+    ["الدوري الإنجليزي","Premier League",8,["premier league","epl","الدوري الانجليزي","البريميرليج"]], ["كأس آسيا","Asian Cup",6,["asian cup","كاس اسيا"]],
+    ["كأس العالم للأندية","Club World Cup",6,["club world cup","كاس العالم للانديه"]], ["كأس أمم أفريقيا","Africa Cup",5,["africa cup","afcon","كاس امم افريقيا"]],
+    ["الدوري الأوروبي","Europa League",3,["europa league","الدوري الاوروبي","اليوروبا ليج"]], ["كأس العرب","Arab Cup",2,["arab cup","كاس العرب"]],
+  ]},
+  { q: "اذكر مركزًا في الملعب", a: [
+    ["مهاجم","Striker",25,["striker","forward","مهاجم","رأس حربه","راس حربه","هجوم"]], ["حارس مرمى","Goalkeeper",20,["goalkeeper","keeper","حارس","حارس مرمى","قول","جول"]],
+    ["مدافع","Defender",15,["defender","centre back","مدافع","قلب دفاع","دفاع"]], ["لاعب وسط","Midfielder",15,["midfielder","midfield","وسط","لاعب وسط","خط وسط"]],
+    ["جناح","Winger",10,["winger","wing","جناح","جناح ايمن","جناح ايسر"]], ["ظهير","Full-back",6,["full back","fullback","full-back","ظهير","ظهير ايمن","ظهير ايسر"]],
+    ["صانع ألعاب","Playmaker",5,["playmaker","number 10","صانع العاب","رقم 10"]], ["محور دفاعي","Defensive Midfielder",4,["defensive midfielder","cdm","محور","محور دفاعي","ارتكاز"]],
+  ]},
+  { q: "اذكر قانونًا أو مصطلحًا في كرة القدم", a: [
+    ["التسلل","Offside",25,["offside","تسلل","التسلل"]], ["ضربة جزاء","Penalty",20,["penalty","بلنتي","ضربه جزاء","جزائيه"]],
+    ["ركنية","Corner",12,["corner","ركنيه","كورنر","ضربه ركنيه"]], ["ضربة حرة","Free Kick",12,["free kick","فاول","ضربه حره","خطا"]],
+    ["البطاقة الحمراء","Red Card",10,["red card","كرت احمر","البطاقه الحمراء","طرد"]], ["البطاقة الصفراء","Yellow Card",8,["yellow card","كرت اصفر","البطاقه الصفراء","انذار"]],
+    ["الفار","VAR",8,["var","فار","الفار","حكم الفيديو"]], ["هاتريك","Hat-trick",5,["hat trick","hat-trick","هاتريك","هاترك"]],
+  ]},
+  { q: "اذكر لاعبًا برتغاليًا", a: [
+    ["كريستيانو رونالدو","Cristiano Ronaldo",50,CR7], ["فيغو","Figo",10,["figo","luis figo","فيغو","فيجو"]], ["برونو فيرنانديز","Bruno Fernandes",10,BRUNO],
+    ["برناردو سيلفا","Bernardo Silva",8,["bernardo","bernardo silva","برناردو","برناردو سيلفا"]], ["بيبي","Pepe",8,["pepe","بيبي"]], ["أوزيبيو","Eusebio",6,["eusebio","اوزيبيو"]],
+    ["جواو فيليكس","João Félix",4,["felix","joao felix","فيليكس","جواو فيليكس"]], ["رافائيل لياو","Rafael Leão",4,["leao","rafael leao","لياو","رافائيل لياو"]],
+  ]},
+  { q: "اذكر لاعبًا برازيليًا", a: [
+    ["نيمار","Neymar",22,NEYMAR], ["رونالدينيو","Ronaldinho",18,RONALDINHO], ["رونالدو نازاريو","Ronaldo Nazario",15,[...R9,"ronaldo","رونالدو"]], ["بيليه","Pelé",15,["pele","pelé","بيليه","بيلي"]],
+    ["فينيسيوس","Vinicius",10,["vinicius","vini","فينيسيوس"]], ["كاكا","Kaka",8,KAKA], ["روبرتو كارلوس","Roberto Carlos",6,["roberto carlos","روبرتو كارلوس"]],
+    ["ريفالدو","Rivaldo",3,["rivaldo","ريفالدو"]], ["مارسيلو","Marcelo",3,["marcelo","مارسيلو"]],
+  ]},
+  { q: "اذكر لاعبًا أرجنتينيًا", a: [
+    ["ميسي","Messi",45,MESSI], ["مارادونا","Maradona",22,["maradona","مارادونا"]], ["دي ماريا","Di María",8,["di maria","dimaria","دي ماريا"]],
+    ["أغويرو","Agüero",8,["aguero","agüero","اغويرو","اجويرو"]], ["باتيستوتا","Batistuta",5,["batistuta","باتيستوتا"]], ["تيفيز","Tevez",4,["tevez","تيفيز"]],
+    ["خوليان ألفاريز","Julián Álvarez",4,["alvarez","julian alvarez","الفاريز","خوليان"]], ["إيميليانو مارتينيز","Emiliano Martínez",4,["dibu","emiliano martinez","مارتينيز","ديبو"]],
+  ]},
+  { q: "اذكر لاعبًا فرنسيًا", a: [
+    ["مبابي","Mbappé",30,MBAPPE], ["زيدان","Zidane",22,ZIDANE], ["هنري","Henry",12,["henry","thierry henry","هنري","تيري هنري"]], ["غريزمان","Griezmann",10,["griezmann","غريزمان","جريزمان"]],
+    ["بنزيما","Benzema",10,BENZEMA], ["ريبيري","Ribéry",5,["ribery","ريبيري"]], ["بلاتيني","Platini",4,["platini","بلاتيني"]], ["ديمبيلي","Dembélé",4,DEMBELE],
+    ["بوغبا","Pogba",3,["pogba","بوغبا","بوجبا"]],
+  ]},
+  { q: "اذكر لاعبًا أجنبيًا لعب في الدوري السعودي", a: [
+    ["كريستيانو رونالدو","Cristiano Ronaldo",35,CR7], ["نيمار","Neymar",15,NEYMAR], ["بنزيما","Benzema",15,BENZEMA], ["ماني","Mané",8,["mane","sadio mane","ماني","ساديو ماني"]],
+    ["محرز","Mahrez",8,MAHREZ], ["كانتي","Kanté",6,["kante","كانتي"]], ["فيرمينو","Firmino",5,["firmino","فيرمينو"]],
+    ["ميلينكوفيتش سافيتش","Milinković-Savić",4,["milinkovic","savic","سافيتش","ميلينكوفيتش"]], ["بروزوفيتش","Brozović",4,["brozovic","بروزوفيتش"]],
+  ]},
+  { q: "اذكر ملعبًا مشهورًا", a: [
+    ["كامب نو","Camp Nou",20,["camp nou","كامب نو"]], ["سانتياغو برنابيو","Santiago Bernabéu",20,["bernabeu","santiago bernabeu","برنابيو","سانتياغو برنابيو"]],
+    ["أولد ترافورد","Old Trafford",12,["old trafford","اولد ترافورد"]], ["أنفيلد","Anfield",10,["anfield","انفيلد"]], ["ويمبلي","Wembley",10,["wembley","ويمبلي"]],
+    ["ماراكانا","Maracanã",8,["maracana","ماراكانا"]], ["ملعب الملك فهد","King Fahd Stadium",8,["king fahd","king fahd stadium","استاد الملك فهد","ملعب الملك فهد","الدره"]],
+    ["سان سيرو","San Siro",6,["san siro","سان سيرو"]], ["أليانز أرينا","Allianz Arena",6,["allianz","allianz arena","اليانز","اليانز ارينا"]],
+  ]},
+  { q: "اذكر لاعبًا إنجليزيًا", a: [
+    ["بيكهام","Beckham",22,BEKHAM], ["روني","Rooney",15,ROONEY], ["هاري كين","Harry Kane",15,KANE], ["جيرارد","Gerrard",12,["gerrard","steven gerrard","جيرارد"]],
+    ["لامبارد","Lampard",10,["lampard","frank lampard","لامبارد"]], ["بيلينغهام","Bellingham",10,BELLINGHAM], ["ساكا","Saka",6,["saka","bukayo saka","ساكا"]],
+    ["فودين","Foden",5,["foden","phil foden","فودين"]], ["راشفورد","Rashford",5,["rashford","راشفورد"]],
+  ]},
+  { q: "اذكر لاعبًا سعوديًا مشهورًا", a: [
+    ["سالم الدوسري","Salem Al-Dawsari",20,DAWSARI], ["سامي الجابر","Sami Al-Jaber",20,JABER], ["ماجد عبدالله","Majed Abdullah",18,MAJED],
+    ["ياسر القحطاني","Yasser Al-Qahtani",10,["qahtani","yasser al qahtani","ياسر القحطاني","القحطاني"]], ["محمد العويس","Mohammed Al-Owais",8,OWAIS],
+    ["صالح الشهري","Saleh Al-Shehri",8,["shehri","saleh al shehri","صالح الشهري","الشهري"]], ["نواف العابد","Nawaf Al-Abed",6,["nawaf al abed","العابد","نواف العابد"]],
+    ["فراس البريكان","Firas Al-Buraikan",5,["buraikan","firas","فراس البريكان","البريكان"]], ["سعيد العويران","Saeed Al-Owairan",5,["owairan","saeed al owairan","سعيد العويران","العويران"]],
+  ]},
+  { q: "اذكر لاعبًا ألمانيًا", a: [
+    ["توماس مولر","Thomas Müller",15,["muller","müller","thomas muller","مولر","توماس مولر"]], ["نوير","Neuer",15,NEUER], ["كروس","Kroos",15,KROOS],
+    ["كلوزه","Klose",12,["klose","miroslav klose","كلوزه","كلوزي"]], ["بيكنباور","Beckenbauer",10,["beckenbauer","بيكنباور"]], ["أوزيل","Özil",10,["ozil","özil","اوزيل"]],
+    ["لام","Lahm",6,["lahm","philipp lahm","لام"]], ["شفاينشتايغر","Schweinsteiger",6,["schweinsteiger","شفاينشتايغر","شفاينستايغر"]],
+    ["موسيالا","Musiala",6,["musiala","موسيالا"]], ["أوليفر كان","Oliver Kahn",5,["kahn","oliver kahn","اوليفر كان"]],
+  ]},
+  { q: "اذكر لاعبًا لعب لمانشستر يونايتد", a: [
+    ["كريستيانو رونالدو","Cristiano Ronaldo",25,CR7], ["روني","Rooney",15,ROONEY], ["بيكهام","Beckham",15,BEKHAM], ["برونو فيرنانديز","Bruno Fernandes",10,BRUNO],
+    ["غيغز","Giggs",8,["giggs","ryan giggs","غيغز","جيجز"]], ["سكولز","Scholes",8,["scholes","سكولز"]], ["راشفورد","Rashford",7,["rashford","راشفورد"]],
+    ["كانتونا","Cantona",6,["cantona","كانتونا"]], ["فان بيرسي","Van Persie",3,["van persie","فان بيرسي"]], ["بوغبا","Pogba",3,["pogba","بوغبا"]],
+  ]},
+];
+
+// ---------- Games: each game brings its own question bank, look and wording ----------
 const OP_HAT = `<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="38" rx="44" ry="9" fill="#f2b929" stroke="#3b2412" stroke-width="3"/><path d="M27 37 C27 10 73 10 73 37Z" fill="#f2b929" stroke="#3b2412" stroke-width="3"/><path d="M27.5 31 C38 35 62 35 72.5 31 L73 37 C62 41 38 41 27 37Z" fill="#c8362b"/></svg>`;
 const EMBLEMS = {
   hub: `<svg class="emblem" viewBox="0 0 100 100" aria-hidden="true"><g stroke="#15110c" stroke-width="3.5" stroke-linejoin="round"><path d="M50 6 L61 37 L94 38 L68 58 L77 90 L50 71 L23 90 L32 58 L6 38 L39 37Z" fill="#ffcf1f"/><circle cx="50" cy="50" r="11" fill="#e8331f"/></g></svg>`,
   aot: `<svg class="emblem" viewBox="0 0 100 100" aria-hidden="true"><g stroke="#15110c" stroke-width="3" stroke-linejoin="round"><path d="M18 14 L70 70 L64 76 L12 20Z" fill="#dfe6ea"/><path d="M82 14 L30 70 L36 76 L88 20Z" fill="#dfe6ea"/><path d="M66 66 L80 80 L74 86 L60 72Z M34 66 L20 80 L26 86 L40 72Z" fill="#6b4a24"/><rect x="58" y="62" width="16" height="6" transform="rotate(45 66 65)" fill="#9aa5ab"/><rect x="26" y="62" width="16" height="6" transform="rotate(-45 34 65)" fill="#9aa5ab"/></g></svg>`,
   naruto: `<svg class="emblem" viewBox="0 0 100 100" aria-hidden="true"><g stroke="#15110c" stroke-width="3" stroke-linejoin="round"><path d="M50 4 L58 42 L96 50 L58 58 L50 96 L42 58 L4 50 L42 42Z" fill="#b9c4cc"/><path d="M50 4 L58 42 L50 50Z M96 50 L58 58 L50 50Z M50 96 L42 58 L50 50Z M4 50 L42 42 L50 50Z" fill="#7d8a94"/><circle cx="50" cy="50" r="9" fill="#f26b1d"/><circle cx="50" cy="50" r="3.5" fill="#15110c" stroke="none"/></g></svg>`,
-  db: `<svg class="emblem" viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="ki" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#9fe8ff"/><stop offset="1" stop-color="#1e7fd6"/></radialGradient></defs><g stroke="#15110c" stroke-width="3" stroke-linejoin="round"><path d="M50 2 L58 22 L80 12 L74 34 L96 40 L78 54 L92 74 L68 72 L62 96 L50 78 L38 96 L32 72 L8 74 L22 54 L4 40 L26 34 L20 12 L42 22Z" fill="#ffd400"/><circle cx="50" cy="50" r="22" fill="url(#ki)"/><path d="M46 36 L56 48 L48 50 L56 64" fill="none" stroke="#fff" stroke-width="3"/></g></svg>`,
+  hxh: `<svg class="emblem" viewBox="0 0 100 100" aria-hidden="true"><g stroke="#15110c" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"><circle cx="50" cy="50" r="44" fill="#2f9e48"/><circle cx="50" cy="50" r="34" fill="none" stroke="#bff2a8" stroke-width="2.5"/><path d="M56 14 V58 C56 78 30 78 30 60 L38 54" fill="none" stroke="#fff" stroke-width="7"/><path d="M56 14 V58 C56 78 30 78 30 60 L38 54" fill="none" stroke="#15110c" stroke-width="2"/></g></svg>`,
+  got: `<svg class="emblem" viewBox="0 0 100 100" aria-hidden="true"><g stroke="#15110c" stroke-width="3" stroke-linejoin="round"><path d="M14 74 L10 30 L30 50 L50 18 L70 50 L90 30 L86 74Z" fill="#d9dfe6"/><rect x="14" y="72" width="72" height="14" rx="3" fill="#9fb3c4"/><circle cx="50" cy="60" r="7" fill="#7fc4ff"/><circle cx="28" cy="62" r="4.5" fill="#7fc4ff"/><circle cx="72" cy="62" r="4.5" fill="#7fc4ff"/></g></svg>`,
+  hotd: `<svg class="emblem" viewBox="0 0 100 100" aria-hidden="true"><g stroke="#15110c" stroke-width="3" stroke-linejoin="round"><path d="M50 4 C60 24 80 30 78 58 C77 80 62 94 50 94 C38 94 23 80 22 58 C21 40 34 32 36 18 C44 30 44 40 50 44 C54 30 50 18 50 4Z" fill="#e8331f"/><path d="M50 40 C58 52 66 58 64 72 C62 84 56 88 50 88 C44 88 37 82 37 72 C37 62 44 58 46 50 C48 56 50 58 52 58Z" fill="#ffb02e"/></g></svg>`,
+  bb: `<svg class="emblem" viewBox="0 0 100 100" aria-hidden="true"><g stroke="#15110c" stroke-width="3" stroke-linejoin="round"><path d="M30 92 L22 46 L38 20 L48 48Z" fill="#7fd6ff"/><path d="M48 92 L44 40 L60 8 L72 40Z" fill="#a8e6ff"/><path d="M70 92 L66 54 L82 34 L88 60Z" fill="#5cc3f0"/><path d="M14 92 H90" stroke-width="4"/><path d="M58 18 L62 34" stroke="#fff" stroke-width="2.5"/></g></svg>`,
+  fb: `<svg class="emblem" viewBox="0 0 100 100" aria-hidden="true"><g stroke="#15110c" stroke-width="3" stroke-linejoin="round"><circle cx="50" cy="50" r="44" fill="#fff"/><path d="M50 34 L64 44 L59 61 L41 61 L36 44Z" fill="#15110c"/><path d="M50 34 L50 10 M64 44 L86 36 M59 61 L72 80 M41 61 L28 80 M36 44 L14 36" fill="none"/><path d="M38 9 L50 10 L61 9 M86 36 L92 52 M72 80 L62 92 M28 80 L38 92 M14 36 L8 52" fill="none" stroke-width="2.5"/></g></svg>`,
 };
+const CATS = [["anime", "أنميات"], ["series", "مسلسلات"], ["sports", "رياضة"]];
 const GAMES = {
   op: {
-    id: "op", name: "ون بيس", title: "تحدي ون بيس النادر", tagline: "كل ما كانت إجابتك أندر، كانت مكافأتك أعلى",
+    id: "op", cat: "anime", name: "ون بيس", title: "تحدي ون بيس النادر", tagline: "كل ما كانت إجابتك أندر، كانت مكافأتك أعلى",
     hero: "هل تعرف ون بيس فعلًا؟", sfx: "ドン!!", questions: OP_QUESTIONS, store: "op-rare-best", ph: ["لوفي", "زورو"],
     colors: ["#2ea9ea", "#ffcf1f"], start: "ابدأ الرحلة",
     ranks: [[700, "ملك القراصنة"], [550, "إمبراطور البحر (يونكو)"], [400, "أحد أسياد الحرب السبعة"], [250, "سوبر نوفا من الجيل الأسوأ"], [100, "قرصان مبتدئ في بحر الشرق"], [0, "بحّار تايه"]],
@@ -1867,7 +2396,7 @@ const GAMES = {
     poster: { t: "WANTED", d: "DEAD OR ALIVE", pre: "฿ ", mult: 1000000, post: "-", best: "أعلى مكافأة لك" }, photo: OP_HAT,
   },
   aot: {
-    id: "aot", name: "هجوم العمالقة", title: "تحدي هجوم العمالقة النادر", tagline: "اثبت إنك جندي يستاهل الأسوار",
+    id: "aot", cat: "anime", name: "هجوم العمالقة", title: "تحدي هجوم العمالقة النادر", tagline: "اثبت إنك جندي يستاهل الأسوار",
     hero: "هل تعرف هجوم العمالقة فعلًا؟", sfx: "ゴゴゴ", questions: AOT_QUESTIONS, store: "anime-rare-best-aot", ph: ["إيرين", "ميكاسا"],
     colors: ["#4b5a62", "#c9b98f"], start: "اخرج خارج الأسوار",
     ranks: [[700, "أقوى جندي في البشرية"], [550, "قائد فيلق الاستطلاع"], [400, "ضابط في الفيلق"], [250, "خريج من أفضل عشرة"], [100, "متدرب في الدفعة 104"], [0, "مدني داخل الأسوار"]],
@@ -1875,23 +2404,54 @@ const GAMES = {
     poster: { t: "SOLDIER FILE", d: "PARADIS ISLAND", pre: "", mult: 1, post: " نقطة", best: "أفضل نتيجة لك" }, photo: EMBLEMS.aot,
   },
   naruto: {
-    id: "naruto", name: "ناروتو", title: "تحدي ناروتو النادر", tagline: "إجابة نادرة = شاكرا أكثر",
+    id: "naruto", cat: "anime", name: "ناروتو", title: "تحدي ناروتو النادر", tagline: "إجابة نادرة = شاكرا أكثر",
     hero: "هل تعرف ناروتو فعلًا؟", sfx: "シュッ!!", questions: NARUTO_QUESTIONS, store: "anime-rare-best-naruto", ph: ["ناروتو", "ساسكي"],
     colors: ["#f26b1d", "#ffd36b"], start: "ابدأ المهمة",
     ranks: [[700, "هوكاجي"], [550, "سانين أسطوري"], [400, "جونين"], [250, "تشونين"], [100, "جينين"], [0, "طالب في الأكاديمية"]],
     crown: "الهوكاجي 🍥", winner: "هو الهوكاجي الجديد",
     poster: { t: "BINGO BOOK", d: "S-RANK NINJA", pre: "", mult: 1000, post: " ريو", best: "أعلى مكافأة لك" }, photo: EMBLEMS.naruto,
   },
-  db: {
-    id: "db", name: "دراغون بول", title: "تحدي دراغون بول النادر", tagline: "كل إجابة نادرة ترفع مستوى قوتك",
-    hero: "هل تعرف دراغون بول فعلًا؟", sfx: "ドドド!!", questions: DB_QUESTIONS, store: "anime-rare-best-db", ph: ["غوكو", "فيجيتا"],
-    colors: ["#ff8a00", "#ffd400"], start: "ابدأ القتال",
-    ranks: [[700, "مستوى إله"], [550, "سوبر سايان بلو"], [400, "سوبر سايان"], [250, "محارب Z"], [100, "تلميذ المعلم روشي"], [0, "إنسان عادي"]],
-    crown: "الأقوى في الكون ⚡", winner: "هو الأقوى في الكون",
-    poster: { t: "POWER LEVEL", d: "SCOUTER READING", pre: "", mult: 100, post: "", best: "أعلى مستوى قوة لك" }, photo: EMBLEMS.db,
+  hxh: {
+    id: "hxh", cat: "anime", name: "هنتر × هنتر", title: "تحدي هنتر × هنتر النادر", tagline: "إجابتك النادرة هي رخصتك",
+    hero: "هل تعرف هنتر × هنتر فعلًا؟", sfx: "ゴゴゴゴ", questions: HXH_QUESTIONS, store: "anime-rare-best-hxh", ph: ["غون", "كيلوا"],
+    colors: ["#2f9e48", "#b8e986"], start: "ابدأ امتحان الهنتر",
+    ranks: [[700, "هنتر بثلاث نجوم"], [550, "هنتر بنجمتين"], [400, "هنتر محترف"], [250, "ناجح في امتحان الهنتر"], [100, "متسابق في الامتحان"], [0, "ما يعرف شي عن النين"]],
+    crown: "أفضل هنتر 🎣", winner: "هو أفضل هنتر",
+    poster: { t: "HUNTER LICENSE", d: "BLACKLIST HUNTER", pre: "", mult: 1000000, post: " جيني", best: "أعلى مكافأة لك" }, photo: EMBLEMS.hxh,
+  },
+  got: {
+    id: "got", cat: "series", name: "صراع العروش", title: "تحدي صراع العروش النادر", tagline: "في لعبة العروش، الإجابة النادرة تكسب",
+    hero: "هل تعرف صراع العروش فعلًا؟", sfx: "", questions: GOT_QUESTIONS, store: "rare-best-got", ph: ["جون", "آريا"],
+    colors: ["#3c5a73", "#cfd9e2"], start: "الشتاء قادم، ابدأ",
+    ranks: [[700, "ملك الممالك السبع"], [550, "يد الملك"], [400, "سيد عظيم"], [250, "فارس"], [100, "مرافق فارس"], [0, "من عامة الشعب"]],
+    crown: "على العرش الحديدي 👑", winner: "يجلس على العرش الحديدي",
+    poster: { t: "ROYAL DECREE", d: "SEVEN KINGDOMS", pre: "", mult: 1000, post: " تنين ذهبي", best: "أعلى ثروة لك" }, photo: EMBLEMS.got,
+  },
+  hotd: {
+    id: "hotd", cat: "series", name: "آل التنين", title: "تحدي آل التنين النادر", tagline: "النار والدم، والإجابة الأندر",
+    hero: "هل تعرف آل التنين فعلًا؟", sfx: "", questions: HOTD_QUESTIONS, store: "rare-best-hotd", ph: ["راينيرا", "دايمون"],
+    colors: ["#5a0f0b", "#e8331f"], start: "اركب تنينك",
+    ranks: [[700, "راكب تنين أسطوري"], [550, "عضو في المجلس الصغير"], [400, "فارس في الحرس الملكي"], [250, "لورد"], [100, "تابع في البلاط"], [0, "من عامة الشعب"]],
+    crown: "راكب التنين 🐉", winner: "هو راكب التنين الأعظم",
+    poster: { t: "DRAGON RIDER", d: "THE IRON THRONE", pre: "", mult: 1, post: " نقطة", best: "أفضل نتيجة لك" }, photo: EMBLEMS.hotd,
+  },
+  bb: {
+    id: "bb", cat: "series", name: "بريكنغ باد", title: "تحدي بريكنغ باد النادر", tagline: "إجابة نقية ٩٩٪ = نقاط أكثر",
+    hero: "هل تعرف بريكنغ باد فعلًا؟", sfx: "", questions: BB_QUESTIONS, store: "rare-best-bb", ph: ["والتر", "جيسي"],
+    colors: ["#2e6b3a", "#e8c98a"], start: "ابدأ الطبخة",
+    ranks: [[700, "هايزنبرغ نفسه"], [550, "صاحب الإمبراطورية"], [400, "شريك في المختبر"], [250, "موزّع"], [100, "طالب في حصة الكيمياء"], [0, "زبون في مطعم الدجاج"]],
+    crown: "صاحب الإمبراطورية 🧪", winner: "هو صاحب الإمبراطورية",
+    poster: { t: "CASE FILE", d: "ALBUQUERQUE, NM", pre: "$", mult: 10000, post: "", best: "أعلى ثروة لك" }, photo: EMBLEMS.bb,
+  },
+  fb: {
+    id: "fb", cat: "sports", name: "كرة القدم", title: "تحدي كرة القدم النادر", tagline: "سجّل بالإجابة اللي ما يتوقعها أحد",
+    hero: "هل تعرف كرة القدم فعلًا؟", sfx: "", questions: FB_QUESTIONS, store: "rare-best-fb", ph: ["ميسي", "رونالدو"],
+    colors: ["#1f8a3b", "#ffffff"], start: "ابدأ المباراة",
+    ranks: [[700, "أسطورة الكرة الذهبية"], [550, "نجم عالمي"], [400, "لاعب أساسي"], [250, "لاعب احتياط"], [100, "لاعب في الأكاديمية"], [0, "مشجع في المدرجات"]],
+    crown: "الكرة الذهبية 🏆", winner: "فاز بالكرة الذهبية",
+    poster: { t: "PLAYER CARD", d: "MATCH RATING", pre: "", mult: 1, post: " نقطة", best: "أفضل نتيجة لك" }, photo: EMBLEMS.fb,
   },
 };
-const SOON = [["قاتل الشياطين", "#3a7d6b"], ["جوجوتسو كايسن", "#3b3f8f"], ["هنتر × هنتر", "#2f8f3f"], ["بليتش", "#2b2b2b"]];
 let G = GAMES.op;
 let QUESTIONS = G.questions;
 
@@ -1990,35 +2550,33 @@ function applyTheme(id) {
   document.body.dataset.game = id;
   const g = GAMES[id];
   document.getElementById("emblem").innerHTML = id === "op" ? OP_EMBLEM : EMBLEMS[id] || EMBLEMS.hub;
-  document.getElementById("brand").innerHTML = g ? `${esc(g.title)}<small>${esc(g.tagline)}</small>` : `تحديات الأنمي النادرة<small>اختر أنميك، والإجابة الأندر تكسب</small>`;
-  document.title = g ? g.title : "تحديات الأنمي النادرة";
+  document.getElementById("brand").innerHTML = g ? `${esc(g.title)}<small>${esc(g.tagline)}</small>` : `تحديات الإجابة النادرة<small>اختر لعبتك، والإجابة الأندر تكسب</small>`;
+  document.title = g ? g.title : "تحديات الإجابة النادرة";
 }
 
 function hubScreen() {
   stopTimer(); leaveOnline(); S = null; screen = "hub";
   applyTheme("hub"); hud.innerHTML = "";
   const best = g => { try { return +localStorage.getItem(g.store) || 0; } catch { return 0; } };
-  app.innerHTML = `
-  <section class="sheet pop">
-    <p class="eyebrow">اختر لعبتك</p>
-    <h1>تحديات الأنمي النادرة</h1>
-    <p class="muted">كل لعبة ٩ أسئلة، وكل سؤال له إجابات صحيحة كثيرة. كل ما كانت إجابتك أندر، أخذت نقاط أكثر. العب لحالك، أو أونلاين مع لين ٤ من أصحابك.</p>
-    <div class="games">
-      ${Object.values(GAMES).map(g => `
+  const card = g => `
         <button class="game-card" data-id="${g.id}" style="--c1:${g.colors[0]};--c2:${g.colors[1]}">
           <span class="gc-icon">${g.id === "op" ? OP_EMBLEM : EMBLEMS[g.id]}</span>
           <b>${esc(g.name)}</b>
           <span class="gc-meta">${g.questions.length} سؤال${best(g) ? ` · أفضل نتيجة ${best(g)}` : ""}</span>
-        </button>`).join("")}
-      ${SOON.map(([n, c]) => `
-        <div class="game-card soon" style="--c1:${c};--c2:${c}" aria-disabled="true">
-          <b>${esc(n)}</b><span class="gc-meta">قريبًا</span>
-        </div>`).join("")}
-    </div>
+        </button>`;
+  app.innerHTML = `
+  <section class="sheet pop">
+    <p class="eyebrow">اختر لعبتك</p>
+    <h1>تحديات الإجابة النادرة</h1>
+    <p class="muted">كل لعبة ٩ أسئلة، وكل سؤال له إجابات صحيحة كثيرة. كل ما كانت إجابتك أندر، أخذت نقاط أكثر. العب لحالك، أو أونلاين مع لين ٤ من أصحابك.</p>
+    ${CATS.map(([cat, label]) => `
+    <div class="cat">
+      <h2 class="cat-title">${label}</h2>
+      <div class="games">${Object.values(GAMES).filter(g => g.cat === cat).map(card).join("")}</div>
+    </div>`).join("")}
   </section>`;
   app.querySelectorAll(".game-card[data-id]").forEach(b => b.onclick = () => { selectGame(b.dataset.id); home(); });
 }
-
 
 // ---------- State ----------
 let S = null;
