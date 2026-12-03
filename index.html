@@ -453,6 +453,152 @@ body[data-game="hub"] .nav-back { display: none; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 .pop { animation: pop .35s ease-out; }
 @keyframes pop { from { transform: translateY(6px); opacity: .4; } to { transform: none; opacity: 1; } }
+
+/* =====================================================================
+   Design refresh: calmer comic-poster look — cleaner edges, clearer
+   hierarchy, roomier cards. Same identity (ink outlines, Lalezar, gold).
+   ===================================================================== */
+:root {
+  --ink: #17120c;
+  --ink-soft: #5c4a34;
+  --paper: #fffdf6;
+  --red: #e5372a;
+  --straw: #ffcc22;
+  --line: 2px;
+  --r: 14px;
+}
+
+body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+.wrap { gap: 22px; }
+
+/* header */
+.brand-wrap { gap: 10px; }
+.emblem { width: 52px; height: 52px; filter: drop-shadow(2px 2px 0 var(--ink)); }
+.op-logo { width: 58px; height: 58px; object-fit: contain; }
+.game-card .gc-icon .op-logo { width: 100%; height: 100%; filter: none; }
+.brand { font-size: 2rem; letter-spacing: 0; }
+.brand small { font-size: .76rem; padding: 1px 9px; margin-top: 5px; }
+.hud .pill { border-width: var(--line); box-shadow: 2px 2px 0 var(--ink); font-size: .8rem; padding: 3px 11px; }
+.nav-back { border-width: var(--line); box-shadow: 2px 2px 0 var(--ink); padding: 5px 15px; transition: transform .12s, box-shadow .12s; }
+.nav-back:hover { transform: translate(-1px,-1px); box-shadow: 3px 3px 0 var(--ink); }
+.nav-back:active { transform: translate(2px,2px); box-shadow: 0 0 0 var(--ink); }
+
+/* the sheet */
+.sheet {
+  border: var(--line) solid var(--ink);
+  border-radius: 18px;
+  padding: clamp(18px, 4vw, 28px);
+  gap: 18px;
+  box-shadow: 6px 6px 0 var(--ink), 0 26px 50px -30px rgba(8,6,2,.65);
+}
+.sheet::after {
+  content: ""; position: absolute; inset-block-start: 0; inset-inline: 0; height: 6px;
+  background: linear-gradient(90deg, var(--red), var(--straw) 55%, var(--red));
+  opacity: .95;
+}
+.sheet > p.muted { font-size: .95rem; line-height: 1.8; }
+
+h1 { font-size: clamp(1.95rem, 5vw, 2.55rem); letter-spacing: 0; }
+.eyebrow { font-size: .72rem; font-weight: 700; padding: 3px 11px; border-radius: 999px; letter-spacing: 0; }
+
+/* hub intro stats */.stats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: -2px; }
+.stats span {
+  font-size: .8rem; font-weight: 700; color: var(--ink-soft);
+  background: #f6efdc; border: var(--line) solid rgba(23,18,12,.14);
+  border-radius: 999px; padding: 2px 11px; display: inline-flex; gap: 4px; align-items: baseline;
+}
+.stats b { color: var(--red); font-variant-numeric: tabular-nums; }
+
+/* categories + game cards */
+.cat { gap: 12px; }
+.cat-title { font-size: 1.28rem; gap: 9px; }
+.cat-title::before {
+  content: ""; width: 9px; height: 9px; border-radius: 2px; flex: none;
+  background: var(--red); border: var(--line) solid var(--ink); transform: rotate(45deg);
+}
+.cat-title::after { height: 2px; opacity: .55; background: rgba(23,18,12,.35); }
+.games { gap: 15px; }
+.game-card {
+  border: var(--line) solid var(--ink);
+  border-radius: 16px;
+  min-height: 126px;
+  padding: 15px 16px 14px;
+  box-shadow: 5px 5px 0 var(--ink);
+  transition: transform .16s cubic-bezier(.2,.8,.3,1), box-shadow .16s cubic-bezier(.2,.8,.3,1);
+  isolation: isolate;
+}
+.game-card::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(120% 85% at 18% 0%, rgba(255,255,255,.3), transparent 62%);
+}
+.game-card::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(0deg, rgba(12,9,5,.5), rgba(12,9,5,.12) 42%, transparent 68%);
+}
+.game-card:hover { transform: translate(-3px,-3px); box-shadow: 8px 8px 0 var(--ink); }
+.game-card:active { transform: translate(2px,2px); box-shadow: 1px 1px 0 var(--ink); }
+.game-card b { font-size: 1.42rem; text-shadow: 1px 2px 0 rgba(21,17,12,.5); }
+.game-card .gc-meta { font-size: .76rem; padding: 2px 9px; background: rgba(12,10,8,.5); }
+.game-card .gc-icon {
+  width: 44px; height: 44px; top: 11px; left: 11px; opacity: 1;
+  filter: drop-shadow(0 2px 0 rgba(0,0,0,.22));
+  transition: transform .2s cubic-bezier(.2,.8,.3,1);
+}
+.game-card:hover .gc-icon { transform: scale(1.09) rotate(-5deg); }
+
+/* controls */
+.names:has(> .field:only-child) { grid-template-columns: 1fr; }
+.btn {
+  border-width: var(--line); border-radius: 12px;
+  padding: 13px 24px; box-shadow: 4px 4px 0 var(--ink);
+  transition: transform .12s, box-shadow .12s, filter .12s;
+}
+.btn:hover { transform: translate(-1px,-1px); box-shadow: 5px 5px 0 var(--ink); filter: brightness(1.05); }
+.btn:active { transform: translate(3px,3px); box-shadow: 0 0 0 var(--ink); }
+.btn.ghost { border-width: var(--line); box-shadow: 3px 3px 0 var(--ink); }
+.mode { border-width: var(--line); border-radius: 14px; box-shadow: 4px 4px 0 var(--ink); transition: transform .12s, box-shadow .12s, background .12s; }
+.mode:hover { transform: translate(-1px,-1px); box-shadow: 5px 5px 0 var(--ink); }
+.mode[aria-pressed="true"] { box-shadow: 4px 4px 0 var(--red); }
+.mode b { font-size: 1.3rem; }
+.box { border-width: var(--line); border-radius: 14px; box-shadow: 4px 4px 0 var(--ink); }
+input[type="text"] { border-width: var(--line); border-radius: 12px; transition: border-color .15s, box-shadow .15s; }
+input[type="text"]:focus { box-shadow: 3px 3px 0 var(--ink), 0 0 0 4px rgba(255,204,34,.45); }
+.code { border-radius: 12px; border-width: var(--line); }
+.check input { width: 19px; height: 19px; }
+.timer { border-width: var(--line); height: 11px; border-radius: 999px; }
+.timer > div { border-radius: 999px; }
+.dots i { border-width: var(--line); }
+
+/* in-game bits */
+.qtext { font-size: clamp(1.5rem, 4.2vw, 1.9rem); }
+.result-banner { border-width: var(--line); border-radius: 14px; box-shadow: 4px 4px 0 var(--ink); }
+.board li { border-width: var(--line); border-radius: 8px; }
+.answer-line { border-width: var(--line); border-radius: 12px; }
+.score-card { border-width: var(--line); border-radius: 14px; box-shadow: 4px 4px 0 var(--ink); }
+.wanted { border-width: var(--line); border-radius: 8px; }
+
+/* hub backdrop: deeper night, softer glow behind the sheet */
+body[data-game="hub"] {
+  background:
+    radial-gradient(1100px 560px at 50% -12%, #6d4bd8 0%, transparent 62%),
+    radial-gradient(760px 480px at 88% 8%, #2f74b8 0%, transparent 58%),
+    radial-gradient(900px 620px at 8% 92%, #2a1a5e 0%, transparent 62%),
+    linear-gradient(180deg, #1c1142 0%, #130c30 55%, #090619 100%) fixed;
+}
+body[data-game="hub"] .sheet { background: var(--paper); }
+body[data-game="hub"] footer { color: #b9aee0; }
+
+/* focus */
+:where(button, a, input, [tabindex]):focus-visible { outline: 3px solid var(--straw); outline-offset: 2px; }
+:where(button, a, [tabindex]):focus:not(:focus-visible) { outline: none; }
+
+@media (max-width: 460px) {
+  .sheet { border-radius: 16px; padding: 16px 14px; gap: 15px; }
+  .brand { font-size: 1.7rem; }
+  .emblem { width: 44px; height: 44px; }
+  .game-card { min-height: 112px; }
+  .game-card b { font-size: 1.3rem; }
+}
 </style>
 
 </head>
@@ -659,7 +805,7 @@ body[data-game="hub"] .nav-back { display: none; }
 
 <script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
 <script>
-const OP_EMBLEM = "\u003csvg class=\"emblem\" viewBox=\"0 0 100 100\" aria-hidden=\"true\">\n        \u003cg stroke=\"#2a1d10\" stroke-width=\"3\" stroke-linecap=\"round\">\n          \u003cpath d=\"M18 80 L82 34\" stroke=\"#f3e6c8\" stroke-width=\"9\"/>\u003cpath d=\"M18 34 L82 80\" stroke=\"#f3e6c8\" stroke-width=\"9\"/>\n          \u003ccircle cx=\"15\" cy=\"78\" r=\"6\" fill=\"#f3e6c8\"/>\u003ccircle cx=\"21\" cy=\"84\" r=\"6\" fill=\"#f3e6c8\"/>\n          \u003ccircle cx=\"85\" cy=\"78\" r=\"6\" fill=\"#f3e6c8\"/>\u003ccircle cx=\"79\" cy=\"84\" r=\"6\" fill=\"#f3e6c8\"/>\n          \u003ccircle cx=\"15\" cy=\"36\" r=\"6\" fill=\"#f3e6c8\"/>\u003ccircle cx=\"85\" cy=\"36\" r=\"6\" fill=\"#f3e6c8\"/>\n        \u003c/g>\n        \u003cpath d=\"M28 52 C28 30 72 30 72 52 C72 62 66 66 64 72 L36 72 C34 66 28 62 28 52Z\" fill=\"#f3e6c8\" stroke=\"#2a1d10\" stroke-width=\"3\"/>\n        \u003cellipse cx=\"41\" cy=\"54\" rx=\"6\" ry=\"7\" fill=\"#2a1d10\"/>\u003cellipse cx=\"59\" cy=\"54\" rx=\"6\" ry=\"7\" fill=\"#2a1d10\"/>\n        \u003cpath d=\"M50 60 l-3 5 h6z\" fill=\"#2a1d10\"/>\n        \u003cpath d=\"M40 72 v-4 M46 72 v-4 M54 72 v-4 M60 72 v-4\" stroke=\"#2a1d10\" stroke-width=\"2\"/>\n        \u003cellipse cx=\"50\" cy=\"38\" rx=\"38\" ry=\"8\" fill=\"#2b1d10\" stroke=\"#2a1d10\" stroke-width=\"3\"/>\n        \u003cpath d=\"M30 37 C30 14 70 14 70 37Z\" fill=\"#3a2a1a\" stroke=\"#2a1d10\" stroke-width=\"3\"/>\n        \u003cpath d=\"M30.5 32 C40 35 60 35 69.5 32 L70 37 C60 40 40 40 30 37Z\" fill=\"#ffcf1f\"/>\n      \u003c/svg>";
+const OP_EMBLEM = '<img class="emblem op-logo" src="one-piece-logo.png" alt="" aria-hidden="true">';
 // ---------- Data: 9 questions, each with many valid answers and an estimated pick rate (%) ----------
 const BB = ["blackbeard","black beard","teach","marshall d teach","تيتش","مارشال دي تيتش","مارشال تيتش","بلاك بيرد","بلاكبيرد","اللحيه السوداء","اللحية السوداء","ذو اللحية السوداء"];
 const WB = ["whitebeard","white beard","edward newgate","newgate","نيوجيت","ادوارد نيوجيت","وايت بيرد","وايتبيرد","اللحيه البيضاء","اللحية البيضاء","ذو اللحية البيضاء"];
@@ -2562,6 +2708,7 @@ function applyTheme(id) {
 
 function hubScreen() {
   stopTimer(); leaveOnline(); S = null; screen = "hub";
+  scrollTo(0, 0);
   applyTheme("hub"); hud.innerHTML = "";
   const best = g => { try { return +localStorage.getItem(g.store) || 0; } catch { return 0; } };
   const card = g => `
@@ -2575,6 +2722,11 @@ function hubScreen() {
     <p class="eyebrow">اختر لعبتك</p>
     <h1>تحدي الإجابة</h1>
     <p class="muted">كل لعبة ٩ أسئلة، وكل سؤال له إجابات صحيحة كثيرة. كل ما كانت إجابتك أندر، أخذت نقاط أكثر. العب لحالك، أو أونلاين مع لين ٤ من أصحابك.</p>
+    <div class="stats">
+      <span><b>${Object.values(GAMES).length}</b> ألعاب</span>
+      <span><b>${CATS.length}</b> فئات</span>
+      <span><b>${Object.values(GAMES).reduce((n, g) => n + g.questions.length, 0)}</b> سؤال</span>
+    </div>
     ${CATS.map(([cat, label]) => `
     <div class="cat">
       <h2 class="cat-title">${label}</h2>
@@ -2605,6 +2757,7 @@ function renderHud() {
 // ---------- Screens ----------
 function home() {
   stopTimer(); leaveOnline(); S = null; applyTheme(G.id); renderHud(); screen = "home";
+  scrollTo(0, 0);
   const vs = setup.mode === "vs";
   const online = setup.mode === "online";
   app.innerHTML = `
@@ -3025,6 +3178,7 @@ function finishRoomInfo() {
 }
 
 function start() {
+  scrollTo(0, 0);
   const vs = setup.mode === "vs";
   const names = vs
     ? [setup.names[0].trim() || "اللاعب ١", setup.names[1].trim() || "اللاعب ٢"]
@@ -3069,6 +3223,7 @@ function dots() {
 }
 
 function askScreen(p) {
+  scrollTo(0, 0);
   const Q = currentQ();
   app.innerHTML = `
   <section class="sheet pop">
@@ -3134,6 +3289,7 @@ function record(p, text, idx, timedOut = false) {
 }
 
 function reveal() {
+  scrollTo(0, 0);
   const Q = currentQ();
   S.history.push({ q: Q.q, answers: S.answers.slice() });
   const pickedBy = {};
@@ -3190,6 +3346,7 @@ function reveal() {
 function rankFor(s) { return G.ranks.find(([min]) => s >= min)[1]; }
 
 function finish() {
+  scrollTo(0, 0);
   stopTimer();
   screen = "finish";
   if (S.online) { syncPlayers(); S.history = onlineHistory(); }
