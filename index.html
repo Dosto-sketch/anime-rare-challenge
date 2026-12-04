@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="تحديات أسئلة: أنميات (ون بيس، هجوم العمالقة، ناروتو، هنتر × هنتر)، مسلسلات (صراع العروش، آل التنين، بريكنغ باد) وكرة القدم. الإجابة الأندر تعطيك نقاط أكثر. العب لحالك أو أونلاين مع أصحابك.">
+<meta name="description" content="تحديات أسئلة: أنميات (ون بيس، هجوم العمالقة، هنتر × هنتر)، مسلسلات (صراع العروش، آل التنين، بريكنغ باد) وكرة القدم. الإجابة الأندر تعطيك نقاط أكثر. العب لحالك أو أونلاين مع أصحابك.">
 <title>تحدي الإجابة</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -322,7 +322,7 @@ footer { color: var(--ink); font-weight: 700; }
 
 /* decorations only show on their own game */
 .deco { display: none; position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
-body[data-game="aot"] .deco-aot, body[data-game="naruto"] .deco-naruto, body[data-game="hub"] .deco-hub,
+body[data-game="aot"] .deco-aot, body[data-game="hub"] .deco-hub,
 body[data-game="hxh"] .deco-hxh, body[data-game="got"] .deco-got, body[data-game="hotd"] .deco-hotd, body[data-game="bb"] .deco-bb, body[data-game="fb"] .deco-fb { display: block; }
 body:not([data-game="op"]) .ocean, body:not([data-game="op"]) .katana, body:not([data-game="op"]) .sky { display: none; }
 body:not([data-game="op"]) { padding-bottom: 120px; }
@@ -349,18 +349,6 @@ body[data-game="aot"]::before { -webkit-mask-image: none; mask-image: none; back
 .deco-aot .steam { position: absolute; bottom: 170px; width: 90px; height: 90px; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,.5), transparent 65%); animation: steam 6s ease-out infinite; }
 .deco-aot .steam.a { left: 12%; } .deco-aot .steam.b { left: 78%; animation-delay: 2s; } .deco-aot .steam.c { left: 46%; animation-delay: 4s; }
 @keyframes steam { 0% { transform: translateY(0) scale(.6); opacity: 0; } 20% { opacity: .9; } 100% { transform: translateY(-260px) scale(2.2); opacity: 0; } }
-
-/* Naruto: warm sunset, forest line and falling leaves */
-body[data-game="naruto"] { --red: #e85d12; --straw: #ffe15a; background: linear-gradient(180deg, #ff8b3d 0%, #ffb35c 35%, #ffd98a 62%, #b8dd8e 100%) fixed; }
-body[data-game="naruto"]::before { -webkit-mask-image: none; mask-image: none; background: radial-gradient(circle at 85% 12%, #fff3c4 0 40px, #ffd25a 41px 50px, #15110c 51px 53px, transparent 54px); }
-.deco-naruto .forest { position: absolute; bottom: 0; left: 0; right: 0; height: 170px; }
-.deco-naruto .leaf { position: absolute; top: -40px; width: 28px; animation: fall 11s linear infinite; }
-.deco-naruto .leaf:nth-child(2) { left: 8%; animation-delay: -1s; } .deco-naruto .leaf:nth-child(3) { left: 22%; animation-delay: -6s; animation-duration: 13s; }
-.deco-naruto .leaf:nth-child(4) { left: 74%; animation-delay: -3s; } .deco-naruto .leaf:nth-child(5) { left: 88%; animation-delay: -8s; animation-duration: 14s; }
-.deco-naruto .leaf:nth-child(6) { left: 55%; animation-delay: -10s; }
-@keyframes fall { 0% { transform: translate(0, 0) rotate(0); } 50% { transform: translate(40px, 55vh) rotate(200deg); } 100% { transform: translate(-20px, 110vh) rotate(400deg); } }
-.deco-naruto .kunai { position: absolute; top: 20vh; right: max(3vw, calc((100vw - 640px) / 4 - 30px)); height: 52vh; transform: rotate(-14deg); filter: drop-shadow(4px 6px 0 rgba(21,17,12,.3)); }
-@media (max-width: 999px) { .deco-naruto .kunai { display: none; } }
 
 /* categories on the hub */
 .cat { display: flex; flex-direction: column; gap: 10px; }
@@ -905,19 +893,6 @@ body[data-game="hub"] footer { color: #b9aee0; }
   <span class="steam a"></span><span class="steam b"></span><span class="steam c"></span>
   <svg class="wall" viewBox="0 0 2400 190" preserveAspectRatio="xMidYMax slice"><rect x="0" y="10" width="36" height="32" fill="#9a9182" stroke="#15110c" stroke-width="3"/><rect x="60" y="10" width="36" height="32" fill="#9a9182" stroke="#15110c" stroke-width="3"/><rect x="120" y="10" width="36" height="32" fill="#9a9182" stroke="#15110c" stroke-width="3"/><rect x="180" y="10" width="36" height="32" fill="#9a9182" stroke="#15110c" stroke-width="3"/><rect x="240" y="10" width="36" height="32" fill="#9a9182" stroke="#15110c" stroke-width="3"/><rect x="300" y="10" width="36" height="32" fill="#9a9182" stroke="#15110c" stroke-width="3"/><rect x="360" y="10" width="36" height="32" fill="#9a9182" stroke="#15110c" stroke-width="3"/><rect x="420" y="10" width="36" height="32" fill="#9a9182" stroke="#15110c" stroke-width="3"/><rect x="480" y="10" width="36" height="32" fill="#9a9182" stroke="#15110c" stroke-width="3"/><rect x="540" y="10" width="36" height="32" fill="#9a9182" stroke="#15110c" stroke-width="3"/><rect x="600" y="10" width="36" height="32" fill="#9a9182" stroke="#15110c" stroke-width="3"/><rect x="660" y="10" width="36" height="32" fill="#9a9182" stroke="#15110c" stroke-width="3"/><rect x="720" y="10" width="36" height="32" fill="#9a9182" stroke="#15110c" stroke-width="3"/><rect x="780" y="10" width="36" height="32" fill="#9a9182" stroke="#15110c" stroke-width="3"/><rect x="840" y="10" width="36" height="32" fill="#9a9182" stroke="#15110c" stroke-width="3"/><rect x="900" y="10" width="36" height="32" fill="#9a9182" stroke="#15110c" stroke-width="3"/><rect x="960" y="10" width="36" height="32" fill="#9a9182" stroke="#15110c" stroke-width="3"/><rect x="1020" y="10" width="36" height="32" fill="#9a9182" stroke="#15110c" stroke-width="3"/><rect x="1080" y="10" width="36" height="32" fill="#9a9182" stroke="#15110c" stroke-width="3"/><rect x="1140" y="10" width="36" height="32" fill="#9a9182" stroke="#15110c" stroke-width="3"/><rect x="1200" y="10" width="36" height="32" fill="#9a9182" stroke="#15110c" stroke-width="3"/><rect x="1260" y="10" width="36" height="32" fill="#9a9182" stroke="#15110c" stroke-width="3"/><rect x="1320" y="10" width="36" height="32" fill="#9a9182" stroke="#15110c" stroke-width="3"/><rect x="1380" y="10" width="36" height="32" fill="#9a9182" stroke="#15110c" stroke-width="3"/><rect x="1440" y="10" width="36" height="32" fill="#9a9182" stroke="#15110c" stroke-width="3"/><rect x="1500" y="10" width="36" height="32" fill="#9a9182" stroke="#15110c" stroke-width="3"/><rect x="1560" y="10" width="36" height="32" fill="#9a9182" stroke="#15110c" stroke-width="3"/><rect x="1620" y="10" width="36" height="32" fill="#9a9182" stroke="#15110c" stroke-width="3"/><rect x="1680" y="10" width="36" height="32" fill="#9a9182" stroke="#15110c" stroke-width="3"/><rect x="1740" y="10" width="36" height="32" fill="#9a9182" stroke="#15110c" stroke-width="3"/><rect x="1800" y="10" width="36" height="32" fill="#9a9182" stroke="#15110c" stroke-width="3"/><rect x="1860" y="10" width="36" height="32" fill="#9a9182" stroke="#15110c" stroke-width="3"/><rect x="1920" y="10" width="36" height="32" fill="#9a9182" stroke="#15110c" stroke-width="3"/><rect x="1980" y="10" width="36" height="32" fill="#9a9182" stroke="#15110c" stroke-width="3"/><rect x="2040" y="10" width="36" height="32" fill="#9a9182" stroke="#15110c" stroke-width="3"/><rect x="2100" y="10" width="36" height="32" fill="#9a9182" stroke="#15110c" stroke-width="3"/><rect x="2160" y="10" width="36" height="32" fill="#9a9182" stroke="#15110c" stroke-width="3"/><rect x="2220" y="10" width="36" height="32" fill="#9a9182" stroke="#15110c" stroke-width="3"/><rect x="2280" y="10" width="36" height="32" fill="#9a9182" stroke="#15110c" stroke-width="3"/><rect x="2340" y="10" width="36" height="32" fill="#9a9182" stroke="#15110c" stroke-width="3"/><g stroke="#5c564b" stroke-width="2"><rect x="-80" y="40" width="80" height="25" fill="#958c7d"/><rect x="0" y="40" width="80" height="25" fill="#8d8577"/><rect x="80" y="40" width="80" height="25" fill="#7d7568"/><rect x="160" y="40" width="80" height="25" fill="#958c7d"/><rect x="240" y="40" width="80" height="25" fill="#8d8577"/><rect x="320" y="40" width="80" height="25" fill="#7d7568"/><rect x="400" y="40" width="80" height="25" fill="#958c7d"/><rect x="480" y="40" width="80" height="25" fill="#8d8577"/><rect x="560" y="40" width="80" height="25" fill="#7d7568"/><rect x="640" y="40" width="80" height="25" fill="#958c7d"/><rect x="720" y="40" width="80" height="25" fill="#8d8577"/><rect x="800" y="40" width="80" height="25" fill="#7d7568"/><rect x="880" y="40" width="80" height="25" fill="#958c7d"/><rect x="960" y="40" width="80" height="25" fill="#8d8577"/><rect x="1040" y="40" width="80" height="25" fill="#7d7568"/><rect x="1120" y="40" width="80" height="25" fill="#958c7d"/><rect x="1200" y="40" width="80" height="25" fill="#8d8577"/><rect x="1280" y="40" width="80" height="25" fill="#7d7568"/><rect x="1360" y="40" width="80" height="25" fill="#958c7d"/><rect x="1440" y="40" width="80" height="25" fill="#8d8577"/><rect x="1520" y="40" width="80" height="25" fill="#7d7568"/><rect x="1600" y="40" width="80" height="25" fill="#958c7d"/><rect x="1680" y="40" width="80" height="25" fill="#8d8577"/><rect x="1760" y="40" width="80" height="25" fill="#7d7568"/><rect x="1840" y="40" width="80" height="25" fill="#958c7d"/><rect x="1920" y="40" width="80" height="25" fill="#8d8577"/><rect x="2000" y="40" width="80" height="25" fill="#7d7568"/><rect x="2080" y="40" width="80" height="25" fill="#958c7d"/><rect x="2160" y="40" width="80" height="25" fill="#8d8577"/><rect x="2240" y="40" width="80" height="25" fill="#7d7568"/><rect x="2320" y="40" width="80" height="25" fill="#958c7d"/><rect x="-40" y="65" width="80" height="25" fill="#8d8577"/><rect x="40" y="65" width="80" height="25" fill="#7d7568"/><rect x="120" y="65" width="80" height="25" fill="#958c7d"/><rect x="200" y="65" width="80" height="25" fill="#8d8577"/><rect x="280" y="65" width="80" height="25" fill="#7d7568"/><rect x="360" y="65" width="80" height="25" fill="#958c7d"/><rect x="440" y="65" width="80" height="25" fill="#8d8577"/><rect x="520" y="65" width="80" height="25" fill="#7d7568"/><rect x="600" y="65" width="80" height="25" fill="#958c7d"/><rect x="680" y="65" width="80" height="25" fill="#8d8577"/><rect x="760" y="65" width="80" height="25" fill="#7d7568"/><rect x="840" y="65" width="80" height="25" fill="#958c7d"/><rect x="920" y="65" width="80" height="25" fill="#8d8577"/><rect x="1000" y="65" width="80" height="25" fill="#7d7568"/><rect x="1080" y="65" width="80" height="25" fill="#958c7d"/><rect x="1160" y="65" width="80" height="25" fill="#8d8577"/><rect x="1240" y="65" width="80" height="25" fill="#7d7568"/><rect x="1320" y="65" width="80" height="25" fill="#958c7d"/><rect x="1400" y="65" width="80" height="25" fill="#8d8577"/><rect x="1480" y="65" width="80" height="25" fill="#7d7568"/><rect x="1560" y="65" width="80" height="25" fill="#958c7d"/><rect x="1640" y="65" width="80" height="25" fill="#8d8577"/><rect x="1720" y="65" width="80" height="25" fill="#7d7568"/><rect x="1800" y="65" width="80" height="25" fill="#958c7d"/><rect x="1880" y="65" width="80" height="25" fill="#8d8577"/><rect x="1960" y="65" width="80" height="25" fill="#7d7568"/><rect x="2040" y="65" width="80" height="25" fill="#958c7d"/><rect x="2120" y="65" width="80" height="25" fill="#8d8577"/><rect x="2200" y="65" width="80" height="25" fill="#7d7568"/><rect x="2280" y="65" width="80" height="25" fill="#958c7d"/><rect x="2360" y="65" width="80" height="25" fill="#8d8577"/><rect x="-80" y="90" width="80" height="25" fill="#7d7568"/><rect x="0" y="90" width="80" height="25" fill="#958c7d"/><rect x="80" y="90" width="80" height="25" fill="#8d8577"/><rect x="160" y="90" width="80" height="25" fill="#7d7568"/><rect x="240" y="90" width="80" height="25" fill="#958c7d"/><rect x="320" y="90" width="80" height="25" fill="#8d8577"/><rect x="400" y="90" width="80" height="25" fill="#7d7568"/><rect x="480" y="90" width="80" height="25" fill="#958c7d"/><rect x="560" y="90" width="80" height="25" fill="#8d8577"/><rect x="640" y="90" width="80" height="25" fill="#7d7568"/><rect x="720" y="90" width="80" height="25" fill="#958c7d"/><rect x="800" y="90" width="80" height="25" fill="#8d8577"/><rect x="880" y="90" width="80" height="25" fill="#7d7568"/><rect x="960" y="90" width="80" height="25" fill="#958c7d"/><rect x="1040" y="90" width="80" height="25" fill="#8d8577"/><rect x="1120" y="90" width="80" height="25" fill="#7d7568"/><rect x="1200" y="90" width="80" height="25" fill="#958c7d"/><rect x="1280" y="90" width="80" height="25" fill="#8d8577"/><rect x="1360" y="90" width="80" height="25" fill="#7d7568"/><rect x="1440" y="90" width="80" height="25" fill="#958c7d"/><rect x="1520" y="90" width="80" height="25" fill="#8d8577"/><rect x="1600" y="90" width="80" height="25" fill="#7d7568"/><rect x="1680" y="90" width="80" height="25" fill="#958c7d"/><rect x="1760" y="90" width="80" height="25" fill="#8d8577"/><rect x="1840" y="90" width="80" height="25" fill="#7d7568"/><rect x="1920" y="90" width="80" height="25" fill="#958c7d"/><rect x="2000" y="90" width="80" height="25" fill="#8d8577"/><rect x="2080" y="90" width="80" height="25" fill="#7d7568"/><rect x="2160" y="90" width="80" height="25" fill="#958c7d"/><rect x="2240" y="90" width="80" height="25" fill="#8d8577"/><rect x="2320" y="90" width="80" height="25" fill="#7d7568"/><rect x="-40" y="115" width="80" height="25" fill="#958c7d"/><rect x="40" y="115" width="80" height="25" fill="#8d8577"/><rect x="120" y="115" width="80" height="25" fill="#7d7568"/><rect x="200" y="115" width="80" height="25" fill="#958c7d"/><rect x="280" y="115" width="80" height="25" fill="#8d8577"/><rect x="360" y="115" width="80" height="25" fill="#7d7568"/><rect x="440" y="115" width="80" height="25" fill="#958c7d"/><rect x="520" y="115" width="80" height="25" fill="#8d8577"/><rect x="600" y="115" width="80" height="25" fill="#7d7568"/><rect x="680" y="115" width="80" height="25" fill="#958c7d"/><rect x="760" y="115" width="80" height="25" fill="#8d8577"/><rect x="840" y="115" width="80" height="25" fill="#7d7568"/><rect x="920" y="115" width="80" height="25" fill="#958c7d"/><rect x="1000" y="115" width="80" height="25" fill="#8d8577"/><rect x="1080" y="115" width="80" height="25" fill="#7d7568"/><rect x="1160" y="115" width="80" height="25" fill="#958c7d"/><rect x="1240" y="115" width="80" height="25" fill="#8d8577"/><rect x="1320" y="115" width="80" height="25" fill="#7d7568"/><rect x="1400" y="115" width="80" height="25" fill="#958c7d"/><rect x="1480" y="115" width="80" height="25" fill="#8d8577"/><rect x="1560" y="115" width="80" height="25" fill="#7d7568"/><rect x="1640" y="115" width="80" height="25" fill="#958c7d"/><rect x="1720" y="115" width="80" height="25" fill="#8d8577"/><rect x="1800" y="115" width="80" height="25" fill="#7d7568"/><rect x="1880" y="115" width="80" height="25" fill="#958c7d"/><rect x="1960" y="115" width="80" height="25" fill="#8d8577"/><rect x="2040" y="115" width="80" height="25" fill="#7d7568"/><rect x="2120" y="115" width="80" height="25" fill="#958c7d"/><rect x="2200" y="115" width="80" height="25" fill="#8d8577"/><rect x="2280" y="115" width="80" height="25" fill="#7d7568"/><rect x="2360" y="115" width="80" height="25" fill="#958c7d"/><rect x="-80" y="140" width="80" height="25" fill="#8d8577"/><rect x="0" y="140" width="80" height="25" fill="#7d7568"/><rect x="80" y="140" width="80" height="25" fill="#958c7d"/><rect x="160" y="140" width="80" height="25" fill="#8d8577"/><rect x="240" y="140" width="80" height="25" fill="#7d7568"/><rect x="320" y="140" width="80" height="25" fill="#958c7d"/><rect x="400" y="140" width="80" height="25" fill="#8d8577"/><rect x="480" y="140" width="80" height="25" fill="#7d7568"/><rect x="560" y="140" width="80" height="25" fill="#958c7d"/><rect x="640" y="140" width="80" height="25" fill="#8d8577"/><rect x="720" y="140" width="80" height="25" fill="#7d7568"/><rect x="800" y="140" width="80" height="25" fill="#958c7d"/><rect x="880" y="140" width="80" height="25" fill="#8d8577"/><rect x="960" y="140" width="80" height="25" fill="#7d7568"/><rect x="1040" y="140" width="80" height="25" fill="#958c7d"/><rect x="1120" y="140" width="80" height="25" fill="#8d8577"/><rect x="1200" y="140" width="80" height="25" fill="#7d7568"/><rect x="1280" y="140" width="80" height="25" fill="#958c7d"/><rect x="1360" y="140" width="80" height="25" fill="#8d8577"/><rect x="1440" y="140" width="80" height="25" fill="#7d7568"/><rect x="1520" y="140" width="80" height="25" fill="#958c7d"/><rect x="1600" y="140" width="80" height="25" fill="#8d8577"/><rect x="1680" y="140" width="80" height="25" fill="#7d7568"/><rect x="1760" y="140" width="80" height="25" fill="#958c7d"/><rect x="1840" y="140" width="80" height="25" fill="#8d8577"/><rect x="1920" y="140" width="80" height="25" fill="#7d7568"/><rect x="2000" y="140" width="80" height="25" fill="#958c7d"/><rect x="2080" y="140" width="80" height="25" fill="#8d8577"/><rect x="2160" y="140" width="80" height="25" fill="#7d7568"/><rect x="2240" y="140" width="80" height="25" fill="#958c7d"/><rect x="2320" y="140" width="80" height="25" fill="#8d8577"/><rect x="-40" y="165" width="80" height="25" fill="#7d7568"/><rect x="40" y="165" width="80" height="25" fill="#958c7d"/><rect x="120" y="165" width="80" height="25" fill="#8d8577"/><rect x="200" y="165" width="80" height="25" fill="#7d7568"/><rect x="280" y="165" width="80" height="25" fill="#958c7d"/><rect x="360" y="165" width="80" height="25" fill="#8d8577"/><rect x="440" y="165" width="80" height="25" fill="#7d7568"/><rect x="520" y="165" width="80" height="25" fill="#958c7d"/><rect x="600" y="165" width="80" height="25" fill="#8d8577"/><rect x="680" y="165" width="80" height="25" fill="#7d7568"/><rect x="760" y="165" width="80" height="25" fill="#958c7d"/><rect x="840" y="165" width="80" height="25" fill="#8d8577"/><rect x="920" y="165" width="80" height="25" fill="#7d7568"/><rect x="1000" y="165" width="80" height="25" fill="#958c7d"/><rect x="1080" y="165" width="80" height="25" fill="#8d8577"/><rect x="1160" y="165" width="80" height="25" fill="#7d7568"/><rect x="1240" y="165" width="80" height="25" fill="#958c7d"/><rect x="1320" y="165" width="80" height="25" fill="#8d8577"/><rect x="1400" y="165" width="80" height="25" fill="#7d7568"/><rect x="1480" y="165" width="80" height="25" fill="#958c7d"/><rect x="1560" y="165" width="80" height="25" fill="#8d8577"/><rect x="1640" y="165" width="80" height="25" fill="#7d7568"/><rect x="1720" y="165" width="80" height="25" fill="#958c7d"/><rect x="1800" y="165" width="80" height="25" fill="#8d8577"/><rect x="1880" y="165" width="80" height="25" fill="#7d7568"/><rect x="1960" y="165" width="80" height="25" fill="#958c7d"/><rect x="2040" y="165" width="80" height="25" fill="#8d8577"/><rect x="2120" y="165" width="80" height="25" fill="#7d7568"/><rect x="2200" y="165" width="80" height="25" fill="#958c7d"/><rect x="2280" y="165" width="80" height="25" fill="#8d8577"/><rect x="2360" y="165" width="80" height="25" fill="#7d7568"/></g><path d="M0 40 H2400" stroke="#15110c" stroke-width="4"/></svg>
 </div>
-<div class="deco deco-naruto" aria-hidden="true">
-  <svg class="leaf" viewBox="0 0 30 40"><path d="M15 2 C28 12 28 28 15 38 C2 28 2 12 15 2Z" fill="#5fa83a" stroke="#15110c" stroke-width="2"/><path d="M15 6 V36" stroke="#15110c" stroke-width="1.5"/></svg><svg class="leaf" viewBox="0 0 30 40"><path d="M15 2 C28 12 28 28 15 38 C2 28 2 12 15 2Z" fill="#7cc24a" stroke="#15110c" stroke-width="2"/><path d="M15 6 V36" stroke="#15110c" stroke-width="1.5"/></svg><svg class="leaf" viewBox="0 0 30 40"><path d="M15 2 C28 12 28 28 15 38 C2 28 2 12 15 2Z" fill="#e8a23a" stroke="#15110c" stroke-width="2"/><path d="M15 6 V36" stroke="#15110c" stroke-width="1.5"/></svg><svg class="leaf" viewBox="0 0 30 40"><path d="M15 2 C28 12 28 28 15 38 C2 28 2 12 15 2Z" fill="#4e9a2e" stroke="#15110c" stroke-width="2"/><path d="M15 6 V36" stroke="#15110c" stroke-width="1.5"/></svg><svg class="leaf" viewBox="0 0 30 40"><path d="M15 2 C28 12 28 28 15 38 C2 28 2 12 15 2Z" fill="#c9d84a" stroke="#15110c" stroke-width="2"/><path d="M15 6 V36" stroke="#15110c" stroke-width="1.5"/></svg>
-  <svg class="kunai" viewBox="0 0 60 400"><g stroke="#15110c" stroke-width="3" stroke-linejoin="round">
-    <path d="M30 4 L48 120 L30 150 L12 120Z" fill="#c9d2d8"/><path d="M30 4 L30 150 L12 120Z" fill="#9aa6ae"/>
-    <rect x="22" y="150" width="16" height="170" rx="3" fill="#2b2b2b"/>
-    <path d="M22 165 L38 180 M22 185 L38 200 M22 205 L38 220 M22 225 L38 240 M22 245 L38 260 M22 265 L38 280 M22 285 L38 300" stroke="#e8d7b0" stroke-width="4"/>
-    <circle cx="30" cy="345" r="22" fill="none" stroke-width="8"/><circle cx="30" cy="345" r="22" fill="none" stroke="#9aa6ae" stroke-width="3"/>
-  </g></svg>
-  <svg class="forest" viewBox="0 0 1600 170" preserveAspectRatio="xMidYMax slice"><g stroke="#15110c" stroke-width="3">
-    <path d="M-20 170 L10 100 L40 170Z" fill="#3d8a34"/><path d="M30 170 L60 63 L90 170Z" fill="#2f6b2a"/><path d="M80 170 L110 86 L140 170Z" fill="#3d8a34"/><path d="M130 170 L160 49 L190 170Z" fill="#2f6b2a"/><path d="M180 170 L210 72 L240 170Z" fill="#3d8a34"/><path d="M230 170 L260 95 L290 170Z" fill="#2f6b2a"/><path d="M280 170 L310 58 L340 170Z" fill="#3d8a34"/><path d="M330 170 L360 81 L390 170Z" fill="#2f6b2a"/><path d="M380 170 L410 44 L440 170Z" fill="#3d8a34"/><path d="M430 170 L460 67 L490 170Z" fill="#2f6b2a"/><path d="M480 170 L510 90 L540 170Z" fill="#3d8a34"/><path d="M530 170 L560 53 L590 170Z" fill="#2f6b2a"/><path d="M580 170 L610 76 L640 170Z" fill="#3d8a34"/><path d="M630 170 L660 99 L690 170Z" fill="#2f6b2a"/><path d="M680 170 L710 62 L740 170Z" fill="#3d8a34"/><path d="M730 170 L760 85 L790 170Z" fill="#2f6b2a"/><path d="M780 170 L810 48 L840 170Z" fill="#3d8a34"/><path d="M830 170 L860 71 L890 170Z" fill="#2f6b2a"/><path d="M880 170 L910 94 L940 170Z" fill="#3d8a34"/><path d="M930 170 L960 57 L990 170Z" fill="#2f6b2a"/><path d="M980 170 L1010 80 L1040 170Z" fill="#3d8a34"/><path d="M1030 170 L1060 43 L1090 170Z" fill="#2f6b2a"/><path d="M1080 170 L1110 66 L1140 170Z" fill="#3d8a34"/><path d="M1130 170 L1160 89 L1190 170Z" fill="#2f6b2a"/><path d="M1180 170 L1210 52 L1240 170Z" fill="#3d8a34"/><path d="M1230 170 L1260 75 L1290 170Z" fill="#2f6b2a"/><path d="M1280 170 L1310 98 L1340 170Z" fill="#3d8a34"/><path d="M1330 170 L1360 61 L1390 170Z" fill="#2f6b2a"/><path d="M1380 170 L1410 84 L1440 170Z" fill="#3d8a34"/><path d="M1430 170 L1460 47 L1490 170Z" fill="#2f6b2a"/><path d="M1480 170 L1510 70 L1540 170Z" fill="#3d8a34"/><path d="M1530 170 L1560 93 L1590 170Z" fill="#2f6b2a"/><path d="M1580 170 L1610 56 L1640 170Z" fill="#3d8a34"/><path d="M1630 170 L1660 79 L1690 170Z" fill="#2f6b2a"/>
-    <rect x="0" y="150" width="1600" height="20" fill="#24531f"/></g></svg>
-</div>
-
 <div class="deco deco-hxh" aria-hidden="true">
   <span class="suit">♥</span><span class="suit">♠</span><span class="suit">♦</span><span class="suit">♣</span>
   <svg class="hills" viewBox="0 0 1600 170" preserveAspectRatio="xMidYMax slice"><g stroke="#15110c" stroke-width="3"><path d="M0 120 C200 40 400 40 600 110 C800 30 1000 30 1200 105 C1350 50 1500 60 1600 100 V170 H0Z" fill="#5fb04a"/><path d="M0 150 C300 110 600 160 900 130 C1200 110 1400 150 1600 135 V170 H0Z" fill="#3f8f34"/></g></svg>
@@ -1913,174 +1888,6 @@ const AOT_QUESTIONS = [
   ]},
 ];
 
-const NARUTO = ["naruto","naruto uzumaki","ناروتو","ناروتو اوزوماكي"];
-const SASUKE = ["sasuke","sasuke uchiha","ساسكي","ساسوكي","ساسكي اوتشيها"];
-const SAKURA = ["sakura","sakura haruno","ساكورا","ساكورا هارونو"];
-const KAKASHI = ["kakashi","kakashi hatake","كاكاشي","كاكاشي هاتاكي"];
-const ITACHI = ["itachi","itachi uchiha","ايتاشي","ايتاتشي","ايتاشي اوتشيها"];
-const MADARA = ["madara","madara uchiha","مادارا","مادارا اوتشيها"];
-const OBITO = ["obito","obito uchiha","tobi","اوبيتو","توبي"];
-const JIRAIYA = ["jiraiya","jiraya","جيرايا","الناسك المنحرف","الحكيم المنحرف"];
-const OROCHIMARU = ["orochimaru","اوروتشيمارو","اوروشيمارو"];
-const TSUNADE = ["tsunade","تسونادي","تسوناد"];
-const MINATO = ["minato","minato namikaze","ميناتو","ميناتو ناميكازي","الوميض الاصفر"];
-const HIRUZEN = ["hiruzen","sarutobi","hiruzen sarutobi","third hokage","هيروزين","ساروتوبي","الهوكاجي الثالث"];
-const HASHIRAMA = ["hashirama","hashirama senju","هاشيراما","هاشيراما سينجو","الهوكاجي الاول"];
-const TOBIRAMA = ["tobirama","tobirama senju","توبيراما","الهوكاجي الثاني"];
-const GAARA = ["gaara","غارا","جارا","قارا"];
-const HINATA = ["hinata","hinata hyuga","هيناتا","هيناتا هيوغا"];
-const NEJI = ["neji","neji hyuga","نيجي","نيجي هيوغا"];
-const SHIKAMARU = ["shikamaru","shikamaru nara","شيكامارو","شيكامارو نارا"];
-const KUSHINA = ["kushina","kushina uzumaki","كوشينا","كوشينا اوزوماكي"];
-const PAIN = ["pain","nagato","pein","باين","ناغاتو","ناجاتو"];
-const GUY = ["guy","might guy","gai","maito gai","غاي","مايت غاي","جاي"];
-const LEE = ["lee","rock lee","لي","روك لي"];
-const KURAMA = ["kurama","nine tails","kyuubi","كوراما","الكيوبي","ذو التسعه ذيول","ذو تسع ذيول"];
-
-const NARUTO_QUESTIONS = [
-  { q: "اذكر عضوًا في الفريق 7", a: [
-    ["ناروتو","Naruto",30,NARUTO], ["ساسكي","Sasuke",25,SASUKE], ["ساكورا","Sakura",20,SAKURA], ["كاكاشي","Kakashi",15,KAKASHI],
-    ["ساي","Sai",6,["sai","ساي"]], ["ياماتو","Yamato",4,["yamato","tenzo","ياماتو","تينزو"]],
-  ]},
-  { q: "اذكر أحد الهوكاجي", a: [
-    ["ناروتو","Naruto",20,NARUTO], ["ميناتو","Minato",18,MINATO], ["تسونادي","Tsunade",15,TSUNADE], ["هيروزين","Hiruzen",13,HIRUZEN],
-    ["كاكاشي","Kakashi",12,KAKASHI], ["هاشيراما","Hashirama",10,HASHIRAMA], ["توبيراما","Tobirama",9,TOBIRAMA],
-    ["دانزو","Danzo",3,["danzo","danzo shimura","دانزو"]],
-  ]},
-  { q: "اذكر عضوًا في الأكاتسكي", a: [
-    ["إيتاشي","Itachi",22,ITACHI], ["باين","Pain",15,PAIN], ["توبي","Tobi / Obito",12,OBITO], ["ديدارا","Deidara",10,["deidara","ديدارا"]],
-    ["ساسوري","Sasori",8,["sasori","ساسوري"]], ["كيسامي","Kisame",8,["kisame","كيسامي","كيسامى"]], ["كونان","Konan",6,["konan","كونان"]],
-    ["هيدان","Hidan",6,["hidan","هيدان"]], ["كاكوزو","Kakuzu",5,["kakuzu","كاكوزو"]], ["زيتسو","Zetsu",5,["zetsu","زيتسو"]],
-    ["أوروتشيمارو","Orochimaru",3,OROCHIMARU],
-  ]},
-  { q: "اذكر أحد السانين الأسطوريين الثلاثة", a: [
-    ["جيرايا","Jiraiya",40,JIRAIYA], ["أوروتشيمارو","Orochimaru",32,OROCHIMARU], ["تسونادي","Tsunade",28,TSUNADE],
-  ]},
-  { q: "اذكر وحشًا بذيول", a: [
-    ["كوراما","Kurama",30,KURAMA], ["شوكاكو","Shukaku",18,["shukaku","one tail","شوكاكو","ذو الذيل الواحد"]],
-    ["غيوكي","Gyuki",12,["gyuki","eight tails","غيوكي","جيوكي","ذو الثمانيه ذيول"]], ["ماتاتابي","Matatabi",8,["matatabi","two tails","ماتاتابي"]],
-    ["إيسوبو","Isobu",6,["isobu","three tails","ايسوبو"]], ["سون غوكو","Son Goku (4 tails)",6,["son goku","four tails","سون غوكو","ذو الاربعه ذيول"]],
-    ["كوكو","Kokuo",5,["kokuo","five tails","كوكو"]], ["سايكين","Saiken",5,["saiken","six tails","سايكين"]],
-    ["تشومي","Chomei",5,["chomei","seven tails","تشومي"]], ["ذو العشرة ذيول","Ten Tails",5,["ten tails","juubi","ذو العشره ذيول","الجوبي"]],
-  ]},
-  { q: "اذكر جينتشوريكي (مضيف وحش بذيول)", a: [
-    ["ناروتو","Naruto",30,NARUTO], ["غارا","Gaara",25,GAARA], ["كيلر بي","Killer Bee",15,["killer bee","bee","كيلر بي","بي"]],
-    ["يوغيتو","Yugito",6,["yugito","يوغيتو"]], ["كوشينا","Kushina",5,KUSHINA], ["ميناتو","Minato",4,MINATO],
-    ["ميتو","Mito Uzumaki",3,["mito","mito uzumaki","ميتو"]], ["أوتاكاتا","Utakata",3,["utakata","اوتاكاتا"]], ["فو","Fu",3,["fu","فو"]],
-    ["روشي","Roshi",2,["roshi","روشي"]], ["هان","Han",2,["han","هان"]], ["ياغورا","Yagura",2,["yagura","ياغورا"]],
-  ]},
-  { q: "اذكر تقنية من تقنيات ناروتو", a: [
-    ["راسينغان","Rasengan",25,["rasengan","راسينغان","راسنجان","راسينجان"]],
-    ["استنساخ الظل","Shadow Clone",25,["shadow clone","kage bunshin","استنساخ الظل","الاستنساخ","كاجي بنشين","النسخ"]],
-    ["راسين شوريكن","Rasenshuriken",15,["rasenshuriken","rasen shuriken","راسين شوريكن","راسنشوريكن"]],
-    ["وضع الحكيم","Sage Mode",12,["sage mode","وضع الحكيم","وضع الناسك","السينين مود"]],
-    ["تقنية الإغراء","Sexy Jutsu",8,["sexy jutsu","harem jutsu","تقنيه الاغراء","الاغراء","السيكسي جتسو"]],
-    ["وضع كوراما","Kurama Mode",8,["kurama mode","nine tails mode","وضع كوراما","وضع الكيوبي","وضع التسع ذيول"]],
-    ["راسينغان العملاق","Odama Rasengan",4,["odama rasengan","big ball rasengan","راسينغان العملاق","اوداما"]],
-    ["وضع باريون","Baryon Mode",3,["baryon","baryon mode","وضع باريون","باريون"]],
-  ]},
-  { q: "اذكر تقنية من تقنيات ساسكي", a: [
-    ["تشيدوري","Chidori",25,["chidori","تشيدوري","شيدوري"]], ["أماتيراسو","Amaterasu",15,["amaterasu","اماتيراسو","النار السوداء"]],
-    ["سوسانو","Susanoo",15,["susanoo","susano","سوسانو"]], ["كرة النار","Fireball Jutsu",15,["fireball","katon","كره النار","كاتون","تقنيه كره النار"]],
-    ["كيرين","Kirin",10,["kirin","كيرين"]], ["الشارينغان","Sharingan",8,["sharingan","شارينغان","شارنجان"]],
-    ["الرينيغان","Rinnegan",7,["rinnegan","رينيغان","رينغان"]], ["سهم إندرا","Indra's Arrow",5,["indra arrow","indra's arrow","سهم اندرا"]],
-  ]},
-  { q: "اذكر عينًا خاصة أو قدرة وراثية (كيكي جينكاي)", a: [
-    ["الشارينغان","Sharingan",30,["sharingan","شارينغان","شارنجان"]], ["البياكوغان","Byakugan",20,["byakugan","بياكوغان","بياكوجان"]],
-    ["الرينيغان","Rinnegan",20,["rinnegan","رينيغان","رينغان"]], ["المانجيكيو شارينغان","Mangekyo Sharingan",15,["mangekyo","mangekyo sharingan","المانجيكيو","مانجيكيو"]],
-    ["التنسيغان","Tenseigan",5,["tenseigan","تنسيغان"]], ["أسلوب الخشب","Wood Release",5,["wood release","mokuton","اسلوب الخشب","الخشب","موكوتون"]],
-    ["أسلوب الجليد","Ice Release",3,["ice release","hyoton","اسلوب الجليد","الجليد"]], ["الرينيه شارينغان","Rinne Sharingan",2,["rinne sharingan","رينيه شارينغان"]],
-  ]},
-  { q: "اذكر فردًا من عشيرة أوتشيها", a: [
-    ["ساسكي","Sasuke",25,SASUKE], ["إيتاشي","Itachi",22,ITACHI], ["مادارا","Madara",18,MADARA], ["أوبيتو","Obito",12,OBITO],
-    ["شيسوي","Shisui",8,["shisui","shisui uchiha","شيسوي"]], ["فوغاكو","Fugaku",5,["fugaku","فوغاكو"]],
-    ["سارادا","Sarada",4,["sarada","سارادا"]], ["ميكوتو","Mikoto",3,["mikoto","ميكوتو"]], ["إيزونا","Izuna",3,["izuna","ايزونا"]],
-  ]},
-  { q: "اذكر فردًا من عشيرة هيوغا", a: [
-    ["هيناتا","Hinata",40,HINATA], ["نيجي","Neji",30,NEJI], ["هياشي","Hiashi",10,["hiashi","هياشي"]],
-    ["هانابي","Hanabi",10,["hanabi","هانابي"]], ["هيزاشي","Hizashi",5,["hizashi","هيزاشي"]], ["هيماواري","Himawari",5,["himawari","هيماواري"]],
-  ]},
-  { q: "اذكر عضوًا في الفريق 8 أو الفريق 10", a: [
-    ["شيكامارو","Shikamaru",18,SHIKAMARU], ["هيناتا","Hinata",12,HINATA], ["تشوجي","Choji",12,["choji","chouji","تشوجي","شوجي"]],
-    ["إينو","Ino",12,["ino","ino yamanaka","اينو"]], ["أسوما","Asuma",10,["asuma","asuma sarutobi","اسوما"]],
-    ["كيبا","Kiba",10,["kiba","kiba inuzuka","كيبا"]], ["أكامارو","Akamaru",10,["akamaru","اكامارو"]],
-    ["شينو","Shino",8,["shino","shino aburame","شينو"]], ["كوريناي","Kurenai",8,["kurenai","كوريناي"]],
-  ]},
-  { q: "اذكر عضوًا في فريق غاي", a: [
-    ["روك لي","Rock Lee",35,LEE], ["نيجي","Neji",28,NEJI], ["مايت غاي","Might Guy",20,GUY], ["تين تين","Tenten",17,["tenten","تين تين","تينتين"]],
-  ]},
-  { q: "اذكر كاغي (زعيم قرية) غير الهوكاجي", a: [
-    ["غارا","Gaara",30,GAARA], ["الرايكاغي","Raikage (A)",15,["raikage","a","ay","الرايكاغي","الرايكاجي"]],
-    ["أونوكي","Onoki",12,["onoki","tsuchikage","اونوكي","التسوتشيكاغي"]], ["مي تيرومي","Mei Terumi",12,["mei","mei terumi","mizukage","مي","مي تيرومي","الميزوكاغي"]],
-    ["داروي","Darui",6,["darui","داروي"]], ["كوروتسوتشي","Kurotsuchi",6,["kurotsuchi","كوروتسوتشي"]], ["تشوجورو","Chojuro",5,["chojuro","تشوجورو"]],
-    ["راسا","Rasa",4,["rasa","راسا"]], ["ياغورا","Yagura",4,["yagura","ياغورا"]], ["مو","Mu",3,["mu","مو"]],
-    ["الرايكاغي الثالث","Third Raikage",3,["third raikage","الرايكاغي الثالث"]],
-  ]},
-  { q: "اذكر قرية نينجا", a: [
-    ["كونوها","Konoha",30,["konoha","leaf village","كونوها","قريه الورق","قريه الورقه المخفيه"]],
-    ["سوناغاكوري","Suna",20,["suna","sand village","سونا","قريه الرمل","سوناغاكوري"]],
-    ["كيريغاكوري","Kiri",12,["kiri","mist village","كيري","قريه الضباب"]], ["كوموغاكوري","Kumo",12,["kumo","cloud village","كومو","قريه السحاب","قريه الغيم"]],
-    ["إيواغاكوري","Iwa",10,["iwa","stone village","ايوا","قريه الصخر","قريه الحجر"]], ["أماغاكوري","Ame",8,["ame","rain village","امي","قريه المطر"]],
-    ["أوتوغاكوري","Oto",5,["oto","sound village","اوتو","قريه الصوت"]], ["تاكيغاكوري","Taki",3,["taki","waterfall village","تاكي","قريه الشلال"]],
-  ]},
-  { q: "اذكر فردًا من عشيرة أوزوماكي", a: [
-    ["ناروتو","Naruto",40,NARUTO], ["كوشينا","Kushina",25,KUSHINA], ["بوروتو","Boruto",15,["boruto","بوروتو"]],
-    ["هيماواري","Himawari",8,["himawari","هيماواري"]], ["ناغاتو","Nagato",7,PAIN], ["كارين","Karin",5,["karin","كارين"]],
-  ]},
-  { q: "اذكر شخصية ربّت ناروتو أو علّمته", a: [
-    ["إيروكا","Iruka",25,["iruka","iruka umino","ايروكا"]], ["جيرايا","Jiraiya",25,JIRAIYA], ["كاكاشي","Kakashi",15,KAKASHI],
-    ["هيروزين","Hiruzen",10,HIRUZEN], ["ميناتو","Minato",10,MINATO], ["كوشينا","Kushina",8,KUSHINA],
-    ["تيوتشي","Teuchi",4,["teuchi","تيوتشي","صاحب الرامن","ايتشيراكو"]], ["أيامي","Ayame",3,["ayame","ايامي"]],
-  ]},
-  { q: "اذكر عدوًا أو شريرًا في ناروتو", a: [
-    ["أوروتشيمارو","Orochimaru",15,OROCHIMARU], ["مادارا","Madara",15,MADARA], ["باين","Pain",12,PAIN], ["أوبيتو","Obito",10,OBITO],
-    ["كاغويا","Kaguya",8,["kaguya","كاغويا"]], ["زابوزا","Zabuza",8,["zabuza","زابوزا"]], ["إيتاشي","Itachi",8,ITACHI],
-    ["كابوتو","Kabuto",8,["kabuto","كابوتو"]], ["دانزو","Danzo",6,["danzo","danzo shimura","دانزو"]], ["هيدان","Hidan",5,["hidan","هيدان"]],
-    ["غارا","Gaara",3,GAARA], ["ميزوكي","Mizuki",2,["mizuki","ميزوكي"]],
-  ]},
-  { q: "اذكر أحد سيّافي الضباب السبعة", a: [
-    ["زابوزا","Zabuza",30,["zabuza","زابوزا"]], ["كيسامي","Kisame",30,["kisame","كيسامي","كيسامى"]], ["مانغيتسو","Mangetsu",10,["mangetsu","مانغيتسو"]],
-    ["تشوجورو","Chojuro",8,["chojuro","تشوجورو"]], ["رايغا","Raiga",6,["raiga","رايغا"]], ["كوشيمارو","Kushimaru",5,["kushimaru","كوشيمارو"]],
-    ["جينين","Jinin",4,["jinin","جينين"]], ["جينباتشي","Jinpachi",4,["jinpachi","جينباتشي"]], ["أميوري","Ameyuri",3,["ameyuri","اميوري"]],
-  ]},
-  { q: "اذكر عضوًا في فريق تاكا (هيبي)", a: [
-    ["ساسكي","Sasuke",30,SASUKE], ["سويغيتسو","Suigetsu",25,["suigetsu","سويغيتسو","سويجيتسو"]],
-    ["جوغو","Jugo",23,["jugo","juugo","جوغو","جوجو"]], ["كارين","Karin",22,["karin","كارين"]],
-  ]},
-  { q: "اذكر حيوان استدعاء", a: [
-    ["غامابونتا","Gamabunta",30,["gamabunta","غامابونتا","جامابونتا","الضفدع الكبير"]], ["ماندا","Manda",15,["manda","ماندا"]],
-    ["كاتسويو","Katsuyu",15,["katsuyu","كاتسويو","البزاقه"]], ["باكون","Pakkun",12,["pakkun","باكون","باكن"]],
-    ["إنما","Enma",8,["enma","انما","اينما"]], ["غاماكيتشي","Gamakichi",8,["gamakichi","غاماكيتشي"]],
-    ["آودا","Aoda",6,["aoda","اودا"]], ["فوكاساكو","Fukasaku",6,["fukasaku","فوكاساكو"]],
-  ]},
-  { q: "اذكر طبيعة شاكرا أو عنصرًا", a: [
-    ["النار","Fire",25,["fire","katon","النار","نار"]], ["البرق","Lightning",18,["lightning","raiton","البرق","برق"]],
-    ["الماء","Water",17,["water","suiton","الماء","ماء","مويه"]], ["الريح","Wind",15,["wind","futon","الريح","الرياح","هواء"]],
-    ["الأرض","Earth",15,["earth","doton","الارض","التراب","ارض"]], ["الخشب","Wood",4,["wood","mokuton","الخشب","خشب"]],
-    ["الجليد","Ice",3,["ice","hyoton","الجليد","ثلج"]], ["الحمم","Lava",3,["lava","yoton","الحمم","حمم"]],
-  ]},
-  { q: "اذكر فردًا من عشيرة سينجو", a: [
-    ["هاشيراما","Hashirama",35,HASHIRAMA], ["توبيراما","Tobirama",30,TOBIRAMA], ["تسونادي","Tsunade",25,TSUNADE],
-    ["ناواكي","Nawaki",5,["nawaki","ناواكي"]], ["ميتو","Mito Uzumaki",5,["mito","mito uzumaki","ميتو"]],
-  ]},
-  { q: "اذكر جونين أو معلّمًا في كونوها", a: [
-    ["كاكاشي","Kakashi",25,KAKASHI], ["مايت غاي","Might Guy",15,GUY], ["أسوما","Asuma",12,["asuma","asuma sarutobi","اسوما"]],
-    ["كوريناي","Kurenai",10,["kurenai","كوريناي"]], ["إيروكا","Iruka",10,["iruka","iruka umino","ايروكا"]],
-    ["ياماتو","Yamato",8,["yamato","tenzo","ياماتو","تينزو"]], ["أنكو","Anko",6,["anko","انكو"]], ["شيزوني","Shizune",5,["shizune","شيزوني"]],
-    ["إيبيكي","Ibiki",5,["ibiki","ايبيكي"]], ["غينما","Genma",4,["genma","غينما"]],
-  ]},
-  { q: "اذكر تقنية مشهورة في ناروتو (لأي شخصية)", a: [
-    ["راسينغان","Rasengan",20,["rasengan","راسينغان","راسنجان"]], ["تشيدوري","Chidori",18,["chidori","تشيدوري","شيدوري"]],
-    ["استنساخ الظل","Shadow Clone",12,["shadow clone","kage bunshin","استنساخ الظل","الاستنساخ"]],
-    ["تسوكويومي","Tsukuyomi",8,["tsukuyomi","تسوكويومي"]], ["أماتيراسو","Amaterasu",8,["amaterasu","اماتيراسو"]],
-    ["إمساك الظل","Shadow Possession",8,["shadow possession","kagemane","امساك الظل","تقييد الظل","الظل"]],
-    ["إحياء الموتى","Edo Tensei",6,["edo tensei","reanimation","احياء الموتى","ايدو تينسي"]],
-    ["إله الرعد الطائر","Flying Thunder God",6,["flying thunder god","hiraishin","اله الرعد الطائر","هيرايشين"]],
-    ["البوابات الثماني","Eight Gates",6,["eight gates","8 gates","البوابات الثمانيه","البوابات الثمان"]],
-    ["كاموي","Kamui",4,["kamui","كاموي"]], ["التسوكويومي اللانهائي","Infinite Tsukuyomi",4,["infinite tsukuyomi","التسوكويومي اللانهائي"]],
-  ]},
-];
-
 const GON = ["gon","gon freecss","غون","جون","قون","غون فريكس"];
 const KILLUA = ["killua","killua zoldyck","كيلوا","كيلوا زولديك","كيلو"];
 const KURAPIKA = ["kurapika","كورابيكا","كورابيكا"];
@@ -2716,7 +2523,6 @@ const OP_HAT = `<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" c
 const EMBLEMS = {
   hub: `<svg class="emblem" viewBox="0 0 100 100" aria-hidden="true"><g stroke="#15110c" stroke-width="3.5" stroke-linejoin="round"><path d="M50 6 L61 37 L94 38 L68 58 L77 90 L50 71 L23 90 L32 58 L6 38 L39 37Z" fill="#ffcf1f"/><circle cx="50" cy="50" r="11" fill="#e8331f"/></g></svg>`,
   aot: `<svg class="emblem" viewBox="0 0 100 100" aria-hidden="true"><g stroke="#15110c" stroke-width="3" stroke-linejoin="round"><path d="M18 14 L70 70 L64 76 L12 20Z" fill="#dfe6ea"/><path d="M82 14 L30 70 L36 76 L88 20Z" fill="#dfe6ea"/><path d="M66 66 L80 80 L74 86 L60 72Z M34 66 L20 80 L26 86 L40 72Z" fill="#6b4a24"/><rect x="58" y="62" width="16" height="6" transform="rotate(45 66 65)" fill="#9aa5ab"/><rect x="26" y="62" width="16" height="6" transform="rotate(-45 34 65)" fill="#9aa5ab"/></g></svg>`,
-  naruto: `<svg class="emblem" viewBox="0 0 100 100" aria-hidden="true"><g stroke="#15110c" stroke-width="3" stroke-linejoin="round"><path d="M50 4 L58 42 L96 50 L58 58 L50 96 L42 58 L4 50 L42 42Z" fill="#b9c4cc"/><path d="M50 4 L58 42 L50 50Z M96 50 L58 58 L50 50Z M50 96 L42 58 L50 50Z M4 50 L42 42 L50 50Z" fill="#7d8a94"/><circle cx="50" cy="50" r="9" fill="#f26b1d"/><circle cx="50" cy="50" r="3.5" fill="#15110c" stroke="none"/></g></svg>`,
   hxh: `<svg class="emblem" viewBox="0 0 100 100" aria-hidden="true"><g stroke="#15110c" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"><circle cx="50" cy="50" r="44" fill="#2f9e48"/><circle cx="50" cy="50" r="34" fill="none" stroke="#bff2a8" stroke-width="2.5"/><path d="M56 14 V58 C56 78 30 78 30 60 L38 54" fill="none" stroke="#fff" stroke-width="7"/><path d="M56 14 V58 C56 78 30 78 30 60 L38 54" fill="none" stroke="#15110c" stroke-width="2"/></g></svg>`,
   got: `<svg class="emblem" viewBox="0 0 100 100" aria-hidden="true"><g stroke="#15110c" stroke-width="3" stroke-linejoin="round"><path d="M14 74 L10 30 L30 50 L50 18 L70 50 L90 30 L86 74Z" fill="#d9dfe6"/><rect x="14" y="72" width="72" height="14" rx="3" fill="#9fb3c4"/><circle cx="50" cy="60" r="7" fill="#7fc4ff"/><circle cx="28" cy="62" r="4.5" fill="#7fc4ff"/><circle cx="72" cy="62" r="4.5" fill="#7fc4ff"/></g></svg>`,
   hotd: `<svg class="emblem" viewBox="0 0 100 100" aria-hidden="true"><g stroke="#15110c" stroke-width="3" stroke-linejoin="round"><path d="M50 4 C60 24 80 30 78 58 C77 80 62 94 50 94 C38 94 23 80 22 58 C21 40 34 32 36 18 C44 30 44 40 50 44 C54 30 50 18 50 4Z" fill="#e8331f"/><path d="M50 40 C58 52 66 58 64 72 C62 84 56 88 50 88 C44 88 37 82 37 72 C37 62 44 58 46 50 C48 56 50 58 52 58Z" fill="#ffb02e"/></g></svg>`,
@@ -2725,7 +2531,7 @@ const EMBLEMS = {
 };
 const CATS = [["anime", "أنميات"], ["series", "مسلسلات"], ["sports", "رياضة"]];
 const LOGOS = {
-  op: "one-piece-logo.png", aot: "logo-aot.png", naruto: "logo-naruto.png", hxh: "logo-hxh.png",
+  op: "one-piece-logo.png", aot: "logo-aot.png", hxh: "logo-hxh.png",
   got: "logo-got.png", hotd: "logo-hotd.png", bb: "logo-bb.png", fb: "logo-fb.png"
 };const GAMES = {
   op: {
@@ -2743,14 +2549,6 @@ const LOGOS = {
     ranks: [[700, "أقوى جندي في البشرية"], [550, "قائد فيلق الاستطلاع"], [400, "ضابط في الفيلق"], [250, "خريج من أفضل عشرة"], [100, "متدرب في الدفعة 104"], [0, "مدني داخل الأسوار"]],
     crown: "أقوى جندي 🗡️", winner: "هو أقوى جندي في البشرية",
     poster: { t: "SOLDIER FILE", d: "PARADIS ISLAND", pre: "", mult: 1, post: " نقطة", best: "أفضل نتيجة لك" }, photo: EMBLEMS.aot,
-  },
-  naruto: {
-    id: "naruto", cat: "anime", name: "ناروتو", title: "تحدي ناروتو النادر", tagline: "إجابة نادرة = شاكرا أكثر",
-    hero: "هل تعرف ناروتو فعلًا؟", sfx: "シュッ!!", questions: NARUTO_QUESTIONS, store: "anime-rare-best-naruto", ph: ["ناروتو", "ساسكي"],
-    colors: ["#f26b1d", "#ffd36b"], start: "ابدأ المهمة",
-    ranks: [[700, "هوكاجي"], [550, "سانين أسطوري"], [400, "جونين"], [250, "تشونين"], [100, "جينين"], [0, "طالب في الأكاديمية"]],
-    crown: "الهوكاجي 🍥", winner: "هو الهوكاجي الجديد",
-    poster: { t: "BINGO BOOK", d: "S-RANK NINJA", pre: "", mult: 1000, post: " ريو", best: "أعلى مكافأة لك" }, photo: EMBLEMS.naruto,
   },
   hxh: {
     id: "hxh", cat: "anime", name: "هنتر × هنتر", title: "تحدي هنتر × هنتر النادر", tagline: "إجابتك النادرة هي رخصتك",
