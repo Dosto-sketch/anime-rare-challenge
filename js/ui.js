@@ -1,0 +1,41 @@
+// ---------- Look: rarity tiers and icons ----------
+
+// Every correct answer gets a tier from how many people chose it (its %), like loot in a game.
+// Points are 100 minus that %, so each tier is also a range of points.
+export const TIERS = [
+  { id: "legendary", name: "أسطورية", max: 2 },
+  { id: "epic", name: "ملحمية", max: 5 },
+  { id: "rare", name: "نادرة", max: 11 },
+  { id: "uncommon", name: "غير شائعة", max: 24 },
+  { id: "common", name: "شائعة", max: 100 },
+];
+export const tierOf = pct => TIERS.find(t => pct <= t.max);
+
+// Points range of each tier, highest first: [low, high]
+export function tierPoints(t) {
+  const i = TIERS.indexOf(t), prevMax = i ? TIERS[i - 1].max : 0;
+  return [100 - t.max, 99 - prevMax];
+}
+
+const svg = (body, extra = "") => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ${extra}>${body}</svg>`;
+
+export const ICONS = {
+  back: svg(`<path d="M9 6l6 6-6 6"/>`),                       // points right: "back" in a right-to-left page
+  forward: svg(`<path d="M15 6l-6 6 6 6"/>`),
+  soundOn: svg(`<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 010 6M18 6.5a7.5 7.5 0 010 11"/>`),
+  soundOff: svg(`<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/>`),
+  user: svg(`<circle cx="12" cy="8.5" r="3.5"/><path d="M5 19.5c1.2-3.3 3.8-5 7-5s5.8 1.7 7 5"/>`),
+  users: svg(`<circle cx="9" cy="9" r="3.2"/><path d="M3.5 19c.9-3 3-4.6 5.5-4.6s4.6 1.6 5.5 4.6"/><path d="M15.5 6.2a3 3 0 010 5.6M17.5 14.6c1.6.6 2.6 2 3 4.4"/>`),
+  copy: svg(`<rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6a1.5 1.5 0 00-1.5-1.5H6A1.5 1.5 0 004.5 6v8A1.5 1.5 0 006 15.5h2.5"/>`),
+  check: svg(`<path d="M5 12.5l4.5 4.5L19 7.5"/>`),
+  x: svg(`<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>`),
+  clock: svg(`<circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/>`),
+  crown: svg(`<path d="M4 8l4 4 4-6 4 6 4-4-1.6 10H5.6z"/><path d="M6 20.5h12"/>`),
+  door: svg(`<path d="M14 4.5H6.5v15H14"/><path d="M10.5 12H20M17 9l3 3-3 3"/>`),
+  grid: svg(`<rect x="4.5" y="4.5" width="6" height="6" rx="1.5"/><rect x="13.5" y="4.5" width="6" height="6" rx="1.5"/><rect x="4.5" y="13.5" width="6" height="6" rx="1.5"/><rect x="13.5" y="13.5" width="6" height="6" rx="1.5"/>`),
+  replay: svg(`<path d="M5 12a7 7 0 1 0 2.1-5"/><path d="M5 4.5V9h4.5"/>`),
+  send: svg(`<path d="M19.5 12H5M11 6l-6 6 6 6"/>`),
+};
+
+// The brand mark: a cut gem.
+export const GEM = `<svg viewBox="0 0 32 32" aria-hidden="true" class="gem"><path d="M9 4h14l6 8-13 16L3 12z" fill="var(--accent)" opacity=".22"/><path d="M9 4h14l6 8-13 16L3 12z M3 12h26 M9 4l4 8 3 16 3-16 4-8 M13 12l3-8 3 8" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-linejoin="round"/></svg>`;

@@ -1,4 +1,5 @@
-import { GAMES, EMBLEMS, CATS, LOGOS } from "./games.js";
+import { GAMES, CATS, LOGOS } from "./games.js";
+import { TIERS, tierOf, tierPoints, ICONS, GEM } from "./ui.js";
 import { findAnswer, pointsFor, prepGame, severalNames } from "./match.js";
 import { sfx, isSoundOn, setSoundOn } from "./sound.js";
 import { PROTOCOL, CODE_LEN, secureOK, newCode, cleanCode, validCode, roomSecrets, newIdentity, connect, bankId } from "./net.js";
@@ -18,41 +19,65 @@ function selectGame(id) {
   applyTheme(id);
   return true;
 }
+const HUB_ACCENT = "#ffcb57";
+const art = id => `img/${id}-card.jpg`;
 function applyTheme(id) {
   document.body.dataset.game = id;
   const g = GAMES[id];
-  document.getElementById("emblem").innerHTML = id === "hub" ? EMBLEMS.hub : `<span class="emblem-plate"><img src="${LOGOS[id]}" alt=""></span>`;
-  document.getElementById("brand").innerHTML = g ? `${esc(g.title)}<small>${esc(g.tagline)}</small>` : `تحدي الإجابة<small>اختر لعبتك، والإجابة الأندر تكسب</small>`;
+  document.body.style.setProperty("--accent", g ? g.accent : HUB_ACCENT);
+  const back = document.getElementById("backdrop");
+  if (g) { back.style.backgroundImage = `url("${art(id)}")`; back.classList.add("on"); }
+  else back.classList.remove("on");
+  document.getElementById("emblem").innerHTML = g ? `<img src="${LOGOS[id]}" alt="">` : GEM;
+  document.getElementById("brand").innerHTML = g ? `${esc(g.name)}<small>${esc(g.tagline)}</small>` : `تحدي الإجابة<small>اختر لعبتك، والإجابة الأندر تكسب</small>`;
   document.title = g ? g.title : "تحدي الإجابة";
 }
+
+// The five tiers as a row of chips (or a ladder of bars on the game list).
+const tierChip = (t, label = t.name) => `<span class="chip" data-tier="${t.id}"><span class="dot"></span>${label}</span>`;
+const tierLegend = () => `<div class="legend"><span class="muted">مستويات الندرة:</span>${[...TIERS].reverse().map(t => tierChip(t)).join("")}</div>`;
+const numAr = n => n.toLocaleString("ar-SA-u-nu-latn");
 
 function hubScreen() {
   stopTimer(); leaveOnline(); S = null; screen = "hub";
   scrollTo(0, 0);
   applyTheme("hub"); hud.innerHTML = "";
   const best = g => { try { return +localStorage.getItem(g.store) || 0; } catch { return 0; } };
+  const all = Object.values(GAMES);
   const card = g => `
-        <button class="game-card" data-id="${g.id}" style="--c1:${g.colors[0]};--c2:${g.colors[1]}">
-          <span class="gc-logo"><img src="${LOGOS[g.id]}" alt="" loading="lazy"></span>
-          <b>${esc(g.name)}</b>
-          <span class="gc-meta">${g.questions.length} سؤال${best(g) ? ` · أفضل نتيجة ${best(g)}` : ""}</span>
+        <button class="game-card" data-id="${g.id}" style="--card-accent:${g.accent}">
+          <span class="gc-art"><img src="${art(g.id)}" alt="" decoding="async"></span>
+          <span class="gc-body">
+            <span><span class="gc-name">${esc(g.name)}</span><span class="gc-meta">${g.questions.length} سؤال</span></span>
+            ${best(g) ? `<span class="gc-best">أفضل نتيجة<b>${best(g)}</b></span>` : `<span class="gc-go">${ICONS.forward}</span>`}
+          </span>
         </button>`;
+  const heights = [26, 38, 54, 74, 100];
   app.innerHTML = `
-  <section class="sheet pop">
-    <p class="eyebrow">اختر لعبتك</p>
-    <h1>تحدي الإجابة</h1>
-    <p class="muted">كل لعبة ٩ أسئلة، وكل سؤال له إجابات صحيحة كثيرة. كل ما كانت إجابتك أندر، أخذت نقاط أكثر. العب لحالك، أو أونلاين مع أصحابك.</p>
-    <div class="stats">
-      <span><b>${Object.values(GAMES).length}</b> ألعاب</span>
-      <span><b>${CATS.length}</b> فئات</span>
-      <span><b>${Object.values(GAMES).reduce((n, g) => n + g.questions.length, 0)}</b> سؤال</span>
+  <div class="hub">
+    <div class="hub-top">
+    <section class="hub-hero pop">
+      <p class="eyebrow">لعبة أسئلة للمعجبين</p>
+      <h1>الكل يعرف الجواب.<br><em>الأندر</em> يكسب.</h1>
+      <p class="lead">كل سؤال له إجابات صحيحة كثيرة. الإجابة اللي يقولها الكل تجيب نقاط قليلة، واللي قليل يتذكرها تجيب نقاط كثيرة. العب لحالك، أو أونلاين مع أصحابك.</p>
+      <div class="stats">
+        <span><b>${all.length}</b>ألعاب</span>
+        <span><b>${all.reduce((n, g) => n + g.questions.length, 0)}</b>سؤال</span>
+        <span><b>${numAr(all.reduce((n, g) => n + g.questions.reduce((m, q) => m + q.a.length, 0), 0))}</b>إجابة صحيحة</span>
+      </div>
+    </section>
+    <section class="ladder pop" aria-label="مستويات الندرة">
+      <div class="ladder-head"><p>كل إجابة صحيحة لها مستوى ندرة، حسب كم واحد اختارها</p><span>النقاط = 100 − النسبة</span></div>
+      ${[...TIERS].reverse().map((t, i) => { const [lo, hi] = tierPoints(t); return `
+      <div class="rung" data-tier="${t.id}" style="--h:${heights[i]}px;--i:${i}"><span class="bar"></span><div><b>${t.name}</b><small>${lo === 0 ? `حتى ${hi}` : `${lo}–${hi}`} نقطة</small></div></div>`; }).join("")}
+    </section>
     </div>
-    ${CATS.map(([cat, label]) => `
-    <div class="cat">
-      <h2 class="cat-title">${label}</h2>
-      <div class="games">${Object.values(GAMES).filter(g => g.cat === cat).map(card).join("")}</div>
-    </div>`).join("")}
-  </section>`;
+    ${CATS.map(([cat, label]) => { const list = all.filter(g => g.cat === cat); return `
+    <section class="cat">
+      <h2 class="cat-title">${label} <span>${list.length}</span></h2>
+      <div class="games">${list.map(card).join("")}</div>
+    </section>`; }).join("")}
+  </div>`;
   app.querySelectorAll(".game-card[data-id]").forEach(b => b.onclick = () => { selectGame(b.dataset.id); home(); });
 }
 
@@ -63,6 +88,7 @@ let tick = null;
 
 function shuffle(arr) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c])); }
+const initial = name => [...String(name).trim()][0] || "؟";
 function bestSolo() { try { return +localStorage.getItem(G.store) || 0; } catch { return 0; } }
 function saveBest(v) { try { if (v > bestSolo()) localStorage.setItem(G.store, String(v)); } catch {} }
 
@@ -70,8 +96,9 @@ const app = document.getElementById("app");
 const hud = document.getElementById("hud");
 
 function renderHud() {
-  if (!S) { const b = bestSolo(); hud.innerHTML = b ? `<span class="pill">أفضل نتيجة فردية: <b>${b}</b></span>` : ""; return; }
-  hud.innerHTML = S.players.map(p => `<span class="pill">${esc(p.name)}: <b>${p.score}</b></span>`).join("");
+  const pill = (label, n, me) => `<span class="pill${me ? " me" : ""}">${label}<span class="sr">: </span><b>${n}</b></span>`;
+  if (!S) { const b = bestSolo(); hud.innerHTML = b ? pill("أفضل نتيجة", b) : ""; return; }
+  hud.innerHTML = S.players.map((p, i) => pill(esc(p.name), p.score, i === 0 && (!S.vs || S.online))).join("");
 }
 
 // ---------- Screens ----------
@@ -82,24 +109,30 @@ function home() {
   const online = setup.mode === "online";
   app.innerHTML = `
   <section class="sheet pop">
-    <p class="eyebrow">٩ أسئلة عشوائية من ${QUESTIONS.length} · إجابات كثيرة صحيحة</p>
-    <div class="hero"><span class="don" aria-hidden="true">${G.sfx}</span><h1>${G.hero}</h1></div>
-    <p class="muted">كل سؤال له إجابات صحيحة كثيرة، لكن مو كلها بنفس القيمة. الإجابة اللي يقولها الكل تجيب نقاط قليلة، والإجابة النادرة اللي قليل يتذكرها تجيب نقاط كثيرة.</p>
-    <ul class="rules">
-      <li>نقاطك = ١٠٠ ناقص نسبة اختيار الإجابة. إجابة نسبتها ٣٠٪ تعطيك ٧٠، ونسبتها ١٪ تعطيك ٩٩.</li>
-      <li>الإجابة الغلط أو انتهاء الوقت = صفر.</li>
-      <li>تقدر تكتب بالعربي أو الإنجليزي، والأخطاء الإملائية البسيطة مقبولة.</li>
-    </ul>
-    <div class="modes" role="group" aria-label="طريقة اللعب">
-      <button class="mode" id="m-solo" aria-pressed="${!vs && !online}"><b>لحالي</b><span>حاول تكسر أفضل نتيجة لك</span></button>
-      <button class="mode" id="m-on" aria-pressed="${online}" ${db ? "" : "disabled"}><b>أونلاين ضد صديق</b><span>${db ? "كل واحد من جهازه ومتصفحه، برمز غرفة" : secureOK ? "ما قدرنا نحمّل أداة الاتصال. تأكد من الإنترنت وحدّث الصفحة." : "اللعب أونلاين يشتغل لما تفتح الموقع من رابط https."}</span></button>
+    <div class="banner"><img class="fill" src="${art(G.id)}" alt=""><img class="fit" src="${art(G.id)}" alt=""></div>
+    <div class="home-head">
+      <p class="eyebrow">9 أسئلة عشوائية من ${QUESTIONS.length}</p>
+      <h1>${G.hero}</h1>
+      <p class="lead">كل سؤال له إجابات صحيحة كثيرة، لكن مو كلها بنفس القيمة. اللي يقولها الكل تجيب نقاط قليلة، والنادرة تجيب نقاط كثيرة.</p>
     </div>
-    <div class="names">
-      <div class="field"><label for="n1">${vs ? "اسم اللاعب الأول" : "اسمك"}</label><input type="text" id="n1" maxlength="18" placeholder="مثلًا: ${G.ph[0]}" value="${esc(setup.names[0])}"></div>
-      ${vs ? `<div class="field"><label for="n2">اسم اللاعب الثاني</label><input type="text" id="n2" maxlength="18" placeholder="مثلًا: زورو" value="${esc(setup.names[1])}"></div>` : ""}
+    <ol class="steps">
+      <li><span>1</span><b>اكتب إجابة وحدة</b>بالعربي أو الإنجليزي، والأخطاء الإملائية البسيطة مقبولة.</li>
+      <li><span>2</span><b>نقاطك = 100 − النسبة</b>إجابة اختارها 30٪ تعطيك 70، واللي اختارها 1٪ تعطيك 99.</li>
+      <li><span>3</span><b>الغلط = صفر</b>والتخطي أو انتهاء الوقت كذلك.</li>
+    </ol>
+    ${tierLegend()}
+    <div class="setup">
+      <div class="modes" role="group" aria-label="طريقة اللعب">
+        <button class="mode" id="m-solo" aria-pressed="${!vs && !online}">${ICONS.user}<span><b>لحالي</b><span>اكسر أفضل نتيجة لك</span></span></button>
+        <button class="mode" id="m-on" aria-pressed="${online}" ${db ? "" : "disabled"}>${ICONS.users}<span><b>أونلاين</b><span>${db ? "مع أصحابك، برمز غرفة" : secureOK ? "ما قدرنا نحمّل أداة الاتصال. حدّث الصفحة." : "يشتغل من رابط https فقط."}</span></span></button>
+      </div>
+      <div class="setup-row">
+        <div class="field"><label for="n1">${vs ? "اسم اللاعب الأول" : "اسمك"}</label><input type="text" id="n1" maxlength="18" placeholder="مثلًا: ${G.ph[0]}" value="${esc(setup.names[0])}"></div>
+        ${vs ? `<div class="field"><label for="n2">اسم اللاعب الثاني</label><input type="text" id="n2" maxlength="18" placeholder="مثلًا: ${G.ph[1]}" value="${esc(setup.names[1])}"></div>` : ""}
+        <label class="switch">${ICONS.clock}<span style="flex:1">مؤقت ${TIME_LIMIT} ثانية لكل سؤال</span><input type="checkbox" id="tmr" ${setup.timer ? "checked" : ""}><span class="track"></span></label>
+      </div>
     </div>
-    <label class="check"><input type="checkbox" id="tmr" ${setup.timer ? "checked" : ""}> مؤقت ${TIME_LIMIT} ثانية لكل إجابة</label>
-    <div class="row end"><button class="btn ghost" id="to-hub">كل الألعاب</button><button class="btn" id="go">${G.start}</button></div>
+    <div class="actions"><button class="link-btn" id="to-hub">كل الألعاب</button><button class="btn lg" id="go">${G.start}${ICONS.forward}</button></div>
   </section>`;
   app.querySelector("#to-hub").onclick = hubScreen;
   const keep = () => { setup.names[0] = app.querySelector("#n1").value; const n2 = app.querySelector("#n2"); if (n2) setup.names[1] = n2.value; setup.timer = app.querySelector("#tmr").checked; };
@@ -137,25 +170,28 @@ function onlineScreen(err = "") {
   screen = "online-setup";
   const name = setup.names[0].trim();
   app.innerHTML = `
-  <section class="sheet pop">
-    <p class="eyebrow">${esc(G.name)} · أونلاين من ٢ إلى ${MAX_PLAYERS} لاعبين</p>
-    <h2>أنشئ غرفة أو ادخل غرفة صديقك</h2>
+  <section class="sheet narrow pop">
+    <div class="stack">
+      <p class="eyebrow">${esc(G.name)} · أونلاين من 2 إلى ${MAX_PLAYERS} لاعبين</p>
+      <h2>أنشئ غرفة، أو ادخل غرفة صديقك</h2>
+    </div>
     <div class="field"><label for="on-name">اسمك</label><input type="text" id="on-name" maxlength="18" placeholder="مثلًا: ${G.ph[0]}" value="${esc(name)}"></div>
     <div class="split">
       <div class="box">
         <h3>غرفة جديدة</h3>
-        <p class="muted">يطلع لك رمز من ${CODE_LEN} حروف، ترسله لأصحابك (لين ${MAX_PLAYERS - 1} لاعبين معك). خلّ الصفحة مفتوحة لين تخلصون.</p>
-        <label class="check"><input type="checkbox" id="on-tmr" ${setup.timer ? "checked" : ""}> مؤقت ${TIME_LIMIT} ثانية</label>
+        <p class="muted">يطلع لك رمز من ${CODE_LEN} حروف ترسله لأصحابك (لين ${MAX_PLAYERS - 1} لاعبين معك). خلّ الصفحة مفتوحة لين تخلصون.</p>
+        <label class="switch">${ICONS.clock}<span style="flex:1">مؤقت ${TIME_LIMIT} ثانية</span><input type="checkbox" id="on-tmr" ${setup.timer ? "checked" : ""}><span class="track"></span></label>
         <button class="btn" id="on-create">أنشئ غرفة</button>
       </div>
       <div class="box">
         <h3>عندي رمز</h3>
+        <p class="muted">اكتب الرمز اللي وصلك من صاحب الغرفة.</p>
         <input type="text" id="on-code" class="code-input" maxlength="${CODE_LEN + 2}" placeholder="${"ABC234".slice(0, CODE_LEN)}" aria-label="رمز الغرفة" autocomplete="off" autocapitalize="characters" spellcheck="false">
         <button class="btn" id="on-join">ادخل الغرفة</button>
       </div>
     </div>
     <div class="msg" id="on-msg" aria-live="polite">${esc(err)}</div>
-    <div class="row end"><button class="btn ghost" id="on-back">رجوع</button></div>
+    <div class="actions"><button class="link-btn" id="on-back">رجوع</button></div>
   </section>`;
   const msg = app.querySelector("#on-msg");
   const getName = () => { const n = app.querySelector("#on-name").value.trim(); setup.names[0] = n; return n; };
@@ -433,22 +469,29 @@ function lobby() {
   const ps = activePlayers(R);
   const between = R.phase !== "lobby";
   app.innerHTML = `
-  <section class="sheet pop">
-    <p class="eyebrow">${esc(G.name)} · غرفة أونلاين · ${ps.length} من ${MAX_PLAYERS} لاعبين</p>
-    <h2>${O.isHost ? "أرسل هالرمز لأصحابك" : R.phase === "play" ? "دخلت الغرفة، والجولة الحالية شغالة" : "دخلت الغرفة"}</h2>
-    <div class="code" aria-label="رمز الغرفة" dir="ltr">${esc(O.code)}</div>
-    <p class="muted">${O.isHost ? `كل واحد يفتح نفس رابط اللعبة، يختار «أونلاين» ثم «عندي رمز» ويكتب الرمز. يمديك تلعب مع ${MAX_PLAYERS - 1} لاعبين بالكثير.` : between ? "تدخل معهم من الجولة الجاية أول ما يبدأها صاحب الغرفة." : "ننتظر صاحب الغرفة يبدأ اللعبة."}</p>
+  <section class="sheet narrow pop">
+    <div class="stack">
+      <p class="eyebrow">${esc(G.name)} · غرفة أونلاين · ${ps.length} من ${MAX_PLAYERS} لاعبين</p>
+      <h2>${O.isHost ? "أرسل هالرمز لأصحابك" : R.phase === "play" ? "دخلت الغرفة، والجولة الحالية شغالة" : "دخلت الغرفة"}</h2>
+    </div>
+    <div class="code-wrap"><div class="code" aria-label="رمز الغرفة" dir="ltr">${esc(O.code)}</div><button class="icon-btn copy" id="lb-copy" type="button" aria-label="انسخ الرمز" title="انسخ الرمز">${ICONS.copy}</button></div>
+    <p class="muted">${O.isHost ? `كل واحد يفتح نفس رابط اللعبة، يختار «أونلاين» ثم «عندي رمز» ويكتب الرمز.` : between ? "تدخل معهم من الجولة الجاية أول ما يبدأها صاحب الغرفة." : "ننتظر صاحب الغرفة يبدأ اللعبة."}</p>
     <ul class="plist">
-      ${ps.map(p => `<li><span>${esc(p.name)}</span><span class="muted">${p.id === O.me ? "أنت" : p.id === O.hostId ? "صاحب الغرفة" : "جاهز"}</span></li>`).join("")}
-      ${ps.length < MAX_PLAYERS ? `<li><span class="muted"><span class="spin"></span>ننتظر لاعبين ثانيين…</span></li>` : ""}
+      ${ps.map(p => `<li><span class="avatar">${esc(initial(p.name))}</span><span class="grow">${esc(p.name)}</span><small>${p.id === O.me ? "أنت" : p.id === O.hostId ? "صاحب الغرفة" : "جاهز"}</small></li>`).join("")}
+      ${ps.length < MAX_PLAYERS ? `<li class="wait"><span class="spin"></span>ننتظر لاعبين ثانيين…</li>` : ""}
     </ul>
     <div class="msg" id="lobby-msg" aria-live="polite">${O.isHost && ps.length < 2 ? "تحتاج لاعب واحد على الأقل معك عشان تبدأ." : ""}</div>
-    <div class="row end">
-      <button class="btn ghost" id="lb-back">اطلع من الغرفة</button>
-      ${O.isHost ? `<button class="btn" id="lb-start" ${ps.length < 2 ? "disabled" : ""}>ابدأ اللعبة (${ps.length} لاعبين)</button>` : ""}
+    <div class="actions">
+      <button class="link-btn" id="lb-back">اطلع من الغرفة</button>
+      ${O.isHost ? `<button class="btn lg" id="lb-start" ${ps.length < 2 ? "disabled" : ""}>ابدأ اللعبة (${ps.length} لاعبين)</button>` : ""}
     </div>
   </section>`;
   app.querySelector("#lb-back").onclick = home;
+  const copy = app.querySelector("#lb-copy");
+  copy.onclick = async () => {
+    try { await navigator.clipboard.writeText(O.code); } catch { return; }
+    copy.innerHTML = ICONS.check; setTimeout(() => { copy.innerHTML = ICONS.copy; }, 1500);
+  };
   const st = app.querySelector("#lb-start");
   if (st) st.onclick = hostStartRound;
 }
@@ -458,11 +501,11 @@ function waitScreen() {
   const R = S.online.room, asking = R.stage === "ask";
   const waiting = S.players.filter(p => !p.left && (asking ? !ansOf(R.answers[p.id], S.qi) : !R.ready.includes(p.id))).map(p => esc(p.name));
   app.innerHTML = `
-  <section class="sheet pass pop">
+  <section class="sheet narrow pass pop">
     <p class="eyebrow">السؤال ${S.qi + 1} من ${TOTAL_Q}</p>
     <h2><span class="spin"></span>ننتظر ${waiting.length ? waiting.join("، ") : "الباقين"}</h2>
-    <p class="muted">${asking ? `إجابتك انرسلت. النتيجة تطلع أول ما يجاوب الكل${R.timer ? " أو يخلص الوقت" : ""}.` : `السؤال الجاي يطلع للكل مع بعض أول ما يخلصون قراءة النتائج${R.timer ? "، أو بعد شوي" : ""}.`}</p>
-    <button class="btn ghost" id="w-back">اطلع من الغرفة</button>
+    <p class="lead">${asking ? `إجابتك انرسلت. النتيجة تطلع أول ما يجاوب الكل${R.timer ? " أو يخلص الوقت" : ""}.` : `السؤال الجاي يطلع للكل مع بعض أول ما يخلصون قراءة النتائج${R.timer ? "، أو بعد شوي" : ""}.`}</p>
+    <button class="link-btn" id="w-back">اطلع من الغرفة</button>
   </section>`;
   app.querySelector("#w-back").onclick = home;
 }
@@ -545,12 +588,12 @@ function passScreen(p) {
   stopTimer();
   const first = S.turn === 0;
   app.innerHTML = `
-  <section class="sheet pass pop">
-    <div class="hat" aria-hidden="true">👒</div>
+  <section class="sheet narrow pass pop">
+    <div class="pass-icon">${ICONS.user}</div>
     <p class="eyebrow">السؤال ${S.qi + 1} من ${TOTAL_Q}</p>
     <h2>دور ${esc(S.players[p].name)}</h2>
-    <p class="muted">${first ? "خلّ صاحبك يبعد عينه عن الشاشة." : `سلّم الجهاز لـ ${esc(S.players[p].name)}، وإجابة ${esc(S.players[turnOrder()[0]].name)} مخفية.`}</p>
-    <button class="btn" id="ready">جاهز، اعرض السؤال</button>
+    <p class="lead">${first ? "خلّ صاحبك يبعد عينه عن الشاشة." : `سلّم الجهاز لـ ${esc(S.players[p].name)}، وإجابة ${esc(S.players[turnOrder()[0]].name)} مخفية.`}</p>
+    <button class="btn lg" id="ready">جاهز، اعرض السؤال</button>
   </section>`;
   app.querySelector("#ready").onclick = () => askScreen(p);
   app.querySelector("#ready").focus();
@@ -564,19 +607,19 @@ function askScreen(p) {
   scrollTo(0, 0);
   const Q = currentQ();
   app.innerHTML = `
-  <section class="sheet pop">
+  <section class="sheet narrow pop">
     <div class="qnum"><span class="eyebrow">السؤال ${S.qi + 1} من ${TOTAL_Q}</span>${dots()}</div>
-    ${S.vs && !S.online ? `<span class="who">يجاوب الآن: ${esc(S.players[p].name)}</span>` : ""}
-    ${S.online ? `<span class="who">غرفة ${S.online.code} · ${S.players.length} لاعبين</span>` : ""}
+    ${S.vs && !S.online ? `<span class="who">${ICONS.user}يجاوب الآن: ${esc(S.players[p].name)}</span>` : ""}
+    ${S.online ? `<span class="who">${ICONS.users}غرفة <span dir="ltr">${S.online.code}</span> · ${S.players.length} لاعبين</span>` : ""}
     <p class="qtext">${Q.q}</p>
-    <p class="muted">فيه ${Q.a.length} إجابات صحيحة. فكّر في الأندر.</p>
-    ${S.timer ? `<div class="timer" id="tbar"><div></div></div>` : ""}
-    <form id="f" class="row" autocomplete="off">
-      <div class="grow"><input type="text" id="ans" aria-label="إجابتك" placeholder="اكتب إجابتك هنا"></div>
-      <button class="btn" type="submit">أرسل</button>
+    <p class="hint">فيه <b>${Q.a.length}</b> إجابة صحيحة. فكّر في الأندر.</p>
+    ${S.timer ? `<div class="timer" id="tbar"><div class="track"><div class="fill"></div></div><span class="sec">${ICONS.clock}<b id="tsec"></b></span></div>` : ""}
+    <form id="f" class="answer-form" autocomplete="off">
+      <input type="text" id="ans" aria-label="إجابتك" placeholder="اكتب إجابتك هنا" enterkeyhint="send">
+      <button class="btn" type="submit" aria-label="أرسل"><span>أرسل</span>${ICONS.send}</button>
     </form>
     <div class="msg" id="msg" aria-live="polite"></div>
-    <div class="row end"><button class="btn ghost" id="skip" type="button">ما أعرف، تخطَّ</button></div>
+    <div class="ask-foot"><span></span><button class="link-btn" id="skip" type="button">ما أعرف، تخطَّ</button></div>
   </section>`;
   const input = app.querySelector("#ans");
   input.focus();
@@ -605,12 +648,12 @@ function startTimer(seconds, onEnd) {
   stopTimer();
   let left = Math.max(1, Math.round(seconds));
   const bar = document.getElementById("tbar");
-  const fill = bar.firstElementChild;
-  fill.style.width = (left / TIME_LIMIT * 100) + "%";
+  const fill = bar.querySelector(".fill"), sec = document.getElementById("tsec");
+  const show = () => { fill.style.width = (left / TIME_LIMIT * 100) + "%"; sec.textContent = left; bar.classList.toggle("low", left <= 8); };
+  show();
   tick = setInterval(() => {
     left--;
-    fill.style.width = (left / TIME_LIMIT * 100) + "%";
-    bar.classList.toggle("low", left <= 8);
+    show();
     if (left <= 0) { stopTimer(); onEnd(); }
   }, 1000);
 }
@@ -638,43 +681,48 @@ function reveal() {
   const maxPct = sorted[0].a[2];
 
   const banners = S.answers.map(a => {
-    const name = S.vs ? `${esc(S.players[a.p].name)}: ` : "";
+    const name = S.vs ? `<span class="who-name">${esc(S.players[a.p].name)}</span>` : "";
     if (a.idx >= 0) {
-      const ans = Q.a[a.idx];
-      return `<div class="result-banner ok"><div>${name}<b>${esc(ans[0])}</b> صحيحة · اختارها ${ans[2]}٪${ans[2] <= 5 ? `<span class="rare">إجابة نادرة</span><span class="don sm" aria-hidden="true">ドン!</span>` : ""}</div><div class="pts">+${a.pts}</div></div>`;
+      const ans = Q.a[a.idx], t = tierOf(ans[2]);
+      return `<div class="result-banner ok" data-tier="${t.id}">
+        <span class="rb-icon">${ICONS.check}</span>
+        <div class="rb-main">${name}<span class="ans">${esc(ans[0])}</span><span class="sub">${tierChip(t, "إجابة " + t.name)}<span>اختارها ${ans[2]}٪</span></span></div>
+        <div class="pts" data-count="${a.pts}">+${a.pts}</div></div>`;
     }
     const why = a.timedOut && !a.text ? "انتهى الوقت" : a.text ? `«${esc(a.text)}» مو من الإجابات` : "تخطّى السؤال";
-    return `<div class="result-banner no"><div>${name}${why}</div><div class="pts">+0</div></div>`;
+    return `<div class="result-banner no"><span class="rb-icon">${ICONS.x}</span><div class="rb-main">${name}<span class="ans">${why}</span></div><div class="pts">+0</div></div>`;
   }).join("");
 
   let lead = "";
   if (S.vs && S.players.length > 1) {
     const [a, b] = [...S.players].sort((x, y) => y.score - x.score);
-    lead = a.score === b.score ? `<p class="muted">تعادل على الصدارة بـ ${a.score} نقطة.</p>` :
-      `<p class="muted">المتصدّر الآن: <b>${esc(a.name)}</b> بفارق ${a.score - b.score} عن ${esc(b.name)}.</p>`;
+    lead = a.score === b.score ? `<p class="lead-line">تعادل على الصدارة بـ ${a.score} نقطة.</p>` :
+      `<p class="lead-line">المتصدّر الآن: <b>${esc(a.name)}</b> بفارق ${a.score - b.score} عن ${esc(b.name)}.</p>`;
   }
   const last = S.qi === TOTAL_Q - 1;
 
   app.innerHTML = `
-  <section class="sheet pop">
+  <section class="sheet narrow pop">
     <div class="qnum"><span class="eyebrow">السؤال ${S.qi + 1} من ${TOTAL_Q}</span>${dots()}</div>
-    <h3>${Q.q}</h3>
+    <p class="q-mini">${Q.q}</p>
     <div class="answers-now">${banners}</div>
     ${lead}
     <div>
-      <p class="eyebrow" style="margin-bottom:6px">كل الإجابات الصحيحة ونقاطها</p>
+      <div class="board-head"><h3>كل الإجابات الصحيحة</h3><span>النسبة · النقاط</span></div>
       <ul class="board">
-        ${sorted.map(({ a, i }) => `
-          <li class="${pickedBy[i] ? "picked" : ""}">
-            <span class="bar" style="width:${(a[2] / maxPct * 100).toFixed(1)}%"></span>
+        ${sorted.map(({ a, i }, n) => `
+          <li class="${pickedBy[i] ? "picked" : ""}" data-tier="${tierOf(a[2]).id}" style="--i:${Math.min(n, 20)}">
+            <span class="dot" title="${tierOf(a[2]).name}"></span>
             <span class="name">${esc(a[0])}<small>${esc(a[1])}</small>${pickedBy[i] ? pickedBy[i].map(n => `<span class="tag">${S.vs ? esc(n) : "اخترتها"}</span>`).join("") : ""}</span>
             <span class="pct">${a[2]}٪</span>
             <span class="p">${pointsFor(a[2])}</span>
+            <span class="bar" style="width:calc((100% - 28px) * ${(a[2] / maxPct).toFixed(3)})"></span>
           </li>`).join("")}
       </ul>
     </div>
-    <div class="row end"><button class="btn" id="next">${last ? "شوف النتيجة النهائية" : "السؤال التالي"}</button></div>
+    <div class="actions"><span></span><button class="btn lg" id="next">${last ? "شوف النتيجة النهائية" : "السؤال التالي"}${ICONS.forward}</button></div>
   </section>`;
+  countUp(app.querySelectorAll(".pts[data-count]"));
   const mine = S.answers.find(a => a.p === 0);
   if (mine) sfx(mine.idx >= 0 ? (Q.a[mine.idx][2] <= 5 ? "rare" : "correct") : "wrong");
   const btn = app.querySelector("#next");
@@ -684,6 +732,21 @@ function reveal() {
     else if (last) finish();
     else { S.qi++; beginQuestion(); }
   };
+}
+
+// Points roll up from zero, unless the player asked for less motion.
+function countUp(els) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  els.forEach(el => {
+    const to = +el.dataset.count, t0 = performance.now(), dur = 700;
+    const step = now => {
+      const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = "+" + Math.round(to * e);
+      if (k < 1 && el.isConnected) requestAnimationFrame(step);
+    };
+    el.textContent = "+0";
+    requestAnimationFrame(step);
+  });
 }
 
 function rankFor(s) { return G.ranks.find(([min]) => s >= min)[1]; }
@@ -707,46 +770,59 @@ function finish() {
     headline = tie ? "تعادل على المركز الأول! محتاجين جولة ثانية" : `${esc(ps.find(p => p.score === max).name)} ${G.winner}`;
     sfx(tie ? "end" : ps[0].score === max ? "win" : "lose");
   }
-  const rows = S.history.map((h, i) => {
+  const pick = (h, pi) => {
     const Q = QUESTIONS.find(q => q.q === h.q);
+    const a = h.answers.find(x => x.p === pi) || { idx: -1, pts: 0 };
+    return { a, ans: a.idx >= 0 ? Q.a[a.idx] : null };
+  };
+  const rows = S.history.map((h, i) => {
     const cells = ps.map((_, pi) => {
-      const a = h.answers.find(x => x.p === pi) || { idx: -1, pts: 0 };
-      const label = a.idx >= 0 ? esc(Q.a[a.idx][0]) : `<span class="muted">—</span>`;
-      return `<td>${label}</td><td class="num">${a.pts}</td>`;
+      const { a, ans } = pick(h, pi), t = ans && tierOf(ans[2]);
+      const label = ans ? `<span class="dot" data-tier="${t.id}"></span>${esc(ans[0])}` : `<span class="muted">—</span>`;
+      return `<td class="a">${label}</td><td class="num" ${t ? `data-tier="${t.id}"` : ""}>${a.pts}</td>`;
     }).join("");
-    return `<tr><td>${i + 1}</td><td>${h.q}</td>${cells}</tr>`;
+    return `<tr><td>${i + 1}</td><td class="q">${h.q}</td>${cells}</tr>`;
   }).join("");
+  // how many answers of each tier a player found
+  const tierCounts = pi => {
+    const n = {};
+    S.history.forEach(h => { const { ans } = pick(h, pi); if (ans) { const t = tierOf(ans[2]); n[t.id] = (n[t.id] || 0) + 1; } });
+    return TIERS.filter(t => n[t.id]).map(t => tierChip(t, `${n[t.id]} ${t.name}`)).join("") || `<span class="muted" style="font-size:.8rem">ولا إجابة صحيحة</span>`;
+  };
+  const money = n => `${G.poster.pre}${(n * G.poster.mult).toLocaleString("en-US")}${G.poster.post}`;
 
   app.innerHTML = `
   <section class="sheet pop">
-    <p class="eyebrow">انتهت الرحلة · ${TOTAL_Q} أسئلة</p>
-    <h1>${headline}</h1>
-    <div class="final-scores ${ps.length > 2 ? "many" : ""}">
-      ${[...ps].sort((x, y) => y.score - x.score).map(p => {
+    <div class="finish-head">
+      <p class="eyebrow">انتهت الجولة · ${TOTAL_Q} أسئلة</p>
+      <h1>${headline}</h1>
+    </div>
+    <div class="final-scores">
+      ${ps.map((p, pi) => ({ p, pi })).sort((x, y) => y.p.score - x.p.score).map(({ p, pi }) => {
         const win = S.vs && !tie && p.score === max;
-        return `<div class="wanted ${win ? "win" : ""}">
-          <div class="w-t">${G.poster.t}</div>
-          <div class="w-photo"><svg viewBox="0 0 100 100" aria-hidden="true"><g transform="translate(20 2) scale(.6)">${G.photo.replace(/^<svg[^>]*>|<\/svg>$/g, "")}</g><text x="50" y="86" text-anchor="middle" font-family="Lalezar, Tahoma" font-size="40" fill="#6b4a24">${esc(p.name.trim().charAt(0) || "؟")}</text></svg></div>
-          <div class="w-d">${G.poster.d}</div>
-          <div class="w-n">${esc(p.name)}</div>
-          <div class="w-r">${rankFor(p.score)}</div>
-          <div class="w-b">${G.poster.pre}${(p.score * G.poster.mult).toLocaleString("en-US")}${G.poster.post}</div>
-          <span class="muted" style="font-size:.8rem">${p.score} نقطة من ${TOTAL_Q * 99}</span>
-          ${win ? `<span class="crown">${G.crown}</span>` : ""}
+        return `<div class="result-card ${win ? "win" : ""}">
+          ${win ? `<span class="crown">${ICONS.crown}${esc(G.crown)}</span>` : ""}
+          <div class="rc-top"><b>${G.poster.t}</b><small>${G.poster.d}</small></div>
+          <span class="avatar">${esc(initial(p.name))}</span>
+          <div class="rc-name">${esc(p.name)}</div>
+          <div class="rc-rank">${rankFor(p.score)}</div>
+          <div class="rc-score"><b>${p.score}</b> نقطة</div>
+          ${G.poster.mult > 1 ? `<div class="rc-bounty">${money(p.score)}</div>` : ""}
+          <div class="rc-tiers">${tierCounts(pi)}</div>
         </div>`;
       }).join("")}
-      ${!S.vs ? `<div class="score-card"><span class="muted">${G.poster.best}</span><span class="big" style="direction:ltr">${G.poster.pre}${(bestSolo() * G.poster.mult).toLocaleString("en-US")}${G.poster.post}</span><span class="muted">${bestSolo()} نقطة · محفوظة على هذا الجهاز</span></div>` : ""}
+      ${!S.vs ? `<div class="score-card"><span class="muted">${G.poster.best}</span><span class="big">${bestSolo()}</span>${G.poster.mult > 1 ? `<span class="rc-bounty">${money(bestSolo())}</span>` : ""}<span class="muted">محفوظة على هذا الجهاز</span></div>` : ""}
     </div>
     <div class="tbl-wrap">
       <table>
-        <thead><tr><th>#</th><th>السؤال</th>${ps.map(p => `<th>${esc(p.name)}</th><th></th>`).join("")}</tr></thead>
+        <thead><tr><th>#</th><th>السؤال</th>${ps.map(p => `<th colspan="2">${esc(p.name)}</th>`).join("")}</tr></thead>
         <tbody>${rows}</tbody>
       </table>
     </div>
     ${S.online ? `<div class="msg" id="room-info" aria-live="polite"></div>` : ""}
-    <div class="row end">
-      <button class="btn ghost" id="menu">${S.online ? "اطلع من الغرفة" : "القائمة"}</button>
-      ${!S.online ? `<button class="btn" id="again">العب مرة ثانية</button>` : S.online.isHost ? `<button class="btn" id="again">جولة جديدة بنفس الغرفة</button>` : ""}
+    <div class="actions">
+      <button class="link-btn" id="menu">${S.online ? "اطلع من الغرفة" : "القائمة"}</button>
+      ${!S.online ? `<button class="btn lg" id="again">${ICONS.replay}العب مرة ثانية</button>` : S.online.isHost ? `<button class="btn lg" id="again">${ICONS.replay}جولة جديدة بنفس الغرفة</button>` : ""}
     </div>
   </section>`;
   renderHud();
@@ -766,7 +842,8 @@ document.getElementById("nav-back").onclick = () => {
   if (S) home(); else if (screen === "home") hubScreen(); else home();
 };
 const soundBtn = document.getElementById("nav-sound");
-const showSound = () => { const soundOn = isSoundOn(); soundBtn.textContent = soundOn ? "🔊" : "🔇"; soundBtn.title = soundOn ? "إيقاف الأصوات" : "تشغيل الأصوات"; soundBtn.setAttribute("aria-pressed", String(soundOn)); };
+document.getElementById("nav-back").innerHTML = ICONS.back;
+const showSound = () => { const soundOn = isSoundOn(); soundBtn.innerHTML = soundOn ? ICONS.soundOn : ICONS.soundOff; soundBtn.title = soundOn ? "إيقاف الأصوات" : "تشغيل الأصوات"; soundBtn.setAttribute("aria-pressed", String(soundOn)); };
 soundBtn.onclick = () => { setSoundOn(!isSoundOn()); showSound(); sfx("click"); };
 showSound();
 hubScreen();

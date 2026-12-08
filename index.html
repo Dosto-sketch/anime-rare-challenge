@@ -4,205 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="تحديات أسئلة: أنميات (ون بيس، هجوم العمالقة، هنتر × هنتر)، مسلسلات (صراع العروش، آل التنين، بريكنغ باد) وكرة القدم. الإجابة الأندر تعطيك نقاط أكثر. العب لحالك أو أونلاين مع أصحابك.">
+<meta name="theme-color" content="#0a0c11">
+<meta name="color-scheme" content="dark">
 <title>تحدي الإجابة</title>
-<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300..700&display=swap">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/style.css">
-
 </head>
-<body>
-<div class="wrap" dir="rtl" lang="ar">
+<body data-game="hub">
+<div class="backdrop" id="backdrop" aria-hidden="true"></div>
+<div class="wrap">
   <header class="top">
+    <button class="icon-btn" id="nav-back" type="button" aria-label="رجوع" title="رجوع"></button>
     <div class="brand-wrap">
-      <span id="emblem"><svg class="emblem" viewBox="0 0 100 100" aria-hidden="true">
-        <g stroke="#2a1d10" stroke-width="3" stroke-linecap="round">
-          <path d="M18 80 L82 34" stroke="#f3e6c8" stroke-width="9"/><path d="M18 34 L82 80" stroke="#f3e6c8" stroke-width="9"/>
-          <circle cx="15" cy="78" r="6" fill="#f3e6c8"/><circle cx="21" cy="84" r="6" fill="#f3e6c8"/>
-          <circle cx="85" cy="78" r="6" fill="#f3e6c8"/><circle cx="79" cy="84" r="6" fill="#f3e6c8"/>
-          <circle cx="15" cy="36" r="6" fill="#f3e6c8"/><circle cx="85" cy="36" r="6" fill="#f3e6c8"/>
-        </g>
-        <path d="M28 52 C28 30 72 30 72 52 C72 62 66 66 64 72 L36 72 C34 66 28 62 28 52Z" fill="#f3e6c8" stroke="#2a1d10" stroke-width="3"/>
-        <ellipse cx="41" cy="54" rx="6" ry="7" fill="#2a1d10"/><ellipse cx="59" cy="54" rx="6" ry="7" fill="#2a1d10"/>
-        <path d="M50 60 l-3 5 h6z" fill="#2a1d10"/>
-        <path d="M40 72 v-4 M46 72 v-4 M54 72 v-4 M60 72 v-4" stroke="#2a1d10" stroke-width="2"/>
-        <ellipse cx="50" cy="38" rx="38" ry="8" fill="#2b1d10" stroke="#2a1d10" stroke-width="3"/>
-        <path d="M30 37 C30 14 70 14 70 37Z" fill="#3a2a1a" stroke="#2a1d10" stroke-width="3"/>
-        <path d="M30.5 32 C40 35 60 35 69.5 32 L70 37 C60 40 40 40 30 37Z" fill="#ffcf1f"/>
-      </svg></span>
+      <span class="emblem" id="emblem"></span>
       <div class="brand" id="brand">تحدي الإجابة<small>اختر لعبتك، والإجابة الأندر تكسب</small></div>
     </div>
+    <button class="icon-btn" id="nav-sound" type="button" aria-label="الأصوات"></button>
     <div class="hud" id="hud"></div>
-    <button class="nav-back" id="nav-back" type="button">→ رجوع</button>
-    <button class="nav-sound" id="nav-sound" type="button" aria-label="الأصوات"></button>
   </header>
   <main id="app"></main>
   <footer>النسب تقديرية لمدى شيوع كل إجابة بين المعجبين · لعبة معجبين غير رسمية</footer>
 </div>
-<div class="sky" aria-hidden="true"><svg class="cloud c1" viewBox="0 0 150 70"><path d="M22 60 C4 60 4 36 24 36 C24 16 52 10 62 26 C70 6 106 6 110 30 C134 26 146 46 132 60 Z" fill="#fff" stroke="#15110c" stroke-width="3.5" stroke-linejoin="round"/></svg><svg class="cloud c2" viewBox="0 0 150 70"><path d="M22 60 C4 60 4 36 24 36 C24 16 52 10 62 26 C70 6 106 6 110 30 C134 26 146 46 132 60 Z" fill="#fff" stroke="#15110c" stroke-width="3.5" stroke-linejoin="round"/></svg><svg class="cloud c3" viewBox="0 0 150 70"><path d="M22 60 C4 60 4 36 24 36 C24 16 52 10 62 26 C70 6 106 6 110 30 C134 26 146 46 132 60 Z" fill="#fff" stroke="#15110c" stroke-width="3.5" stroke-linejoin="round"/></svg></div>
-<svg class="katana" viewBox="0 0 110 640" aria-hidden="true">
-  <defs>
-    <linearGradient id="gold" x1="0" x2="1">
-      <stop offset="0" stop-color="#7a4f10"/><stop offset=".25" stop-color="#f6d77a"/><stop offset=".45" stop-color="#fff4c4"/>
-      <stop offset=".7" stop-color="#d9a233"/><stop offset="1" stop-color="#6e430c"/>
-    </linearGradient>
-    <linearGradient id="goldV" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#fff2bf"/><stop offset=".5" stop-color="#d9a233"/><stop offset="1" stop-color="#6e430c"/>
-    </linearGradient>
-    <linearGradient id="lacquer" x1="0" x2="1">
-      <stop offset="0" stop-color="#050303"/><stop offset=".22" stop-color="#3a0d0b"/><stop offset=".34" stop-color="#7a1c16"/>
-      <stop offset=".42" stop-color="#2a0807"/><stop offset=".75" stop-color="#120303"/><stop offset="1" stop-color="#000"/>
-    </linearGradient>
-    <linearGradient id="silk" x1="0" x2="1">
-      <stop offset="0" stop-color="#0b1020"/><stop offset=".45" stop-color="#2b3a6b"/><stop offset=".6" stop-color="#3f4f86"/><stop offset="1" stop-color="#0b1020"/>
-    </linearGradient>
-    <linearGradient id="horn" x1="0" x2="1">
-      <stop offset="0" stop-color="#000"/><stop offset=".4" stop-color="#4a4a4a"/><stop offset="1" stop-color="#000"/>
-    </linearGradient>
-    <radialGradient id="iron" cx=".4" cy=".35" r=".8">
-      <stop offset="0" stop-color="#5a4a3a"/><stop offset=".6" stop-color="#2a2018"/><stop offset="1" stop-color="#0d0905"/>
-    </radialGradient>
-    <linearGradient id="cord" x1="0" x2="1">
-      <stop offset="0" stop-color="#4a0b12"/><stop offset=".5" stop-color="#b3283a"/><stop offset="1" stop-color="#4a0b12"/>
-    </linearGradient>
-    <clipPath id="tsuka"><rect x="37" y="16" width="26" height="152" rx="9"/></clipPath>
-  </defs>
-
-  <g stroke="#140d05" stroke-width="1.1" stroke-linejoin="round">
-    <!-- silk cord (sageo) hanging behind -->
-    <path d="M62 262 C92 278 96 330 80 372 C70 398 76 430 88 452" fill="none" stroke="url(#cord)" stroke-width="5" stroke-linecap="round"/>
-    <path d="M62 262 C92 278 96 330 80 372 C70 398 76 430 88 452" fill="none" stroke="#f6d77a" stroke-width="1.2" stroke-dasharray="2 4" opacity=".8"/>
-    <!-- tassel -->
-    <path d="M84 450 l8 0 l4 34 l-16 0z" fill="url(#cord)"/>
-    <path d="M84 456 h8 M83 462 h10" stroke="url(#gold)" stroke-width="2.5"/>
-    <path d="M82 472 v12 M86 472 v13 M90 472 v12 M94 472 v11" stroke="#6a121c" stroke-width="1"/>
-
-    <!-- handle (tsuka): ray-skin + silk wrap -->
-    <rect x="37" y="16" width="26" height="152" rx="9" fill="#efe6d2"/>
-    <g clip-path="url(#tsuka)"><path d="M36 10 L64 23 L64 30 L36 17Z" fill="url(#silk)" stroke="#140d05" stroke-width=".8"/><path d="M64 10 L36 23 L36 30 L64 17Z" fill="url(#silk)" stroke="#140d05" stroke-width=".8"/><path d="M36 25 L64 38 L64 45 L36 32Z" fill="url(#silk)" stroke="#140d05" stroke-width=".8"/><path d="M64 25 L36 38 L36 45 L64 32Z" fill="url(#silk)" stroke="#140d05" stroke-width=".8"/><path d="M36 40 L64 53 L64 60 L36 47Z" fill="url(#silk)" stroke="#140d05" stroke-width=".8"/><path d="M64 40 L36 53 L36 60 L64 47Z" fill="url(#silk)" stroke="#140d05" stroke-width=".8"/><path d="M36 55 L64 68 L64 75 L36 62Z" fill="url(#silk)" stroke="#140d05" stroke-width=".8"/><path d="M64 55 L36 68 L36 75 L64 62Z" fill="url(#silk)" stroke="#140d05" stroke-width=".8"/><path d="M36 70 L64 83 L64 90 L36 77Z" fill="url(#silk)" stroke="#140d05" stroke-width=".8"/><path d="M64 70 L36 83 L36 90 L64 77Z" fill="url(#silk)" stroke="#140d05" stroke-width=".8"/><path d="M36 85 L64 98 L64 105 L36 92Z" fill="url(#silk)" stroke="#140d05" stroke-width=".8"/><path d="M64 85 L36 98 L36 105 L64 92Z" fill="url(#silk)" stroke="#140d05" stroke-width=".8"/><path d="M36 100 L64 113 L64 120 L36 107Z" fill="url(#silk)" stroke="#140d05" stroke-width=".8"/><path d="M64 100 L36 113 L36 120 L64 107Z" fill="url(#silk)" stroke="#140d05" stroke-width=".8"/><path d="M36 115 L64 128 L64 135 L36 122Z" fill="url(#silk)" stroke="#140d05" stroke-width=".8"/><path d="M64 115 L36 128 L36 135 L64 122Z" fill="url(#silk)" stroke="#140d05" stroke-width=".8"/><path d="M36 130 L64 143 L64 150 L36 137Z" fill="url(#silk)" stroke="#140d05" stroke-width=".8"/><path d="M64 130 L36 143 L36 150 L64 137Z" fill="url(#silk)" stroke="#140d05" stroke-width=".8"/><path d="M36 145 L64 158 L64 165 L36 152Z" fill="url(#silk)" stroke="#140d05" stroke-width=".8"/><path d="M64 145 L36 158 L36 165 L64 152Z" fill="url(#silk)" stroke="#140d05" stroke-width=".8"/><path d="M36 160 L64 173 L64 180 L36 167Z" fill="url(#silk)" stroke="#140d05" stroke-width=".8"/><path d="M64 160 L36 173 L36 180 L64 167Z" fill="url(#silk)" stroke="#140d05" stroke-width=".8"/><path d="M36 175 L64 188 L64 195 L36 182Z" fill="url(#silk)" stroke="#140d05" stroke-width=".8"/><path d="M64 175 L36 188 L36 195 L64 182Z" fill="url(#silk)" stroke="#140d05" stroke-width=".8"/></g>
-    <rect x="37" y="16" width="26" height="152" rx="9" fill="none"/>
-    <!-- gold ornament under the wrap (menuki) -->
-    <path d="M50 84 c5 -6 10 -2 8 4 c6 1 5 8 -1 8 c1 6 -6 8 -8 2 c-2 6 -9 4 -8 -2 c-6 0 -7 -7 -1 -8 c-2 -6 4 -10 10 -4z" fill="url(#gold)" stroke-width=".8"/>
-    <circle cx="50" cy="91" r="2.4" fill="#8a1a14" stroke-width=".6"/>
-    <!-- pommel cap (kashira) -->
-    <path d="M36 22 C36 8 64 8 64 22 L64 26 L36 26Z" fill="url(#gold)"/>
-    <path d="M40 20 C46 15 54 15 60 20" fill="none" stroke="#7a4f10" stroke-width=".9"/>
-    <!-- collar (fuchi) -->
-    <rect x="35" y="164" width="30" height="12" rx="2.5" fill="url(#gold)"/>
-    <path d="M37 170 h26" stroke="#7a4f10" stroke-width=".8"/>
-
-    <!-- spacers + guard (tsuba) -->
-    <ellipse cx="50" cy="179" rx="19" ry="3.5" fill="url(#gold)"/>
-    <ellipse cx="50" cy="188" rx="33" ry="10" fill="#0d0905"/>
-    <ellipse cx="50" cy="185" rx="33" ry="10" fill="url(#iron)" stroke="url(#gold)" stroke-width="2.2"/>
-    <ellipse cx="50" cy="185" rx="24" ry="6.6" fill="none" stroke="#c9963a" stroke-width=".8" opacity=".8"/>
-    <path d="M24 183 q6 -5 12 0 M64 183 q6 -5 12 0 M42 191 q8 3 16 0" fill="none" stroke="#e0b452" stroke-width="1" opacity=".9"/>
-    <ellipse cx="50" cy="194" rx="18" ry="3.2" fill="url(#gold)"/>
-    <!-- blade collar (habaki) -->
-    <path d="M40 196 H60 L59 208 H41Z" fill="url(#gold)"/>
-    <path d="M42 199 L58 205 M42 204 L50 207" stroke="#fff6d0" stroke-width=".7" opacity=".8"/>
-
-    <!-- scabbard (saya): deep red-black lacquer -->
-    <path d="M38 208 H62 L59 606 C59 614 41 614 41 606Z" fill="url(#lacquer)"/>
-    <path d="M44.5 222 L43.5 598" stroke="#fff" stroke-opacity=".35" stroke-width="1.6" stroke-linecap="round"/>
-    <path d="M55 230 L54 590" stroke="#fff" stroke-opacity=".08" stroke-width="3" stroke-linecap="round"/>
-    <!-- mouth ring (koiguchi) -->
-    <rect x="37" y="208" width="26" height="14" rx="2.5" fill="url(#horn)"/>
-    <path d="M37 210 H63 M37 220 H63" stroke="url(#gold)" stroke-width="1.4"/>
-    <!-- gold bands on the scabbard -->
-    <path d="M38.6 300 H61.4" stroke="url(#gold)" stroke-width="2.4"/>
-    <path d="M40 560 H60" stroke="url(#gold)" stroke-width="2.4"/>
-    <g fill="url(#gold)" opacity=".9"><circle cx="47.0" cy="336.4" r="2.2"/><circle cx="50.4" cy="338.9" r="2.2"/><circle cx="49.1" cy="342.9" r="2.2"/><circle cx="44.9" cy="342.9" r="2.2"/><circle cx="43.6" cy="338.9" r="2.2"/><circle cx="47" cy="340" r="1.8" fill="#8a1a14"/></g><g fill="url(#gold)" opacity=".9"><circle cx="54.0" cy="363.4" r="1.6"/><circle cx="56.5" cy="365.2" r="1.6"/><circle cx="55.5" cy="368.1" r="1.6"/><circle cx="52.5" cy="368.1" r="1.6"/><circle cx="51.5" cy="365.2" r="1.6"/><circle cx="54" cy="366" r="1.3" fill="#8a1a14"/></g><g fill="url(#gold)" opacity=".9"><circle cx="46.0" cy="393.9" r="1.3"/><circle cx="48.0" cy="395.4" r="1.3"/><circle cx="47.2" cy="397.7" r="1.3"/><circle cx="44.8" cy="397.7" r="1.3"/><circle cx="44.0" cy="395.4" r="1.3"/><circle cx="46" cy="396" r="1.1" fill="#8a1a14"/></g><g fill="url(#gold)" opacity=".9"><circle cx="53.0" cy="464.6" r="2.1"/><circle cx="56.2" cy="466.9" r="2.1"/><circle cx="55.0" cy="470.8" r="2.1"/><circle cx="51.0" cy="470.8" r="2.1"/><circle cx="49.8" cy="466.9" r="2.1"/><circle cx="53" cy="468" r="1.7" fill="#8a1a14"/></g><g fill="url(#gold)" opacity=".9"><circle cx="46.0" cy="497.6" r="1.5"/><circle cx="48.3" cy="499.3" r="1.5"/><circle cx="47.4" cy="501.9" r="1.5"/><circle cx="44.6" cy="501.9" r="1.5"/><circle cx="43.7" cy="499.3" r="1.5"/><circle cx="46" cy="500" r="1.2" fill="#8a1a14"/></g><g fill="url(#gold)" opacity=".9"><circle cx="54.0" cy="524.0" r="1.2"/><circle cx="55.9" cy="525.4" r="1.2"/><circle cx="55.2" cy="527.6" r="1.2"/><circle cx="52.8" cy="527.6" r="1.2"/><circle cx="52.1" cy="525.4" r="1.2"/><circle cx="54" cy="526" r="1.0" fill="#8a1a14"/></g>
-    <!-- cord knob (kurikata) and lashing -->
-    <path d="M61 252 C69 252 70 270 61 270Z" fill="url(#horn)"/>
-    <path d="M38 266 L62 276 M38 276 L62 266 M38 282 L62 292 M38 292 L62 282" stroke="url(#cord)" stroke-width="4" stroke-linecap="round"/>
-    <path d="M38 266 L62 276 M38 276 L62 266 M38 282 L62 292 M38 292 L62 282" stroke="#f6d77a" stroke-width=".8" stroke-dasharray="1.5 3" opacity=".9" stroke-linecap="round"/>
-    <!-- end cap (kojiri) -->
-    <path d="M41 588 H59 L59 604 C59 618 41 618 41 604Z" fill="url(#goldV)"/>
-    <path d="M44 596 C48 600 52 600 56 596" fill="none" stroke="#7a4f10" stroke-width=".8"/>
-  </g>
-</svg>
-
-<div class="deco deco-hub" aria-hidden="true"><span class="shoot s1"></span><span class="shoot s2"></span></div>
-<div class="deco deco-aot" aria-hidden="true">
-  <span class="steam a"></span><span class="steam b"></span><span class="steam c"></span>
-  <svg class="wall" viewBox="0 0 2400 190" preserveAspectRatio="xMidYMax slice"><rect x="0" y="10" width="36" height="32" fill="#9a9182" stroke="#15110c" stroke-width="3"/><rect x="60" y="10" width="36" height="32" fill="#9a9182" stroke="#15110c" stroke-width="3"/><rect x="120" y="10" width="36" height="32" fill="#9a9182" stroke="#15110c" stroke-width="3"/><rect x="180" y="10" width="36" height="32" fill="#9a9182" stroke="#15110c" stroke-width="3"/><rect x="240" y="10" width="36" height="32" fill="#9a9182" stroke="#15110c" stroke-width="3"/><rect x="300" y="10" width="36" height="32" fill="#9a9182" stroke="#15110c" stroke-width="3"/><rect x="360" y="10" width="36" height="32" fill="#9a9182" stroke="#15110c" stroke-width="3"/><rect x="420" y="10" width="36" height="32" fill="#9a9182" stroke="#15110c" stroke-width="3"/><rect x="480" y="10" width="36" height="32" fill="#9a9182" stroke="#15110c" stroke-width="3"/><rect x="540" y="10" width="36" height="32" fill="#9a9182" stroke="#15110c" stroke-width="3"/><rect x="600" y="10" width="36" height="32" fill="#9a9182" stroke="#15110c" stroke-width="3"/><rect x="660" y="10" width="36" height="32" fill="#9a9182" stroke="#15110c" stroke-width="3"/><rect x="720" y="10" width="36" height="32" fill="#9a9182" stroke="#15110c" stroke-width="3"/><rect x="780" y="10" width="36" height="32" fill="#9a9182" stroke="#15110c" stroke-width="3"/><rect x="840" y="10" width="36" height="32" fill="#9a9182" stroke="#15110c" stroke-width="3"/><rect x="900" y="10" width="36" height="32" fill="#9a9182" stroke="#15110c" stroke-width="3"/><rect x="960" y="10" width="36" height="32" fill="#9a9182" stroke="#15110c" stroke-width="3"/><rect x="1020" y="10" width="36" height="32" fill="#9a9182" stroke="#15110c" stroke-width="3"/><rect x="1080" y="10" width="36" height="32" fill="#9a9182" stroke="#15110c" stroke-width="3"/><rect x="1140" y="10" width="36" height="32" fill="#9a9182" stroke="#15110c" stroke-width="3"/><rect x="1200" y="10" width="36" height="32" fill="#9a9182" stroke="#15110c" stroke-width="3"/><rect x="1260" y="10" width="36" height="32" fill="#9a9182" stroke="#15110c" stroke-width="3"/><rect x="1320" y="10" width="36" height="32" fill="#9a9182" stroke="#15110c" stroke-width="3"/><rect x="1380" y="10" width="36" height="32" fill="#9a9182" stroke="#15110c" stroke-width="3"/><rect x="1440" y="10" width="36" height="32" fill="#9a9182" stroke="#15110c" stroke-width="3"/><rect x="1500" y="10" width="36" height="32" fill="#9a9182" stroke="#15110c" stroke-width="3"/><rect x="1560" y="10" width="36" height="32" fill="#9a9182" stroke="#15110c" stroke-width="3"/><rect x="1620" y="10" width="36" height="32" fill="#9a9182" stroke="#15110c" stroke-width="3"/><rect x="1680" y="10" width="36" height="32" fill="#9a9182" stroke="#15110c" stroke-width="3"/><rect x="1740" y="10" width="36" height="32" fill="#9a9182" stroke="#15110c" stroke-width="3"/><rect x="1800" y="10" width="36" height="32" fill="#9a9182" stroke="#15110c" stroke-width="3"/><rect x="1860" y="10" width="36" height="32" fill="#9a9182" stroke="#15110c" stroke-width="3"/><rect x="1920" y="10" width="36" height="32" fill="#9a9182" stroke="#15110c" stroke-width="3"/><rect x="1980" y="10" width="36" height="32" fill="#9a9182" stroke="#15110c" stroke-width="3"/><rect x="2040" y="10" width="36" height="32" fill="#9a9182" stroke="#15110c" stroke-width="3"/><rect x="2100" y="10" width="36" height="32" fill="#9a9182" stroke="#15110c" stroke-width="3"/><rect x="2160" y="10" width="36" height="32" fill="#9a9182" stroke="#15110c" stroke-width="3"/><rect x="2220" y="10" width="36" height="32" fill="#9a9182" stroke="#15110c" stroke-width="3"/><rect x="2280" y="10" width="36" height="32" fill="#9a9182" stroke="#15110c" stroke-width="3"/><rect x="2340" y="10" width="36" height="32" fill="#9a9182" stroke="#15110c" stroke-width="3"/><g stroke="#5c564b" stroke-width="2"><rect x="-80" y="40" width="80" height="25" fill="#958c7d"/><rect x="0" y="40" width="80" height="25" fill="#8d8577"/><rect x="80" y="40" width="80" height="25" fill="#7d7568"/><rect x="160" y="40" width="80" height="25" fill="#958c7d"/><rect x="240" y="40" width="80" height="25" fill="#8d8577"/><rect x="320" y="40" width="80" height="25" fill="#7d7568"/><rect x="400" y="40" width="80" height="25" fill="#958c7d"/><rect x="480" y="40" width="80" height="25" fill="#8d8577"/><rect x="560" y="40" width="80" height="25" fill="#7d7568"/><rect x="640" y="40" width="80" height="25" fill="#958c7d"/><rect x="720" y="40" width="80" height="25" fill="#8d8577"/><rect x="800" y="40" width="80" height="25" fill="#7d7568"/><rect x="880" y="40" width="80" height="25" fill="#958c7d"/><rect x="960" y="40" width="80" height="25" fill="#8d8577"/><rect x="1040" y="40" width="80" height="25" fill="#7d7568"/><rect x="1120" y="40" width="80" height="25" fill="#958c7d"/><rect x="1200" y="40" width="80" height="25" fill="#8d8577"/><rect x="1280" y="40" width="80" height="25" fill="#7d7568"/><rect x="1360" y="40" width="80" height="25" fill="#958c7d"/><rect x="1440" y="40" width="80" height="25" fill="#8d8577"/><rect x="1520" y="40" width="80" height="25" fill="#7d7568"/><rect x="1600" y="40" width="80" height="25" fill="#958c7d"/><rect x="1680" y="40" width="80" height="25" fill="#8d8577"/><rect x="1760" y="40" width="80" height="25" fill="#7d7568"/><rect x="1840" y="40" width="80" height="25" fill="#958c7d"/><rect x="1920" y="40" width="80" height="25" fill="#8d8577"/><rect x="2000" y="40" width="80" height="25" fill="#7d7568"/><rect x="2080" y="40" width="80" height="25" fill="#958c7d"/><rect x="2160" y="40" width="80" height="25" fill="#8d8577"/><rect x="2240" y="40" width="80" height="25" fill="#7d7568"/><rect x="2320" y="40" width="80" height="25" fill="#958c7d"/><rect x="-40" y="65" width="80" height="25" fill="#8d8577"/><rect x="40" y="65" width="80" height="25" fill="#7d7568"/><rect x="120" y="65" width="80" height="25" fill="#958c7d"/><rect x="200" y="65" width="80" height="25" fill="#8d8577"/><rect x="280" y="65" width="80" height="25" fill="#7d7568"/><rect x="360" y="65" width="80" height="25" fill="#958c7d"/><rect x="440" y="65" width="80" height="25" fill="#8d8577"/><rect x="520" y="65" width="80" height="25" fill="#7d7568"/><rect x="600" y="65" width="80" height="25" fill="#958c7d"/><rect x="680" y="65" width="80" height="25" fill="#8d8577"/><rect x="760" y="65" width="80" height="25" fill="#7d7568"/><rect x="840" y="65" width="80" height="25" fill="#958c7d"/><rect x="920" y="65" width="80" height="25" fill="#8d8577"/><rect x="1000" y="65" width="80" height="25" fill="#7d7568"/><rect x="1080" y="65" width="80" height="25" fill="#958c7d"/><rect x="1160" y="65" width="80" height="25" fill="#8d8577"/><rect x="1240" y="65" width="80" height="25" fill="#7d7568"/><rect x="1320" y="65" width="80" height="25" fill="#958c7d"/><rect x="1400" y="65" width="80" height="25" fill="#8d8577"/><rect x="1480" y="65" width="80" height="25" fill="#7d7568"/><rect x="1560" y="65" width="80" height="25" fill="#958c7d"/><rect x="1640" y="65" width="80" height="25" fill="#8d8577"/><rect x="1720" y="65" width="80" height="25" fill="#7d7568"/><rect x="1800" y="65" width="80" height="25" fill="#958c7d"/><rect x="1880" y="65" width="80" height="25" fill="#8d8577"/><rect x="1960" y="65" width="80" height="25" fill="#7d7568"/><rect x="2040" y="65" width="80" height="25" fill="#958c7d"/><rect x="2120" y="65" width="80" height="25" fill="#8d8577"/><rect x="2200" y="65" width="80" height="25" fill="#7d7568"/><rect x="2280" y="65" width="80" height="25" fill="#958c7d"/><rect x="2360" y="65" width="80" height="25" fill="#8d8577"/><rect x="-80" y="90" width="80" height="25" fill="#7d7568"/><rect x="0" y="90" width="80" height="25" fill="#958c7d"/><rect x="80" y="90" width="80" height="25" fill="#8d8577"/><rect x="160" y="90" width="80" height="25" fill="#7d7568"/><rect x="240" y="90" width="80" height="25" fill="#958c7d"/><rect x="320" y="90" width="80" height="25" fill="#8d8577"/><rect x="400" y="90" width="80" height="25" fill="#7d7568"/><rect x="480" y="90" width="80" height="25" fill="#958c7d"/><rect x="560" y="90" width="80" height="25" fill="#8d8577"/><rect x="640" y="90" width="80" height="25" fill="#7d7568"/><rect x="720" y="90" width="80" height="25" fill="#958c7d"/><rect x="800" y="90" width="80" height="25" fill="#8d8577"/><rect x="880" y="90" width="80" height="25" fill="#7d7568"/><rect x="960" y="90" width="80" height="25" fill="#958c7d"/><rect x="1040" y="90" width="80" height="25" fill="#8d8577"/><rect x="1120" y="90" width="80" height="25" fill="#7d7568"/><rect x="1200" y="90" width="80" height="25" fill="#958c7d"/><rect x="1280" y="90" width="80" height="25" fill="#8d8577"/><rect x="1360" y="90" width="80" height="25" fill="#7d7568"/><rect x="1440" y="90" width="80" height="25" fill="#958c7d"/><rect x="1520" y="90" width="80" height="25" fill="#8d8577"/><rect x="1600" y="90" width="80" height="25" fill="#7d7568"/><rect x="1680" y="90" width="80" height="25" fill="#958c7d"/><rect x="1760" y="90" width="80" height="25" fill="#8d8577"/><rect x="1840" y="90" width="80" height="25" fill="#7d7568"/><rect x="1920" y="90" width="80" height="25" fill="#958c7d"/><rect x="2000" y="90" width="80" height="25" fill="#8d8577"/><rect x="2080" y="90" width="80" height="25" fill="#7d7568"/><rect x="2160" y="90" width="80" height="25" fill="#958c7d"/><rect x="2240" y="90" width="80" height="25" fill="#8d8577"/><rect x="2320" y="90" width="80" height="25" fill="#7d7568"/><rect x="-40" y="115" width="80" height="25" fill="#958c7d"/><rect x="40" y="115" width="80" height="25" fill="#8d8577"/><rect x="120" y="115" width="80" height="25" fill="#7d7568"/><rect x="200" y="115" width="80" height="25" fill="#958c7d"/><rect x="280" y="115" width="80" height="25" fill="#8d8577"/><rect x="360" y="115" width="80" height="25" fill="#7d7568"/><rect x="440" y="115" width="80" height="25" fill="#958c7d"/><rect x="520" y="115" width="80" height="25" fill="#8d8577"/><rect x="600" y="115" width="80" height="25" fill="#7d7568"/><rect x="680" y="115" width="80" height="25" fill="#958c7d"/><rect x="760" y="115" width="80" height="25" fill="#8d8577"/><rect x="840" y="115" width="80" height="25" fill="#7d7568"/><rect x="920" y="115" width="80" height="25" fill="#958c7d"/><rect x="1000" y="115" width="80" height="25" fill="#8d8577"/><rect x="1080" y="115" width="80" height="25" fill="#7d7568"/><rect x="1160" y="115" width="80" height="25" fill="#958c7d"/><rect x="1240" y="115" width="80" height="25" fill="#8d8577"/><rect x="1320" y="115" width="80" height="25" fill="#7d7568"/><rect x="1400" y="115" width="80" height="25" fill="#958c7d"/><rect x="1480" y="115" width="80" height="25" fill="#8d8577"/><rect x="1560" y="115" width="80" height="25" fill="#7d7568"/><rect x="1640" y="115" width="80" height="25" fill="#958c7d"/><rect x="1720" y="115" width="80" height="25" fill="#8d8577"/><rect x="1800" y="115" width="80" height="25" fill="#7d7568"/><rect x="1880" y="115" width="80" height="25" fill="#958c7d"/><rect x="1960" y="115" width="80" height="25" fill="#8d8577"/><rect x="2040" y="115" width="80" height="25" fill="#7d7568"/><rect x="2120" y="115" width="80" height="25" fill="#958c7d"/><rect x="2200" y="115" width="80" height="25" fill="#8d8577"/><rect x="2280" y="115" width="80" height="25" fill="#7d7568"/><rect x="2360" y="115" width="80" height="25" fill="#958c7d"/><rect x="-80" y="140" width="80" height="25" fill="#8d8577"/><rect x="0" y="140" width="80" height="25" fill="#7d7568"/><rect x="80" y="140" width="80" height="25" fill="#958c7d"/><rect x="160" y="140" width="80" height="25" fill="#8d8577"/><rect x="240" y="140" width="80" height="25" fill="#7d7568"/><rect x="320" y="140" width="80" height="25" fill="#958c7d"/><rect x="400" y="140" width="80" height="25" fill="#8d8577"/><rect x="480" y="140" width="80" height="25" fill="#7d7568"/><rect x="560" y="140" width="80" height="25" fill="#958c7d"/><rect x="640" y="140" width="80" height="25" fill="#8d8577"/><rect x="720" y="140" width="80" height="25" fill="#7d7568"/><rect x="800" y="140" width="80" height="25" fill="#958c7d"/><rect x="880" y="140" width="80" height="25" fill="#8d8577"/><rect x="960" y="140" width="80" height="25" fill="#7d7568"/><rect x="1040" y="140" width="80" height="25" fill="#958c7d"/><rect x="1120" y="140" width="80" height="25" fill="#8d8577"/><rect x="1200" y="140" width="80" height="25" fill="#7d7568"/><rect x="1280" y="140" width="80" height="25" fill="#958c7d"/><rect x="1360" y="140" width="80" height="25" fill="#8d8577"/><rect x="1440" y="140" width="80" height="25" fill="#7d7568"/><rect x="1520" y="140" width="80" height="25" fill="#958c7d"/><rect x="1600" y="140" width="80" height="25" fill="#8d8577"/><rect x="1680" y="140" width="80" height="25" fill="#7d7568"/><rect x="1760" y="140" width="80" height="25" fill="#958c7d"/><rect x="1840" y="140" width="80" height="25" fill="#8d8577"/><rect x="1920" y="140" width="80" height="25" fill="#7d7568"/><rect x="2000" y="140" width="80" height="25" fill="#958c7d"/><rect x="2080" y="140" width="80" height="25" fill="#8d8577"/><rect x="2160" y="140" width="80" height="25" fill="#7d7568"/><rect x="2240" y="140" width="80" height="25" fill="#958c7d"/><rect x="2320" y="140" width="80" height="25" fill="#8d8577"/><rect x="-40" y="165" width="80" height="25" fill="#7d7568"/><rect x="40" y="165" width="80" height="25" fill="#958c7d"/><rect x="120" y="165" width="80" height="25" fill="#8d8577"/><rect x="200" y="165" width="80" height="25" fill="#7d7568"/><rect x="280" y="165" width="80" height="25" fill="#958c7d"/><rect x="360" y="165" width="80" height="25" fill="#8d8577"/><rect x="440" y="165" width="80" height="25" fill="#7d7568"/><rect x="520" y="165" width="80" height="25" fill="#958c7d"/><rect x="600" y="165" width="80" height="25" fill="#8d8577"/><rect x="680" y="165" width="80" height="25" fill="#7d7568"/><rect x="760" y="165" width="80" height="25" fill="#958c7d"/><rect x="840" y="165" width="80" height="25" fill="#8d8577"/><rect x="920" y="165" width="80" height="25" fill="#7d7568"/><rect x="1000" y="165" width="80" height="25" fill="#958c7d"/><rect x="1080" y="165" width="80" height="25" fill="#8d8577"/><rect x="1160" y="165" width="80" height="25" fill="#7d7568"/><rect x="1240" y="165" width="80" height="25" fill="#958c7d"/><rect x="1320" y="165" width="80" height="25" fill="#8d8577"/><rect x="1400" y="165" width="80" height="25" fill="#7d7568"/><rect x="1480" y="165" width="80" height="25" fill="#958c7d"/><rect x="1560" y="165" width="80" height="25" fill="#8d8577"/><rect x="1640" y="165" width="80" height="25" fill="#7d7568"/><rect x="1720" y="165" width="80" height="25" fill="#958c7d"/><rect x="1800" y="165" width="80" height="25" fill="#8d8577"/><rect x="1880" y="165" width="80" height="25" fill="#7d7568"/><rect x="1960" y="165" width="80" height="25" fill="#958c7d"/><rect x="2040" y="165" width="80" height="25" fill="#8d8577"/><rect x="2120" y="165" width="80" height="25" fill="#7d7568"/><rect x="2200" y="165" width="80" height="25" fill="#958c7d"/><rect x="2280" y="165" width="80" height="25" fill="#8d8577"/><rect x="2360" y="165" width="80" height="25" fill="#7d7568"/></g><path d="M0 40 H2400" stroke="#15110c" stroke-width="4"/></svg>
-</div>
-<div class="deco deco-hxh" aria-hidden="true">
-  <span class="suit">♥</span><span class="suit">♠</span><span class="suit">♦</span><span class="suit">♣</span>
-  <svg class="hills" viewBox="0 0 1600 170" preserveAspectRatio="xMidYMax slice"><g stroke="#15110c" stroke-width="3"><path d="M0 120 C200 40 400 40 600 110 C800 30 1000 30 1200 105 C1350 50 1500 60 1600 100 V170 H0Z" fill="#5fb04a"/><path d="M0 150 C300 110 600 160 900 130 C1200 110 1400 150 1600 135 V170 H0Z" fill="#3f8f34"/></g></svg>
-</div>
-<div class="deco deco-got" aria-hidden="true">
-  <span class="snow"></span><span class="snow"></span><span class="snow"></span><span class="snow"></span><span class="snow"></span><span class="snow"></span><span class="snow"></span><span class="snow"></span>
-  <svg class="castle" viewBox="0 0 2400 180" preserveAspectRatio="xMidYMax slice"><g stroke="#0b1016" stroke-width="3"><rect x="0" y="70" width="40" height="26" fill="#1c2630"/><rect x="70" y="70" width="40" height="26" fill="#1c2630"/><rect x="140" y="70" width="40" height="26" fill="#1c2630"/><rect x="210" y="70" width="40" height="26" fill="#1c2630"/><rect x="280" y="70" width="40" height="26" fill="#1c2630"/><rect x="350" y="70" width="40" height="26" fill="#1c2630"/><rect x="420" y="70" width="40" height="26" fill="#1c2630"/><rect x="490" y="70" width="40" height="26" fill="#1c2630"/><rect x="560" y="70" width="40" height="26" fill="#1c2630"/><rect x="630" y="70" width="40" height="26" fill="#1c2630"/><rect x="700" y="70" width="40" height="26" fill="#1c2630"/><rect x="770" y="70" width="40" height="26" fill="#1c2630"/><rect x="840" y="70" width="40" height="26" fill="#1c2630"/><rect x="910" y="70" width="40" height="26" fill="#1c2630"/><rect x="980" y="70" width="40" height="26" fill="#1c2630"/><rect x="1050" y="70" width="40" height="26" fill="#1c2630"/><rect x="1120" y="70" width="40" height="26" fill="#1c2630"/><rect x="1190" y="70" width="40" height="26" fill="#1c2630"/><rect x="1260" y="70" width="40" height="26" fill="#1c2630"/><rect x="1330" y="70" width="40" height="26" fill="#1c2630"/><rect x="1400" y="70" width="40" height="26" fill="#1c2630"/><rect x="1470" y="70" width="40" height="26" fill="#1c2630"/><rect x="1540" y="70" width="40" height="26" fill="#1c2630"/><rect x="1610" y="70" width="40" height="26" fill="#1c2630"/><rect x="1680" y="70" width="40" height="26" fill="#1c2630"/><rect x="1750" y="70" width="40" height="26" fill="#1c2630"/><rect x="1820" y="70" width="40" height="26" fill="#1c2630"/><rect x="1890" y="70" width="40" height="26" fill="#1c2630"/><rect x="1960" y="70" width="40" height="26" fill="#1c2630"/><rect x="2030" y="70" width="40" height="26" fill="#1c2630"/><rect x="2100" y="70" width="40" height="26" fill="#1c2630"/><rect x="2170" y="70" width="40" height="26" fill="#1c2630"/><rect x="2240" y="70" width="40" height="26" fill="#1c2630"/><rect x="2310" y="70" width="40" height="26" fill="#1c2630"/><rect x="2380" y="70" width="40" height="26" fill="#1c2630"/><rect x="0" y="94" width="2400" height="86" fill="#1c2630"/><rect x="150" y="20" width="90" height="160" fill="#18212a"/><path d="M142 24 L195 -14 L248 24Z" fill="#141c24"/><rect x="188" y="70" width="14" height="22" rx="7" fill="#ffcc66" stroke="none"/><rect x="700" y="20" width="90" height="160" fill="#18212a"/><path d="M692 24 L745 -14 L798 24Z" fill="#141c24"/><rect x="738" y="70" width="14" height="22" rx="7" fill="#ffcc66" stroke="none"/><rect x="1300" y="20" width="90" height="160" fill="#18212a"/><path d="M1292 24 L1345 -14 L1398 24Z" fill="#141c24"/><rect x="1338" y="70" width="14" height="22" rx="7" fill="#ffcc66" stroke="none"/><rect x="1900" y="20" width="90" height="160" fill="#18212a"/><path d="M1892 24 L1945 -14 L1998 24Z" fill="#141c24"/><rect x="1938" y="70" width="14" height="22" rx="7" fill="#ffcc66" stroke="none"/></g></svg>
-</div>
-<div class="deco deco-hotd" aria-hidden="true">
-  <span class="ember"></span><span class="ember"></span><span class="ember"></span><span class="ember"></span><span class="ember"></span><span class="ember"></span><span class="ember"></span><span class="ember"></span>
-  <svg class="peaks" viewBox="0 0 1600 170" preserveAspectRatio="xMidYMax slice"><g stroke="#0a0202" stroke-width="3"><path d="M0 170 L120 60 L220 120 L360 20 L500 110 L640 50 L780 130 L920 40 L1060 115 L1200 30 L1340 100 L1480 55 L1600 120 V170Z" fill="#1d0705"/><path d="M0 170 L200 110 L420 150 L700 100 L1000 150 L1300 105 L1600 145 V170Z" fill="#2c0a07"/></g></svg>
-</div>
-<div class="deco deco-bb" aria-hidden="true">
-  <span class="weed"></span>
-  <svg class="desert" viewBox="0 0 1600 190" preserveAspectRatio="xMidYMax slice"><g stroke="#15110c" stroke-width="3" stroke-linejoin="round">
-    <path d="M60 190 L90 70 L300 62 L330 190Z" fill="#c9773d"/><path d="M90 70 L300 62 L296 84 L94 92Z" fill="#e09a5c"/>
-    <path d="M1150 190 L1176 90 L1420 84 L1450 190Z" fill="#b8692f"/><path d="M1176 90 L1420 84 L1416 104 L1180 110Z" fill="#d88a4c"/>
-    <path d="M0 160 C400 140 800 175 1200 150 C1400 140 1500 160 1600 152 V190 H0Z" fill="#e2b56f"/>
-    <path d="M520 160 V100 C520 88 540 88 540 100 V160 M520 130 H500 V112 C500 104 510 104 510 112 M540 120 H560 V104 C560 96 570 96 570 104" fill="none" stroke="#2f6b2a" stroke-width="10" stroke-linecap="round"/>
-    <path d="M960 156 V112 C960 102 976 102 976 112 V156" fill="none" stroke="#2f6b2a" stroke-width="10" stroke-linecap="round"/></g></svg>
-</div>
-<div class="deco deco-fb" aria-hidden="true">
-  <svg class="lines" preserveAspectRatio="none"><rect x="4%" y="3%" width="92%" height="94%" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="4"/><line x1="4%" y1="50%" x2="96%" y2="50%" stroke="rgba(255,255,255,.55)" stroke-width="4"/><circle cx="50%" cy="50%" r="90" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="4"/><circle cx="50%" cy="50%" r="6" fill="rgba(255,255,255,.7)"/></svg>
-  <svg class="ball" viewBox="0 0 100 100"><g stroke="#15110c" stroke-width="3" stroke-linejoin="round"><circle cx="50" cy="50" r="44" fill="#fff"/><path d="M50 34 L64 44 L59 61 L41 61 L36 44Z" fill="#15110c"/><path d="M50 34 L50 10 M64 44 L86 36 M59 61 L72 80 M41 61 L28 80 M36 44 L14 36" fill="none"/><path d="M38 9 L50 10 L61 9 M86 36 L92 52 M72 80 L62 92 M28 80 L38 92 M14 36 L8 52" fill="none" stroke-width="2.5"/></g></svg>
-</div>
-<div class="ocean" aria-hidden="true">
-  <div class="w w1"></div>
-  <svg class="ship" viewBox="0 0 140 130" aria-hidden="true">
-    <g stroke="#15110c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
-      <path d="M122 14 V104" stroke-width="3.5"/>
-      <path d="M123 16 H139 V40 H123Z" fill="#15110c"/>
-      <path d="M126 36 L136 22 M126 22 L136 36" stroke="#fff" stroke-width="2.5"/>
-      <circle cx="131" cy="27" r="5" fill="#fff" stroke="none"/>
-      <!-- coat -->
-      <path d="M40 74 C34 88 34 100 36 108 H84 C86 100 86 88 80 74Z" fill="#1f4f8a"/>
-      <path d="M60 76 V106" stroke-width="2"/><circle cx="55" cy="86" r="1.8" fill="#ffcf1f"/><circle cx="55" cy="96" r="1.8" fill="#ffcf1f"/>
-      <path d="M48 72 L60 82 L72 72" fill="#e8331f"/>
-      <!-- tail -->
-      <path d="M84 98 C100 96 104 80 96 70" fill="none" stroke="#f08a24" stroke-width="7"/>
-      <path d="M84 98 C100 96 104 80 96 70" fill="none" stroke="#15110c" stroke-width="1.5" stroke-dasharray="3 6"/>
-      <!-- waving paw -->
-      <g class="hand"><path d="M86 52 C88 44 98 44 98 52 C98 58 92 62 88 60 C84 60 84 56 86 52Z" fill="#f6b26b"/><path d="M89 50 v-3 M93 49 v-3" stroke-width="1.5"/></g>
-      <path d="M78 76 L88 60" stroke="#1f4f8a" stroke-width="7"/><path d="M78 76 L88 60" stroke-width="0" />
-      <!-- head -->
-      <path d="M40 40 L36 18 L52 30Z M80 40 L84 18 L68 30Z" fill="#f08a24"/>
-      <path d="M40 24 L44 30 M80 24 L76 30" stroke="#f6b26b" stroke-width="3"/>
-      <ellipse cx="60" cy="50" rx="24" ry="21" fill="#f6a04a"/>
-      <path d="M46 36 C50 40 52 44 52 48 M74 36 C70 40 68 44 68 48" fill="none" stroke="#c96a1e" stroke-width="3"/>
-      <ellipse cx="60" cy="60" rx="12" ry="8" fill="#fff4e0"/>
-      <path d="M57 56 L63 56 L60 60Z" fill="#e8331f"/>
-      <path d="M60 60 C58 64 54 64 53 62 M60 60 C62 64 66 64 67 62" fill="none" stroke-width="1.8"/>
-      <path d="M44 58 H30 M44 62 L31 65 M76 58 H90 M76 62 L89 65" stroke-width="1.5"/>
-      <!-- eye + eyepatch -->
-      <ellipse cx="51" cy="48" rx="3.6" ry="4.4" fill="#15110c"/><circle cx="52" cy="46.5" r="1.3" fill="#fff" stroke="none"/>
-      <path d="M38 38 L84 52" stroke-width="2"/>
-      <ellipse cx="69" cy="48" rx="6.5" ry="6" fill="#15110c"/>
-      <!-- tricorn hat -->
-      <path d="M28 32 C40 24 80 24 92 32 C84 38 36 38 28 32Z" fill="#15110c"/>
-      <path d="M38 31 C38 10 82 10 82 31Z" fill="#2b1d10"/>
-      <path d="M38 28 C50 32 70 32 82 28" fill="none" stroke="#ffcf1f" stroke-width="3"/>
-      <circle cx="60" cy="19" r="4.5" fill="#fff" stroke-width="1.5"/><path d="M55 24 L65 14 M55 14 L65 24" stroke="#fff" stroke-width="2"/>
-      <!-- boat -->
-      <path d="M6 104 H134 L120 126 H20Z" fill="#8a5a2b" stroke-width="3"/>
-      <path d="M12 112 H128" stroke="#5e3b19" stroke-width="2"/>
-      <circle cx="26" cy="104" r="6" fill="#ffcf1f"/>
-    </g>
-  </svg>
-  <div class="w w2"></div>
-  <div class="w w3"></div>
-</div>
-
 <script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
 <script type="module" src="js/app.js"></script>
-
 </body>
 </html>

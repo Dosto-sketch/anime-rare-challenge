@@ -39,7 +39,7 @@ test("a whole solo game: several names, a skip, rare answers, final score", asyn
     await expect(page.locator("#hud")).toContainText(`أنت: ${score}`);
     await page.click("#next");
   }
-  await expect(page.locator(".wanted")).toContainText(`${score} نقطة`);
+  await expect(page.locator(".result-card")).toContainText(`${score} نقطة`);
   await page.click("#menu");
   await expect(page.locator("#hud")).toContainText(`${score}`); // best score kept
   expect(errors).toEqual([]);
