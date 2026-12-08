@@ -1,5 +1,5 @@
 import { GAMES, EMBLEMS, CATS, LOGOS } from "./games.js";
-import { findAnswer, pointsFor, prepGame } from "./match.js";
+import { findAnswer, pointsFor, prepGame, severalNames } from "./match.js";
 import { sfx, isSoundOn, setSoundOn } from "./sound.js";
 
 let G = GAMES.op;
@@ -570,7 +570,9 @@ function askScreen(p) {
     const idx = findAnswer(Q, v);
     if (idx === -1 && tries === 0) {
       tries++;
-      msg.textContent = "ما عرفنا هالإجابة. تأكد من الكتابة وجرّب مرة ثانية، أو أرسلها كما هي.";
+      msg.textContent = severalNames(Q, v)
+        ? "اكتب اسم واحد بس. الإجابة اللي فيها أكثر من اسم ما تنحسب."
+        : "ما عرفنا هالإجابة. تأكد من الكتابة وجرّب مرة ثانية، أو أرسلها كما هي.";
       return;
     }
     record(p, v, idx);

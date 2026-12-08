@@ -41,28 +41,53 @@ function closerElsewhere(Q, ans, x, lx) {
   }
   return false;
 }
-export function findAnswer(Q, input) {
+// Does the input also hold the name of someone else from this game? ("لوفي زورو سانجي" is three guesses in
+// one, not one answer with extra words.) Returns "word" when another name is typed as its own word (or two
+// words), "inside" when it only shows up glued into the rest of the text, else null.
+// `al` is the name we found inside the input, if the match was of that kind.
+function otherName(Q, input, x, ans, al) {
+  const tokens = String(input).split(/[\s،,؛;/&+._-]+/).map(norm).filter(Boolean);
+  const grams = new Set([...tokens, ...tokens.slice(1).map((t, i) => tokens[i] + t)]);
+  // words that are part of one of this answer's own names ("بيغ" in "بيغ مام") don't count
+  const mine = g => ans.aliases.some(n => n.includes(g));
+  for (const o of Q.names || []) if (o.ans.ent !== ans.ent && o.n.length >= 2 && grams.has(o.n) && !mine(o.n)) return "word";
+  if (!al) return null;
+  const rest = x.split(al).join(" ");
+  for (const o of Q.names || []) if (o.ans.ent !== ans.ent && o.n.length >= 4 && rest.includes(o.n)) return "inside";
+  return null;
+}
+// One of the answer's longer names with a one-letter slip ("kurozmi orochi", "صلاح الشهري")? That is one name,
+// even if the slip happens to spell someone else's name.
+const oneSlipFrom = (ans, x) => ans.aliases.some(n => n.length >= 6 && lev(n, x, 1) <= 1);
+// strict=true only accepts a name typed whole (or with a typo): no extra words and no "sounds like".
+// It is the second try when the first match turned out to hold two names.
+export function findAnswer(Q, input, strict = false) {
   const x = norm(input), lx = loose(input);
   if (!x) return -1;
-  let best = -1, bestScore = 0, fuzzy = null;
-  const take = (score, idx, f) => { if (score > bestScore) { bestScore = score; best = idx; fuzzy = f; } };
+  let best = -1, bestScore = 0, fuzzy = null, inside = null;
+  const take = (score, idx, f, al = null) => { if (score > bestScore) { bestScore = score; best = idx; fuzzy = f; inside = al; } };
   Q.a.forEach((ans, idx) => {
     for (const al of ans.aliases) {
       if (al === x) take(1000 + al.length, idx, null);
-      else if (al.length >= 4 && x.includes(al)) take(500 + al.length, idx, null);
+      else if (!strict && al.length >= 4 && x.includes(al)) take(500 + al.length, idx, null, al);
       else if (x.length >= 4 && al.includes(x) && x.length >= al.length * 0.6) take(400 + x.length, idx, null);
       else {
         const max = typoBudget(al.length), dist = max ? lev(al, x, max) : 99;
         if (dist <= max) take(300 - dist * 10, idx, { dist, loose: false });
       }
     }
-    for (const al of ans.loose) {
+    if (!strict) for (const al of ans.loose) {
       if (al.length < 3) continue;
       const max = looseBudget(al.length), dist = al === lx ? 0 : max ? lev(al, lx, max) : 99;
       if (dist <= max) take(250 - dist * 10, idx, { dist, loose: true });
     }
   });
   if (best >= 0 && fuzzy && closerElsewhere(Q, Q.a[best], x, lx)) return -1;
+  // Only a "name plus extra words" match can hide a second guess. (A whole input that is one name with a typo
+  // is left alone: a typo can easily turn a word into someone else's name, like "بونو فيرنانديز".)
+  if (best >= 0 && (inside || (strict && bestScore < 1000)) && !oneSlipFrom(Q.a[best], x) && otherName(Q, input, x, Q.a[best], inside)) {
+    return strict ? -1 : findAnswer(Q, input, true);
+  }
   return best;
 }
 export const pointsFor = pct => 100 - pct;
@@ -76,5 +101,30 @@ export function prepGame(g) {
     ans.loose = [...new Set(ans.aliases.map(loose).filter(Boolean))];
     ans.aliases.forEach(al => g.allNames.push({ n: al, l: loose(al), qi, ans }));
   }));
+  // Answers that share any alias are the same person (or thing) across questions: give them one id.
+  const all = g.questions.flatMap(Q => Q.a), owner = new Map();
+  all.forEach((ans, i) => { ans.ent = i; });
+  const root = a => { while (a.ent !== all[a.ent].ent) a.ent = all[a.ent].ent; return all[a.ent]; };
+  for (const ans of all) for (const al of ans.aliases) {
+    const o = owner.get(al);
+    if (!o) owner.set(al, ans); else { const r1 = root(o), r2 = root(ans); if (r1 !== r2) r2.ent = r1.ent; }
+  }
+  for (const ans of all) ans.ent = root(ans).ent;
   g.questions.forEach(Q => { Q.names = g.allNames; });
+}
+
+// For the hint under the answer box: did the player type more than one name from this game?
+// Reads names word by word, longest first, so "بيغ مام" is one name and not "بيغ" + "مام".
+export function severalNames(Q, input) {
+  const tokens = String(input).split(/[\s،,؛;/&+._-]+/).map(norm).filter(Boolean);
+  const byName = new Map();
+  for (const o of Q.names || []) if (o.n.length >= 3) byName.set(o.n, o.ans.ent);
+  const used = new Array(tokens.length).fill(false), ents = new Set();
+  for (let len = Math.min(4, tokens.length); len >= 1; len--) for (let i = 0; i + len <= tokens.length; i++) {
+    if (used.slice(i, i + len).some(Boolean)) continue;
+    const ent = byName.get(tokens.slice(i, i + len).join(""));
+    if (ent === undefined) continue;
+    ents.add(ent); used.fill(true, i, i + len);
+  }
+  return ents.size >= 2;
 }
