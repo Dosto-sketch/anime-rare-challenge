@@ -1,6 +1,7 @@
 import { GAMES, EMBLEMS, CATS, LOGOS } from "./games.js";
 import { findAnswer, pointsFor, prepGame, severalNames } from "./match.js";
 import { sfx, isSoundOn, setSoundOn } from "./sound.js";
+import { PROTOCOL, CODE_LEN, secureOK, newCode, cleanCode, validCode, roomSecrets, newIdentity, connect, bankId } from "./net.js";
 
 let G = GAMES.op;
 let QUESTIONS = G.questions;
@@ -91,7 +92,7 @@ function home() {
     </ul>
     <div class="modes" role="group" aria-label="طريقة اللعب">
       <button class="mode" id="m-solo" aria-pressed="${!vs && !online}"><b>لحالي</b><span>حاول تكسر أفضل نتيجة لك</span></button>
-      <button class="mode" id="m-on" aria-pressed="${online}" ${db ? "" : "disabled"}><b>أونلاين ضد صديق</b><span>${db ? "كل واحد من جهازه ومتصفحه، برمز غرفة" : "ما قدرنا نحمّل أداة الاتصال. تأكد من الإنترنت وحدّث الصفحة."}</span></button>
+      <button class="mode" id="m-on" aria-pressed="${online}" ${db ? "" : "disabled"}><b>أونلاين ضد صديق</b><span>${db ? "كل واحد من جهازه ومتصفحه، برمز غرفة" : secureOK ? "ما قدرنا نحمّل أداة الاتصال. تأكد من الإنترنت وحدّث الصفحة." : "اللعب أونلاين يشتغل لما تفتح الموقع من رابط https."}</span></button>
     </div>
     <div class="names">
       <div class="field"><label for="n1">${vs ? "اسم اللاعب الأول" : "اسمك"}</label><input type="text" id="n1" maxlength="18" placeholder="مثلًا: ${G.ph[0]}" value="${esc(setup.names[0])}"></div>
@@ -107,55 +108,27 @@ function home() {
   app.querySelector("#go").onclick = () => { keep(); if (setup.mode === "online") onlineScreen(); else start(); };
 }
 
-// ---------- Online (2–5 browsers via a public message relay, with a room code; the room creator's browser runs the room) ----------
-let db = typeof globalThis.mqtt !== "undefined"; // online mode is available when the messaging library loaded
+// ---------- Online (2–5 browsers with a room code; the room creator's browser runs the room) ----------
+// The host's browser is the referee: it alone knows the whole question order, opens one question at a time
+// for everyone, keeps the clock, and checks every answer itself from the text the player typed.
+// A player's browser never says "my answer is number N": it can't pick the rarest answer, or answer late.
+// Messages are encrypted and signed (see net.js).
+let db = typeof globalThis.mqtt !== "undefined" && secureOK; // online play needs the messaging library and https
 let screen = "home";
 const MAX_PLAYERS = 5;
-const CODE_CHARS = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
-function newCode() { let c = ""; for (let i = 0; i < 4; i++) c += CODE_CHARS[Math.floor(Math.random() * CODE_CHARS.length)]; return c; }
-const rid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
-
-// Transport: every message goes through public MQTT relays over secure websockets, so it works on any network
-// (no direct device-to-device link). We use two relays at once and drop duplicates, so one being down is fine.
-const BROKERS = ["wss://broker.emqx.io:8084/mqtt", "wss://broker.hivemq.com:8884/mqtt"];
-const TOPIC = code => "op-rare-quiz/v3/" + code;
-function netOpen(code, onMsg, onReady) {
-  const seen = new Set();
-  let ready = false;
-  const clients = BROKERS.map(url => {
-    const c = mqtt.connect(url, { clientId: "oprq_" + rid(), clean: true, connectTimeout: 10000, reconnectPeriod: 3000, keepalive: 30 });
-    c.on("connect", () => {
-      c.subscribe(TOPIC(code) + "/+", { qos: 0 }, err => { if (!err && !ready) { ready = true; onReady(); } });
-    });
-    c.on("message", (topic, payload) => {
-      let m; try { m = JSON.parse(payload.toString()); } catch { return; }
-      if (!m || typeof m !== "object" || typeof m.mid !== "string" || seen.has(m.mid)) return;
-      seen.add(m.mid); if (seen.size > 3000) seen.clear();
-      onMsg(topic.endsWith("/up") ? "up" : "down", m);
-    });
-    c.on("error", () => {});
-    return c;
-  });
-  return {
-    send(dir, m) {
-      const s = JSON.stringify({ ...m, mid: rid() });
-      for (const c of clients) if (c.connected) c.publish(TOPIC(code) + "/" + dir, s, { qos: 0 });
-    },
-    close() { for (const c of clients) { try { c.end(true); } catch {} } },
-  };
-}
+const BEAT = 3000;          // host re-sends the room, players ping, this often
+const GONE_AFTER = 20000;   // silence longer than this = that player (or the host) left
+const GRACE = 3000;         // extra time the host allows for an answer to arrive
+const REVEAL_WAIT = 25000;  // with the timer on, the next question opens this long after the results at the latest
 
 function leaveOnline() {
   const O = S?.online; if (!O) return;
   clearTimeout(O.slowTimer);
   O.timers.forEach(clearInterval); O.timers = [];
-  if (O.net && !O.closing) {
-    if (O.isHost) O.net.send("down", { t: "closed", host: O.hostKey });
-    else O.net.send("up", { t: "bye", from: O.me });
-  }
+  if (O.net && !O.closing) O.net.send(O.isHost ? "down" : "up", { t: O.isHost ? "closed" : "bye" });
   O.closing = true;
   const net = O.net; O.net = null;
-  if (net) setTimeout(() => net.close(), 400); // let the goodbye go out first
+  if (net) setTimeout(() => net.close(), 600); // let the goodbye go out first
 }
 function fail(message) { leaveOnline(); S = null; renderHud(); onlineScreen(message); }
 addEventListener("pagehide", () => leaveOnline());
@@ -171,13 +144,13 @@ function onlineScreen(err = "") {
     <div class="split">
       <div class="box">
         <h3>غرفة جديدة</h3>
-        <p class="muted">تطلع لك رمز من ٤ حروف، ترسله لأصحابك (لين ${MAX_PLAYERS - 1} لاعبين معك). خلّ الصفحة مفتوحة لين تخلصون.</p>
+        <p class="muted">يطلع لك رمز من ${CODE_LEN} حروف، ترسله لأصحابك (لين ${MAX_PLAYERS - 1} لاعبين معك). خلّ الصفحة مفتوحة لين تخلصون.</p>
         <label class="check"><input type="checkbox" id="on-tmr" ${setup.timer ? "checked" : ""}> مؤقت ${TIME_LIMIT} ثانية</label>
         <button class="btn" id="on-create">أنشئ غرفة</button>
       </div>
       <div class="box">
         <h3>عندي رمز</h3>
-        <input type="text" id="on-code" class="code-input" maxlength="4" placeholder="ABCD" aria-label="رمز الغرفة" autocomplete="off">
+        <input type="text" id="on-code" class="code-input" maxlength="${CODE_LEN + 2}" placeholder="${"ABC234".slice(0, CODE_LEN)}" aria-label="رمز الغرفة" autocomplete="off" autocapitalize="characters" spellcheck="false">
         <button class="btn" id="on-join">ادخل الغرفة</button>
       </div>
     </div>
@@ -192,133 +165,173 @@ function onlineScreen(err = "") {
     const n = getName(); if (!n) { msg.textContent = "اكتب اسمك أولًا."; return; }
     setup.timer = app.querySelector("#on-tmr").checked;
     busy(true); msg.innerHTML = `<span class="spin"></span>ننشئ الغرفة…`;
-    hostRoom(newCode(), n);
+    hostRoom(n);
   };
   app.querySelector("#on-join").onclick = () => {
     const n = getName(); if (!n) { msg.textContent = "اكتب اسمك أولًا."; return; }
-    const code = app.querySelector("#on-code").value.trim().toUpperCase();
-    if (!/^[A-Z0-9]{4}$/.test(code)) { msg.textContent = "الرمز ٤ حروف أو أرقام."; return; }
+    const code = cleanCode(app.querySelector("#on-code").value);
+    if (!validCode(code)) { msg.textContent = `الرمز ${CODE_LEN} حروف وأرقام، مثل اللي وصلك من صاحب الغرفة.`; return; }
     busy(true); msg.innerHTML = `<span class="spin"></span>ندوّر على الغرفة…`;
     joinRoom(code, n);
   };
 }
 
 // Room = the shared truth. The host owns it and sends a full copy to everyone on every change.
-// { round, phase: "lobby"|"play"|"done", order, timer, players: [{id,name,left}], roster: [ids playing this round], answers: {id: {r0: answer…}} }
-function makeState(code, isHost, myName) {
+// { v, bank, game, round, phase: "lobby"|"play"|"done", timer, players: [{id,name,left}], roster: [ids playing this round],
+//   r: question number now, stage: "ask"|"reveal", order: question indexes up to r (never ahead), left: ms left to answer,
+//   ready: [ids done reading the results], answers: {id: {r0: {idx, pts, text, timedOut}}} }
+function makeState(code, isHost) {
   S = {
-    vs: true, timer: setup.timer, players: [], order: null, qi: 0, turn: 0, answers: [], history: [],
-    online: { code, isHost, me: isHost ? "host" : null, room: null, round: -1, net: null, timers: [], lastSeen: new Map(), hostKey: null, joined: false, lastRoom: 0, slowTimer: null, closing: false, hostGone: false },
+    vs: true, timer: setup.timer, players: [], order: [], qi: 0, turn: 0, answers: [], history: [],
+    online: { code, isHost, me: null, hostId: null, room: null, round: -1, net: null, timers: [], lastSeen: new Map(), joined: false, lastRoom: 0,
+      slowTimer: null, closing: false, hostGone: false, pending: null, ready: null, shown: "", askEnds: 0 },
   };
+  return S.online;
 }
 const activePlayers = R => R.players.filter(p => !p.left);
 function ansOf(answers, qi) { return answers?.["r" + qi]; }
-function countAns(answers) { return Object.keys(answers || {}).length; }
 function isLeft(R, id) { return !!R.players.find(p => p.id === id)?.left; }
-
-// Answers from other browsers are untrusted: keep only a valid answer index and recompute points here.
-function cleanAnswer(a, r, order) {
-  const Q = QUESTIONS[order?.[r]];
-  const idx = Q && Number.isInteger(a?.idx) && a.idx >= 0 && a.idx < Q.a.length ? a.idx : -1;
-  return { idx, pts: idx >= 0 ? pointsFor(Q.a[idx][2]) : 0, text: String(a?.text ?? "").slice(0, 60), timedOut: !!a?.timedOut };
+function allAnswered(R, qi) { return R.roster.every(id => isLeft(R, id) || ansOf(R.answers[id], qi)); }
+function allReady(R) { return R.roster.every(id => isLeft(R, id) || R.ready.includes(id)); }
+// Crypto setup for a room; fails on old browsers or plain http.
+async function prepareRoom(O) {
+  const [secrets, ident] = await Promise.all([roomSecrets(O.code), newIdentity()]);
+  O.secrets = secrets; O.ident = ident; O.me = ident.id;
 }
 
 // ----- host side -----
-const BEAT = 3000;          // host re-sends the room, guests ping, this often
-const GONE_AFTER = 20000;   // silence longer than this = that player (or the host) left
-
-function hostRoom(code, name) {
-  makeState(code, true, name);
-  const O = S.online;
-  O.hostKey = rid();
-  O.room = { game: G.id, round: 0, phase: "lobby", order: null, timer: setup.timer, players: [{ id: "host", name, left: false }], roster: [], answers: {} };
+async function hostRoom(name) {
+  const O = makeState(newCode(), true);
   O.slowTimer = setTimeout(() => { if (screen !== "lobby" && S?.online === O) fail("ما قدرنا ننشئ الغرفة. تأكد من الإنترنت وجرّب مرة ثانية."); }, 15000);
-  O.net = netOpen(code, (dir, m) => { if (S?.online === O && dir === "up") hostOnMsg(m); }, () => {
+  try { await prepareRoom(O); } catch { if (S?.online === O) fail("متصفحك ما يدعم اللعب أونلاين. جرّب متصفح ثاني."); return; }
+  if (S?.online !== O) return;
+  O.hostId = O.me;
+  O.room = { v: PROTOCOL, bank: bankId(QUESTIONS), game: G.id, round: 0, phase: "lobby", timer: setup.timer, players: [{ id: O.me, name, left: false }],
+    roster: [], r: 0, stage: "ask", order: [], left: 0, ready: [], answers: {} };
+  O.net = connect({ ...O.secrets, ident: O.ident, listen: "up", onMsg: (from, m) => { if (S?.online === O) hostOnMsg(from, m); }, onReady: () => {
     if (S?.online !== O) return;
     clearTimeout(O.slowTimer);
     applyRoom();
     O.timers.push(setInterval(() => {
       const now = Date.now();
-      for (const p of O.room.players) if (p.id !== "host" && !p.left && now - (O.lastSeen.get(p.id) || 0) > GONE_AFTER) hostDrop(p.id);
+      for (const p of O.room.players) if (p.id !== O.me && !p.left && now - (O.lastSeen.get(p.id) || 0) > GONE_AFTER) hostDrop(p.id);
       hostBroadcast();
     }, BEAT));
-  });
+    O.timers.push(setInterval(hostClock, 500));
+  } });
 }
 
-function hostOnMsg(m) {
+function hostOnMsg(from, m) {
   const O = S.online, R = O.room;
-  const id = typeof m.from === "string" ? m.from.slice(0, 40) : "";
-  if (!id || id === "host") return;
-  O.lastSeen.set(id, Date.now());
-  const p = R.players.find(x => x.id === id);
+  O.lastSeen.set(from, Date.now());
+  const p = R.players.find(x => x.id === from);
   if (m.t === "hello") {
-    if (p && !p.left) return;
-    if (R.phase === "play") return O.net.send("down", { t: "reject", to: id, why: "started", host: O.hostKey });
-    if (activePlayers(R).length >= MAX_PLAYERS) return O.net.send("down", { t: "reject", to: id, why: "full", host: O.hostKey });
+    if (p && !p.left) return hostBroadcast(); // they missed the room: send it again
+    if (R.phase === "play") return O.net.send("down", { t: "reject", to: from, why: "started" });
+    if (activePlayers(R).length >= MAX_PLAYERS) return O.net.send("down", { t: "reject", to: from, why: "full" });
     const name = String(m.name ?? "").trim().slice(0, 18) || "لاعب";
-    if (p) { p.name = name; p.left = false; } else R.players.push({ id, name, left: false });
+    if (p) { p.name = name; p.left = false; } else R.players.push({ id: from, name, left: false });
     hostChanged();
-  } else if (m.t === "answer") {
-    hostTakeAnswer(id, m.round, m.r, m.a);
-  } else if (m.t === "bye") {
-    hostDrop(id);
-  }
+  } else if (m.t === "answer") hostTakeAnswer(from, m);
+  else if (m.t === "ready") hostTakeReady(from, m);
+  else if (m.t === "bye") hostDrop(from);
 }
 
-function hostTakeAnswer(id, round, r, a) {
-  const R = S.online.room;
-  if (R.phase !== "play" || round !== R.round || !R.roster.includes(id) || isLeft(R, id) || !Number.isInteger(r) || r < 0 || r >= TOTAL_Q) return;
+// The host checks the answer itself, from what the player typed, on its own clock.
+function hostTakeAnswer(id, m) {
+  const O = S.online, R = O.room;
+  if (R.phase !== "play" || R.stage !== "ask" || m.round !== R.round || m.r !== R.r || !R.roster.includes(id) || isLeft(R, id)) return;
   const mine = (R.answers[id] ||= {});
-  if (mine["r" + r]) return;
-  mine["r" + r] = cleanAnswer(a, r, R.order);
+  if (mine["r" + R.r]) return;
+  const late = R.timer && Date.now() > O.deadline;
+  const text = late ? "" : String(m.text ?? "").trim().slice(0, 60);
+  const Q = QUESTIONS[O.fullOrder[R.r]], idx = text ? findAnswer(Q, text) : -1;
+  mine["r" + R.r] = { idx, pts: idx >= 0 ? pointsFor(Q.a[idx][2]) : 0, text, timedOut: late || !!m.timedOut };
+  if (allAnswered(R, R.r)) hostCloseQuestion();
   hostChanged();
+}
+
+function hostTakeReady(id, m) {
+  const R = S.online.room;
+  if (R.phase !== "play" || R.stage !== "reveal" || m.round !== R.round || m.r !== R.r || !R.roster.includes(id) || R.ready.includes(id)) return;
+  R.ready.push(id);
+  if (allReady(R)) hostNextQuestion();
+  hostChanged();
+}
+
+function hostCloseQuestion() {
+  const O = S.online, R = O.room;
+  for (const id of R.roster) if (!ansOf(R.answers[id], R.r)) (R.answers[id] ||= {})["r" + R.r] = { idx: -1, pts: 0, text: "", timedOut: true };
+  R.stage = "reveal"; R.ready = []; O.revealAt = Date.now();
+}
+
+function hostNextQuestion() {
+  const O = S.online, R = O.room;
+  if (R.r >= TOTAL_Q - 1) { R.phase = "done"; return; }
+  R.r++; R.stage = "ask"; R.ready = []; R.order = O.fullOrder.slice(0, R.r + 1);
+  O.deadline = Date.now() + TIME_LIMIT * 1000 + GRACE;
+}
+
+// Time's up: close the question, or move on from the results.
+function hostClock() {
+  const O = S?.online, R = O?.room;
+  if (!R || !O.isHost || R.phase !== "play" || !R.timer) return;
+  const now = Date.now();
+  if (R.stage === "ask" && now > O.deadline) { hostCloseQuestion(); hostChanged(); }
+  else if (R.stage === "reveal" && now > O.revealAt + REVEAL_WAIT) { hostNextQuestion(); hostChanged(); }
 }
 
 function hostDrop(id) {
   const O = S?.online;
   if (!O || !O.isHost || O.closing) return;
-  const p = O.room.players.find(p => p.id === id);
+  const R = O.room, p = R.players.find(p => p.id === id);
   if (!p || p.left) return;
   p.left = true;
+  if (R.phase === "play" && R.stage === "ask" && allAnswered(R, R.r)) hostCloseQuestion();
+  else if (R.phase === "play" && R.stage === "reveal" && allReady(R)) hostNextQuestion();
   hostChanged();
 }
 
-function hostBroadcast() { const O = S.online; O.net?.send("down", { t: "room", host: O.hostKey, room: O.room }); }
-
-function hostChanged() {
-  const R = S.online.room;
-  if (R.phase === "play" && R.roster.every(id => isLeft(R, id) || countAns(R.answers[id]) >= TOTAL_Q)) R.phase = "done";
-  hostBroadcast();
-  applyRoom();
+function hostBroadcast() {
+  const O = S.online, R = O.room;
+  R.left = R.phase === "play" && R.stage === "ask" && R.timer ? Math.max(0, O.deadline - GRACE - Date.now()) : 0;
+  O.net?.send("down", { t: "room", room: R });
 }
+
+function hostChanged() { hostBroadcast(); applyRoom(); }
 
 function hostStartRound() {
   const O = S.online, R = O.room, now = Date.now();
   // anyone silent for a few seconds closed their page without saying bye
-  R.players.forEach(p => { if (p.id !== "host" && now - (O.lastSeen.get(p.id) || 0) > 8000) p.left = true; });
+  R.players.forEach(p => { if (p.id !== O.me && now - (O.lastSeen.get(p.id) || 0) > 8000) p.left = true; });
   R.players = activePlayers(R);
   if (R.players.length < 2) return;
-  R.round++; R.phase = "play"; R.order = pickOrder(); R.roster = R.players.map(p => p.id); R.answers = {};
+  O.fullOrder = pickOrder();
+  R.round++; R.phase = "play"; R.r = 0; R.stage = "ask"; R.order = O.fullOrder.slice(0, 1);
+  R.roster = R.players.map(p => p.id); R.answers = {}; R.ready = [];
+  O.deadline = now + TIME_LIMIT * 1000 + GRACE;
   hostChanged();
 }
 
 // ----- guest side -----
-function joinRoom(code, name) {
-  makeState(code, false, name);
-  const O = S.online;
-  O.me = "g" + rid();
-  O.slowTimer = setTimeout(() => { if (!O.joined && S?.online === O) fail("ما لقينا غرفة بهالرمز. تأكد منه، وتأكد إن صاحب الغرفة فاتح الصفحة."); }, 15000);
-  O.net = netOpen(code, (dir, m) => { if (S?.online === O && dir === "down") guestOnMsg(m); }, () => {
+async function joinRoom(code, name) {
+  const O = makeState(code, false);
+  O.slowTimer = setTimeout(() => { if (!O.joined && S?.online === O) fail("ما لقينا غرفة بهالرمز. تأكد منه، وتأكد إن صاحب الغرفة فاتح الصفحة وإن الكل محدّث الصفحة."); }, 15000);
+  try { await prepareRoom(O); } catch { if (S?.online === O) fail("متصفحك ما يدعم اللعب أونلاين. جرّب متصفح ثاني."); return; }
+  if (S?.online !== O) return;
+  const hello = () => O.net?.send("up", { t: "hello", name });
+  O.net = connect({ ...O.secrets, ident: O.ident, listen: "down", onMsg: (from, m) => { if (S?.online === O) guestOnMsg(from, m); }, onReady: () => {
     if (S?.online !== O) return;
-    O.net.send("up", { t: "hello", from: O.me, name });
+    hello();
     O.timers.push(setInterval(() => {
-      if (!O.joined) O.net?.send("up", { t: "hello", from: O.me, name });
-      else {
-        O.net?.send("up", { t: "ping", from: O.me });
-        if (Date.now() - O.lastRoom > GONE_AFTER) hostLeft();
-      }
+      if (!O.joined) return hello();
+      O.net?.send("up", { t: "ping" });
+      // messages can get lost on the way: repeat what the host hasn't taken yet
+      if (O.pending) O.net?.send("up", O.pending);
+      if (O.ready) O.net?.send("up", O.ready);
+      if (Date.now() - O.lastRoom > GONE_AFTER) hostLeft();
     }, BEAT));
-  });
+  } });
 }
 
 function hostLeft() {
@@ -329,50 +342,53 @@ function hostLeft() {
   fail("صاحب الغرفة طلع أو انقطع اتصاله. ابدأوا غرفة جديدة.");
 }
 
-function guestOnMsg(m) {
+function guestOnMsg(from, m) {
   const O = S.online;
-  if (O.hostKey && m.host !== O.hostKey) return; // only listen to the host we joined
+  if (O.hostId && from !== O.hostId) return; // only listen to the host we joined
   if (m.t === "reject" && m.to === O.me) return fail(m.why === "full" ? `الغرفة مليانة (${MAX_PLAYERS} لاعبين).` : "الجولة بادية. انتظر لين تخلص وادخل بالرمز مرة ثانية.");
-  if (m.t === "closed" && O.hostKey) return hostLeft();
-  if (m.t !== "room") return;
-  if (m.room && m.room.game !== G.id && GAMES[m.room?.game]) selectGame(m.room.game);
+  if (m.t === "closed" && O.hostId) return hostLeft();
+  if (m.t !== "room" || !m.room || typeof m.room !== "object") return;
+  if (!O.hostId && !(Array.isArray(m.room.players) && m.room.players.some(p => p?.id === O.me && !p.left))) return; // not let in yet
+  if (m.room.v !== PROTOCOL) return fail("نسخة اللعبة عند صاحب الغرفة مختلفة. خلّوا الكل يحدّث الصفحة.");
+  if (m.room.game !== G.id && GAMES[m.room.game]) selectGame(m.room.game);
+  if (m.room.bank !== bankId(QUESTIONS)) return fail("نسخة اللعبة عند صاحب الغرفة مختلفة. خلّوا الكل يحدّث الصفحة.");
   const R = cleanRoom(m.room);
-  if (!R) return fail("نسخة اللعبة عند صاحب الغرفة مختلفة. خلّوا الكل يحدّث الصفحة.");
-  const meIn = R.players.some(p => p.id === O.me && !p.left);
-  if (!meIn) {
-    if (O.joined) fail("انقطع اتصالك بالغرفة. ادخل بالرمز مرة ثانية.");
-    return; // not let in yet; our hello is still on its way
-  }
-  if (!O.hostKey) O.hostKey = typeof m.host === "string" ? m.host : "";
+  if (!R) return;
+  if (!R.players.some(p => p.id === O.me && !p.left)) return fail("انقطع اتصالك بالغرفة. ادخل بالرمز مرة ثانية.");
+  O.hostId = from;
   O.joined = true;
   O.lastRoom = Date.now();
   clearTimeout(O.slowTimer);
-  // keep my own just-sent answer until the host's copy includes it
-  const mine = O.room?.answers?.[O.me];
-  if (mine && R.roster.includes(O.me) && R.round === O.room.round) R.answers[O.me] = { ...mine, ...(R.answers[O.me] || {}) };
+  if (O.pending && (R.round !== O.pending.round || R.r !== O.pending.r || R.stage !== "ask" || ansOf(R.answers[O.me], R.r))) O.pending = null;
+  if (O.ready && (R.round !== O.ready.round || R.r !== O.ready.r || R.stage !== "reveal" || R.ready.includes(O.me))) O.ready = null;
   O.room = R;
   applyRoom();
 }
 
+// What the host sends is checked before use: right shapes, sizes and ranges only, points recomputed here.
 function cleanRoom(R) {
-  if (!R || typeof R !== "object" || !Array.isArray(R.players)) return null;
-  const order = R.order == null ? null : R.order;
-  if (order && !(Array.isArray(order) && order.length === TOTAL_Q && order.every(i => Number.isInteger(i) && i >= 0 && i < QUESTIONS.length))) return null;
-  const players = R.players.slice(0, 20).map(p => ({ id: String(p?.id ?? ""), name: String(p?.name ?? "لاعب").slice(0, 18), left: !!p?.left }));
-  const roster = Array.isArray(R.roster) ? R.roster.slice(0, MAX_PLAYERS).map(String) : [];
+  const int = (n, lo, hi) => Number.isInteger(n) && n >= lo && n <= hi;
+  if (!Array.isArray(R.players) || !Array.isArray(R.roster) || !Array.isArray(R.order) || !Array.isArray(R.ready)) return null;
+  const phase = ["lobby", "play", "done"].includes(R.phase) ? R.phase : null, stage = ["ask", "reveal"].includes(R.stage) ? R.stage : null;
+  if (!phase || !stage || !int(R.round, 0, 1e6) || !int(R.r, 0, TOTAL_Q - 1)) return null;
+  const order = R.order.slice(0, TOTAL_Q);
+  if (!order.every(i => int(i, 0, QUESTIONS.length - 1)) || (phase !== "lobby" && order.length !== R.r + 1)) return null;
+  const players = R.players.slice(0, 20).map(p => ({ id: String(p?.id ?? "").slice(0, 40), name: String(p?.name ?? "لاعب").slice(0, 18), left: !!p?.left }));
+  const roster = R.roster.slice(0, MAX_PLAYERS).map(String);
   const answers = {};
-  if (order && R.answers && typeof R.answers === "object") for (const id of roster) {
+  if (R.answers && typeof R.answers === "object") for (const id of roster) {
     const src = R.answers[id];
     if (!src || typeof src !== "object") continue;
     const d = {};
-    for (const k in src) { const m = /^r(\d)$/.exec(k); if (m && +m[1] < TOTAL_Q) d[k] = cleanAnswer(src[k], +m[1], order); }
+    order.forEach((qIdx, r) => {
+      const a = src["r" + r]; if (!a || typeof a !== "object") return;
+      const Q = QUESTIONS[qIdx], idx = int(a.idx, 0, Q.a.length - 1) ? a.idx : -1;
+      d["r" + r] = { idx, pts: idx >= 0 ? pointsFor(Q.a[idx][2]) : 0, text: String(a.text ?? "").slice(0, 60), timedOut: !!a.timedOut };
+    });
     answers[id] = d;
   }
-  return {
-    round: Number.isInteger(R.round) ? R.round : 0,
-    phase: ["lobby", "play", "done"].includes(R.phase) ? R.phase : "lobby",
-    game: G.id, order, timer: !!R.timer, players, roster, answers,
-  };
+  return { round: R.round, phase, stage, r: R.r, game: G.id, order, timer: !!R.timer, left: int(R.left, 0, 600000) ? R.left : 0,
+    players, roster, ready: R.ready.slice(0, MAX_PLAYERS).map(String), answers };
 }
 
 // ----- both sides -----
@@ -394,24 +410,25 @@ function syncPlayers() {
 function applyRoom() {
   const O = S.online, R = O.room;
   if (!R) return;
-  const inRound = R.phase !== "lobby" && R.roster.includes(O.me);
-  if (inRound && R.phase === "play" && R.round !== O.round) {
-    O.round = R.round; S.order = R.order; S.timer = R.timer; S.qi = 0; S.history = [];
-    syncPlayers(); onlineAsk(); return;
-  }
+  if (R.phase !== "lobby" && R.roster.includes(O.me) && R.round !== O.round) { O.round = R.round; O.shown = ""; S.history = []; }
   syncPlayers();
-  if (!inRound || R.round !== O.round) { lobby(); return; }
-  if (screen === "wait") { if (allAnswered(S.qi)) onlineReveal(); else waitScreen(); }
-  else if (screen === "finish") finishRoomInfo();
-}
-
-function allAnswered(qi) {
-  const R = S.online.room;
-  return R.roster.every(id => isLeft(R, id) || ansOf(R.answers[id], qi));
+  if (!inMyRound()) { lobby(); return; }
+  S.order = R.order; S.timer = R.timer; S.qi = R.r;
+  if (R.phase === "done") { if (screen === "finish") finishRoomInfo(); else finish(); return; }
+  const key = `${R.round}:${R.r}:${R.stage}`;
+  if (R.stage === "ask") {
+    const sent = ansOf(R.answers[O.me], R.r) || (O.pending && O.pending.round === R.round && O.pending.r === R.r);
+    if (sent) { if (O.shown !== key + "w" || screen === "wait") { O.shown = key + "w"; waitScreen(); } }
+    else if (O.shown !== key) { O.shown = key; O.askEnds = Date.now() + R.left; screen = "ask"; askScreen(0); }
+  } else {
+    const done = R.ready.includes(O.me) || (O.ready && O.ready.round === R.round && O.ready.r === R.r);
+    if (done) { if (O.shown !== key + "+" || screen === "wait") { O.shown = key + "+"; waitScreen(); } }
+    else if (O.shown !== key) { O.shown = key; onlineReveal(); }
+  }
 }
 
 function lobby() {
-  screen = "lobby";
+  stopTimer(); screen = "lobby";
   const O = S.online, R = O.room;
   const ps = activePlayers(R);
   const between = R.phase !== "lobby";
@@ -419,10 +436,10 @@ function lobby() {
   <section class="sheet pop">
     <p class="eyebrow">${esc(G.name)} · غرفة أونلاين · ${ps.length} من ${MAX_PLAYERS} لاعبين</p>
     <h2>${O.isHost ? "أرسل هالرمز لأصحابك" : R.phase === "play" ? "دخلت الغرفة، والجولة الحالية شغالة" : "دخلت الغرفة"}</h2>
-    <div class="code" aria-label="رمز الغرفة">${O.code}</div>
+    <div class="code" aria-label="رمز الغرفة" dir="ltr">${esc(O.code)}</div>
     <p class="muted">${O.isHost ? `كل واحد يفتح نفس رابط اللعبة، يختار «أونلاين» ثم «عندي رمز» ويكتب الرمز. يمديك تلعب مع ${MAX_PLAYERS - 1} لاعبين بالكثير.` : between ? "تدخل معهم من الجولة الجاية أول ما يبدأها صاحب الغرفة." : "ننتظر صاحب الغرفة يبدأ اللعبة."}</p>
     <ul class="plist">
-      ${ps.map(p => `<li><span>${esc(p.name)}</span><span class="muted">${p.id === O.me ? "أنت" : p.id === "host" ? "صاحب الغرفة" : "جاهز"}</span></li>`).join("")}
+      ${ps.map(p => `<li><span>${esc(p.name)}</span><span class="muted">${p.id === O.me ? "أنت" : p.id === O.hostId ? "صاحب الغرفة" : "جاهز"}</span></li>`).join("")}
       ${ps.length < MAX_PLAYERS ? `<li><span class="muted"><span class="spin"></span>ننتظر لاعبين ثانيين…</span></li>` : ""}
     </ul>
     <div class="msg" id="lobby-msg" aria-live="polite">${O.isHost && ps.length < 2 ? "تحتاج لاعب واحد على الأقل معك عشان تبدأ." : ""}</div>
@@ -436,40 +453,42 @@ function lobby() {
   if (st) st.onclick = hostStartRound;
 }
 
-function onlineAsk() {
-  const O = S.online;
-  if (ansOf(O.room.answers[O.me], S.qi)) { screen = "wait"; waitScreen(); applyRoom(); return; }
-  screen = "ask";
-  askScreen(0);
-}
-
-function waitScreen(note = "") {
-  const R = S.online.room;
-  const waiting = S.players.filter(p => !p.left && !ansOf(R.answers[p.id], S.qi)).map(p => esc(p.name));
+function waitScreen() {
+  stopTimer(); screen = "wait";
+  const R = S.online.room, asking = R.stage === "ask";
+  const waiting = S.players.filter(p => !p.left && (asking ? !ansOf(R.answers[p.id], S.qi) : !R.ready.includes(p.id))).map(p => esc(p.name));
   app.innerHTML = `
   <section class="sheet pass pop">
     <p class="eyebrow">السؤال ${S.qi + 1} من ${TOTAL_Q}</p>
     <h2><span class="spin"></span>ننتظر ${waiting.length ? waiting.join("، ") : "الباقين"}</h2>
-    <p class="muted">إجابتك انرسلت. النتيجة تطلع أول ما يجاوب الكل.</p>
-    <div class="msg" id="msg" aria-live="polite">${esc(note)}</div>
+    <p class="muted">${asking ? `إجابتك انرسلت. النتيجة تطلع أول ما يجاوب الكل${R.timer ? " أو يخلص الوقت" : ""}.` : `السؤال الجاي يطلع للكل مع بعض أول ما يخلصون قراءة النتائج${R.timer ? "، أو بعد شوي" : ""}.`}</p>
     <button class="btn ghost" id="w-back">اطلع من الغرفة</button>
   </section>`;
   app.querySelector("#w-back").onclick = home;
 }
 
-function onlineRecord(text, idx, pts, timedOut) {
+// My answer: the host checks it. (idx and pts worked out on this screen are not sent.)
+function onlineRecord(text, timedOut) {
   const O = S.online, R = O.room;
-  const a = { idx, pts, text: text.slice(0, 60), timedOut };
-  screen = "wait";
-  if (O.isHost) { waitScreen(); hostTakeAnswer("host", R.round, S.qi, a); return; }
-  (R.answers[O.me] ||= {})["r" + S.qi] = cleanAnswer(a, S.qi, R.order);
-  O.net?.send("up", { t: "answer", from: O.me, round: R.round, r: S.qi, a });
-  waitScreen();
+  const m = { t: "answer", round: R.round, r: R.r, text: text.slice(0, 60), timedOut };
+  if (O.isHost) { hostTakeAnswer(O.me, m); return; }
+  O.pending = m;
+  O.net?.send("up", m);
+  applyRoom();
+}
+
+// Done reading the results.
+function onlineNext() {
+  const O = S.online, R = O.room;
+  const m = { t: "ready", round: R.round, r: R.r };
+  if (O.isHost) { hostTakeReady(O.me, m); return; }
+  O.ready = m;
+  O.net?.send("up", m);
   applyRoom();
 }
 
 function onlineReveal() {
-  screen = "reveal";
+  stopTimer(); screen = "reveal";
   const R = S.online.room;
   S.answers = S.players.map((p, i) => { const a = ansOf(R.answers[p.id], S.qi); return a ? { p: i, ...a } : null; }).filter(Boolean);
   reveal();
@@ -492,7 +511,7 @@ function finishRoomInfo() {
   if (again) again.disabled = here.length < 2;
   if (O.hostGone) { el.textContent = "صاحب الغرفة طلع، فما يمدي تبدأ جولة جديدة بهالغرفة."; return; }
   el.style.color = "var(--ink)";
-  el.innerHTML = `في الغرفة الآن: <b>${here.map(p => esc(p.name)).join("، ")}</b> · الرمز <b dir="ltr">${O.code}</b> (يقدر أحد جديد يدخل قبل الجولة الجاية)` +
+  el.innerHTML = `في الغرفة الآن: <b>${here.map(p => esc(p.name)).join("، ")}</b> · الرمز <b dir="ltr">${esc(O.code)}</b> (يقدر أحد جديد يدخل قبل الجولة الجاية)` +
     (O.isHost ? (here.length < 2 ? "<br>تحتاج لاعب واحد على الأقل معك." : "") : `<br><span class="spin"></span>ننتظر صاحب الغرفة يبدأ جولة جديدة…`);
 }
 
@@ -579,15 +598,15 @@ function askScreen(p) {
   };
   input.oninput = () => { if (tries) { tries = 0; msg.textContent = ""; } };
   app.querySelector("#skip").onclick = () => record(p, "", -1);
-  if (S.timer) startTimer(() => record(p, input.value.trim(), input.value.trim() ? findAnswer(Q, input.value) : -1, true));
+  if (S.timer) startTimer(S.online ? (S.online.askEnds - Date.now()) / 1000 : TIME_LIMIT, () => record(p, input.value.trim(), input.value.trim() ? findAnswer(Q, input.value) : -1, true));
 }
 
-function startTimer(onEnd) {
+function startTimer(seconds, onEnd) {
   stopTimer();
-  let left = TIME_LIMIT;
+  let left = Math.max(1, Math.round(seconds));
   const bar = document.getElementById("tbar");
   const fill = bar.firstElementChild;
-  fill.style.width = "100%";
+  fill.style.width = (left / TIME_LIMIT * 100) + "%";
   tick = setInterval(() => {
     left--;
     fill.style.width = (left / TIME_LIMIT * 100) + "%";
@@ -601,7 +620,7 @@ function record(p, text, idx, timedOut = false) {
   stopTimer();
   const Q = currentQ();
   const pts = idx >= 0 ? pointsFor(Q.a[idx][2]) : 0;
-  if (S.online) { onlineRecord(text, idx, pts, timedOut); return; }
+  if (S.online) { onlineRecord(text, timedOut); return; }
   S.players[p].score += pts;
   S.answers.push({ p, text, idx, pts, timedOut });
   renderHud();
@@ -661,8 +680,9 @@ function reveal() {
   const btn = app.querySelector("#next");
   btn.focus();
   btn.onclick = () => {
-    if (last) finish();
-    else { S.qi++; if (S.online) onlineAsk(); else beginQuestion(); }
+    if (S.online) onlineNext();
+    else if (last) finish();
+    else { S.qi++; beginQuestion(); }
   };
 }
 
