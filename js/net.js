@@ -9,7 +9,7 @@
 const subtle = globalThis.crypto?.subtle;
 const enc = new TextEncoder(), dec = new TextDecoder();
 
-export const PROTOCOL = 5;
+export const PROTOCOL = 6;
 export const CODE_LEN = 6;
 export const CODE_CHARS = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"; // no 0/O, 1/I/L
 export const BROKERS = ["wss://broker.emqx.io:8084/mqtt", "wss://broker.hivemq.com:8884/mqtt"];

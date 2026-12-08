@@ -3,6 +3,7 @@ import { test, expect } from "@playwright/test";
 import { question, rarest, commonest, watchErrors } from "./helpers.mjs";
 
 test.skip(!!process.env.SKIP_ONLINE, "online test skipped");
+const PIC = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==";
 
 async function openOnline(page, gameId, name) {
   await page.goto("/");
@@ -15,6 +16,7 @@ async function openOnline(page, gameId, name) {
 test("online: the host judges answers, opens questions together, and keeps the clock", async ({ browser }) => {
   test.setTimeout(180_000);
   const [host, guest, cheat] = await Promise.all([0, 1, 2].map(async () => (await browser.newContext()).newPage()));
+  await guest.addInitScript(pic => localStorage.setItem("rare-profile-v1", JSON.stringify({ name: "", pic })), PIC);
   const errors = [...[host, guest].map(watchErrors)];
 
   await openOnline(host, "op", "Host");
@@ -28,6 +30,10 @@ test("online: the host judges answers, opens questions together, and keeps the c
   await guest.click("#on-join");
   await expect(guest.locator(".plist")).toContainText("Host", { timeout: 30_000 });
   await expect(guest).toHaveTitle(/ون بيس/);
+
+  // the guest's profile picture travels through the host to everyone (the host has none: an initial)
+  await expect(host.locator(".plist img")).toHaveCount(1, { timeout: 20_000 });
+  await expect(guest.locator(".plist img")).toHaveCount(1, { timeout: 20_000 });
 
   // a third player who skips the page and talks to the room with a script
   await cheat.goto("/");

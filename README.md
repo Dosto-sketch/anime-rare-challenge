@@ -6,7 +6,7 @@
 - **رياضة:** كرة القدم
 
 كل سؤال له إجابات صحيحة كثيرة، وكل ما كانت إجابتك أندر أخذت نقاط أكثر.
-العب لحالك، أو أونلاين مع أصحابك برمز غرفة.
+العب لحالك، أو أونلاين مع أصحابك برمز غرفة. سوّ ملفك (اسم وصورة) ويطلع على ورقة الفوز: ملصق مطلوب، رخصة هنتر، مرسوم ملكي...
 
 لعبة معجبين غير رسمية. النسب تقديرية.
 
@@ -27,8 +27,10 @@ npm install && npm run test:e2e   # Playwright end-to-end tests (uses installed 
 | `index.html` | page markup |
 | `css/style.css` | styles |
 | `js/data/<game>.js` | question bank per game: `[Arabic name, English name, pick rate %, aliases]` |
-| `js/games.js` | game settings, logos, ranks |
+| `js/games.js` | game settings, ranks, and the winner's document (`poster.kind`: wanted, license, file, decree, case, card) |
+| `js/profile.js` | the player's name and picture, kept in localStorage; the picture travels in online rooms as a small JPEG |
 | `js/match.js` | turns typed text into an answer (typos OK, several names not) |
 | `js/net.js` | online transport: encrypted, signed messages over public MQTT relays |
 | `js/app.js` | screens, game flow, online rooms (the host checks answers and keeps the clock) |
-| `img/` | logos and card artwork |
+| `img/bg/` | one background per game (`<game>.jpg`, `<game>-sm.jpg` for phones); credits in the page footer |
+| `PRODUCT.md` | who the game is for and the design direction |

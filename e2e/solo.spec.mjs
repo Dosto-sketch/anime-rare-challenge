@@ -44,3 +44,33 @@ test("a whole solo game: several names, a skip, rare answers, final score", asyn
   await expect(page.locator("#hud")).toContainText(`${score}`); // best score kept
   expect(errors).toEqual([]);
 });
+
+const DOT = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==", "base64");
+
+test("a profile: name and picture are kept on this device and land on the winner's poster", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/");
+  await page.locator("#nav-me").click();
+  await page.fill("#pf-name", "  Luffy   D  ");
+  await page.setInputFiles("#pf-file", { name: "me.png", mimeType: "image/png", buffer: DOT });
+  await expect(page.locator("#pf-pic img")).toHaveAttribute("src", /^data:image\/jpeg;base64,/);
+  await page.locator("#pf-save").click();
+  await expect(page.locator(".game-card").first()).toBeVisible();
+
+  await page.reload();
+  await expect(page.locator("#nav-me")).toHaveAttribute("title", /Luffy D$/);
+  await expect(page.locator("#nav-me img")).toBeVisible();
+  await page.locator(".game-card[data-id=op]").click();
+  await page.locator("#tmr").uncheck();
+  await page.locator("#go").click();
+  for (let i = 0; i < 9; i++) { await page.click("#skip"); await page.click("#next"); }
+  await expect(page.locator(".result-card .d-name")).toHaveText("Luffy D");
+  await expect(page.locator(".result-card .d-photo img")).toBeVisible();
+
+  // a picture can be removed again
+  await page.locator("#nav-me").click();
+  await page.locator("#pf-clear").click();
+  await page.locator("#pf-save").click();
+  await expect(page.locator("#nav-me img")).toHaveCount(0);
+  expect(errors).toEqual([]);
+});
