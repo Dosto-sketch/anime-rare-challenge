@@ -33,4 +33,11 @@ npm install && npm run test:e2e   # Playwright end-to-end tests (uses installed 
 | `js/net.js` | online transport: encrypted, signed messages over public MQTT relays |
 | `js/app.js` | screens, game flow, online rooms (the host checks answers and keeps the clock) |
 | `img/bg/` | one background per game (`<game>.jpg`, `<game>-sm.jpg` for phones); credits in the page footer |
+| `js/fx.js` | motion: Lenis smooth scroll, the rolling bounty, tilting posters, the split-flap room code |
+| `js/vendor/lenis.mjs` | [Lenis](https://github.com/darkroomengineering/lenis) 1.3.30, MIT |
 | `PRODUCT.md` | who the game is for and the design direction |
+
+## Credits
+
+- Smooth scroll: [Lenis](https://github.com/darkroomengineering/lenis) by darkroom.engineering (MIT).
+- The rolling number, tilting poster and split-flap code are plain-JS ports of [React Bits](https://github.com/DavidHDev/react-bits) components (CountUp, TiltedCard, SplitFlapText) by David Haz, MIT + Commons Clause; the notice is kept in `js/fx.js`.

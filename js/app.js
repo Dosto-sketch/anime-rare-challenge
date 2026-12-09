@@ -3,6 +3,7 @@ import { TIERS, tierOf, tierPoints, ICONS, GEM } from "./ui.js";
 import { findAnswer, pointsFor, prepGame, severalNames } from "./match.js";
 import { sfx, isSoundOn, setSoundOn } from "./sound.js";
 import { profile, setName, setPic, picFromFile, cleanName, cleanPic, initial, NAME_MAX } from "./profile.js";
+import { smoothScroll, toTop, rollNumbers, tilt, splitFlap } from "./fx.js";
 import { PROTOCOL, CODE_LEN, secureOK, newCode, cleanCode, validCode, roomSecrets, newIdentity, connect, bankId } from "./net.js";
 
 let G = GAMES.op;
@@ -52,7 +53,7 @@ const numAr = n => n.toLocaleString("ar-SA-u-nu-latn");
 
 function hubScreen() {
   stopTimer(); leaveOnline(); S = null; screen = "hub";
-  scrollTo(0, 0);
+  toTop();
   applyTheme("hub"); hud.innerHTML = "";
   const best = g => { try { return +localStorage.getItem(g.store) || 0; } catch { return 0; } };
   const all = Object.values(GAMES);
@@ -87,7 +88,7 @@ function hubScreen() {
 let profileBack = null;
 function profileScreen(back) {
   stopTimer(); screen = "profile"; profileBack = back;
-  scrollTo(0, 0);
+  toTop();
   const me = profile();
   let pic = me.pic;
   app.innerHTML = `
@@ -150,7 +151,7 @@ function renderHud() {
 // ---------- Screens ----------
 function home() {
   stopTimer(); leaveOnline(); S = null; applyTheme(G.id); renderHud(); screen = "home";
-  scrollTo(0, 0);
+  toTop();
   const online = setup.mode === "online";
   const me = profile();
   app.innerHTML = `
@@ -523,6 +524,7 @@ function applyRoom() {
   }
 }
 
+const flapped = new Set(); // room codes already flipped in: a re-drawn lobby shows them still
 function lobby() {
   stopTimer(); screen = "lobby";
   const O = S.online, R = O.room;
@@ -547,6 +549,8 @@ function lobby() {
     </div>
   </section>`;
   app.querySelector("#lb-back").onclick = home;
+  splitFlap(app.querySelector(".code"), O.code, { animate: !flapped.has(O.code) });
+  flapped.add(O.code);
   const copy = app.querySelector("#lb-copy");
   copy.onclick = async () => {
     try { await navigator.clipboard.writeText(O.code); } catch { return; }
@@ -619,7 +623,7 @@ function finishRoomInfo() {
 }
 
 function start() {
-  scrollTo(0, 0);
+  toTop();
   const vs = setup.mode === "vs";
   const names = vs
     ? [setup.names[0].trim() || "اللاعب ١", setup.names[1].trim() || "اللاعب ٢"]
@@ -664,7 +668,7 @@ function dots() {
 }
 
 function askScreen(p) {
-  scrollTo(0, 0);
+  toTop();
   const Q = currentQ();
   app.innerHTML = `
   <section class="sheet narrow pop">
@@ -732,7 +736,7 @@ function record(p, text, idx, timedOut = false) {
 }
 
 function reveal() {
-  scrollTo(0, 0);
+  toTop();
   const Q = currentQ();
   S.history.push({ q: Q.q, answers: S.answers.slice() });
   const pickedBy = {};
@@ -848,8 +852,9 @@ function finishPics() {
   app.querySelectorAll(".doc[data-pid]").forEach(el => { const p = S?.players[+el.dataset.pid]; if (p) el.querySelector(".d-photo").innerHTML = photoHTML(p); });
 }
 
+let rolledKey = "";
 function finish() {
-  scrollTo(0, 0);
+  toTop();
   stopTimer();
   screen = "finish";
   if (S.online) { syncPlayers(); S.history = onlineHistory(); }
@@ -921,6 +926,10 @@ function finish() {
     </div>
   </section>`;
   renderHud();
+  // the numbers roll up once per result; a re-drawn finish screen (pictures, room updates) shows them still
+  const key = `${S.round ?? ""}|${S.history.length}|${ps.map(p => p.name + ":" + p.score).join(",")}`;
+  if (key !== rolledKey) { rolledKey = key; rollNumbers([...app.querySelectorAll(S.vs ? ".doc.win .d-val b, .doc.win .d-rating b" : ".d-val b, .d-rating b")]); } // one key moment per screen
+  app.querySelectorAll(".doc").forEach(d => tilt(d, d.querySelector(".d-paper")));
   const again = app.querySelector("#again");
   if (again) again.onclick = () => { if (S.online) hostStartRound(); else start(); };
   if (S.online) finishRoomInfo();
@@ -946,4 +955,5 @@ document.getElementById("nav-back").innerHTML = ICONS.back;
 const showSound = () => { const soundOn = isSoundOn(); soundBtn.innerHTML = soundOn ? ICONS.soundOn : ICONS.soundOff; soundBtn.title = soundOn ? "إيقاف الأصوات" : "تشغيل الأصوات"; soundBtn.setAttribute("aria-pressed", String(soundOn)); };
 soundBtn.onclick = () => { setSoundOn(!isSoundOn()); showSound(); sfx("click"); };
 showSound();
+smoothScroll();
 hubScreen();
