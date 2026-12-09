@@ -153,7 +153,7 @@ export const E = {
   "ari": ["آريفيديرتشي", "Arrivederci", 75, ["arrivederci","اريفيديرتشي"]], // fame by hand
   "yare": ["ياري ياري دازي", "Yare Yare Daze", 115, ["yare yare daze","yare yare","ياري ياري","ياري ياري داز"]], // fame by hand
   "next_line": ["«جملتك التالية ستكون...»", "Your next line is...", 85, ["your next line is","next line","جملتك التاليه","جملتك القادمه"]], // fame by hand
-  "menacing": ["رمز ゴゴゴ (الجو المهدد)", "Menacing", 80, ["menacing","gogogo","ゴゴゴ","غوغوغو"]], // fame by hand
+  "menacing": ["رمز ゴゴゴ (الجو المهدد)","Menacing",80,["menacing","gogogo","غوغوغو"]], // fame by hand
   "pose": ["وقفات جوجو", "JoJo Pose", 100, ["jojo pose","pose","poses","وقفه جوجو","وقفات جوجو"]], // fame by hand
   "tobecontinued": ["To Be Continued", "To Be Continued", 95, ["to be continued","roundabout","تو بي كونتينيود"]], // fame by hand
   "roundabout": ["Roundabout (Yes)", "Roundabout", 85, ["roundabout","yes roundabout","راوند اباوت"]], // fame by hand

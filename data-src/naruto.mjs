@@ -107,7 +107,7 @@ export const E = {
   "fuguki": ["فوغوكي", "Fuguki Suikazan", 12, ["fuguki","فوغوكي"]], // fame by hand
   "raiga": ["رايغا", "Raiga Kurosuki", 9, ["raiga","رايغا"]],
   "killer_bee": ["كيلر بي", "Killer B", 65, ["killer bee","killer b","bee","كيلر بي","كيلربي","بي"]], // fame by hand
-  "a_raikage": ["الرايكاجي (آي)", "A", 50, ["raikage","fourth raikage","ay","ei","الرايكاجي","رايكاجي","اي"]], // fame by hand
+  "a_raikage": ["الرايكاجي (آي)","Raikage A",50,["raikage","fourth raikage","ay","ei","الرايكاجي","رايكاجي","اي"]], // fame by hand
   "darui": ["داروي", "Darui", 18, ["darui","داروي"]],
   "cee": ["سي", "C", 14, ["cee","سي"]], // fame by hand
   "yugito": ["يوغيتو", "Yugito Nii", 13, ["yugito","يوغيتو"]],
@@ -310,7 +310,7 @@ export const E = {
   "op_moshimo": ["Moshimo", "Moshimo", 25, ["moshimo","موشيمو"]], // fame by hand
   "op_kaze": ["Kaze", "Kaze", 20, ["kaze","كازي"]], // fame by hand
   "op_nagareboshi": ["Nagare Boshi ~Shooting Star~", "Nagareboshi", 25, ["nagareboshi","shooting star","ناغاريبوشي"]], // fame by hand
-  "ramen": ["الرامن", "Ramen", 120, ["ramen","ichiraku ramen","رامن","الرامن","رامين"]], // fame by hand
+  "ramen": ["الرامن","Ramen",120,["ramen","رامن","الرامن","رامين"]], // fame by hand
   "headband": ["واقي الجبهة (شعار القرية)", "Forehead Protector", 75, ["headband","forehead protector","hitai-ate","عصبه الراس","واقي الجبهه","رباط الجبين","الباندانا"]], // fame by hand
   "icha_icha": ["روايات إيتشا إيتشا", "Icha Icha", 70, ["icha icha","make out paradise","make-out paradise","ايتشا ايتشا","كتاب كاكاشي"]], // fame by hand
   "akatsuki_cloak": ["عباءة الأكاتسوكي (الغيوم الحمراء)", "Akatsuki Cloak", 55, ["akatsuki cloak","red clouds","عبايه الاكاتسوكي","الغيوم الحمراء"]], // fame by hand

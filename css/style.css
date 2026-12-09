@@ -45,6 +45,17 @@ body[data-game="got"]  { --accent: #9cc3e6; }
 body[data-game="hotd"] { --accent: #e8574d; }
 body[data-game="bb"]   { --accent: #f2c230; }
 body[data-game="fb"]   { --accent: #c8f04a; }
+body[data-game="naruto"]  { --accent: #ff8a2a; }
+body[data-game="jjk"]     { --accent: #8f7bff; }
+body[data-game="jojo"]    { --accent: #e45bc4; }
+body[data-game="fma"]     { --accent: #e5534a; }
+body[data-game="berserk"] { --accent: #c8433a; }
+body[data-game="monster"] { --accent: #c9b38f; }
+body[data-game="office"]  { --accent: #8fb6e8; }
+body[data-game="dark"]    { --accent: #e2c15a; }
+body[data-game="dexter"]  { --accent: #e04646; }
+body[data-game="sopranos"] { --accent: #d6a446; }
+body[data-game="aksk"]    { --accent: #c9a86a; }
 body[data-game] { --accent-ink: #111214; }
 .game-card[data-id="op"]   { --c: #f0782d; }
 .game-card[data-id="hxh"]  { --c: #3cc16f; }
@@ -53,6 +64,17 @@ body[data-game] { --accent-ink: #111214; }
 .game-card[data-id="hotd"] { --c: #e8574d; }
 .game-card[data-id="bb"]   { --c: #f2c230; }
 .game-card[data-id="fb"]   { --c: #c8f04a; }
+.game-card[data-id="naruto"]  { --c: #ff8a2a; }
+.game-card[data-id="jjk"]     { --c: #8f7bff; }
+.game-card[data-id="jojo"]    { --c: #e45bc4; }
+.game-card[data-id="fma"]     { --c: #e5534a; }
+.game-card[data-id="berserk"] { --c: #c8433a; }
+.game-card[data-id="monster"] { --c: #c9b38f; }
+.game-card[data-id="office"]  { --c: #8fb6e8; }
+.game-card[data-id="dark"]    { --c: #e2c15a; }
+.game-card[data-id="dexter"]  { --c: #e04646; }
+.game-card[data-id="sopranos"] { --c: #d6a446; }
+.game-card[data-id="aksk"]    { --c: #c9a86a; }
 
 [data-tier="legendary"] { --tier: var(--t-legendary); }
 [data-tier="epic"] { --tier: var(--t-epic); }

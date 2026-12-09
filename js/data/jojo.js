@@ -131,7 +131,7 @@ const E = [
 ["مودا مودا","MUDA MUDA",["muda muda","muda","مودا مودا","مودا"]],
 ["ياري ياري دازي","Yare Yare Daze",["yare yare daze","yare yare","ياري ياري","ياري ياري داز"]],
 ["«جملتك التالية ستكون...»","Your next line is...",["your next line is","next line","جملتك التاليه","جملتك القادمه"]],
-["رمز ゴゴゴ (الجو المهدد)","Menacing",["menacing","gogogo","ゴゴゴ","غوغوغو"]],
+["رمز ゴゴゴ (الجو المهدد)","Menacing",["menacing","gogogo","غوغوغو"]],
 ["وقفات جوجو","JoJo Pose",["jojo pose","pose","poses","وقفه جوجو","وقفات جوجو"]],
 ["To Be Continued","To Be Continued",["to be continued","roundabout","تو بي كونتينيود"]],
 ["دورارارا","DORARARA",["dora","dorarara","دورا","دورارارا"]],

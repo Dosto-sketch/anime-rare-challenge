@@ -26,7 +26,7 @@ export const E = {
   "kenjaku": ["كينجاكو", "Kenjaku", 60, ["kenjaku","كينجاكو","pseudo geto"]], // fame by hand
   "mai": ["ماي زينين", "Mai Zenin", 40, ["mai","mai zenin","ماي","ماي زينين"]], // fame by hand
   "mahoraga": ["ماهوراغا", "Mahoraga", 65, ["mahoraga","ماهوراغا","الجنرال الالهي ماهوراغا"]], // fame by hand
-  "jogo": ["جوغو", "Jougo", 60, ["jogo","jougo","جوغو","جوجو البركاني"]], // fame by hand
+  "jogo": ["جوغو (اللعنة البركانية)","Jougo",60,["jogo","jougo","جوغو البركاني","اللعنه البركانيه"]], // fame by hand
   "mechamaru": ["ميكامارو (كوكيتشي موتا)", "Kokichi Muta", 30, ["mechamaru","kokichi muta","muta","ميكامارو","ميتشامارو","كوكيتشي"]], // fame by hand
   "ino_takuma": ["تاكوما إينو", "Takuma Ino", 19, ["takuma ino","ino","تاكوما اينو"]],
   "rika": ["ريكا أوريموتو", "Rika Orimoto", 45, ["rika","rika orimoto","ريكا"]], // fame by hand
@@ -91,7 +91,7 @@ export const E = {
   "de_authentic_mutual_love": ["الحب المتبادل الأصيل", "Authentic Mutual Love", 45, ["authentic mutual love","الحب المتبادل الاصيل"]], // fame by hand
   "de_womb_profusion": ["رحم الكثرة (كينجاكو)", "Womb Profusion", 25, ["womb profusion","رحم الكثره"]], // fame by hand
   "de_time_cell": ["خلية الزمن القمرية", "Time Cell Moon Palace", 25, ["time cell moon palace","خليه الزمن القمريه"]], // fame by hand
-  "limitless": ["اللامحدود", "Limitless", 100, ["limitless","mugen","اللامحدود","اللانهايه"]], // fame by hand
+  "limitless": ["اللامحدود","Limitless",100,["limitless","mugen","اللامحدود"]], // fame by hand
   "infinity": ["اللانهاية (الحاجز)", "Infinity", 95, ["infinity","اللانهايه","الحاجز اللانهائي"]], // fame by hand
   "blue": ["الأزرق (لابس الزرقة)", "Lapse Blue", 95, ["blue","lapse blue","الازرق","اللون الازرق"]], // fame by hand
   "red": ["الأحمر (العكس الأحمر)", "Reversal Red", 95, ["red","reversal red","الاحمر","اللون الاحمر"]], // fame by hand

@@ -25,7 +25,7 @@ async function selectGame(id) {
 // Each game is its own world: its scene behind everything, its colours and material on the panels (see style.css).
 const art = (id, small) => `img/bg/${id}${small ? "-sm" : ""}.jpg`;
 // Scenes that exist in real 4K (never upscaled): a 3840px file for big or sharp screens.
-const XL = new Set(["bb", "fb", "hotd"]);
+const XL = new Set(["bb", "fb", "hotd", "monster", "sopranos", "dexter", "aksk", "dark", "office"]);
 const artXL = id => XL.has(id) ? `img/bg/${id}-xl.jpg` : art(id);
 function applyTheme(id) {
   document.body.dataset.game = id;
@@ -468,9 +468,9 @@ function guestOnMsg(from, m) {
   if (!O.hostId && !(Array.isArray(m.room.players) && m.room.players.some(p => p?.id === O.me && !p.left))) return; // not let in yet
   if (m.room.v !== PROTOCOL) return fail("نسخة اللعبة عند صاحب الغرفة مختلفة. خلّوا الكل يحدّث الصفحة.");
   if (m.room.game !== G.id && GAMES[m.room.game]) {
-    // the host's game: load its bank first, then read this message again (the host re-sends the room anyway)
-    if (!GAMES[m.room.game].questions) { loadGame(m.room.game).then(() => S?.online === O && guestOnMsg(from, m)); return; }
-    selectGame(m.room.game);
+    // the host's game: switch to it (loading its bank), then read this message again (the host re-sends the room anyway)
+    selectGame(m.room.game).then(ok => ok && S?.online === O && guestOnMsg(from, m));
+    return;
   }
   if (m.room.bank !== bankId(QUESTIONS)) return fail("نسخة اللعبة عند صاحب الغرفة مختلفة. خلّوا الكل يحدّث الصفحة.");
   const R = cleanRoom(m.room);
