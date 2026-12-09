@@ -58,8 +58,9 @@ function hubScreen() {
   const best = g => { try { return +localStorage.getItem(g.store) || 0; } catch { return 0; } };
   const all = Object.values(GAMES);
   const me = profile();
+  let n = 0; // entrance order across all categories
   const card = g => `
-        <button class="game-card" data-id="${g.id}">
+        <button class="game-card" data-id="${g.id}" style="--i:${n++}">
           <img class="gc-art" src="${art(g.id, true)}" alt="" decoding="async" loading="lazy">
           <span class="gc-body">
             <span class="gc-name">${esc(g.name)}</span>
