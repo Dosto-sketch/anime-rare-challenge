@@ -1,4 +1,4 @@
-import { GAMES, CATS } from "./games.js";
+import { GAMES, CATS, loadGame } from "./games.js";
 import { TIERS, tierOf, tierPoints, ICONS, LOGO } from "./ui.js";
 import { findAnswer, pointsFor, prepGame, severalNames } from "./match.js";
 import { sfx, isSoundOn, setSoundOn } from "./sound.js";
@@ -15,8 +15,9 @@ const TIME_LIMIT = 30;
 
 
 // ---------- Switching games ----------
-function selectGame(id) {
+async function selectGame(id) {
   const g = GAMES[id]; if (!g) return false;
+  await loadGame(id);
   G = g; QUESTIONS = g.questions; prepGame(g);
   applyTheme(id);
   return true;
@@ -76,7 +77,7 @@ function hubScreen() {
           <img class="gc-art" src="img/bg/${g.id}-th.jpg" alt="" decoding="async" loading="lazy">
           <span class="gc-body">
             <span class="gc-name">${esc(g.name)}</span>
-            <span class="gc-meta">${best(g) ? `أفضل نتيجة لك <b>${best(g)}</b>` : `${g.questions.length} سؤال`}</span>
+            <span class="gc-meta">${best(g) ? `أفضل نتيجة لك <b>${best(g)}</b>` : `${g.count} سؤال`}</span>
           </span>
         </button>`;
   app.innerHTML = `
@@ -94,7 +95,7 @@ function hubScreen() {
     </section>`; }).join("")}
   </div>`;
   app.querySelectorAll(".game-card[data-id]").forEach(b => {
-    b.onclick = () => { selectGame(b.dataset.id); home(); };
+    b.onclick = async () => { await selectGame(b.dataset.id); home(); };
     // game select: the world you point at comes up behind you
     const show = () => showScene(b.dataset.id);
     b.addEventListener("pointerenter", show); b.addEventListener("focus", show);
@@ -466,7 +467,11 @@ function guestOnMsg(from, m) {
   if (m.t !== "room" || !m.room || typeof m.room !== "object") return;
   if (!O.hostId && !(Array.isArray(m.room.players) && m.room.players.some(p => p?.id === O.me && !p.left))) return; // not let in yet
   if (m.room.v !== PROTOCOL) return fail("نسخة اللعبة عند صاحب الغرفة مختلفة. خلّوا الكل يحدّث الصفحة.");
-  if (m.room.game !== G.id && GAMES[m.room.game]) selectGame(m.room.game);
+  if (m.room.game !== G.id && GAMES[m.room.game]) {
+    // the host's game: load its bank first, then read this message again (the host re-sends the room anyway)
+    if (!GAMES[m.room.game].questions) { loadGame(m.room.game).then(() => S?.online === O && guestOnMsg(from, m)); return; }
+    selectGame(m.room.game);
+  }
   if (m.room.bank !== bankId(QUESTIONS)) return fail("نسخة اللعبة عند صاحب الغرفة مختلفة. خلّوا الكل يحدّث الصفحة.");
   const R = cleanRoom(m.room);
   if (!R) return;

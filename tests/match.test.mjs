@@ -1,7 +1,8 @@
 // Answer matching: run with `npm test` (node --test).
 import test from "node:test";
 import assert from "node:assert/strict";
-import { GAMES } from "../js/games.js";
+import { GAMES, loadAll } from "../js/games.js";
+await loadAll();
 import { findAnswer, prepGame } from "../js/match.js";
 
 Object.values(GAMES).forEach(prepGame);

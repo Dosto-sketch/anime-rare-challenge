@@ -1,4 +1,5 @@
-import { GAMES } from "../js/games.js";
+import { GAMES, loadAll } from "../js/games.js";
+await loadAll();
 import { prepGame } from "../js/match.js";
 
 Object.values(GAMES).forEach(prepGame);

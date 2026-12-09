@@ -1,7 +1,8 @@
 // Question bank sanity checks: run with `npm test`.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { GAMES } from "../js/games.js";
+import { GAMES, loadAll } from "../js/games.js";
+await loadAll();
 import { norm } from "../js/match.js";
 
 for (const g of Object.values(GAMES)) test(`${g.id}: question bank is well formed`, () => {

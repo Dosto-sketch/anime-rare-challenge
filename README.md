@@ -37,6 +37,12 @@ npm install && npm run test:e2e   # Playwright end-to-end tests (uses installed 
 | `js/vendor/lenis.mjs` | [Lenis](https://github.com/darkroomengineering/lenis) 1.3.30, MIT |
 | `PRODUCT.md` | who the game is for and the design direction |
 
+## Question banks
+
+Each bank is built from a source in `data-src/<id>.mjs`: entities (every possible answer, with one fame score for that show) and questions (which entities answer them). `node scripts/build-data.mjs` writes `js/data/<id>.js`, and each bank loads only when its game is opened.
+
+Pick rates are never typed by hand: they are each answer's fame squared, shared out to 100. So an answer is cheap or valuable in the same way in every question it appears in. For anime, character fame comes from MyAnimeList favourites (`node scripts/fetch-mal.mjs`, then `node scripts/apply-mal.mjs <id>`); a line ending in `// fame by hand` keeps its hand-set value.
+
 ## Credits
 
 - Smooth scroll: [Lenis](https://github.com/darkroomengineering/lenis) by darkroom.engineering (MIT).
