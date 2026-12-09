@@ -23,11 +23,15 @@ function selectGame(id) {
 }
 // Each game is its own world: its scene behind everything, its colours and material on the panels (see style.css).
 const art = (id, small) => `img/bg/${id}${small ? "-sm" : ""}.jpg`;
+// Scenes that exist in real 4K (never upscaled): a 3840px file for big or sharp screens.
+const XL = new Set(["bb", "fb", "hotd"]);
+const artXL = id => XL.has(id) ? `img/bg/${id}-xl.jpg` : art(id);
 function applyTheme(id) {
   document.body.dataset.game = id;
   const g = GAMES[id];
   const back = document.getElementById("backdrop");
   back.style.setProperty("--bg-lg", g ? `url("${new URL(art(id), document.baseURI)}")` : "none");
+  back.style.setProperty("--bg-xl", g ? `url("${new URL(artXL(id), document.baseURI)}")` : "none");
   back.style.setProperty("--bg-sm", g ? `url("${new URL(art(id, true), document.baseURI)}")` : "none");
   back.classList.toggle("on", !!g);
   document.getElementById("emblem").innerHTML = LOGO;
@@ -39,6 +43,7 @@ function applyTheme(id) {
 function showScene(id) {
   const back = document.getElementById("backdrop");
   back.style.setProperty("--bg-lg", `url("${new URL(art(id), document.baseURI)}")`);
+  back.style.setProperty("--bg-xl", `url("${new URL(artXL(id), document.baseURI)}")`);
   back.style.setProperty("--bg-sm", `url("${new URL(art(id, true), document.baseURI)}")`);
   back.classList.add("on");
 }
@@ -68,7 +73,7 @@ function hubScreen() {
   let n = 0; // entrance order across all categories
   const card = g => `
         <button class="game-card" data-id="${g.id}" style="--i:${n++}">
-          <img class="gc-art" src="${art(g.id, true)}" alt="" decoding="async" loading="lazy">
+          <img class="gc-art" src="img/bg/${g.id}-th.jpg" alt="" decoding="async" loading="lazy">
           <span class="gc-body">
             <span class="gc-name">${esc(g.name)}</span>
             <span class="gc-meta">${best(g) ? `أفضل نتيجة لك <b>${best(g)}</b>` : `${g.questions.length} سؤال`}</span>
@@ -77,8 +82,8 @@ function hubScreen() {
   app.innerHTML = `
   <div class="hub">
     <section class="hub-hero pop">
-      <h1>الكل يعرف الجواب. <em>الأندر يكسب.</em></h1>
-      <p class="lead">كل سؤال له إجابات صحيحة كثيرة. اللي يقولها الكل تجيب نقاط قليلة، واللي قليل يتذكرها تجيب نقاط كثيرة. والفايز يطلع على ورقة من عالم العمل: ملصق مطلوب، رخصة هنتر، مرسوم ملكي…</p>
+      <h1><em>الأندر يكسب.</em></h1>
+      <p class="lead">جاوب بإجابة صحيحة ما يتذكرها أحد، وخذ نقاط أكثر.</p>
       <button class="me-chip" id="hub-me" type="button">${avatar(me)}<span>${me.name ? `تلعب باسم <b>${esc(me.name)}</b>` : "سوّ ملفك: اسمك وصورتك"}</span>${ICONS.edit}</button>
     </section>
     ${tierLegend()}

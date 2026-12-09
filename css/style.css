@@ -89,6 +89,8 @@ svg { width: 1.25em; height: 1.25em; flex: none; }
 .backdrop::before { content: ""; position: absolute; inset: 0; background: var(--bg-lg) center / cover no-repeat; opacity: 0; transition: opacity .5s var(--ease); }
 .backdrop.on::before { opacity: 1; }
 @media (max-width: 760px) { .backdrop::before { background-image: var(--bg-sm); } }
+/* 4K screens, and sharp (HiDPI) laptops: the 3840px scene where the show has one */
+@media (min-width: 1921px), (min-width: 761px) and (min-resolution: 1.5dppx) { .backdrop::before { background-image: var(--bg-xl, var(--bg-lg)); } }
 .backdrop::after { content: ""; position: absolute; inset: 0; background: var(--scrim); }
 body[data-game="bb"] .backdrop::before { background-position: center 35%; }
 body[data-game="fb"] .backdrop::before { background-position: center 40%; }
