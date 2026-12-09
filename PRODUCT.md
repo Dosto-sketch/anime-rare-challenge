@@ -10,7 +10,7 @@ web
 Deep fans of specific anime, TV series and football, Arabic-speaking (Gulf dialect in the copy), who want to prove they know a show better than their friends. They play on phones, iPads, laptops and TV screens: alone to beat their own record, or together in a room or online with a room code (2–5 players).
 
 ## Product Purpose
-تحدي الإجابة is a fan quiz where every question has many correct answers and the rarer the answer you give, the more points you get (points = 100 − the share of fans who give that answer). Success is a fan finishing a round feeling recognised for knowing the obscure stuff, and wanting to play again or challenge a friend.
+ODDO is a fan quiz where every question has many correct answers and the rarer the answer you give, the more points you get (points = 100 − the share of fans who give that answer). Success is a fan finishing a round feeling recognised for knowing the obscure stuff, and wanting to play again or challenge a friend.
 
 ## Positioning
 Not "do you know the answer" but "do you know the answer nobody else remembers". The scoring rewards depth over speed or popularity, which is what deep fans want to show off.
@@ -29,7 +29,7 @@ Not "do you know the answer" but "do you know the answer nobody else remembers".
 
 ## Brand Commitments
 - The per-game winner's artefact is the product's signature and must stay: the user called it the best thing about the site. Example: One Piece's WANTED poster with the player's bounty; Hunter × Hunter's hunter license; each game puts the winner in its show's world.
-- Name: تحدي الإجابة.
+- Name: ODDO (أودو). The logo: O D D and one O that is not like the others, solid in the game's colour: the rare answer.
 
 ## Evidence on Hand
 - Question banks with answers and percentages in `js/data/*.js`.

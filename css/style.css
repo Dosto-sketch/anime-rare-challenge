@@ -99,8 +99,11 @@ main { flex: 1; display: flex; flex-direction: column; }
 /* ---------- HUD (top bar): no bar, just controls over the scene ---------- */
 .top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 14px 0 6px; color: #fff; }
 .brand-wrap { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; }
-.emblem:empty { display: none; }
-.emblem .gem { width: 30px; height: 30px; display: block; }
+.emblem { display: flex; color: #fff; filter: drop-shadow(0 2px 8px rgba(0, 0, 0, .5)); }
+.logo { height: 26px; width: auto; display: block; }
+body[data-game="hub"] .logo { height: 32px; }
+.brand:empty { display: none; }
+.brand { padding-inline-start: 12px; border-inline-start: 2px solid rgba(255, 255, 255, .3); }
 .brand { font-family: var(--f-display); font-weight: 800; font-size: 1.4rem; line-height: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 2px 10px rgba(0, 0, 0, .6); }
 .icon-btn {
   width: 46px; height: 46px; flex: none; display: grid; place-items: center;

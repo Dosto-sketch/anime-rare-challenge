@@ -40,5 +40,5 @@ export const ICONS = {
   edit: svg(`<path d="M5 19l1-4 9.5-9.5 3 3L9 18z"/><path d="M13.5 7.5l3 3"/>`),
 };
 
-// The brand mark: a cut gem.
-export const GEM = `<svg viewBox="0 0 32 32" aria-hidden="true" class="gem"><path d="M9 4h14l6 8-13 16L3 12z" fill="var(--accent)" opacity=".22"/><path d="M9 4h14l6 8-13 16L3 12z M3 12h26 M9 4l4 8 3 16 3-16 4-8 M13 12l3-8 3 8" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
+// The brand: ODDO. Three letters alike, and one O that is not: the rare answer, in the world's colour.
+export const LOGO = `<svg class="logo" viewBox="0 0 392 100" role="img" aria-label="ODDO أودو"><circle cx="50" cy="50" r="39" fill="none" stroke="currentColor" stroke-width="22"/><path d="M123 11h19a39 39 0 0 1 0 78h-19z" fill="none" stroke="currentColor" stroke-width="22" stroke-linejoin="round"/><path d="M215 11h19a39 39 0 0 1 0 78h-19z" fill="none" stroke="currentColor" stroke-width="22" stroke-linejoin="round"/><circle cx="342" cy="50" r="50" fill="var(--accent)"/><path d="M318 38a28 28 0 0 1 20-17" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="7" stroke-linecap="round"/></svg>`;

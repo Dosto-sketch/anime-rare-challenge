@@ -1,5 +1,5 @@
 import { GAMES, CATS } from "./games.js";
-import { TIERS, tierOf, tierPoints, ICONS, GEM } from "./ui.js";
+import { TIERS, tierOf, tierPoints, ICONS, LOGO } from "./ui.js";
 import { findAnswer, pointsFor, prepGame, severalNames } from "./match.js";
 import { sfx, isSoundOn, setSoundOn } from "./sound.js";
 import { profile, setName, setPic, picFromFile, cleanName, cleanPic, initial, NAME_MAX } from "./profile.js";
@@ -30,9 +30,9 @@ function applyTheme(id) {
   back.style.setProperty("--bg-lg", g ? `url("${new URL(art(id), document.baseURI)}")` : "none");
   back.style.setProperty("--bg-sm", g ? `url("${new URL(art(id, true), document.baseURI)}")` : "none");
   back.classList.toggle("on", !!g);
-  document.getElementById("emblem").innerHTML = g ? "" : GEM;
-  document.getElementById("brand").innerHTML = g ? esc(g.name) : "تحدي الإجابة";
-  document.title = g ? g.title : "تحدي الإجابة";
+  document.getElementById("emblem").innerHTML = LOGO;
+  document.getElementById("brand").innerHTML = g ? esc(g.name) : "";
+  document.title = g ? `${g.title} · ODDO` : "ODDO · أودو: الأندر يكسب";
   showMe();
 }
 // Hub only: put a game's scene behind the game list while it is pointed at or focused.

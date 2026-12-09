@@ -31,7 +31,7 @@ export function smoothScroll() {
 }
 // Jump to the top when a new screen is drawn (no glide: the old screen is already gone).
 export function toTop() {
-  if (lenis) lenis.scrollTo(0, { immediate: true, force: true });
+  if (lenis) { lenis.reset(); lenis.scrollTo(0, { immediate: true, force: true }); } // reset: drop a scroll Lenis has not seen yet
   else scrollTo(0, 0);
 }
 
