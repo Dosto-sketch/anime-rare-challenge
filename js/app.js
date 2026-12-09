@@ -25,7 +25,7 @@ async function selectGame(id) {
 // Each game is its own world: its scene behind everything, its colours and material on the panels (see style.css).
 const art = (id, small) => `img/bg/${id}${small ? "-sm" : ""}.jpg`;
 // Scenes that exist in real 4K (never upscaled): a 3840px file for big or sharp screens.
-const XL = new Set(["bb", "fb", "hotd", "monster", "sopranos", "dexter", "aksk", "dark", "office"]);
+const XL = new Set(["op", "hxh", "aot", "got", "hotd", "bb", "fb", "monster", "sopranos", "dexter", "dark", "aksk", "naruto", "jjk", "jojo"]);
 const artXL = id => XL.has(id) ? `img/bg/${id}-xl.jpg` : art(id);
 function applyTheme(id) {
   document.body.dataset.game = id;
