@@ -20,7 +20,7 @@ for (const id of process.argv.slice(2)) {
   const max = mal[0][1];
   const chars = mal.map(([name, f, main]) => ({ name, set: new Set(words(name)), f, main }));
   const path = new URL(`../data-src/${id}.mjs`, import.meta.url);
-  const lines = readFileSync(path, "utf8").split("\n");
+  const lines = readFileSync(path, "utf8").replace(/\r/g, "").split("\n"); // a Windows checkout may add \r
   const report = { set: [], ambiguous: [] };
   for (let i = 0; i < lines.length; i++) {
     const m = lines[i].match(/^(\s*"[^"]+": \[(".*?"), (".*?"), )(\d+)(, \[.*\]\],?)(.*)$/);
