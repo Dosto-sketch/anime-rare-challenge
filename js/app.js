@@ -12,11 +12,11 @@ let QUESTIONS = G.questions;
 
 const TOTAL_Q = 9; // questions per game, drawn at random from the bank
 // Only open questions: ones with 3+ right answers, so a rare answer always exists. Short ones only fill a gap.
-const MIN_ANSWERS = 3;
+const MIN_ANSWERS = 5; // a question needs room for rare answers: fewer than five is never asked
 function pickOrder() {
   const all = shuffle(QUESTIONS.map((_, i) => i));
   const open = all.filter(i => QUESTIONS[i].a.length >= MIN_ANSWERS);
-  return [...open, ...all.filter(i => QUESTIONS[i].a.length < MIN_ANSWERS)].slice(0, TOTAL_Q);
+  return open.slice(0, TOTAL_Q);
 }
 const TIME_LIMIT = 30;
 
@@ -110,9 +110,7 @@ function hubScreen() {
       <div class="cat-tiles">${CATS.map(tile).join("")}</div>
     </section>
     ${tierLegend()}
-    <button class="link-btn stats-link" id="to-stats" type="button">كم واحد لعب؟ شوف الإحصائيات</button>
   </div>`;
-  app.querySelector("#to-stats").onclick = statsScreen;
   app.querySelectorAll(".cat-tile").forEach(b => {
     b.onclick = () => catScreen(b.dataset.cat);
     const first = all.find(g => g.cat === b.dataset.cat);
