@@ -35,6 +35,13 @@ function applyTheme(id) {
   document.title = g ? g.title : "تحدي الإجابة";
   showMe();
 }
+// Hub only: put a game's scene behind the game list while it is pointed at or focused.
+function showScene(id) {
+  const back = document.getElementById("backdrop");
+  back.style.setProperty("--bg-lg", `url("${new URL(art(id), document.baseURI)}")`);
+  back.style.setProperty("--bg-sm", `url("${new URL(art(id, true), document.baseURI)}")`);
+  back.classList.add("on");
+}
 // The profile button in the top bar.
 function avatar(p, cls = "avatar") {
   return `<span class="${cls}">${p.pic ? `<img src="${p.pic}" alt="">` : esc(initial(p.name || "؟"))}</span>`;
@@ -70,7 +77,7 @@ function hubScreen() {
   app.innerHTML = `
   <div class="hub">
     <section class="hub-hero pop">
-      <h1>الكل يعرف الجواب. الأندر يكسب.</h1>
+      <h1>الكل يعرف الجواب. <em>الأندر يكسب.</em></h1>
       <p class="lead">كل سؤال له إجابات صحيحة كثيرة. اللي يقولها الكل تجيب نقاط قليلة، واللي قليل يتذكرها تجيب نقاط كثيرة. والفايز يطلع على ورقة من عالم العمل: ملصق مطلوب، رخصة هنتر، مرسوم ملكي…</p>
       <button class="me-chip" id="hub-me" type="button">${avatar(me)}<span>${me.name ? `تلعب باسم <b>${esc(me.name)}</b>` : "سوّ ملفك: اسمك وصورتك"}</span>${ICONS.edit}</button>
     </section>
@@ -81,8 +88,14 @@ function hubScreen() {
       <div class="games">${list.map(card).join("")}</div>
     </section>`; }).join("")}
   </div>`;
-  app.querySelectorAll(".game-card[data-id]").forEach(b => b.onclick = () => { selectGame(b.dataset.id); home(); });
+  app.querySelectorAll(".game-card[data-id]").forEach(b => {
+    b.onclick = () => { selectGame(b.dataset.id); home(); };
+    // game select: the world you point at comes up behind you
+    const show = () => showScene(b.dataset.id);
+    b.addEventListener("pointerenter", show); b.addEventListener("focus", show);
+  });
   app.querySelector("#hub-me").onclick = () => profileScreen(hubScreen);
+  showScene(all[0].id); // the select screen opens on the first world
 }
 
 // ---------- Profile: name and picture, on this device ----------
