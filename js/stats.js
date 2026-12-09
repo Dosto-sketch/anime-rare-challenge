@@ -31,3 +31,33 @@ export async function readStats(ids) {
   try { sessionStorage.setItem("oddo-stats", JSON.stringify({ t: Date.now(), v })); } catch {}
   return v;
 }
+
+// ---------- Per-question picks: how many players on the site gave each answer ----------
+// Keys are short hashes of the game, the question and the answer (no player data at all).
+const DEV = (() => { try { return localStorage.getItem("oddo-stats-dev") === "1"; } catch { return false; } })();
+const live = () => DEV || (/^https:/.test(location.protocol) && !/^(localhost|127\.)/.test(location.hostname));
+const h = s => { let x = 0x811c9dc5; for (const ch of String(s)) { x ^= ch.codePointAt(0); x = Math.imul(x, 0x01000193) >>> 0; } return x.toString(36); };
+const qKey = (gameId, q) => `q-${gameId}-${h(q)}`;
+const aKey = (gameId, q, ans) => `a-${gameId}-${h(q)}-${h(ans)}`;
+let pending = Promise.resolve(); // the last answer being counted: read after it lands, so it shows
+const ANS_NS = DEV ? "oddo-quiz-dev" : NS; // testing from a dev machine never touches the real counts
+const info = key => fetch(`${API}/info/${ANS_NS}/${key}`, { mode: "cors" }).then(r => r.ok ? r.json() : null).then(j => Math.max(0, +(j && j.value) || 0)).catch(() => null);
+
+// One player answered a question: count the answer they gave (or only the question, for a miss or a skip).
+export function countAnswer(gameId, q, ans) {
+  if (!live()) return;
+  const hitA = key => fetch(`${API}/hit/${ANS_NS}/${key}`, { mode: "cors", keepalive: true }).catch(() => {});
+  pending = Promise.all([hitA(qKey(gameId, q)), ans && hitA(aKey(gameId, q, ans))]);
+}
+// The counts for a question: { total, per: Map(answer -> count) }; null when unavailable.
+export async function readAnswers(gameId, q, answers) {
+  if (!live()) return null;
+  await Promise.race([pending, new Promise(r => setTimeout(r, 3000))]);
+  const keys = [qKey(gameId, q), ...answers.map(a => aKey(gameId, q, a))], vals = [];
+  for (let i = 0; i < keys.length; i += 4) {
+    vals.push(...await Promise.all(keys.slice(i, i + 4).map(info)));
+    if (i + 4 < keys.length) await new Promise(r => setTimeout(r, 200));
+  }
+  if (vals[0] === null) return null;
+  return { total: vals[0], per: new Map(answers.map((a, i) => [a, vals[i + 1] ?? 0])) };
+}

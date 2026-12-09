@@ -4,7 +4,7 @@ import { findAnswer, pointsFor, prepGame, severalNames } from "./match.js";
 import { sfx, isSoundOn, setSoundOn } from "./sound.js";
 import { profile, setName, setPic, picFromFile, cleanName, cleanPic, initial, NAME_MAX } from "./profile.js";
 import { smoothScroll, toTop, rollNumbers, tilt, splitFlap } from "./fx.js";
-import { countVisit, countPlay, readStats } from "./stats.js";
+import { countVisit, countPlay, readStats, countAnswer, readAnswers } from "./stats.js";
 import { PROTOCOL, CODE_LEN, secureOK, newCode, cleanCode, validCode, roomSecrets, newIdentity, connect, bankId } from "./net.js";
 
 let G = GAMES.op;
@@ -855,6 +855,7 @@ function record(p, text, idx, timedOut = false) {
   stopTimer();
   const Q = currentQ();
   const pts = idx >= 0 ? pointsFor(Q.a[idx][2]) : 0;
+  countAnswer(G.id, Q.q, idx >= 0 ? Q.a[idx][1] : "");
   if (S.online) { onlineRecord(text, timedOut); return; }
   S.players[p].score += pts;
   S.answers.push({ p, text, idx, pts, timedOut });
@@ -900,12 +901,13 @@ function reveal() {
     <div class="answers-now">${banners}</div>
     ${lead}
     <div>
+      <p class="real-total" id="real-total" aria-live="polite" hidden></p>
       <div class="board-head"><h3>كل الإجابات الصحيحة</h3><span>النسبة · النقاط</span></div>
       <ul class="board">
         ${sorted.map(({ a, i }, n) => `
           <li class="${pickedBy[i] ? "picked" : ""}" data-tier="${tierOf(a[2]).id}" style="--i:${Math.min(n, 20)}">
             <span class="dot" title="${tierOf(a[2]).name}"></span>
-            <span class="name">${esc(a[0])}<small>${esc(a[1])}</small>${pickedBy[i] ? pickedBy[i].map(n => `<span class="tag">${S.vs ? esc(n) : "اخترتها"}</span>`).join("") : ""}</span>
+            <span class="name">${esc(a[0])}<small>${esc(a[1])}</small><span class="real" data-a="${esc(a[1])}"></span>${pickedBy[i] ? pickedBy[i].map(n => `<span class="tag">${S.vs ? esc(n) : "اخترتها"}</span>`).join("") : ""}</span>
             <span class="pct">${a[2]}٪</span>
             <span class="p">${pointsFor(a[2])}</span>
             <span class="bar" style="width:calc((100% - 28px) * ${(a[2] / maxPct).toFixed(3)})"></span>
@@ -915,6 +917,7 @@ function reveal() {
     <div class="actions"><span></span><button class="btn lg" id="next">${last ? "شوف النتيجة النهائية" : "السؤال التالي"}${ICONS.forward}</button></div>
   </section>`;
   countUp(app.querySelectorAll(".pts[data-count]"));
+  showRealPicks(Q);
   const mine = S.answers.find(a => a.p === 0);
   if (mine) sfx(mine.idx >= 0 ? (Q.a[mine.idx][2] <= 5 ? "rare" : "correct") : "wrong");
   const btn = app.querySelector("#next");
@@ -924,6 +927,22 @@ function reveal() {
     else if (last) finish();
     else { S.qi++; beginQuestion(); }
   };
+}
+
+// What players on the site really answered to this question (anonymous counts, filled in when they arrive).
+async function showRealPicks(Q) {
+  const board = app.querySelector(".board");
+  const res = await readAnswers(G.id, Q.q, Q.a.map(a => a[1]));
+  if (!res || !board?.isConnected) return;
+  const head = app.querySelector("#real-total");
+  head.innerHTML = res.total ? `جاوب على هالسؤال <b>${numAr(res.total)}</b> لاعب في الموقع. كم واحد اختار كل إجابة:` : "أنت أول من يجاوب على هالسؤال في الموقع.";
+  head.hidden = false;
+  if (!res.total) return;
+  board.querySelectorAll(".real[data-a]").forEach(el => {
+    const n = res.per.get(el.dataset.a) || 0;
+    el.textContent = n ? `اختارها ${numAr(n)}` : "ما أحد اختارها";
+    el.classList.toggle("none", !n);
+  });
 }
 
 // Points roll up from zero, unless the player asked for less motion.

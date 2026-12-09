@@ -722,3 +722,10 @@ html.lenis body {
 .st-bar { height: 10px; border-radius: 5px; background: var(--block); overflow: hidden; }
 .st-bar i { display: block; height: 100%; border-radius: 5px; background: var(--accent); }
 .st-list b { text-align: end; }
+
+/* ---------- Real picks from players on the site ---------- */
+.real-total { margin: 0 0 10px; font-weight: 700; color: var(--muted); }
+.real-total b { color: var(--accent); }
+.board .real { flex-basis: 100%; margin-top: 2px; font-size: .8rem; font-weight: 700; color: var(--accent); }
+.board .real.none { color: var(--muted); font-weight: 500; }
+.board .real:empty { display: none; }
