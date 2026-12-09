@@ -263,15 +263,15 @@ input[type="text"]:focus { outline: none; box-shadow: inset 0 0 0 3px var(--acce
 .game-card:focus-visible { outline: 3px solid #fff; outline-offset: 6px; }
 .gc-art { position: absolute; inset: 0 0 68px; width: 100%; height: calc(100% - 68px); object-fit: cover; transition: transform .6s var(--ease); z-index: -2; }
 .game-card:hover .gc-art { transform: scale(1.05); }
-.gc-body { position: absolute; inset: auto 0 0; height: 68px; padding: 0 18px; display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--c); }
-.gc-name { font-family: var(--f-display); font-weight: 800; font-size: 1.75rem; line-height: 1; }
+.gc-body { position: absolute; inset: auto 0 0; min-height: 68px; padding: 10px 18px; display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--c); }
+.gc-name { font-family: var(--f-display); font-weight: 800; font-size: clamp(1.3rem, 1rem + 1.2vw, 1.75rem); line-height: 1.2; min-width: 0; text-wrap: balance; }
 .gc-meta { font-size: .95rem; font-weight: 700; white-space: nowrap; }
 .gc-meta b { font-size: 1.1rem; font-weight: 800; }
 
 /* ---------- A game's title screen ---------- */
 .home { width: min(1000px, 100%); }
 .home-head { display: flex; flex-direction: column; gap: 12px; }
-.home-head h1 { font-size: clamp(2.8rem, 8vw, 5.6rem); line-height: 1; }
+.home-head h1 { font-size: clamp(2.8rem, 8vw, 5.6rem); line-height: 1.15; text-wrap: balance; }
 .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 12px; counter-reset: s; }
 .steps li { counter-increment: s; display: grid; grid-template-columns: 44px 1fr; column-gap: 14px; align-items: center; padding: 14px 16px; border-radius: var(--r); background: var(--block); box-shadow: inset 0 0 0 1px var(--line); font-size: .95rem; color: var(--muted); }
 .steps li::before { content: counter(s); grid-column: 1; grid-row: 1 / span 2; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 9px; font-weight: 800; font-size: 1.4rem; background: var(--accent); color: var(--accent-ink); }
@@ -573,7 +573,7 @@ footer .credits { opacity: .85; }
 }
 @media (max-width: 420px) {
   .brand { font-size: 1.2rem; }
-  .gc-name { font-size: 1.55rem; }
+  .gc-name { font-size: 1.35rem; }
   .dots i { width: 18px; }
 }
 /* A TV across the room: everything a little larger. */
@@ -685,7 +685,7 @@ html.lenis body {
 .ct-art img { width: 100%; height: 100%; object-fit: cover; min-width: 0; transition: transform .6s var(--ease); }
 .cat-tile:hover .ct-art img { transform: scale(1.06); }
 .ct-body { display: flex; flex-direction: column; gap: 4px; padding: 16px 18px 18px; border-top: 4px solid var(--c); }
-.ct-name { font-family: var(--f-display); font-weight: 800; font-size: 2rem; line-height: 1.05; color: var(--c); }
+.ct-name { font-family: var(--f-display); font-weight: 800; font-size: 2rem; line-height: 1.2; color: var(--c); }
 .ct-sub { color: var(--muted); font-size: .95rem; }
 .ct-count { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; font-weight: 800; }
 .ct-count svg { width: 18px; height: 18px; }
