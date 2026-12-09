@@ -170,7 +170,6 @@ export const Q = [
   ["اذكر شخصًا فقد زوجته أو تركته", "lunge grimmer"],
   ["اذكر شخصًا صنعته تجارب الدولة الشيوعية", "johan grimmer roberto"],
   ["اذكر شخصًا آمن ببراءة تينما", "nina dieter gillen reichwein grimmer eva"],
-  ["اذكر شخصًا كتب أو رسم القصص المصورة للأطفال", "bonaparta klaus_poppe emil_scherbe"],
   ["اذكر شخصًا التقى يوهان في طفولته", "nina bonaparta margot"],
   ["اذكر شخصًا يحاول تينما إنقاذه من يوهان", "nina karl dieter"],
   ["اذكر حدثًا تاريخيًا حقيقيًا في خلفية مونستر", "berlin_wall cold_war"],
