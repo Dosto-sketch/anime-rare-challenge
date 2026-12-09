@@ -1,18 +1,24 @@
 import { test, expect } from "@playwright/test";
-import { GAMES, question, twoAnswers, rarest, watchErrors } from "./helpers.mjs";
+import { GAMES, CATS, openGame, question, twoAnswers, rarest, watchErrors } from "./helpers.mjs";
 
 test("the game list shows every game, with a clean console", async ({ page }) => {
   const errors = watchErrors(page);
   await page.goto("/");
-  await expect(page.locator(".game-card")).toHaveCount(Object.keys(GAMES).length);
-  for (const g of Object.values(GAMES)) await expect(page.locator(`.game-card[data-id=${g.id}]`)).toContainText(g.name);
+  await expect(page.locator(".cat-tile")).toHaveCount(CATS.length);
+  for (const [cat] of CATS) {
+    await page.locator(`.cat-tile[data-cat=${cat}]`).click();
+    const games = Object.values(GAMES).filter(g => g.cat === cat);
+    await expect(page.locator(".game-card")).toHaveCount(games.length);
+    for (const g of games) await expect(page.locator(`.game-card[data-id=${g.id}]`)).toContainText(g.name);
+    await page.locator("#to-cats").click();
+  }
   expect(errors).toEqual([]);
 });
 
 test("a whole solo game: several names, a skip, rare answers, final score", async ({ page }) => {
   const errors = watchErrors(page);
   await page.goto("/");
-  await page.locator(".game-card[data-id=op]").click();
+  await openGame(page, "op");
   await page.locator("#tmr").uncheck();
   await page.locator("#go").click();
   let score = 0;
@@ -55,12 +61,12 @@ test("a profile: name and picture are kept on this device and land on the winner
   await page.setInputFiles("#pf-file", { name: "me.png", mimeType: "image/png", buffer: DOT });
   await expect(page.locator("#pf-pic img")).toHaveAttribute("src", /^data:image\/jpeg;base64,/);
   await page.locator("#pf-save").click();
-  await expect(page.locator(".game-card").first()).toBeVisible();
+  await expect(page.locator(".cat-tile").first()).toBeVisible();
 
   await page.reload();
   await expect(page.locator("#nav-me")).toHaveAttribute("title", /Luffy D$/);
   await expect(page.locator("#nav-me img")).toBeVisible();
-  await page.locator(".game-card[data-id=op]").click();
+  await openGame(page, "op");
   await page.locator("#tmr").uncheck();
   await page.locator("#go").click();
   for (let i = 0; i < 9; i++) { await page.click("#skip"); await page.click("#next"); }

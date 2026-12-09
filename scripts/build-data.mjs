@@ -72,13 +72,13 @@ async function build(id) {
     `const Q = [\n${questions.map(J).join(",\n")}\n];\n` +
     `export const QUESTIONS = Q.map(([q, a]) => ({ q, a: a.map(([i, p]) => [E[i][0], E[i][1], p, E[i][2]]) }));\n`;
   writeFileSync(new URL(`${id}.js`, OUT), text);
-  return questions.length;
+  return questions.filter(([, a]) => a.length >= 3).length; // playable: the game only draws 3+ answer questions
 }
 
 const ids = process.argv.slice(2).length ? process.argv.slice(2)
   : readdirSync(SRC).filter(f => /^[a-z0-9]+\.mjs$/.test(f)).map(f => f.replace(".mjs", ""));
 const counts = {};
-for (const id of ids) { counts[id] = await build(id); console.log(`${id}: ${counts[id]} questions`); }
+for (const id of ids) { counts[id] = await build(id); console.log(`${id}: ${counts[id]} open questions (3+ answers)`); }
 // how many questions each bank has, for the game list (without loading every bank)
 const countsPath = new URL("counts.js", OUT);
 const all = existsSync(countsPath) ? JSON.parse(readFileSync(countsPath, "utf8").match(/= (\{.*\});/)[1]) : {};

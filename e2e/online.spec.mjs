@@ -1,13 +1,13 @@
 // Plays online through the real public relays, so it needs internet. Skip with SKIP_ONLINE=1.
 import { test, expect } from "@playwright/test";
-import { question, rarest, commonest, watchErrors } from "./helpers.mjs";
+import { openGame, question, rarest, commonest, watchErrors } from "./helpers.mjs";
 
 test.skip(!!process.env.SKIP_ONLINE, "online test skipped");
 const PIC = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==";
 
 async function openOnline(page, gameId, name) {
   await page.goto("/");
-  await page.locator(`.game-card[data-id=${gameId}]`).click();
+  await openGame(page, gameId);
   await page.locator("#m-on").click();
   await page.locator("#go").click();
   await page.fill("#on-name", name);

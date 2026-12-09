@@ -4,13 +4,20 @@ import { findAnswer, pointsFor, prepGame, severalNames } from "./match.js";
 import { sfx, isSoundOn, setSoundOn } from "./sound.js";
 import { profile, setName, setPic, picFromFile, cleanName, cleanPic, initial, NAME_MAX } from "./profile.js";
 import { smoothScroll, toTop, rollNumbers, tilt, splitFlap } from "./fx.js";
+import { countVisit, countPlay, readStats } from "./stats.js";
 import { PROTOCOL, CODE_LEN, secureOK, newCode, cleanCode, validCode, roomSecrets, newIdentity, connect, bankId } from "./net.js";
 
 let G = GAMES.op;
 let QUESTIONS = G.questions;
 
 const TOTAL_Q = 9; // questions per game, drawn at random from the bank
-function pickOrder() { return shuffle(QUESTIONS.map((_, i) => i)).slice(0, TOTAL_Q); }
+// Only open questions: ones with 3+ right answers, so a rare answer always exists. Short ones only fill a gap.
+const MIN_ANSWERS = 3;
+function pickOrder() {
+  const all = shuffle(QUESTIONS.map((_, i) => i));
+  const open = all.filter(i => QUESTIONS[i].a.length >= MIN_ANSWERS);
+  return [...open, ...all.filter(i => QUESTIONS[i].a.length < MIN_ANSWERS)].slice(0, TOTAL_Q);
+}
 const TIME_LIMIT = 30;
 
 
@@ -64,22 +71,33 @@ const tierChip = (t, label = t.name) => `<span class="chip" data-tier="${t.id}">
 const tierLegend = () => `<div class="legend"><span class="muted">مستويات الندرة:</span>${[...TIERS].reverse().map(t => tierChip(t)).join("")}</div>`;
 const numAr = n => n.toLocaleString("ar-SA-u-nu-latn");
 
+// The front door: pick a category first (anime, series, sports), then a work inside it.
+const CAT_INFO = {
+  anime: { sub: "ون بيس، ناروتو، هجوم العمالقة وغيرها" },
+  series: { sub: "صراع العروش، بريكنغ باد، دارك وغيرها" },
+  sports: { sub: "كرة القدم: لاعبين وأندية وبطولات" },
+};
+let lastCat = null;
+const bestOf = g => { try { return +localStorage.getItem(g.store) || 0; } catch { return 0; } };
 function hubScreen() {
-  stopTimer(); leaveOnline(); S = null; screen = "hub";
+  stopTimer(); leaveOnline(); S = null; screen = "hub"; lastCat = null;
   toTop();
   applyTheme("hub"); hud.innerHTML = "";
-  const best = g => { try { return +localStorage.getItem(g.store) || 0; } catch { return 0; } };
   const all = Object.values(GAMES);
   const me = profile();
-  let n = 0; // entrance order across all categories
-  const card = g => `
-        <button class="game-card" data-id="${g.id}" style="--i:${n++}">
-          <img class="gc-art" src="img/bg/${g.id}-th.jpg" alt="" decoding="async" loading="lazy">
-          <span class="gc-body">
-            <span class="gc-name">${esc(g.name)}</span>
-            <span class="gc-meta">${best(g) ? `أفضل نتيجة لك <b>${best(g)}</b>` : `${g.count} سؤال`}</span>
-          </span>
-        </button>`;
+  const tile = ([cat, label], i) => {
+    const list = all.filter(g => g.cat === cat);
+    const pics = list.slice(0, 3);
+    return `
+      <button class="cat-tile" data-cat="${cat}" style="--i:${i}" type="button">
+        <span class="ct-art n${pics.length}" aria-hidden="true">${pics.map(g => `<img src="img/bg/${g.id}-th.jpg" alt="" decoding="async">`).join("")}</span>
+        <span class="ct-body">
+          <span class="ct-name">${label}</span>
+          <span class="ct-sub">${CAT_INFO[cat]?.sub || ""}</span>
+          <span class="ct-count">${list.length === 1 ? "لعبة وحدة" : list.length === 2 ? "لعبتين" : `${list.length} ألعاب`}${ICONS.forward}</span>
+        </span>
+      </button>`;
+  };
   app.innerHTML = `
   <div class="hub">
     <section class="hub-hero pop">
@@ -87,22 +105,95 @@ function hubScreen() {
       <p class="lead">جاوب بإجابة صحيحة ما يتذكرها أحد، وخذ نقاط أكثر.</p>
       <button class="me-chip" id="hub-me" type="button">${avatar(me)}<span>${me.name ? `تلعب باسم <b>${esc(me.name)}</b>` : "سوّ ملفك: اسمك وصورتك"}</span>${ICONS.edit}</button>
     </section>
-    ${tierLegend()}
-    ${CATS.map(([cat, label]) => { const list = all.filter(g => g.cat === cat); return `
     <section class="cat">
-      <h2 class="cat-title">${label}</h2>
-      <div class="games">${list.map(card).join("")}</div>
-    </section>`; }).join("")}
+      <h2 class="cat-title">اختر القسم</h2>
+      <div class="cat-tiles">${CATS.map(tile).join("")}</div>
+    </section>
+    ${tierLegend()}
+    <button class="link-btn stats-link" id="to-stats" type="button">كم واحد لعب؟ شوف الإحصائيات</button>
   </div>`;
-  app.querySelectorAll(".game-card[data-id]").forEach(b => {
-    b.onclick = async () => { await selectGame(b.dataset.id); home(); };
-    // game select: the world you point at comes up behind you
-    const show = () => showScene(b.dataset.id);
+  app.querySelector("#to-stats").onclick = statsScreen;
+  app.querySelectorAll(".cat-tile").forEach(b => {
+    b.onclick = () => catScreen(b.dataset.cat);
+    const first = all.find(g => g.cat === b.dataset.cat);
+    const show = () => first && showScene(first.id);
     b.addEventListener("pointerenter", show); b.addEventListener("focus", show);
   });
   app.querySelector("#hub-me").onclick = () => profileScreen(hubScreen);
-  showScene(all[0].id); // the select screen opens on the first world
+  showScene(all[0].id);
 }
+
+// One category: its works, each with its own picture.
+function catScreen(cat) {
+  stopTimer(); leaveOnline(); S = null; screen = "cat"; lastCat = cat;
+  toTop();
+  applyTheme("hub"); hud.innerHTML = "";
+  const label = (CATS.find(c => c[0] === cat) || [, ""])[1];
+  const list = Object.values(GAMES).filter(g => g.cat === cat);
+  app.innerHTML = `
+  <div class="hub">
+    <section class="hub-hero cat-head pop">
+      <button class="link-btn" id="to-cats" type="button">${ICONS.back}<span>كل الأقسام</span></button>
+      <h1>${label}</h1>
+      <p class="lead">اختر العمل اللي تعرفه زين.</p>
+    </section>
+    <div class="games">${list.map((g, i) => `
+        <button class="game-card" data-id="${g.id}" style="--i:${i}">
+          <img class="gc-art" src="img/bg/${g.id}-th.jpg" alt="" decoding="async" loading="lazy">
+          <span class="gc-body">
+            <span class="gc-name">${esc(g.name)}</span>
+            <span class="gc-meta">${bestOf(g) ? `أفضل نتيجة لك <b>${bestOf(g)}</b>` : `${g.count} سؤال`}</span>
+          </span>
+        </button>`).join("")}</div>
+  </div>`;
+  app.querySelector("#to-cats").onclick = hubScreen;
+  app.querySelectorAll(".game-card[data-id]").forEach(b => {
+    b.onclick = async () => { await selectGame(b.dataset.id); home(); };
+    const show = () => showScene(b.dataset.id);
+    b.addEventListener("pointerenter", show); b.addEventListener("focus", show);
+  });
+  if (list[0]) showScene(list[0].id);
+}
+const backToList = () => catScreen(G.cat);
+
+// How many came in and what they played (anonymous counts).
+async function statsScreen() {
+  stopTimer(); leaveOnline(); S = null; screen = "cat"; lastCat = null;
+  toTop();
+  applyTheme("hub"); hud.innerHTML = "";
+  app.innerHTML = `<section class="sheet narrow pop stats"><h2>الإحصائيات</h2><p class="lead" id="st-body">نجيب الأرقام…</p></section>`;
+  const games = Object.values(GAMES);
+  const st = await readStats(games.map(g => g.id));
+  if (screen !== "cat" || !app.querySelector(".stats")) return;
+  const rows = games.map(g => [g, st.per[g.id]]).sort((a, b) => b[1] - a[1]);
+  const top = Math.max(1, ...rows.map(r => r[1]));
+  app.querySelector(".stats").innerHTML = `
+    <h2>الإحصائيات</h2>
+    <div class="st-nums">
+      <div><b>${numAr(st.players)}</b><span>لاعب دخل الموقع</span></div>
+      <div><b>${numAr(st.visits)}</b><span>زيارة</span></div>
+      <div><b>${numAr(st.rounds)}</b><span>جولة انلعبت</span></div>
+    </div>
+    <h3>وش لعبوا</h3>
+    <ol class="st-list">${rows.map(([g, n]) => `<li><span class="st-name">${esc(g.name)}</span><span class="st-bar"><i style="width:${Math.round(n / top * 100)}%"></i></span><b>${numAr(n)}</b></li>`).join("")}</ol>
+    <p class="muted">أرقام مجهولة فقط: ما نحفظ أسماء ولا أي شي عن اللاعب.</p>
+    <div class="actions"><button class="link-btn" id="st-back" type="button">رجوع</button></div>`;
+  app.querySelector("#st-back").onclick = hubScreen;
+}
+
+// Ready-made pictures: the two best-known characters of each work (img/av/<game>-<n>.jpg).
+const AVATARS = {
+  op: ["لوفي", "زورو"], aot: ["إيرين", "ليفاي"], hxh: ["غون", "كيلوا"], naruto: ["ناروتو", "ساسكي"], jjk: ["غوجو", "إيتادوري"],
+  jojo: ["جوتارو", "ديو"], fma: ["إدوارد", "ألفونس"], berserk: ["غاتس", "غريفيث"], monster: ["تينما", "يوهان"],
+  got: ["جون سنو", "دينيريس"], hotd: ["راينيرا", "دايمون"], bb: ["والتر وايت", "جيسي"], office: ["مايكل سكوت", "دوايت"],
+  dexter: ["دكستر", "ديبرا"], sopranos: ["توني سوبرانو", "كريستوفر"], fb: ["ميسي", "رونالدو"],
+};
+const avatarGrid = () => CATS.map(([cat, label]) => {
+  const ids = Object.keys(AVATARS).filter(id => GAMES[id]?.cat === cat);
+  if (!ids.length) return "";
+  return `<div class="av-group"><h3>${label}</h3><div class="av-row">${ids.flatMap(id => AVATARS[id].map((name, i) =>
+    `<button type="button" class="av-pick" data-src="img/av/${id}-${i + 1}.jpg" title="${esc(name)} · ${esc(GAMES[id].name)}" aria-label="${esc(name)} من ${esc(GAMES[id].name)}"><img src="img/av/${id}-${i + 1}.jpg" alt="" loading="lazy" decoding="async"><span>${esc(name)}</span></button>`)).join("")}</div></div>`;
+}).join("");
 
 // ---------- Profile: name and picture, on this device ----------
 let profileBack = null;
@@ -124,6 +215,10 @@ function profileScreen(back) {
       </div>
       <div class="field grow"><label for="pf-name">اسمك</label><input type="text" id="pf-name" maxlength="${NAME_MAX}" placeholder="مثلًا: ${esc(G.ph[0])}" value="${esc(me.name)}" autocomplete="nickname"></div>
     </div>
+    <div class="av-picker">
+      <h3 class="av-title">أو اختر صورة جاهزة</h3>
+      ${avatarGrid()}
+    </div>
     <div class="msg" id="pf-msg" aria-live="polite"></div>
     <div class="actions"><button class="link-btn" id="pf-back" type="button">رجوع</button><button class="btn lg" id="pf-save" type="button">احفظ</button></div>
   </section>`;
@@ -141,6 +236,12 @@ function profileScreen(back) {
     catch { msg.textContent = "ما قدرنا نقرأ هالصورة. جرّب صورة ثانية (JPG أو PNG)."; }
   };
   app.querySelector("#pf-clear").onclick = () => { pic = ""; draw(); };
+  app.querySelectorAll(".av-pick").forEach(b => b.onclick = async () => {
+    msg.textContent = "";
+    try { pic = await picFromFile(await (await fetch(b.dataset.src)).blob()); draw(); }
+    catch { msg.textContent = "ما قدرنا نحمّل الصورة. جرّب مرة ثانية."; return; }
+    app.querySelectorAll(".av-pick").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  });
   app.querySelector("#pf-back").onclick = back;
   app.querySelector("#pf-save").onclick = () => {
     setName(nameIn.value); setPic(pic);
@@ -196,9 +297,9 @@ function home() {
         <label class="switch">${ICONS.clock}<span class="grow">مؤقت ${TIME_LIMIT} ثانية لكل سؤال</span><input type="checkbox" id="tmr" ${setup.timer ? "checked" : ""}><span class="track"></span></label>
       </div>
     </div>
-    <div class="actions"><button class="link-btn" id="to-hub">كل الألعاب</button><button class="btn lg" id="go">${G.start}${ICONS.forward}</button></div>
+    <div class="actions"><button class="link-btn" id="to-hub">ألعاب القسم</button><button class="btn lg" id="go">${G.start}${ICONS.forward}</button></div>
   </section>`;
-  app.querySelector("#to-hub").onclick = hubScreen;
+  app.querySelector("#to-hub").onclick = backToList;
   const keep = () => { setup.timer = app.querySelector("#tmr").checked; };
   app.querySelector("#home-me").onclick = () => { keep(); profileScreen(home); };
   app.querySelector("#m-solo").onclick = () => { keep(); setup.mode = "solo"; home(); };
@@ -417,6 +518,7 @@ function hostStartRound() {
   R.players = activePlayers(R);
   if (R.players.length < 2) return;
   O.fullOrder = pickOrder();
+  countPlay(G.id);
   R.round++; R.phase = "play"; R.r = 0; R.stage = "ask"; R.order = O.fullOrder.slice(0, 1);
   R.roster = R.players.map(p => p.id); R.answers = {}; R.ready = [];
   O.deadline = now + TIME_LIMIT * 1000 + GRACE;
@@ -658,6 +760,7 @@ function start() {
     order: pickOrder(),
     qi: 0, turn: 0, answers: [], history: [],
   };
+  countPlay(G.id);
   renderHud();
   beginQuestion();
 }
@@ -963,16 +1066,17 @@ function finish() {
 // Back: in a round (solo or online) ask first, then go to this game's menu; from a game's menu go to the game list.
 document.getElementById("nav-back").onclick = () => {
   if (screen === "hub") return;
+  if (screen === "cat") return hubScreen();
   if (screen === "profile") return profileBack();
   if (S && screen !== "finish") {
     const msg = S.online ? "تبي تطلع من الغرفة؟" : "تبي توقف الجولة؟ نتيجتها بتضيع.";
     if (!confirm(msg)) return;
   }
-  if (S) home(); else if (screen === "home") hubScreen(); else home();
+  if (S) home(); else if (screen === "home") backToList(); else home();
 };
 document.getElementById("nav-me").onclick = () => {
   if (S && screen !== "finish") return; // not in the middle of a round
-  profileScreen(screen === "hub" ? hubScreen : home);
+  profileScreen(screen === "hub" ? hubScreen : screen === "cat" ? () => (lastCat ? catScreen(lastCat) : hubScreen()) : home);
 };
 const soundBtn = document.getElementById("nav-sound");
 document.getElementById("nav-back").innerHTML = ICONS.back;
@@ -980,4 +1084,5 @@ const showSound = () => { const soundOn = isSoundOn(); soundBtn.innerHTML = soun
 soundBtn.onclick = () => { setSoundOn(!isSoundOn()); showSound(); sfx("click"); };
 showSound();
 smoothScroll();
-hubScreen();
+countVisit();
+if (location.hash === "#stats") statsScreen(); else hubScreen();
