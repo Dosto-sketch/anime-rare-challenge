@@ -61,3 +61,14 @@ export async function readAnswers(gameId, q, answers) {
   if (vals[0] === null) return null;
   return { total: vals[0], per: new Map(answers.map((a, i) => [a, vals[i + 1] ?? 0])) };
 }
+
+// Real picks per answer right now, for scoring (no waiting on this player's own answer); null when unavailable.
+export async function readCounts(gameId, q, answers) {
+  if (!live()) return null;
+  const keys = answers.map(a => aKey(gameId, q, a)), vals = [];
+  for (let i = 0; i < keys.length; i += 4) {
+    vals.push(...await Promise.all(keys.slice(i, i + 4).map(info)));
+    if (i + 4 < keys.length) await new Promise(r => setTimeout(r, 200));
+  }
+  return vals.some(v => v === null) ? null : vals;
+}

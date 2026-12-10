@@ -4,7 +4,8 @@ import { findAnswer, pointsFor, prepGame, severalNames } from "./match.js";
 import { sfx, isSoundOn, setSoundOn } from "./sound.js";
 import { profile, setName, setPic, picFromFile, cleanName, cleanPic, initial, NAME_MAX } from "./profile.js";
 import { smoothScroll, toTop, rollNumbers, tilt, splitFlap } from "./fx.js";
-import { countVisit, countPlay, readStats, countAnswer, readAnswers } from "./stats.js";
+import { countVisit, countPlay, readStats, countAnswer, readAnswers, readCounts } from "./stats.js";
+import { blend, cleanRates } from "./rarity.js";
 import { loadSeen, clearSeen, markSeen, orderUnseen } from "./seen.js";
 import { shareResult } from "./share.js";
 import { PROTOCOL, CODE_LEN, secureOK, newCode, cleanCode, validCode, roomSecrets, newIdentity, connect, bankId } from "./net.js";
@@ -21,6 +22,17 @@ function pickOrder() {
   const { order, reset } = orderUnseen(open, i => QUESTIONS[i].q, loadSeen(G.id), TOTAL_Q);
   if (reset) clearSeen(G.id);
   return order;
+}
+// ---------- Live rarity ----------
+// Each question's percents blend our estimate with what players on the site really picked
+// (see rarity.js). One snapshot per question is used for everyone in it, so scores agree.
+const LIVE = new Map(); // question text -> blended percents, once fetched
+const priorOf = Q => Q.a.map(a => a[2]);
+const ratesNow = Q => LIVE.get(Q.q) || priorOf(Q);
+function prefetchRates(Q) {
+  if (!Q || LIVE.has(Q.q)) return;
+  LIVE.set(Q.q, null);
+  readCounts(G.id, Q.q, Q.a.map(a => a[1])).then(c => { if (c) LIVE.set(Q.q, blend(priorOf(Q), c)); else LIVE.delete(Q.q); });
 }
 const TIME_LIMIT = 30;
 
@@ -288,7 +300,7 @@ function home() {
     </div>
     <ol class="steps">
       <li><b>اكتب إجابة وحدة</b><span>بالعربي أو الإنجليزي، والأخطاء الإملائية البسيطة مقبولة.</span></li>
-      <li><b>نقاطك = 100 − النسبة</b><span>إجابة اختارها 30٪ تعطيك 70، واللي اختارها 1٪ تعطيك 99.</span></li>
+      <li><b>نقاطك = 100 − النسبة</b><span>إجابة اختارها 30٪ تعطيك 70، واللي اختارها 1٪ تعطيك 99. والنسب تتحدّث مع كل لاعب حسب اللي يجاوبونه فعلًا.</span></li>
       <li><b>الغلط = صفر</b><span>والتخطي أو انتهاء الوقت كذلك.</span></li>
     </ol>
     ${tierLegend()}
@@ -387,10 +399,11 @@ function onlineScreen(err = "") {
 // Room = the shared truth. The host owns it and sends a full copy to everyone on every change.
 // { v, bank, game, round, phase: "lobby"|"play"|"done", timer, players: [{id,name,left}], roster: [ids playing this round],
 //   r: question number now, stage: "ask"|"reveal", order: question indexes up to r (never ahead), left: ms left to answer,
-//   ready: [ids done reading the results], answers: {id: {r0: {idx, pts, text, timedOut}}} }
+//   ready: [ids done reading the results], answers: {id: {r0: {idx, pts, text, timedOut}}},
+//   rates: {r0: [percent per answer]} (the host fixes each question's percents once, so everyone scores alike) }
 function makeState(code, isHost) {
   S = {
-    vs: true, timer: setup.timer, players: [], order: [], qi: 0, turn: 0, answers: [], history: [],
+    vs: true, timer: setup.timer, players: [], order: [], qi: 0, turn: 0, answers: [], history: [], rates: [],
     online: { code, isHost, me: null, hostId: null, room: null, round: -1, net: null, timers: [], lastSeen: new Map(), joined: false, lastRoom: 0,
       slowTimer: null, closing: false, hostGone: false, pending: null, ready: null, shown: "", askEnds: 0, pics: {}, beats: 0 },
   };
@@ -457,7 +470,8 @@ function hostTakeAnswer(id, m) {
   const late = R.timer && Date.now() > O.deadline;
   const text = late ? "" : String(m.text ?? "").trim().slice(0, 60);
   const Q = QUESTIONS[O.fullOrder[R.r]], idx = text ? findAnswer(Q, text) : -1;
-  mine["r" + R.r] = { idx, pts: idx >= 0 ? pointsFor(Q.a[idx][2]) : 0, text, timedOut: late || !!m.timedOut };
+  const rates = (R.rates ||= {})["r" + R.r] ||= ratesNow(Q);
+  mine["r" + R.r] = { idx, pts: idx >= 0 ? pointsFor(rates[idx]) : 0, text, timedOut: late || !!m.timedOut };
   if (allAnswered(R, R.r)) hostCloseQuestion();
   hostChanged();
 }
@@ -473,6 +487,7 @@ function hostTakeReady(id, m) {
 function hostCloseQuestion() {
   const O = S.online, R = O.room;
   for (const id of R.roster) if (!ansOf(R.answers[id], R.r)) (R.answers[id] ||= {})["r" + R.r] = { idx: -1, pts: 0, text: "", timedOut: true };
+  (R.rates ||= {})["r" + R.r] ||= ratesNow(QUESTIONS[O.fullOrder[R.r]]);
   R.stage = "reveal"; R.ready = []; O.revealAt = Date.now();
 }
 
@@ -480,6 +495,7 @@ function hostNextQuestion() {
   const O = S.online, R = O.room;
   if (R.r >= TOTAL_Q - 1) { R.phase = "done"; return; }
   R.r++; R.stage = "ask"; R.ready = []; R.order = O.fullOrder.slice(0, R.r + 1);
+  prefetchRates(QUESTIONS[O.fullOrder[R.r]]);
   O.deadline = Date.now() + TIME_LIMIT * 1000 + GRACE;
 }
 
@@ -526,7 +542,8 @@ function hostStartRound() {
   O.fullOrder = pickOrder();
   countPlay(G.id);
   R.round++; R.phase = "play"; R.r = 0; R.stage = "ask"; R.order = O.fullOrder.slice(0, 1);
-  R.roster = R.players.map(p => p.id); R.answers = {}; R.ready = [];
+  R.roster = R.players.map(p => p.id); R.answers = {}; R.ready = []; R.rates = {};
+  prefetchRates(QUESTIONS[O.fullOrder[0]]);
   O.deadline = now + TIME_LIMIT * 1000 + GRACE;
   hostChanged();
 }
@@ -604,6 +621,8 @@ function cleanRoom(R) {
   if (!order.every(i => int(i, 0, QUESTIONS.length - 1)) || (phase !== "lobby" && order.length !== R.r + 1)) return null;
   const players = R.players.slice(0, 20).map(p => ({ id: String(p?.id ?? "").slice(0, 40), name: cleanName(p?.name) || "لاعب", left: !!p?.left }));
   const roster = R.roster.slice(0, MAX_PLAYERS).map(String);
+  const rates = {};
+  order.forEach((qIdx, r) => { const Q = QUESTIONS[qIdx], v = cleanRates(R.rates?.["r" + r], Q.a.length); if (v) rates["r" + r] = v; });
   const answers = {};
   if (R.answers && typeof R.answers === "object") for (const id of roster) {
     const src = R.answers[id];
@@ -612,12 +631,12 @@ function cleanRoom(R) {
     order.forEach((qIdx, r) => {
       const a = src["r" + r]; if (!a || typeof a !== "object") return;
       const Q = QUESTIONS[qIdx], idx = int(a.idx, 0, Q.a.length - 1) ? a.idx : -1;
-      d["r" + r] = { idx, pts: idx >= 0 ? pointsFor(Q.a[idx][2]) : 0, text: String(a.text ?? "").slice(0, 60), timedOut: !!a.timedOut };
+      d["r" + r] = { idx, pts: idx >= 0 ? pointsFor((rates["r" + r] || priorOf(Q))[idx]) : 0, text: String(a.text ?? "").slice(0, 60), timedOut: !!a.timedOut };
     });
     answers[id] = d;
   }
   return { round: R.round, phase, stage, r: R.r, game: G.id, order, timer: !!R.timer, left: int(R.left, 0, 600000) ? R.left : 0,
-    players, roster, ready: R.ready.slice(0, MAX_PLAYERS).map(String), answers };
+    players, roster, ready: R.ready.slice(0, MAX_PLAYERS).map(String), answers, rates };
 }
 
 // ----- both sides -----
@@ -639,7 +658,7 @@ function syncPlayers() {
 function applyRoom() {
   const O = S.online, R = O.room;
   if (!R) return;
-  if (R.phase !== "lobby" && R.roster.includes(O.me) && R.round !== O.round) { O.round = R.round; O.shown = ""; S.history = []; }
+  if (R.phase !== "lobby" && R.roster.includes(O.me) && R.round !== O.round) { O.round = R.round; O.shown = ""; S.history = []; S.rates = []; }
   syncPlayers();
   if (!inMyRound()) { lobby(); return; }
   S.order = R.order; S.timer = R.timer; S.qi = R.r;
@@ -730,13 +749,14 @@ function onlineReveal() {
   stopTimer(); screen = "reveal";
   const R = S.online.room;
   S.answers = S.players.map((p, i) => { const a = ansOf(R.answers[p.id], S.qi); return a ? { p: i, ...a } : null; }).filter(Boolean);
+  (S.rates ||= [])[S.qi] = R.rates?.["r" + S.qi] || priorOf(currentQ());
   reveal();
 }
 
 function onlineHistory() {
   const R = S.online.room;
   return S.order.map((qIdx, i) => ({
-    q: QUESTIONS[qIdx].q,
+    q: QUESTIONS[qIdx].q, rates: R.rates?.["r" + i] || priorOf(QUESTIONS[qIdx]),
     answers: S.players.map((p, pi) => ({ p: pi, ...(ansOf(R.answers[p.id], i) || { idx: -1, pts: 0 }) })),
   }));
 }
@@ -764,7 +784,7 @@ function start() {
     vs, timer: setup.timer,
     players: names.map((n, i) => ({ name: n, pic: i === 0 && !vs ? profile().pic : "", score: 0 })),
     order: pickOrder(),
-    qi: 0, turn: 0, answers: [], history: [],
+    qi: 0, turn: 0, answers: [], history: [], rates: [],
   };
   countPlay(G.id);
   renderHud();
@@ -774,7 +794,7 @@ function start() {
 function currentQ() { return QUESTIONS[S.order[S.qi]]; }
 function turnOrder() { return S.vs ? (S.qi % 2 === 0 ? [0, 1] : [1, 0]) : [0]; }
 
-function beginQuestion() { S.turn = 0; S.answers = []; nextTurn(); }
+function beginQuestion() { S.turn = 0; S.answers = []; prefetchRates(currentQ()); nextTurn(); }
 
 function nextTurn() {
   const p = turnOrder()[S.turn];
@@ -859,7 +879,8 @@ function stopTimer() { if (tick) { clearInterval(tick); tick = null; } }
 function record(p, text, idx, timedOut = false) {
   stopTimer();
   const Q = currentQ();
-  const pts = idx >= 0 ? pointsFor(Q.a[idx][2]) : 0;
+  const rates = (S.rates ||= [])[S.qi] ||= ratesNow(Q); // first answer of the question fixes them for everyone in it
+  const pts = idx >= 0 ? pointsFor(rates[idx]) : 0;
   countAnswer(G.id, Q.q, idx >= 0 ? Q.a[idx][1] : "");
   if (S.online) { onlineRecord(text, timedOut); return; }
   S.players[p].score += pts;
@@ -872,20 +893,21 @@ function record(p, text, idx, timedOut = false) {
 function reveal() {
   toTop();
   const Q = currentQ();
-  S.history.push({ q: Q.q, answers: S.answers.slice() });
+  const rates = (S.rates ||= [])[S.qi] ||= ratesNow(Q);
+  S.history.push({ q: Q.q, answers: S.answers.slice(), rates });
   markSeen(G.id, Q.q);
   const pickedBy = {};
   S.answers.forEach(a => { if (a.idx >= 0) (pickedBy[a.idx] ||= []).push(S.players[a.p].name); });
-  const sorted = Q.a.map((a, i) => ({ a, i })).sort((x, y) => y.a[2] - x.a[2]);
-  const maxPct = sorted[0].a[2];
+  const sorted = Q.a.map((a, i) => ({ a, i, pct: rates[i] })).sort((x, y) => y.pct - x.pct);
+  const maxPct = sorted[0].pct;
 
   const banners = S.answers.map(a => {
     const name = S.vs ? `<span class="who-name">${esc(S.players[a.p].name)}</span>` : "";
     if (a.idx >= 0) {
-      const ans = Q.a[a.idx], t = tierOf(ans[2]);
+      const ans = Q.a[a.idx], pct = rates[a.idx], t = tierOf(pct);
       return `<div class="result-banner ok" data-tier="${t.id}">
         <span class="rb-icon">${ICONS.check}</span>
-        <div class="rb-main">${name}<span class="ans">${esc(ans[0])}</span><span class="sub">${tierChip(t, "إجابة " + t.name)}<span>اختارها ${ans[2]}٪</span></span></div>
+        <div class="rb-main">${name}<span class="ans">${esc(ans[0])}</span><span class="sub">${tierChip(t, "إجابة " + t.name)}<span>اختارها ${pct}٪</span></span></div>
         <div class="pts" data-count="${a.pts}">+${a.pts}</div></div>`;
     }
     const why = a.timedOut && !a.text ? "انتهى الوقت" : a.text ? `«${esc(a.text)}» مو من الإجابات` : "تخطّى السؤال";
@@ -910,13 +932,13 @@ function reveal() {
       <p class="real-total" id="real-total" aria-live="polite" hidden></p>
       <div class="board-head"><h3>كل الإجابات الصحيحة</h3><span>النسبة · النقاط</span></div>
       <ul class="board">
-        ${sorted.map(({ a, i }, n) => `
-          <li class="${pickedBy[i] ? "picked" : ""}" data-tier="${tierOf(a[2]).id}" style="--i:${Math.min(n, 20)}">
-            <span class="dot" title="${tierOf(a[2]).name}"></span>
+        ${sorted.map(({ a, i, pct }, n) => `
+          <li class="${pickedBy[i] ? "picked" : ""}" data-tier="${tierOf(pct).id}" style="--i:${Math.min(n, 20)}">
+            <span class="dot" title="${tierOf(pct).name}"></span>
             <span class="name">${esc(a[0])}<small>${esc(a[1])}</small><span class="real" data-a="${esc(a[1])}"></span>${pickedBy[i] ? pickedBy[i].map(n => `<span class="tag">${S.vs ? esc(n) : "اخترتها"}</span>`).join("") : ""}</span>
-            <span class="pct">${a[2]}٪</span>
-            <span class="p">${pointsFor(a[2])}</span>
-            <span class="bar" style="width:calc((100% - 28px) * ${(a[2] / maxPct).toFixed(3)})"></span>
+            <span class="pct">${pct}٪</span>
+            <span class="p">${pointsFor(pct)}</span>
+            <span class="bar" style="width:calc((100% - 28px) * ${(pct / maxPct).toFixed(3)})"></span>
           </li>`).join("")}
       </ul>
     </div>
@@ -925,7 +947,7 @@ function reveal() {
   countUp(app.querySelectorAll(".pts[data-count]"));
   showRealPicks(Q);
   const mine = S.answers.find(a => a.p === 0);
-  if (mine) sfx(mine.idx >= 0 ? (Q.a[mine.idx][2] <= 5 ? "rare" : "correct") : "wrong");
+  if (mine) sfx(mine.idx >= 0 ? (rates[mine.idx] <= 5 ? "rare" : "correct") : "wrong");
   const btn = app.querySelector("#next");
   btn.focus();
   btn.onclick = () => {
@@ -1030,13 +1052,13 @@ function finish() {
   const pick = (h, pi) => {
     const Q = QUESTIONS.find(q => q.q === h.q);
     const a = h.answers.find(x => x.p === pi) || { idx: -1, pts: 0 };
-    return { a, ans: a.idx >= 0 ? Q.a[a.idx] : null };
+    return { a, ans: a.idx >= 0 ? Q.a[a.idx] : null, pct: a.idx >= 0 ? (h.rates || priorOf(Q))[a.idx] : 0 };
   };
 
   let body;
   if (!S.vs) {
     const rows = S.history.map((h, i) => {
-      const { a, ans } = pick(h, 0), t = ans && tierOf(ans[2]);
+      const { a, ans, pct } = pick(h, 0), t = ans && tierOf(pct);
       const why = a.timedOut && !a.text ? "انتهى الوقت" : a.text ? "إجابة غلط" : "تخطّى";
       return `<li ${t ? `data-tier="${t.id}"` : ""}><span class="n">${i + 1}</span><span class="a">${ans ? `<span class="dot"></span>${esc(ans[0])}` : `<span class="muted">${why}</span>`}<small>${h.q}</small></span><span class="p">${a.pts}</span></li>`;
     }).join("");
@@ -1055,7 +1077,7 @@ function finish() {
     const wall = [];
     sorted.forEach((x, i) => i % 2 ? wall.push(x) : wall.unshift(x)); // winner in the middle
     const rows = S.history.map((h, i) => `<tr><td>${i + 1}</td><td class="q">${h.q}</td>${ps.map((_, pi) => {
-      const { a, ans } = pick(h, pi), t = ans && tierOf(ans[2]);
+      const { a, ans, pct } = pick(h, pi), t = ans && tierOf(pct);
       return `<td class="a">${ans ? `<span class="dot" data-tier="${t.id}"></span>${esc(ans[0])}` : `<span class="muted">—</span>`}</td><td class="num" ${t ? `data-tier="${t.id}"` : ""}>${a.pts}</td>`;
     }).join("")}</tr>`).join("");
     body = `
