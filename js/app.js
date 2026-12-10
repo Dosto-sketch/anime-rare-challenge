@@ -5,6 +5,8 @@ import { sfx, isSoundOn, setSoundOn } from "./sound.js";
 import { profile, setName, setPic, picFromFile, cleanName, cleanPic, initial, NAME_MAX } from "./profile.js";
 import { smoothScroll, toTop, rollNumbers, tilt, splitFlap } from "./fx.js";
 import { countVisit, countPlay, readStats, countAnswer, readAnswers } from "./stats.js";
+import { loadSeen, clearSeen, markSeen, orderUnseen } from "./seen.js";
+import { shareResult } from "./share.js";
 import { PROTOCOL, CODE_LEN, secureOK, newCode, cleanCode, validCode, roomSecrets, newIdentity, connect, bankId } from "./net.js";
 
 let G = GAMES.op;
@@ -13,10 +15,12 @@ let QUESTIONS = G.questions;
 const TOTAL_Q = 9; // questions per game, drawn at random from the bank
 // Only open questions: ones with 3+ right answers, so a rare answer always exists. Short ones only fill a gap.
 const MIN_ANSWERS = 5; // a question needs room for rare answers: fewer than five is never asked
+// Questions you have not played yet come first; when they run out, a new cycle starts.
 function pickOrder() {
-  const all = shuffle(QUESTIONS.map((_, i) => i));
-  const open = all.filter(i => QUESTIONS[i].a.length >= MIN_ANSWERS);
-  return open.slice(0, TOTAL_Q);
+  const open = shuffle(QUESTIONS.map((_, i) => i)).filter(i => QUESTIONS[i].a.length >= MIN_ANSWERS);
+  const { order, reset } = orderUnseen(open, i => QUESTIONS[i].q, loadSeen(G.id), TOTAL_Q);
+  if (reset) clearSeen(G.id);
+  return order;
 }
 const TIME_LIMIT = 30;
 
@@ -104,6 +108,7 @@ function hubScreen() {
       <h1><em>الأندر يكسب.</em></h1>
       <p class="lead">جاوب بإجابة صحيحة ما يتذكرها أحد، وخذ نقاط أكثر.</p>
       <button class="me-chip" id="hub-me" type="button">${avatar(me)}<span>${me.name ? `تلعب باسم <b>${esc(me.name)}</b>` : "سوّ ملفك: اسمك وصورتك"}</span>${ICONS.edit}</button>
+      ${installHTML()}
     </section>
     <section class="cat">
       <h2 class="cat-title">اختر القسم</h2>
@@ -118,6 +123,7 @@ function hubScreen() {
     b.addEventListener("pointerenter", show); b.addEventListener("focus", show);
   });
   app.querySelector("#hub-me").onclick = () => profileScreen(hubScreen);
+  bindInstall();
   showScene(all[0].id);
 }
 
@@ -313,6 +319,7 @@ function home() {
 // Messages are encrypted and signed (see net.js).
 let db = typeof globalThis.mqtt !== "undefined" && secureOK; // online play needs the messaging library and https
 let screen = "home";
+let installEvt = null; // the browser's install prompt, when it offers one
 const MAX_PLAYERS = 5;
 const BEAT = 3000;          // host re-sends the room, players ping, this often
 const GONE_AFTER = 20000;   // silence longer than this = that player (or the host) left
@@ -866,6 +873,7 @@ function reveal() {
   toTop();
   const Q = currentQ();
   S.history.push({ q: Q.q, answers: S.answers.slice() });
+  markSeen(G.id, Q.q);
   const pickedBy = {};
   S.answers.forEach(a => { if (a.idx >= 0) (pickedBy[a.idx] ||= []).push(S.players[a.p].name); });
   const sorted = Q.a.map((a, i) => ({ a, i })).sort((x, y) => y.a[2] - x.a[2]);
@@ -1003,6 +1011,7 @@ function finish() {
   stopTimer();
   screen = "finish";
   if (S.online) { syncPlayers(); S.history = onlineHistory(); }
+  S.history.forEach(h => markSeen(G.id, h.q));
   const ps = S.players;
   const max = Math.max(...ps.map(p => p.score));
   const tie = S.vs && ps.filter(p => p.score === max).length > 1;
@@ -1067,7 +1076,10 @@ function finish() {
     ${S.online ? `<div class="msg" id="room-info" aria-live="polite"></div>` : ""}
     <div class="actions">
       <button class="link-btn" id="menu">${S.online ? "اطلع من الغرفة" : "القائمة"}</button>
-      ${!S.online ? `<button class="btn lg" id="again">${ICONS.replay}العب مرة ثانية</button>` : S.online.isHost ? `<button class="btn lg" id="again">${ICONS.replay}جولة جديدة بنفس الغرفة</button>` : ""}
+      <span class="act-group">
+        ${!S.vs || S.online ? `<span class="share-wrap"><button class="btn ghost lg" id="share" type="button">${ICONS.share}شارك نتيجتي</button><span class="share-msg" id="share-msg" role="status" aria-live="polite"></span></span>` : ""}
+        ${!S.online ? `<button class="btn lg" id="again">${ICONS.replay}العب مرة ثانية</button>` : S.online.isHost ? `<button class="btn lg" id="again">${ICONS.replay}جولة جديدة بنفس الغرفة</button>` : ""}
+      </span>
     </div>
   </section>`;
   renderHud();
@@ -1079,6 +1091,35 @@ function finish() {
   if (again) again.onclick = () => { if (S.online) hostStartRound(); else start(); };
   if (S.online) finishRoomInfo();
   app.querySelector("#menu").onclick = home;
+  const share = app.querySelector("#share");
+  if (share) share.onclick = shareMine;
+}
+
+// Share my own result: in a game with friends, my row; alone, the only one.
+async function shareMine() {
+  const btn = app.querySelector("#share"), msg = app.querySelector("#share-msg");
+  const me = S.online ? Math.max(0, S.players.findIndex(p => p.id === S.online.me)) : 0;
+  const p = S.players[me];
+  let rare = null;
+  S.history.forEach(h => {
+    const a = h.answers.find(x => x.p === me);
+    const Q = QUESTIONS.find(q => q.q === h.q);
+    if (a && a.idx >= 0 && (!rare || a.pts > rare.pts)) rare = { name: Q.a[a.idx][0], pts: a.pts };
+  });
+  btn.disabled = true; msg.textContent = "نجهّز الصورة…";
+  const r = await shareResult({
+    id: G.id, name: G.name, bg: `img/bg/${G.id}-sm.jpg`,
+    color: getComputedStyle(document.body).getPropertyValue("--accent").trim() || "#f2b84b",
+    label: S.online ? `نتيجتي ضد ${S.players.length - 1} من ربعي` : "نتيجتي",
+    score: G.poster.mult > 1 ? `${G.poster.pre}${(p.score * G.poster.mult).toLocaleString("en-US")}${G.poster.post}`.trim() : String(p.score),
+    unit: G.poster.mult > 1 ? "" : "نقطة",
+    rank: rankFor(p.score),
+    rare: rare && `أندر إجابة جبتها: ${rare.name}، وعطتني ${rare.pts} نقطة`,
+    host: location.host + location.pathname.replace(/\/$/, ""),
+    url: location.origin + location.pathname,
+  });
+  btn.disabled = false;
+  msg.textContent = { shared: "", cancel: "", copied: "نزّلنا الصورة ونسخنا الرابط، الصقه لربعك.", downloaded: "نزّلنا الصورة، أرسلها لربعك." }[r] || "";
 }
 
 // Back: in a round (solo or online) ask first, then go to this game's menu; from a game's menu go to the game list.
@@ -1104,3 +1145,28 @@ showSound();
 smoothScroll();
 countVisit();
 if (location.hash === "#stats") statsScreen(); else hubScreen();
+
+// ---------- Install on the phone ----------
+// Android/desktop Chrome and Edge offer an install prompt we can trigger from a button;
+// iPhone Safari has none, so it gets a one-line how-to instead. Hidden once installed.
+function standalone() { return matchMedia("(display-mode: standalone)").matches || navigator.standalone === true; }
+function isIOS() { return /iphone|ipad|ipod/i.test(navigator.userAgent) && !/crios|fxios|edgios/i.test(navigator.userAgent); }
+function installHTML() {
+  if (standalone()) return "";
+  if (installEvt) return `<button class="install-chip" id="install" type="button">${ICONS.download}<span>ثبّت أودو على جوالك</span></button>`;
+  if (isIOS()) return `<p class="install-hint">${ICONS.download}<span>تبيه تطبيق؟ اضغط زر المشاركة في سفاري ثم «إضافة إلى الشاشة الرئيسية».</span></p>`;
+  return "";
+}
+function bindInstall() {
+  const b = app.querySelector("#install");
+  if (b) b.onclick = async () => { const e = installEvt; installEvt = null; b.remove(); if (e) { e.prompt(); try { await e.userChoice; } catch {} } };
+}
+addEventListener("beforeinstallprompt", e => {
+  e.preventDefault(); installEvt = e;
+  if (screen === "hub" && !app.querySelector("#install")) { app.querySelector(".hub-hero")?.insertAdjacentHTML("beforeend", installHTML()); bindInstall(); }
+});
+addEventListener("appinstalled", () => { installEvt = null; app.querySelector("#install")?.remove(); });
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+  const reg = () => navigator.serviceWorker.register("sw.js").catch(() => {});
+  if (document.readyState === "complete") reg(); else addEventListener("load", reg);
+}

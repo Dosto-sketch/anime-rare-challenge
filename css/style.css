@@ -199,6 +199,16 @@ body[data-game="hub"] #nav-back { visibility: hidden; }
 .link-btn:hover { color: #fff; text-decoration-color: var(--accent); }
 .link-btn.sm { font-size: .95rem; }
 .actions { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; padding-top: 6px; }
+.install-chip { display: inline-flex; align-items: center; gap: 10px; margin-top: 12px; min-height: 44px; padding: 8px 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--block); color: #fff; font: inherit; font-weight: 700; cursor: pointer; transition: transform .2s var(--ease), border-color .2s; }
+.install-chip:hover { transform: translateY(-2px); border-color: var(--accent); }
+.install-chip svg, .install-hint svg { width: 20px; height: 20px; flex: none; color: var(--accent); }
+.install-hint { display: flex; align-items: center; gap: 10px; margin-top: 12px; font-size: .92rem; color: var(--muted); max-width: 44ch; }
+.act-group { display: flex; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+@media (max-width: 600px) { .act-group { flex: 1 1 100%; flex-direction: column-reverse; align-items: stretch; } .act-group .btn { width: 100%; } .share-wrap { align-items: stretch; } }
+.share-wrap { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.share-wrap .btn svg { width: 22px; height: 22px; }
+.share-msg { font-size: .9rem; color: var(--muted, #b9bcc4); text-align: center; max-width: 30ch; }
+.share-msg:empty { display: none; }
 
 /* ---------- Fields ---------- */
 .field { display: flex; flex-direction: column; gap: 6px; }
