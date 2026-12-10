@@ -126,7 +126,15 @@ function hubScreen() {
       <h2 class="cat-title">اختر القسم</h2>
       <div class="cat-tiles">${CATS.map(tile).join("")}</div>
     </section>
-    ${tierLegend()}
+    <section class="cat how">
+      <h2 class="cat-title">طريقة اللعب</h2>
+      <ol class="steps">
+        <li><b>اكتب إجابة وحدة</b><span>بالعربي أو الإنجليزي، والأخطاء الإملائية البسيطة مقبولة.</span></li>
+        <li><b>نقاطك = 100 − النسبة</b><span>إجابة اختارها 30٪ تعطيك 70، واللي اختارها 1٪ تعطيك 99. والنسب تتحدّث مع كل لاعب حسب اللي يجاوبونه فعلًا.</span></li>
+        <li><b>الغلط = صفر</b><span>والتخطي أو انتهاء الوقت كذلك.</span></li>
+      </ol>
+      ${tierLegend()}
+    </section>
   </div>`;
   app.querySelectorAll(".cat-tile").forEach(b => {
     b.onclick = () => catScreen(b.dataset.cat);
@@ -296,14 +304,7 @@ function home() {
   <section class="sheet home pop">
     <div class="home-head">
       <h1>${G.hero}</h1>
-      <p class="lead">${esc(G.tagline)}. 9 أسئلة عشوائية من ${QUESTIONS.length}، ولكل سؤال إجابات صحيحة كثيرة: اللي يقولها الكل تجيب نقاط قليلة، والنادرة تجيب نقاط كثيرة.</p>
     </div>
-    <ol class="steps">
-      <li><b>اكتب إجابة وحدة</b><span>بالعربي أو الإنجليزي، والأخطاء الإملائية البسيطة مقبولة.</span></li>
-      <li><b>نقاطك = 100 − النسبة</b><span>إجابة اختارها 30٪ تعطيك 70، واللي اختارها 1٪ تعطيك 99. والنسب تتحدّث مع كل لاعب حسب اللي يجاوبونه فعلًا.</span></li>
-      <li><b>الغلط = صفر</b><span>والتخطي أو انتهاء الوقت كذلك.</span></li>
-    </ol>
-    ${tierLegend()}
     <div class="setup">
       <div class="modes" role="group" aria-label="طريقة اللعب">
         <button class="mode" id="m-solo" aria-pressed="${!online}">${ICONS.user}<span><b>لحالي</b><span>اكسر أفضل نتيجة لك</span></span></button>
