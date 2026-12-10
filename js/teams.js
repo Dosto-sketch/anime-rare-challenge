@@ -1,29 +1,43 @@
-// ---------- Team mode ("جَمعة"): teams around one screen, the game is the host ----------
-// The rules live in teamlogic.js; this file draws the screens. app.js hands in what it shares (ctx).
+// ---------- Team mode ("جَمعة"): the game is the host ----------
+// Two ways to play: every team around one screen, or every team on its own device (a room with a code).
+// Either way one device runs the game (the "authority": the only device on one screen, the room's host
+// in a room). Every move is an action; the authority checks it, changes the game, and in a room sends the
+// new state to every device. Only the team whose turn it is can act; the others watch it live.
+// The rules live in teamlogic.js; this file runs the turns and draws the screens.
 import { GAMES, CATS, loadGame } from "./games.js";
 import { findAnswer, prepGame, severalNames } from "./match.js";
 import { sfx } from "./sound.js";
 import { countAnswer } from "./stats.js";
 import { loadSeen, clearSeen, markSeen, orderUnseen } from "./seen.js";
+import { profile, cleanName } from "./profile.js";
+import { CODE_LEN, secureOK, newCode, cleanCode, validCode, roomSecrets, newIdentity, connect, bankId } from "./net.js";
+import { splitFlap } from "./fx.js";
 import {
-  newTeams, newBoard, cellsLeft, scoreAnswer, hintLetters, standings, cleanSaved, commonIdx,
-  MIN_TEAMS, MAX_TEAMS, MIN_CATS, MAX_CATS, PER_CAT, LOCKED_TOP, TEAM_NAMES,
+  newTeams, newBoard, cellsLeft, scoreAnswer, hintLetters, standings, cleanGame, commonIdx,
+  MIN_TEAMS, MAX_TEAMS, MIN_CATS, MAX_CATS, PER_CAT, LOCKED_TOP, TEAM_NAMES, TEAM_COLORS,
 } from "./teamlogic.js";
 
-const TIME = 45, STEAL_TIME = 20, MIN_ANSWERS = 5, KEY = "oddo-teams";
-let C = null;      // ctx from app.js: { app, hud, esc, applyTheme, toTop, hubScreen, tierOf, tierChip, ICONS, setScreen }
-let T = null;      // the game: { v, teams, board, turn, timer, voice }
-let tick = null, part = "setup";
-let draft = null;  // the setup form while it is being filled
+const TIME = 45, STEAL_TIME = 20, MIN_ANSWERS = 5, KEY = "oddo-teams", TV = 1;
+const ANY = -2;          // on one screen, anyone can act for any team
+let C = null;            // ctx from app.js: { app, hud, esc, applyTheme, toTop, hubScreen, tierOf, tierChip, ICONS, setScreen }
+let T = null;            // the game: { v, mode, code, teams, board, turn, timer, voice }
+let P = null;            // what is on screen now: { seq, part, line, say, snd, cur, res }
+let R = null;            // the room, when every team has its own device
+let draft = null;        // the setup form while it is being filled
+let shown = "", lastSnd = -1, localEnds = 0, sentTimeout = false, dTick = null, aTick = null;
 
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(T)); } catch {} };
+const authority = () => !R || R.host;
+const save = () => { if (authority() && T) try { localStorage.setItem(KEY, JSON.stringify(T)); } catch {} };
 const drop = () => { try { localStorage.removeItem(KEY); } catch {} };
-function saved() { try { return cleanSaved(JSON.parse(localStorage.getItem(KEY) || "null"), Object.keys(GAMES)); } catch { return null; } }
-const stop = () => { if (tick) { clearInterval(tick); tick = null; } };
-const qOf = (cat, cell) => GAMES[cat.id].questions[cell.qi];
+const qCount = id => GAMES[id]?.questions?.length ?? Infinity;
+function saved() { try { return cleanGame(JSON.parse(localStorage.getItem(KEY) || "null"), Object.keys(GAMES)); } catch { return null; } }
+const stopTicks = () => { clearInterval(dTick); clearInterval(aTick); dTick = aTick = null; };
+const curQ = () => { const cat = T.board[P.cur.c]; return GAMES[cat.id].questions[cat.cells[P.cur.k].qi]; };
+const $ = s => C.app.querySelector(s);
+const pick = list => list[Math.floor(Math.random() * list.length)];
 
-// ----- the host: a line on screen, and read out loud when the voice is on and an Arabic voice exists -----
+// ----- the host's voice: only the device running the game speaks (no echo across phones) -----
 let voice = null;
 function findVoice() {
   if (!("speechSynthesis" in window)) return null;
@@ -32,43 +46,65 @@ function findVoice() {
 }
 if ("speechSynthesis" in window) { voice = findVoice(); speechSynthesis.addEventListener?.("voiceschanged", () => { voice = findVoice(); }); }
 function speak(text) {
-  if (!T?.voice || !voice) return;
-  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text.replace(/[«»]/g, "")); u.voice = voice; u.lang = voice.lang; u.rate = 1; speechSynthesis.speak(u); } catch {}
+  if (!T?.voice || !voice || !authority() || !text) return;
+  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text.replace(/[«»]/g, "")); u.voice = voice; u.lang = voice.lang; speechSynthesis.speak(u); } catch {}
 }
-const pick = list => list[Math.floor(Math.random() * list.length)];
-const host = (text, out = text) => { speak(out); return `<p class="host" aria-live="polite"><span class="host-mark" aria-hidden="true">${C.ICONS.mic}</span><span>${text}</span></p>`; };
 
-// ----- the score strip in the top bar -----
+// ----- small pieces of the screens -----
+const teamTag = i => `<span class="team-tag" style="--team:${TEAM_COLORS[i]}">${C.esc(T.teams[i].name)}</span>`;
+// A host line is [before, team index or -1, after]: plain text, never HTML from another device.
+const L = (pre, team = -1, post = "") => [pre, team, post];
+const lineHTML = l => `<p class="host" aria-live="polite"><span class="host-mark" aria-hidden="true">${C.ICONS.mic}</span><span>${C.esc(l[0])}${l[1] >= 0 ? teamTag(l[1]) : ""}${C.esc(l[2])}</span></p>`;
+const myTeam = () => R ? R.team : ANY;
+const actor = () => P.part === "board" ? T.turn : P.part === "steal" ? P.res.next : P.cur ? P.cur.team : -1;
+const canAct = () => myTeam() === ANY || myTeam() === actor();
+
 function hudTeams() {
-  if (!T || part === "setup") { C.hud.innerHTML = ""; return; }
-  C.hud.innerHTML = T.teams.map((t, i) => `<span class="pill team${i === T.turn && part !== "final" ? " me" : ""}" style="--team:${t.color}">${C.esc(t.name)}<span class="sr">: </span><b>${t.score}</b></span>`).join("");
+  if (!T || !P || P.part === "lobby") { C.hud.innerHTML = ""; return; }
+  const a = P.part === "final" ? -1 : actor();
+  C.hud.innerHTML = T.teams.map((t, i) => `<span class="pill team${i === a ? " me" : ""}${R && R.team === i ? " mine" : ""}" style="--team:${TEAM_COLORS[i]}">${C.esc(t.name)}${R && R.team === i ? `<small>أنتم</small>` : ""}<span class="sr">: </span><b>${t.score}</b></span>`).join("");
 }
-const teamTag = (i, label) => `<span class="team-tag" style="--team:${T.teams[i].color}">${label ?? C.esc(T.teams[i].name)}</span>`;
-function go(p) { part = p; C.setScreen("teams-" + p); C.toTop(); hudTeams(); }
 
 // ======================= setup =======================
-export function teamsScreen(ctx) {
-  C = ctx; stop();
+export function teamsScreen(ctx, opts = {}) {
+  C = ctx; stopTicks(); closeRoom(); T = null; P = null;
   C.applyTheme("teams");
+  draft ||= { mode: "one", n: 2, names: [], ids: shuffle(Object.keys(GAMES)).slice(0, 4), timer: true, voice: true };
+  if (opts.join) draft.mode = "room";
   const resume = saved();
-  draft ||= { n: 2, names: [], ids: shuffle(Object.keys(GAMES)).slice(0, 4), timer: true, voice: true };
-  go("setup");
+  C.setScreen("teams-setup"); C.toTop(); C.hud.innerHTML = "";
+  const online = secureOK && !!globalThis.mqtt;
   const works = CATS.map(([cat, label]) => {
     const list = Object.values(GAMES).filter(g => g.cat === cat);
     return `<div class="tm-cat"><h3>${label}</h3><div class="tm-works">${list.map(g => `
       <button type="button" class="tm-work" data-id="${g.id}" aria-pressed="${draft.ids.includes(g.id)}" style="--accent:${g.accent}">
         <img src="img/bg/${g.id}-th.jpg" alt="" decoding="async"><span>${C.esc(g.name)}</span></button>`).join("")}</div></div>`;
   }).join("");
+  const room = draft.mode === "room";
   C.app.innerHTML = `
   <section class="sheet tm-setup pop">
-    <div class="home-head"><h1>جَمعة</h1><p class="lead">فرق على شاشة وحدة. اختاروا الأعمال، وكل فريق يختار سؤاله من اللوحة ويجاوب بإجابة وحدة. الأندر يكسب.</p></div>
+    <div class="home-head"><h1>جَمعة</h1><p class="lead">فرق تتنافس، واللعبة هي المقدّم. كل فريق يختار سؤاله من اللوحة بدوره ويجاوب بإجابة وحدة. الأندر يكسب.</p></div>
     ${resume ? `<div class="tm-resume"><span>عندكم جَمعة ما خلصت: ${resume.teams.map(t => `<b>${C.esc(t.name)} ${t.score}</b>`).join(" · ")}</span>
       <span class="tm-resume-acts"><button class="link-btn" id="tm-forget" type="button">احذفها</button><button class="btn" id="tm-resume" type="button">كمّلوها${C.ICONS.forward}</button></span></div>` : ""}
+    <div class="tm-block">
+      <h2 class="cat-title">وين تلعبون؟</h2>
+      <div class="tm-count tm-mode" role="group" aria-label="طريقة اللعب">
+        <button type="button" class="seg" data-mode="one" aria-pressed="${!room}"><b>شاشة وحدة</b><small>الكل حول جهاز واحد</small></button>
+        <button type="button" class="seg" data-mode="room" aria-pressed="${room}" ${online ? "" : "disabled"}><b>كل فريق بجهازه</b><small>${online ? "برمز غرفة، والدور لفريق واحد كل مرة" : "يحتاج اتصال آمن (https)"}</small></button>
+      </div>
+      ${room ? `<form class="tm-join" id="tm-join" autocomplete="off">
+        <label for="tm-code">انضم لجَمعة صاحبك</label>
+        <div class="row"><input type="text" id="tm-code" class="code-input" maxlength="${CODE_LEN + 2}" placeholder="${"ABC234".slice(0, CODE_LEN)}" value="${C.esc(opts.join || "")}" autocapitalize="characters" spellcheck="false" aria-label="رمز الجَمعة">
+        <button class="btn" type="submit">ادخل${C.ICONS.forward}</button></div>
+        <span class="msg" id="tm-jmsg" aria-live="polite"></span>
+        <p class="muted-line">أو جهّزوا جَمعة جديدة تحت، ويدخل الباقي برمزها.</p>
+      </form>` : ""}
+    </div>
     <div class="tm-block">
       <h2 class="cat-title">الفرق</h2>
       <div class="tm-count" role="group" aria-label="عدد الفرق">${[2, 3, 4].map(n => `<button type="button" class="seg" data-n="${n}" aria-pressed="${draft.n === n}">${n} فرق</button>`).join("")}</div>
       <div class="tm-names">${Array.from({ length: draft.n }, (_, i) => `
-        <label class="tm-name" style="--team:${["#ff8f45", "#4cc4ff", "#7be06b", "#d98bff"][i]}"><span class="sr">اسم الفريق ${i + 1}</span>
+        <label class="tm-name" style="--team:${TEAM_COLORS[i]}"><span class="sr">اسم الفريق ${i + 1}</span>
           <input type="text" maxlength="18" data-i="${i}" value="${C.esc(draft.names[i] || "")}" placeholder="${TEAM_NAMES[i]}"></label>`).join("")}</div>
     </div>
     <div class="tm-block">
@@ -81,13 +117,14 @@ export function teamsScreen(ctx) {
       <label class="switch">${C.ICONS.clock}<span class="grow">مؤقت ${TIME} ثانية لكل سؤال</span><input type="checkbox" id="tm-timer" ${draft.timer ? "checked" : ""}><span class="track"></span></label>
       ${"speechSynthesis" in window ? `<label class="switch">${C.ICONS.mic}<span class="grow">المقدّم يقرأ الأسئلة بصوت${voice ? "" : " (إذا جهازك فيه صوت عربي)"}</span><input type="checkbox" id="tm-voice" ${draft.voice ? "checked" : ""}><span class="track"></span></label>` : ""}
     </div>
-    <div class="actions"><span class="msg" id="tm-msg" aria-live="polite"></span><button class="btn lg" id="tm-go" type="button">ابدأوا الجَمعة${C.ICONS.forward}</button></div>
+    <div class="actions"><span class="msg" id="tm-msg" aria-live="polite"></span><button class="btn lg" id="tm-go" type="button">${room ? "افتحوا غرفة الجَمعة" : "ابدأوا الجَمعة"}${C.ICONS.forward}</button></div>
   </section>`;
-  const $ = s => C.app.querySelector(s);
+  const readNames = () => C.app.querySelectorAll(".tm-name input").forEach(inp => { draft.names[+inp.dataset.i] = inp.value; });
+  const redraw = () => { readNames(); teamsScreen(C); };
   const showSel = () => { $("#tm-sel").textContent = `${draft.ids.length} من ${MAX_CATS}`; };
   showSel();
-  C.app.querySelectorAll(".tm-count .seg").forEach(b => b.onclick = () => { readNames(); draft.n = +b.dataset.n; sfx("click"); teamsScreen(C); });
-  const readNames = () => C.app.querySelectorAll(".tm-name input").forEach(inp => { draft.names[+inp.dataset.i] = inp.value; });
+  C.app.querySelectorAll(".tm-mode .seg").forEach(b => b.onclick = () => { draft.mode = b.dataset.mode; sfx("click"); redraw(); });
+  C.app.querySelectorAll(".tm-count:not(.tm-mode) .seg").forEach(b => b.onclick = () => { draft.n = +b.dataset.n; sfx("click"); redraw(); });
   C.app.querySelectorAll(".tm-name input").forEach(inp => inp.oninput = readNames);
   C.app.querySelectorAll(".tm-work").forEach(b => b.onclick = () => {
     const id = b.dataset.id, on = draft.ids.includes(id);
@@ -95,12 +132,23 @@ export function teamsScreen(ctx) {
     draft.ids = on ? draft.ids.filter(x => x !== id) : [...draft.ids, id];
     b.setAttribute("aria-pressed", String(!on)); $("#tm-msg").textContent = ""; showSel(); sfx("click");
   });
-  $("#tm-rand").onclick = () => { readNames(); draft.ids = shuffle(Object.keys(GAMES)).slice(0, 4); teamsScreen(C); };
+  $("#tm-rand").onclick = () => { draft.ids = shuffle(Object.keys(GAMES)).slice(0, 4); redraw(); };
   $("#tm-timer").onchange = e => { draft.timer = e.target.checked; };
   if ($("#tm-voice")) $("#tm-voice").onchange = e => { draft.voice = e.target.checked; };
+  if ($("#tm-join")) $("#tm-join").onsubmit = e => {
+    e.preventDefault();
+    const code = cleanCode($("#tm-code").value);
+    if (!validCode(code)) { $("#tm-jmsg").textContent = `الرمز ${CODE_LEN} حروف وأرقام.`; return; }
+    joinRoom(code);
+  };
   if (resume) {
-    $("#tm-resume").onclick = () => { T = resume; board(host(`رجعنا! دور ${C.esc(T.teams[T.turn].name)}.`, `رجعنا! دور ${T.teams[T.turn].name}`)); };
-    $("#tm-forget").onclick = () => { drop(); teamsScreen(C); };
+    $("#tm-resume").onclick = async () => {
+      T = resume;
+      try { await loadBoard(); } catch { $("#tm-msg").textContent = "ما قدرنا نحمّل الأسئلة. تأكد من النت."; return; }
+      if (T.mode === "room") return openRoom(T.code || newCode(), L("رجعنا! ادخلوا بنفس الرمز وكمّلوا.", -1), true);
+      set({ part: "board", line: L("رجعنا! دور ", T.turn, "."), say: `رجعنا! دور ${T.teams[T.turn].name}` });
+    };
+    $("#tm-forget").onclick = () => { drop(); redraw(); };
   }
   $("#tm-go").onclick = async () => {
     readNames();
@@ -108,7 +156,10 @@ export function teamsScreen(ctx) {
     $("#tm-go").disabled = true; $("#tm-msg").textContent = "نجهّز اللوحة…";
     try { await start(); } catch { $("#tm-go").disabled = false; $("#tm-msg").textContent = "ما قدرنا نحمّل الأسئلة. تأكد من النت وجرّب مرة ثانية."; }
   };
+  if (opts.join && validCode(cleanCode(opts.join))) joinRoom(cleanCode(opts.join));
 }
+
+async function loadBoard() { for (const c of T.board) if (!GAMES[c.id].questions) { await loadGame(c.id); prepGame(GAMES[c.id]); } }
 
 async function start() {
   for (const id of draft.ids) { await loadGame(id); prepGame(GAMES[id]); }
@@ -120,169 +171,277 @@ async function start() {
     return order.map(i => [i, Qs[i].a.length]);
   };
   const teams = newTeams(draft.n, draft.names);
-  T = { v: 1, teams, board: newBoard(draft.ids, picks), turn: Math.floor(Math.random() * teams.length), timer: draft.timer, voice: draft.voice };
-  save();
+  T = { v: 1, mode: draft.mode, code: "", teams, board: newBoard(draft.ids, picks), turn: Math.floor(Math.random() * teams.length), timer: draft.timer, voice: draft.voice };
+  if (T.mode === "room") return openRoom(newCode(), null, false);
   const t = T.teams[T.turn];
-  board(host(`أهلًا بالجَمعة! القرعة اختارت ${C.esc(t.name)} يبدأون. اختاروا سؤال من اللوحة.`, `أهلًا بالجمعة! القرعة اختارت ${t.name} يبدأون`));
+  set({ part: "board", line: L("أهلًا بالجَمعة! القرعة اختارت ", T.turn, " يبدأون. اختاروا سؤال من اللوحة."), say: `أهلًا بالجمعة! القرعة اختارت ${t.name} يبدأون` });
 }
 
-// ======================= board =======================
-async function board(line) {
-  stop(); C.applyTheme("teams");
-  for (const c of T.board) { if (!GAMES[c.id].questions) { await loadGame(c.id); prepGame(GAMES[c.id]); } }
-  if (!cellsLeft(T.board)) return final();
-  go("board");
-  const t = T.teams[T.turn];
+// ======================= the game: actions, checked and played by the authority =======================
+function set(next) {
+  P = { seq: (P?.seq || 0) + 1, cur: null, res: null, snd: null, say: "", ...next };
+  if (P.part === "ask" && P.cur.endsAt) localEnds = P.cur.endsAt;
+  save(); speak(P.say); publish(); render();
+}
+// Every button calls act(). On one screen and on the host it plays at once; a guest sends it to the host.
+function act(a) {
+  if (authority()) apply(a, { host: true, team: myTeam() });
+  else R.conn.send("up", { t: "act", a });
+}
+function apply(a, who) {
+  if (!a || typeof a !== "object" || !T || !P) return;
+  const may = team => who.team === ANY || who.team === team;
+  const n = T.teams.length;
+  switch (a.type) {
+    case "start": {
+      if (!who.host || P.part !== "lobby") return;
+      const t = T.teams[T.turn];
+      return set({ part: "board", line: L("يلّا نبدأ! القرعة اختارت ", T.turn, " يبدأون. اختاروا سؤال."), say: `يلا نبدأ! القرعة اختارت ${t.name} يبدأون` });
+    }
+    case "pick": {
+      if (P.part !== "board" || !may(T.turn)) return;
+      const cell = T.board[a.c]?.cells?.[a.k];
+      if (!cell || cell.done) return;
+      return newAsk(a.c, a.k, false, -1, []);
+    }
+    case "double": case "hint": case "lock": {
+      if (P.part !== "ask" || P.cur.steal || !may(P.cur.team)) return;
+      const t = T.teams[P.cur.team];
+      if (!t.helpers[a.type]) return;
+      const cur = { ...P.cur };
+      if (a.type === "double") { cur.double = true; t.helpers.double = false; return set({ ...P, cur, line: L("", P.cur.team, " دبّلوا! يا كلها يا بلاش."), say: `${t.name} دبّلوا! يا كلها يا بلاش`, snd: "rare" }); }
+      if (a.type === "hint") { const Q = curQ(); cur.hint = hintLetters(Q.a, Q.a.map(x => x[2])); t.helpers.hint = false; return set({ ...P, cur, snd: "click" }); }
+      const target = a.i;
+      if (!Number.isInteger(target) || target < 0 || target >= n || target === P.cur.team) return;
+      T.teams[target].locked = true; t.helpers.lock = false; cur.lockOn = target;
+      return set({ ...P, cur, line: L(`${t.name} قفّلوا الإجابات الشائعة على `, target, " في سؤالهم الجاي."), say: `${t.name} قفّلوا الإجابات الشائعة على ${T.teams[target].name}`, snd: "wrong" });
+    }
+    case "answer": {
+      if (P.part !== "ask" || !(may(P.cur.team) || (who.host && a.forced))) return;
+      return resolve(typeof a.text === "string" ? a.text.trim().slice(0, 60) : "", a.timeout === true);
+    }
+    case "steal": {
+      if (P.part !== "steal" || !(may(P.res.next) || who.host)) return;
+      return newAsk(P.cur.c, P.cur.k, true, P.cur.team, P.cur.taken);
+    }
+    case "next": {
+      if (P.part !== "result" || !(may(P.cur.team) || who.host)) return;
+      if (!cellsLeft(T.board)) return finish();
+      return set({ part: "board", line: L("دور ", T.turn, ". اختاروا سؤال."), say: `دور ${T.teams[T.turn].name}` });
+    }
+    case "end": if (who.host && P.part !== "lobby" && P.part !== "final") finish(); return;
+  }
+}
+
+function newAsk(c, k, steal, first, taken) {
+  const team = steal ? (first + 1) % T.teams.length : T.turn, t = T.teams[team];
+  const Q = GAMES[T.board[c].id].questions[T.board[c].cells[k].qi];
+  const cur = { c, k, team, steal, first, double: false, hint: null, lockOn: -1, taken: taken.slice(), locked: !steal && t.locked,
+    endsAt: T.timer ? Date.now() + (steal ? STEAL_TIME : TIME) * 1000 : 0 };
+  set({ part: "ask", cur,
+    line: steal ? L("فرصة سرقة لـ ", team, "! نص النقاط.") : L("", team, `، سؤالكم من ${GAMES[T.board[c].id].name}:`),
+    say: (steal ? `فرصة سرقة لـ ${t.name}! ` : `${t.name}، `) + Q.q });
+}
+
+function resolve(text, timedOut) {
+  const cur = { ...P.cur, taken: P.cur.taken.slice() }, Q = curQ(), cat = T.board[cur.c], cell = cat.cells[cur.k];
+  const t = T.teams[cur.team], rates = Q.a.map(a => a[2]);
+  const idx = text ? findAnswer(Q, text) : -1, ent = idx >= 0 ? Q.a[idx].ent : -1;
+  const taken = idx >= 0 && cur.taken.includes(ent);
+  if (!cur.steal) t.locked = false; // a lock lasts one question
+  const r = scoreAnswer(idx, rates, { double: cur.double, locked: cur.locked, steal: cur.steal, taken });
+  countAnswer(cat.id, Q.q, idx >= 0 ? Q.a[idx][1] : "");
+  markSeen(cat.id, Q.q);
+  if (idx >= 0 && !taken) cur.taken.push(ent); // nobody after them can use it on this question
+  const canSteal = r.why !== "ok" && !cur.steal && T.teams.length > 1;
+  const next = canSteal ? (cur.team + 1) % T.teams.length : -1;
+  if (!canSteal) {
+    cell.done = true; cell.by = r.pts > 0 ? cur.team : -1; cell.pts = r.pts; cell.text = text;
+    t.score += r.pts;
+    T.turn = ((cur.steal ? cur.first : T.turn) + 1) % T.teams.length;
+  }
+  const pct = idx >= 0 ? rates[idx] : 0;
+  let say, snd;
+  if (r.why === "ok") {
+    const rare = pct <= 5;
+    say = rare ? pick(["يا سلام! إجابة نادرة.", "ما توقعناها! نادرة فعلًا.", "هذي ما يقولها إلا العارفين."]) : pct >= 25 ? pick(["صحيحة… بس نص الجَمعة كانت بتقولها.", "صح، بس شائعة."]) : pick(["صحيحة!", "إجابة حلوة."]);
+    snd = rare ? "rare" : "correct";
+  } else if (r.why === "locked") { say = "صحيحة، بس مقفولة! من أشهر الإجابات، فتعطي صفر."; snd = "wrong"; }
+  else if (r.why === "taken") { say = "هذي قالها الفريق اللي قبلكم! ما تنحسب."; snd = "wrong"; }
+  else { say = timedOut && !text ? "خلص الوقت!" : text ? "لا، هذي مو من الإجابات." : "تخطّيتوا."; snd = "wrong"; }
+  const res = { text, idx, why: r.why, pts: r.pts, timedOut, next };
+  if (canSteal) return set({ part: "steal", cur, res, line: L(`${say} فرصة سرقة لـ `, next, "!"), say: `${say} فرصة سرقة لـ ${T.teams[next].name}`, snd });
+  set({ part: "result", cur, res, line: L(say), say: r.why === "ok" ? `${say} ${r.pts} نقطة لـ ${t.name}` : say, snd });
+}
+
+function finish() {
+  const st = standings(T.teams), top = st.filter(s => s.place === 1);
+  const say = top.length > 1 ? `تعادل على المركز الأول بين ${top.map(s => T.teams[s.i].name).join(" و")}!` : `الفايز: ${T.teams[top[0].i].name}! الأندر كسب.`;
+  set({ part: "final", line: L(say), say, snd: "win" });
+  if (authority()) drop();
+}
+
+// ======================= drawing: every device draws the same state =======================
+function render() {
+  if (!P || !T) return;
+  C.setScreen("teams-" + P.part);
+  if (P.snd && P.seq !== lastSnd) { lastSnd = P.seq; sfx(P.snd); }
+  const key = `${P.part}:${P.cur ? `${P.cur.c}.${P.cur.k}.${P.cur.steal}` : ""}`;
+  const same = key === shown; shown = key;
+  clearInterval(dTick); dTick = null;
+  if (!same) C.toTop();
+  ({ lobby: drawLobby, board: drawBoard, ask: drawAsk, steal: drawResult, result: drawResult, final: drawFinal })[P.part]?.(same);
+  hudTeams();
+}
+
+const waitLine = team => `<p class="tm-wait">${C.ICONS.clock}<span>ننتظر ${teamTag(team)}…</span></p>`;
+
+function drawLobby() {
+  C.applyTheme("teams");
+  const devs = R.devices(), host = R.host;
+  const has = i => devs.some(d => d.team === i);
+  const missing = T.teams.map((_, i) => i).filter(i => !has(i));
+  const link = `${location.origin}${location.pathname}#tj=${R.code}`;
+  C.app.innerHTML = `
+  <section class="sheet narrow pop tm-lobby">
+    ${lineHTML(P.line || L(host ? "الغرفة جاهزة. خلّوا كل فريق يدخل من جهازه بالرمز، ويختار فريقه." : "دخلتوا! اختاروا فريقكم."))}
+    <div class="code-wrap"><div class="code" aria-label="رمز الجَمعة" dir="ltr">${C.esc(R.code)}</div><button class="icon-btn copy" id="tm-copy" type="button" aria-label="انسخ رابط الدخول" title="انسخ رابط الدخول">${C.ICONS.copy}</button></div>
+    <p class="muted-line tm-center">من «جَمعة» ← «كل فريق بجهازه» ← اكتبوا الرمز. أو افتحوا الرابط المنسوخ.</p>
+    <h2 class="cat-title">الفرق</h2>
+    <ul class="tm-teams">${T.teams.map((t, i) => `
+      <li style="--team:${TEAM_COLORS[i]}"><span class="nm">${C.esc(t.name)}</span>
+        <span class="devs">${devs.filter(d => d.team === i).map(d => `<span class="dev">${C.esc(d.name)}</span>`).join("") || `<span class="none">ما دخل أحد</span>`}</span>
+        ${R.team === i ? `<span class="tag-me">جهازكم</span>` : `<button type="button" class="btn ghost sm" data-team="${i}">نحن ${C.esc(t.name)}</button>`}</li>`).join("")}</ul>
+    <p class="muted-line tm-me">${R.team >= 0 ? `هالجهاز يلعب لـ ${teamTag(R.team)}. <button class="link-btn sm" id="tm-screen" type="button">${host ? "خلّه شاشة عرض بس" : "أتفرّج بس"}</button>` : host ? "هالجهاز شاشة عرض الحين (تلفزيون مثلًا). لو بتلعبون منه، اختاروا فريقه." : "اختاروا فريقكم من فوق، أو تفرّجوا بس."}</p>
+    <div class="actions"><span class="muted-line" aria-live="polite">${host ? (missing.length ? `ننتظر: ${missing.map(i => C.esc(T.teams[i].name)).join("، ")}` : "") : (R.team >= 0 ? "ننتظر صاحب الغرفة يبدأ…" : "")}</span>
+      ${host ? `<button class="btn lg" id="tm-start" type="button" ${missing.length ? "disabled" : ""}>ابدأوا${C.ICONS.forward}</button>` : ""}</div>
+  </section>`;
+  splitFlap($(".code"), R.code, { animate: !R.flapped }); R.flapped = true;
+  $("#tm-copy").onclick = async () => { try { await navigator.clipboard.writeText(link); $("#tm-copy").classList.add("done"); } catch {} };
+  C.app.querySelectorAll("[data-team]").forEach(b => b.onclick = () => chooseTeam(+b.dataset.team));
+  if ($("#tm-screen")) $("#tm-screen").onclick = () => chooseTeam(-1);
+  if ($("#tm-start")) $("#tm-start").onclick = () => act({ type: "start" });
+}
+
+function drawBoard() {
+  C.applyTheme("teams");
+  const mine = canAct(), t = T.teams[T.turn];
   C.app.innerHTML = `
   <section class="sheet tm-board-wrap pop">
-    ${line || host(`دور ${teamTag(T.turn)}. اختاروا سؤال.`, `دور ${t.name}`)}
+    ${lineHTML(P.line || L("دور ", T.turn, ". اختاروا سؤال."))}
     ${t.locked ? `<p class="tm-warn">${C.ICONS.lock}<span>${C.esc(t.name)}: الإجابات الشائعة مقفولة عليكم في سؤالكم هذا.</span></p>` : ""}
+    ${!mine ? waitLine(T.turn) : ""}
     <div class="tm-board" style="--cols:${T.board.length}">
       ${T.board.map((c, ci) => `
       <div class="tm-col" style="--accent:${GAMES[c.id].accent}">
         <div class="tm-head"><img src="img/bg/${c.id}-th.jpg" alt="" decoding="async"><span>${C.esc(GAMES[c.id].name)}</span></div>
         ${c.cells.map((x, k) => x.done
-          ? `<div class="tm-cell done" style="--team:${x.by >= 0 ? T.teams[x.by].color : "transparent"}"><span>${x.by >= 0 ? `${C.esc(T.teams[x.by].name)}<b>+${x.pts}</b>` : "ما أحد جابها"}</span></div>`
-          : `<button type="button" class="tm-cell" data-c="${ci}" data-k="${k}" aria-label="${C.esc(GAMES[c.id].name)}: سؤال فيه ${x.n} إجابة"><b>${x.n}</b><span>إجابة</span></button>`).join("")}
+          ? `<div class="tm-cell done" style="--team:${x.by >= 0 ? TEAM_COLORS[x.by] : "transparent"}"><span>${x.by >= 0 ? `${C.esc(T.teams[x.by].name)}<b>+${x.pts}</b>` : "ما أحد جابها"}</span></div>`
+          : `<button type="button" class="tm-cell" data-c="${ci}" data-k="${k}" ${mine ? "" : "disabled"} aria-label="${C.esc(GAMES[c.id].name)}: سؤال فيه ${x.n} إجابة"><b>${x.n}</b><span>إجابة</span></button>`).join("")}
       </div>`).join("")}
     </div>
-    <div class="actions"><button class="link-btn" id="tm-end" type="button">إنهاء الجَمعة</button><span class="muted-line">الرقم = كم إجابة صحيحة في السؤال. أكثر = فرصة أكبر للنادرة.</span></div>
+    <div class="actions">${authority() ? `<button class="link-btn" id="tm-end" type="button">إنهاء الجَمعة</button>` : "<span></span>"}<span class="muted-line">الرقم = كم إجابة صحيحة في السؤال. أكثر = فرصة أكبر للنادرة.</span></div>
   </section>`;
-  C.app.querySelectorAll("button.tm-cell").forEach(b => b.onclick = () => { sfx("click"); ask(+b.dataset.c, +b.dataset.k, false); });
-  C.app.querySelector("#tm-end").onclick = () => { if (confirm("تنهون الجَمعة الحين؟ النتيجة تُحسب على اللي لعبتوه.")) final(); };
+  C.app.querySelectorAll("button.tm-cell").forEach(b => b.onclick = () => { sfx("click"); act({ type: "pick", c: +b.dataset.c, k: +b.dataset.k }); });
+  if ($("#tm-end")) $("#tm-end").onclick = () => { if (confirm("تنهون الجَمعة الحين؟ النتيجة تُحسب على اللي لعبتوه.")) act({ type: "end" }); };
 }
 
-// ======================= question =======================
-// cur: the question being played: { c, k, team, steal, double, first (the team that missed, when stealing) }
-let cur = null;
-function ask(c, k, steal, first = -1) {
-  const cat = T.board[c], cell = cat.cells[k], Q = qOf(cat, cell), g = GAMES[cat.id];
-  const team = steal ? (first + 1) % T.teams.length : T.turn;
-  cur = { c, k, team, steal, first, double: false, tries: 0 };
+function drawAsk(same) {
+  const cur = P.cur, cat = T.board[cur.c], Q = curQ(), t = T.teams[cur.team], own = !cur.steal, mine = canAct();
   C.applyTheme(cat.id);
-  go("ask");
-  const t = T.teams[team], own = !steal;
-  const helper = (id, label, icon, extra = "") => own && t.helpers[id] ? `<button type="button" class="tm-help" id="h-${id}" ${extra}>${icon}<span>${label}</span></button>` : "";
-  const intro = steal ? `فرصة سرقة لـ ${teamTag(team)}! نص النقاط.` : `${teamTag(team)}، سؤالكم من ${C.esc(g.name)}:`;
+  const typed = same ? $("#ans")?.value ?? "" : "", hadFocus = same && document.activeElement?.id === "ans";
+  if (!same) sentTimeout = false;
+  const helper = (id, label, icon) => own && t.helpers[id] ? `<button type="button" class="tm-help" id="h-${id}">${icon}<span>${label}</span></button>` : "";
+  const hasHelpers = own && mine && (t.helpers.double || t.helpers.lock || t.helpers.hint);
   C.app.innerHTML = `
-  <section class="sheet narrow pop">
-    ${host(intro, (steal ? `فرصة سرقة لـ ${t.name}! ` : `${t.name}، `) + Q.q)}
+  <section class="sheet narrow ${same ? "" : "pop"}">
+    ${lineHTML(P.line)}
     <p class="qtext">${Q.q}</p>
-    <p class="hint">فيه <b>${Q.a.length}</b> إجابة صحيحة. اتفقوا على وحدة، والأندر أحسن.</p>
-    ${own && t.locked ? `<p class="tm-warn">${C.ICONS.lock}<span>أشهر ${LOCKED_TOP} إجابات مقفولة عليكم في هالسؤال: تعطي صفر.</span></p>` : ""}
-    <p class="tm-hint" id="tm-hint" hidden></p>
-    ${own && (t.helpers.double || t.helpers.lock || t.helpers.hint) ? `<div class="tm-helpers" role="group" aria-label="وسائل المساعدة">
+    <p class="hint">فيه <b>${Q.a.length}</b> إجابة صحيحة. ${cur.taken.length ? `<b>${cur.taken.length}</b> منها مأخوذة وما تنحسب. ` : ""}اتفقوا على وحدة، والأندر أحسن.</p>
+    ${cur.locked ? `<p class="tm-warn">${C.ICONS.lock}<span>أشهر ${LOCKED_TOP} إجابات مقفولة على ${C.esc(t.name)} في هالسؤال: تعطي صفر.</span></p>` : ""}
+    ${cur.double ? `<p class="tm-hint"><b class="x2" dir="ltr">×2</b><span>${C.esc(t.name)} دبّلوا نقاط هالسؤال.</span></p>` : ""}
+    ${cur.hint ? `<p class="tm-hint">${C.ICONS.bulb}<span>فيه إجابات نادرة تبدأ بـ: ${cur.hint.map(x => `<b>${C.esc(x)}</b>`).join(" · ")}</span></p>` : ""}
+    ${cur.lockOn >= 0 ? `<p class="tm-hint">${C.ICONS.lock}<span>قفّلتوا الشائعة على ${teamTag(cur.lockOn)} في سؤالهم الجاي.</span></p>` : ""}
+    ${hasHelpers ? `<div class="tm-helpers" role="group" aria-label="وسائل المساعدة">
       ${helper("double", "دبّل نقاطك", `<b class="x2" dir="ltr">×2</b>`)}
       ${helper("hint", "تلميح", C.ICONS.bulb)}
       ${helper("lock", "قفّل الشائعة على فريق", C.ICONS.lock)}
     </div><div class="tm-targets" id="tm-targets" hidden></div>` : ""}
     ${T.timer ? `<div class="timer" id="tbar"><div class="track"><div class="fill"></div></div><span class="sec">${C.ICONS.clock}<b id="tsec"></b></span></div>` : ""}
-    <form id="f" class="answer-form" autocomplete="off">
+    ${mine ? `<form id="f" class="answer-form" autocomplete="off">
       <input type="text" id="ans" aria-label="إجابة الفريق" placeholder="إجابة ${C.esc(t.name)}" enterkeyhint="send">
       <button class="btn" type="submit" aria-label="أرسل"><span>أرسل</span>${C.ICONS.send}</button>
     </form>
     <div class="msg" id="msg" aria-live="polite"></div>
-    <div class="ask-foot"><span></span><button class="link-btn" id="skip" type="button">${steal ? "ما نعرف" : "ما نعرف، تخطَّ"}</button></div>
+    <div class="ask-foot"><span></span><button class="link-btn" id="skip" type="button">${cur.steal ? "ما نعرف" : "ما نعرف، تخطَّ"}</button></div>`
+    : waitLine(cur.team)}
   </section>`;
-  const $ = s => C.app.querySelector(s), input = $("#ans"), msg = $("#msg");
-  input.focus();
+  if (T.timer) {
+    const total = (cur.steal ? STEAL_TIME : TIME) * 1000, bar = $("#tbar"), fill = bar.querySelector(".fill"), sec = $("#tsec");
+    const show = () => {
+      const left = Math.max(0, localEnds - Date.now());
+      fill.style.width = (left / total * 100) + "%"; sec.textContent = Math.ceil(left / 1000); bar.classList.toggle("low", left <= 8000);
+      if (left <= 0 && mine && !sentTimeout) { sentTimeout = true; act({ type: "answer", text: $("#ans")?.value || "", timeout: true }); }
+    };
+    show(); dTick = setInterval(show, 250);
+  }
+  if (!mine) return;
+  const input = $("#ans"), msg = $("#msg");
+  let tries = 0;
+  input.value = typed;
+  if (!same || hadFocus) input.focus();
   $("#f").onsubmit = e => {
     e.preventDefault();
     const v = input.value.trim();
     if (!v) { msg.textContent = "اكتبوا إجابة أولًا."; return; }
-    const idx = findAnswer(Q, v);
-    if (idx === -1 && cur.tries === 0) {
-      cur.tries++;
+    if (findAnswer(Q, v) === -1 && tries === 0) {
+      tries++;
       msg.textContent = severalNames(Q, v) ? "إجابة وحدة بس. اللي فيها أكثر من اسم ما تنحسب." : "ما عرفنا هالإجابة. تأكدوا من الكتابة، أو أرسلوها كما هي.";
       return;
     }
-    answer(v, idx);
+    act({ type: "answer", text: v });
   };
-  input.oninput = () => { if (cur.tries) { cur.tries = 0; msg.textContent = ""; } };
-  $("#skip").onclick = () => answer("", -1);
-  if ($("#h-double")) $("#h-double").onclick = e => {
-    t.helpers.double = false; cur.double = true; save(); sfx("rare");
-    e.currentTarget.replaceWith(Object.assign(document.createElement("span"), { className: "tm-help used", innerHTML: `<b class="x2" dir="ltr">×2</b><span>مدبّلة!</span>` }));
-    speak(`${t.name} دبّلوا! يا كلها يا بلاش`); input.focus();
-  };
-  if ($("#h-hint")) $("#h-hint").onclick = e => {
-    t.helpers.hint = false; save(); sfx("click");
-    const L = hintLetters(Q.a, Q.a.map(a => a[2]));
-    const el = $("#tm-hint"); el.hidden = false; el.innerHTML = `${C.ICONS.bulb}<span>فيه إجابات نادرة تبدأ بـ: ${L.map(x => `<b>${C.esc(x)}</b>`).join(" · ")}</span>`;
-    e.currentTarget.remove(); input.focus();
-  };
+  input.oninput = () => { if (tries) { tries = 0; msg.textContent = ""; } };
+  $("#skip").onclick = () => act({ type: "answer", text: "" });
+  if ($("#h-double")) $("#h-double").onclick = () => act({ type: "double" });
+  if ($("#h-hint")) $("#h-hint").onclick = () => act({ type: "hint" });
   if ($("#h-lock")) $("#h-lock").onclick = () => {
     const box = $("#tm-targets"); box.hidden = !box.hidden;
-    box.innerHTML = `<span>قفّل على:</span>${T.teams.map((x, i) => i === team ? "" : `<button type="button" class="team-tag as-btn" data-i="${i}" style="--team:${x.color}">${C.esc(x.name)}</button>`).join("")}`;
-    box.querySelectorAll("button").forEach(b => b.onclick = () => {
-      const target = T.teams[+b.dataset.i];
-      target.locked = true; t.helpers.lock = false; save(); sfx("wrong");
-      box.innerHTML = `${C.ICONS.lock}<span>قفّلتوا الإجابات الشائعة على <b>${C.esc(target.name)}</b> في سؤالهم الجاي.</span>`;
-      $("#h-lock")?.remove(); speak(`${t.name} قفّلوا الإجابات الشائعة على ${target.name}`); input.focus();
-    });
+    box.innerHTML = `<span>قفّل على:</span>${T.teams.map((x, i) => i === cur.team ? "" : `<button type="button" class="team-tag as-btn" data-i="${i}" style="--team:${TEAM_COLORS[i]}">${C.esc(x.name)}</button>`).join("")}`;
+    box.querySelectorAll("button").forEach(b => b.onclick = () => act({ type: "lock", i: +b.dataset.i }));
   };
-  if (T.timer) {
-    const total = steal ? STEAL_TIME : TIME;
-    let left = total;
-    const bar = $("#tbar"), fill = bar.querySelector(".fill"), sec = $("#tsec");
-    const show = () => { fill.style.width = (left / total * 100) + "%"; sec.textContent = left; bar.classList.toggle("low", left <= 8); };
-    show(); stop();
-    tick = setInterval(() => { left--; show(); if (left <= 0) { stop(); const v = input.value.trim(); answer(v, v ? findAnswer(Q, v) : -1, true); } }, 1000);
-  }
 }
 
-// ======================= result =======================
-function answer(text, idx, timedOut = false) {
-  stop();
-  const { c, k, team, steal } = cur, cat = T.board[c], cell = cat.cells[k], Q = qOf(cat, cell), g = GAMES[cat.id];
-  const t = T.teams[team], rates = Q.a.map(a => a[2]);
-  const locked = !steal && t.locked;
-  if (!steal) t.locked = false; // a lock lasts one question
-  const r = scoreAnswer(idx, rates, { double: cur.double, locked, steal });
-  countAnswer(cat.id, Q.q, idx >= 0 ? Q.a[idx][1] : "");
-  markSeen(cat.id, Q.q);
-  const canSteal = r.why === "miss" && !steal && T.teams.length > 1;
-  if (r.why !== "miss" || !canSteal) {
-    cell.done = true; cell.by = r.pts > 0 ? team : -1; cell.pts = r.pts; cell.text = text;
-    t.score += r.pts;
-    T.turn = ((steal ? cur.first : T.turn) + 1) % T.teams.length;
-  }
-  save(); hudTeams();
-  go("result");
-  const ans = idx >= 0 ? Q.a[idx] : null, pct = idx >= 0 ? rates[idx] : 0, tier = ans && C.tierOf(pct);
-  let line, out;
-  if (r.why === "ok") {
-    const rare = pct <= 5;
-    line = rare ? pick(["يا سلام! إجابة نادرة.", "ما توقعناها! نادرة فعلًا.", "هذي ما يقولها إلا العارفين."]) : pct >= 25 ? pick(["صحيحة… بس نص الجَمعة كانت بتقولها.", "صح، بس شائعة."]) : pick(["صحيحة!", "إجابة حلوة."]);
-    out = `${line} ${r.pts} نقطة لـ ${t.name}`; sfx(rare ? "rare" : "correct");
-  } else if (r.why === "locked") {
-    line = "صحيحة، بس مقفولة! من أشهر الإجابات، فتعطي صفر."; out = line; sfx("wrong");
-  } else {
-    line = timedOut && !text ? "خلص الوقت!" : text ? "لا، هذي مو من الإجابات." : "تخطّيتوا."; out = line; sfx("wrong");
-  }
-  const next = canSteal ? (team + 1) % T.teams.length : -1;
+function drawResult() {
+  const cur = P.cur, res = P.res, cat = T.board[cur.c], Q = curQ(), t = T.teams[cur.team];
+  C.applyTheme(cat.id);
+  const rates = Q.a.map(a => a[2]), idx = res.idx, ans = idx >= 0 ? Q.a[idx] : null, pct = idx >= 0 ? rates[idx] : 0, tier = ans && C.tierOf(pct);
+  const flat = res.why === "locked" || res.why === "taken";
   const banner = ans
-    ? `<div class="result-banner ok" data-tier="${r.why === "locked" ? "common" : tier.id}"><span class="rb-icon">${r.why === "locked" ? C.ICONS.lock : C.ICONS.check}</span>
-        <div class="rb-main"><span class="who-name">${C.esc(t.name)}${steal ? " (سرقة)" : ""}${cur.double ? " · مدبّلة" : ""}</span><span class="ans">${C.esc(ans[0])}</span>
-        <span class="sub">${C.tierChip(tier, "إجابة " + tier.name)}<span>اختارها ${pct}٪</span></span></div><div class="pts">+${r.pts}</div></div>`
-    : `<div class="result-banner no"><span class="rb-icon">${C.ICONS.x}</span><div class="rb-main"><span class="who-name">${C.esc(t.name)}</span><span class="ans">${text ? `«${C.esc(text)}» مو من الإجابات` : timedOut ? "انتهى الوقت" : "تخطّوا السؤال"}</span></div><div class="pts">+0</div></div>`;
-  if (canSteal) {
+    ? `<div class="result-banner ok" data-tier="${flat ? "common" : tier.id}"><span class="rb-icon">${flat ? C.ICONS.lock : C.ICONS.check}</span>
+        <div class="rb-main"><span class="who-name">${C.esc(t.name)}${cur.steal ? " (سرقة)" : ""}${cur.double ? " · مدبّلة" : ""}</span><span class="ans">${C.esc(ans[0])}</span>
+        <span class="sub">${res.why === "taken" ? `<span>مأخوذة: قالها فريق قبلكم</span>` : res.why === "locked" ? `<span>مقفولة: من أشهر ${LOCKED_TOP} إجابات</span>` : `${C.tierChip(tier, "إجابة " + tier.name)}<span>اختارها ${pct}٪</span>`}</span></div><div class="pts">+${res.pts}</div></div>`
+    : `<div class="result-banner no"><span class="rb-icon">${C.ICONS.x}</span><div class="rb-main"><span class="who-name">${C.esc(t.name)}</span><span class="ans">${res.text ? `«${C.esc(res.text)}» مو من الإجابات` : res.timedOut ? "انتهى الوقت" : "تخطّوا السؤال"}</span></div><div class="pts">+0</div></div>`;
+  if (P.part === "steal") {
+    const mine = canAct() || authority() && R?.team === -1;
     C.app.innerHTML = `
     <section class="sheet narrow pop">
-      ${host(`${line} فرصة سرقة لـ ${teamTag(next)}!`, `${out}. فرصة سرقة لـ ${T.teams[next].name}`)}
+      ${lineHTML(P.line)}
       <p class="q-mini">${Q.q}</p>
       <div class="answers-now">${banner}</div>
-      <div class="actions"><span></span><button class="btn lg" id="tm-steal" type="button">${C.esc(T.teams[next].name)}: حاولوا تسرقونها${C.ICONS.forward}</button></div>
+      ${ans ? `<p class="muted-line">«${C.esc(ans[0])}» صارت مأخوذة: لو قالها ${C.esc(T.teams[res.next].name)} ما تنحسب.</p>` : ""}
+      <div class="actions"><span></span>${mine ? `<button class="btn lg" id="tm-steal" type="button">${C.esc(T.teams[res.next].name)}: حاولوا تسرقونها${C.ICONS.forward}</button>` : waitLine(res.next)}</div>
     </section>`;
-    C.app.querySelector("#tm-steal").onclick = () => ask(c, k, true, team);
-    C.app.querySelector("#tm-steal").focus();
+    if ($("#tm-steal")) { $("#tm-steal").onclick = () => act({ type: "steal" }); $("#tm-steal").focus(); }
     return;
   }
   const sorted = Q.a.map((a, i) => ({ a, i, pct: rates[i] })).sort((x, y) => y.pct - x.pct), maxPct = sorted[0].pct;
-  const lockedSet = locked ? new Set(commonIdx(rates)) : new Set();
+  const lockedSet = cur.locked ? new Set(commonIdx(rates)) : new Set();
+  const takenEnts = new Set(cur.taken), myEnt = ans && res.why === "ok" ? ans.ent : -1;
+  const mine = canAct() || authority();
   C.app.innerHTML = `
   <section class="sheet narrow pop">
-    ${host(line, out)}
+    ${lineHTML(P.line)}
     <p class="q-mini">${Q.q}</p>
     <div class="answers-now">${banner}</div>
     <div>
@@ -291,44 +450,173 @@ function answer(text, idx, timedOut = false) {
         ${sorted.map(({ a, i, pct }, n) => `
           <li class="${i === idx ? "picked" : ""}${lockedSet.has(i) ? " locked" : ""}" data-tier="${C.tierOf(pct).id}" style="--i:${Math.min(n, 20)}">
             <span class="dot"></span>
-            <span class="name">${C.esc(a[0])}<small>${C.esc(a[1])}</small>${i === idx ? `<span class="tag">${C.esc(t.name)}</span>` : ""}${lockedSet.has(i) ? `<span class="tag">مقفولة</span>` : ""}</span>
+            <span class="name">${C.esc(a[0])}<small>${C.esc(a[1])}</small>${i === idx ? `<span class="tag">${C.esc(t.name)}</span>` : ""}${lockedSet.has(i) ? `<span class="tag">مقفولة</span>` : ""}${takenEnts.has(a.ent) && a.ent !== myEnt && i !== idx ? `<span class="tag">مأخوذة</span>` : ""}</span>
             <span class="pct">${pct}٪</span><span class="p">${100 - pct}</span>
             <span class="bar" style="width:calc((100% - 28px) * ${(pct / maxPct).toFixed(3)})"></span>
           </li>`).join("")}
       </ul>
     </div>
-    <div class="actions"><span></span><button class="btn lg" id="tm-next" type="button">${cellsLeft(T.board) ? "رجوع للوحة" : "النتيجة النهائية"}${C.ICONS.forward}</button></div>
+    <div class="actions"><span></span>${mine ? `<button class="btn lg" id="tm-next" type="button">${cellsLeft(T.board) ? "رجوع للوحة" : "النتيجة النهائية"}${C.ICONS.forward}</button>` : waitLine(cur.team)}</div>
   </section>`;
-  const nb = C.app.querySelector("#tm-next"); nb.focus();
-  nb.onclick = () => board();
+  if ($("#tm-next")) { $("#tm-next").focus(); $("#tm-next").onclick = () => act({ type: "next" }); }
 }
 
-// ======================= final =======================
-function final() {
-  stop(); C.applyTheme("teams");
-  go("final");
-  const st = standings(T.teams), top = st.filter(s => s.place === 1);
-  const tie = top.length > 1;
-  const line = tie ? `تعادل على المركز الأول بين ${top.map(s => C.esc(T.teams[s.i].name)).join(" و")}!` : `الفايز: ${C.esc(T.teams[top[0].i].name)}! الأندر كسب.`;
-  sfx("win");
+function drawFinal() {
+  C.applyTheme("teams");
+  const st = standings(T.teams);
   C.app.innerHTML = `
   <section class="sheet narrow pop tm-final">
-    ${host(line, line.replace(/<[^>]+>/g, ""))}
-    <ol class="tm-rank">${st.map(({ i, place }) => { const t = T.teams[i]; return `
-      <li class="${place === 1 ? "first" : ""}" style="--team:${t.color}"><span class="place">${place}</span><span class="nm">${C.esc(t.name)}</span><b>${t.score}</b></li>`; }).join("")}</ol>
+    ${lineHTML(P.line)}
+    <ol class="tm-rank">${st.map(({ i, place }) => `
+      <li class="${place === 1 ? "first" : ""}" style="--team:${TEAM_COLORS[i]}"><span class="place">${place}</span><span class="nm">${C.esc(T.teams[i].name)}</span><b>${T.teams[i].score}</b></li>`).join("")}</ol>
     <div class="actions"><button class="link-btn" id="tm-home" type="button">الرئيسية</button><button class="btn lg" id="tm-again" type="button">جَمعة جديدة${C.ICONS.replay}</button></div>
   </section>`;
-  drop();
-  C.app.querySelector("#tm-again").onclick = () => { T = null; teamsScreen(C); };
-  C.app.querySelector("#tm-home").onclick = () => { T = null; leaveTeams(); C.hubScreen(); };
+  $("#tm-again").onclick = () => teamsScreen(C);
+  $("#tm-home").onclick = () => { leaveTeams(); C.hubScreen(); };
+}
+
+// ======================= the room: every team on its own device =======================
+// Topics of a jam room are separate from online rooms: a jam code typed into «أونلاين» finds nothing.
+const secretsFor = code => roomSecrets("jam/" + code);
+
+async function openRoom(code, line, resumed) {
+  T.code = code; save();
+  const [secrets, ident] = await Promise.all([secretsFor(code), newIdentity()]);
+  const devs = new Map(); // device id → { name, team, seen }
+  R = { host: true, code, team: -1, ident, flapped: false, banks: Object.fromEntries(T.board.map(c => [c.id, bankId(GAMES[c.id].questions)])),
+    devices: () => [...(R.team >= 0 ? [{ name: profile().name || "المضيف", team: R.team }] : []), ...devs.values()] };
+  R.conn = connect({ ...secrets, ident, listen: "up", onReady: () => {}, onMsg: (from, m) => {
+    if (!R?.host || !m || typeof m !== "object") return;
+    if (m.t === "hello") {
+      const team = Number.isInteger(m.team) && m.team >= -1 && m.team < T.teams.length ? m.team : -1;
+      const old = devs.get(from), d = { name: cleanName(m.name) || "جهاز", team, seen: Date.now() };
+      devs.set(from, d);
+      if (!old || old.team !== d.team || old.name !== d.name) { publish(); if (P.part === "lobby") render(); }
+      else if (m.need) publish();
+    } else if (m.t === "act") {
+      const d = devs.get(from); if (!d) return;
+      d.seen = Date.now();
+      apply(m.a, { host: false, team: d.team });
+    } else if (m.t === "bye") { devs.delete(from); publish(); if (P.part === "lobby") render(); }
+  } });
+  // heartbeat: late devices get the state, quiet devices drop off, and a stuck question times out
+  aTick = setInterval(() => {
+    const now = Date.now();
+    for (const [id, d] of devs) if (now - d.seen > 15000) { devs.delete(id); if (P.part === "lobby") render(); }
+    if (P.part === "ask" && T.timer && now > P.cur.endsAt + 2500) apply({ type: "answer", text: "", timeout: true, forced: true }, { host: true, team: ANY });
+    publish();
+  }, 3000);
+  if (resumed) set({ part: "board", line: line || L("رجعنا! دور ", T.turn, "."), say: `رجعنا! دور ${T.teams[T.turn].name}` });
+  else set({ part: "lobby" });
+}
+
+function publish() {
+  if (!R?.host || !P) return;
+  const left = P.part === "ask" && P.cur.endsAt ? Math.max(0, P.cur.endsAt - Date.now()) : 0;
+  R.conn.send("down", { t: "state", tv: TV, T, P: { ...P, left }, banks: R.banks, devs: R.devices().map(d => ({ name: d.name, team: d.team })) });
+  if (P.part === "ask" && P.cur.endsAt) localEnds = P.cur.endsAt;
+}
+
+function chooseTeam(team) {
+  R.team = team;
+  if (R.host) { publish(); render(); return; }
+  hello(); render();
+}
+const hello = (need = false) => R?.conn.send("up", { t: "hello", name: profile().name || "", team: R.team, need });
+
+async function joinRoom(code) {
+  closeRoom();
+  const jmsg = $("#tm-jmsg"); if (jmsg) jmsg.textContent = "ندوّر على الجَمعة…";
+  const [secrets, ident] = await Promise.all([secretsFor(code), newIdentity()]);
+  let devs = [];
+  R = { host: false, code, team: -1, ident, hostId: "", seen: 0, flapped: false, devices: () => devs };
+  const mine = R;
+  R.conn = connect({ ...secrets, ident, listen: "down", onReady: () => hello(true), onMsg: async (from, m) => {
+    if (R !== mine || !m || typeof m !== "object") return;
+    if (R.hostId && from !== R.hostId && Date.now() - R.seen < 10000) return; // a new host only once the old one is gone
+    if (m.t === "bye") { if (from === R.hostId) return ended("صاحب الغرفة طلع من الجَمعة."); return; }
+    if (m.t !== "state" || m.tv !== TV) return;
+    const g = cleanGame(m.T, Object.keys(GAMES));
+    if (!g) return;
+    try { for (const c of g.board) if (!GAMES[c.id].questions) { await loadGame(c.id); prepGame(GAMES[c.id]); } } catch { return; }
+    if (R !== mine) return;
+    if (g.board.some(c => m.banks?.[c.id] !== bankId(GAMES[c.id].questions))) return ended("نسخة الأسئلة عندكم غير عن صاحب الغرفة. خلّوا الكل يحدّث الصفحة.");
+    const p = cleanPlay(m.P, g);
+    if (!p) return;
+    R.hostId = from; R.seen = Date.now();
+    devs = Array.isArray(m.devs) ? m.devs.slice(0, 40).map(d => ({ name: cleanName(d?.name) || "جهاز", team: Number.isInteger(d?.team) ? d.team : -1 })) : [];
+    T = g;
+    if (p.part === "ask" && T.timer) localEnds = Date.now() + p.left;
+    P = p;
+    render(); // the same question re-drawn keeps what is typed (drawAsk)
+  } });
+  // say hello now and then, so the host keeps this device on its team; notice a host that went quiet
+  aTick = setInterval(() => {
+    if (R !== mine) return;
+    hello(!R.hostId);
+    if (R.hostId && Date.now() - R.seen > 12000 && !R.lost) { R.lost = true; const s = $(".sheet"); if (s && !$(".tm-lost")) s.insertAdjacentHTML("afterbegin", `<p class="tm-warn tm-lost">${C.ICONS.x}<span>انقطع الاتصال بصاحب الغرفة. ننتظره يرجع…</span></p>`); }
+    if (R.seen && Date.now() - R.seen < 12000) R.lost = false;
+  }, 3000);
+  setTimeout(() => { if (R === mine && !R.hostId) { closeRoom(); const j = $("#tm-jmsg"); if (j) j.textContent = "ما لقينا جَمعة بهالرمز. تأكدوا منه، أو إن صاحبها فاتح الغرفة."; } }, 15000);
+}
+
+// The state a host sent: checked field by field against the game it came with.
+function cleanPlay(p, g) {
+  try {
+    const parts = ["lobby", "board", "ask", "steal", "result", "final"], n = g.teams.length;
+    if (!p || !parts.includes(p.part) || !Number.isInteger(p.seq)) return null;
+    const int = (x, lo, hi) => Number.isInteger(x) && x >= lo && x <= hi;
+    const str = (x, m) => typeof x === "string" ? x.slice(0, m) : "";
+    const line = Array.isArray(p.line) ? [str(p.line[0], 200), int(p.line[1], 0, n - 1) ? p.line[1] : -1, str(p.line[2], 200)] : null;
+    const out = { seq: p.seq, part: p.part, line, say: "", snd: ["click", "rare", "correct", "wrong", "win"].includes(p.snd) ? p.snd : null, cur: null, res: null, left: 0 };
+    if (["ask", "steal", "result"].includes(p.part)) {
+      const c = p.cur || {};
+      if (!int(c.c, 0, g.board.length - 1) || !int(c.k, 0, g.board[c.c].cells.length - 1) || !int(c.team, 0, n - 1)) return null;
+      const Q = GAMES[g.board[c.c].id].questions[g.board[c.c].cells[c.k].qi];
+      out.cur = { c: c.c, k: c.k, team: c.team, steal: c.steal === true, first: int(c.first, -1, n - 1) ? c.first : -1, double: c.double === true, locked: c.locked === true,
+        hint: Array.isArray(c.hint) ? c.hint.slice(0, 3).map(x => str(x, 2)) : null, lockOn: int(c.lockOn, -1, n - 1) ? c.lockOn : -1,
+        taken: Array.isArray(c.taken) ? c.taken.filter(x => int(x, 0, Q.a.length - 1)).slice(0, 20) : [], endsAt: 0 };
+      if (p.part !== "ask") {
+        const r = p.res || {};
+        if (!int(r.idx, -1, Q.a.length - 1) || !["ok", "miss", "locked", "taken"].includes(r.why)) return null;
+        out.res = { text: str(r.text, 60), idx: r.idx, why: r.why, pts: int(r.pts, 0, 400) ? r.pts : 0, timedOut: r.timedOut === true, next: int(r.next, -1, n - 1) ? r.next : -1 };
+        if (p.part === "steal" && out.res.next < 0) return null;
+      }
+      out.left = int(p.left, 0, TIME * 1000) ? p.left : 0;
+    }
+    return out;
+  } catch { return null; }
+}
+
+function ended(text) {
+  closeRoom(); T = null; P = null; C.hud.innerHTML = "";
+  C.setScreen("teams-final");
+  C.app.innerHTML = `<section class="sheet narrow pop">${`<p class="host"><span class="host-mark" aria-hidden="true">${C.ICONS.mic}</span><span>${C.esc(text)}</span></p>`}
+    <div class="actions"><button class="link-btn" id="tm-home" type="button">الرئيسية</button><button class="btn lg" id="tm-again" type="button">جَمعة${C.ICONS.forward}</button></div></section>`;
+  $("#tm-again").onclick = () => teamsScreen(C);
+  $("#tm-home").onclick = () => C.hubScreen();
+}
+
+function closeRoom() {
+  stopTicks();
+  if (!R) return;
+  try { R.conn.send(R.host ? "down" : "up", { t: "bye" }); } catch {}
+  const conn = R.conn; R = null;
+  setTimeout(() => { try { conn.close(); } catch {} }, 300);
 }
 
 // ----- leaving (the back button in the top bar) -----
-export function leaveTeams() { stop(); try { speechSynthesis?.cancel(); } catch {} part = "setup"; }
+export function leaveTeams() { closeRoom(); try { speechSynthesis?.cancel(); } catch {} shown = ""; T = null; P = null; }
 export function teamsBack() {
-  if (part === "setup" || part === "final") { leaveTeams(); C.hubScreen(); return; }
+  const part = P?.part || "setup";
+  if (part === "setup" || part === "final" || !T) { leaveTeams(); C.hubScreen(); return; }
+  if (R) {
+    const msg = R.host ? "تطلعون من الجَمعة؟ الغرفة تنقفل عند الكل، والجَمعة تنحفظ عندكم وتقدرون تكملونها." : "تطلعون من الجَمعة؟ تقدرون ترجعون بنفس الرمز.";
+    if (confirm(msg)) { leaveTeams(); C.hubScreen(); }
+    return;
+  }
   if (part === "board") { if (confirm("تطلعون من الجَمعة؟ تنحفظ، وتقدرون تكملونها من «جَمعة».")) { leaveTeams(); C.hubScreen(); } return; }
-  // in a question: back to the board, the question stays on it
-  if (part === "ask" && confirm("ترجعون للوحة؟ السؤال يبقى عليها.")) board();
-  if (part === "result") board();
+  // one screen, in a question: back to the board; the question stays on it
+  if (part === "ask" && confirm("ترجعون للوحة؟ السؤال يبقى عليها.")) set({ part: "board", line: L("دور ", T.turn, ". اختاروا سؤال.") });
+  if (part === "result") apply({ type: "next" }, { host: true, team: ANY });
 }

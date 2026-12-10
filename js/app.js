@@ -198,9 +198,9 @@ function pageScreen(kind) {
 }
 document.querySelectorAll("[data-page]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); pageScreen(a.dataset.page); }));
 // Team mode lives in teams.js; it gets what it shares from here.
-function openTeams() {
+function openTeams(opts = {}) {
   stopTimer(); leaveOnline(); S = null;
-  teamsScreen({ app, hud, esc, applyTheme, toTop, hubScreen, tierOf, tierChip, ICONS, setScreen: s => { screen = s; } });
+  teamsScreen({ app, hud, esc, applyTheme, toTop, hubScreen, tierOf, tierChip, ICONS, setScreen: s => { screen = s; } }, opts);
 }
 
 // How many came in and what they played (anonymous counts).
@@ -1193,9 +1193,9 @@ soundBtn.onclick = () => { setSoundOn(!isSoundOn()); showSound(); sfx("click"); 
 showSound();
 smoothScroll();
 countVisit();
-if (location.hash === "#stats") statsScreen(); else if (location.hash === "#teams") openTeams(); else if (PAGES[location.hash.slice(1)]) pageScreen(location.hash.slice(1)); else hubScreen();
+if (location.hash === "#stats") statsScreen(); else if (location.hash === "#teams") openTeams(); else if (location.hash.startsWith("#tj=")) openTeams({ join: location.hash.slice(4) }); else if (PAGES[location.hash.slice(1)]) pageScreen(location.hash.slice(1)); else hubScreen();
 // A link to #about, #privacy or #teams from inside the site (no reload).
-addEventListener("hashchange", () => { const h = location.hash.slice(1); if (PAGES[h]) pageScreen(h); else if (h === "teams") openTeams(); });
+addEventListener("hashchange", () => { const h = location.hash.slice(1); if (PAGES[h]) pageScreen(h); else if (h === "teams") openTeams(); else if (h.startsWith("tj=")) openTeams({ join: h.slice(3) }); });
 
 // ---------- Install on the phone ----------
 // Android/desktop Chrome and Edge offer an install prompt we can trigger from a button;

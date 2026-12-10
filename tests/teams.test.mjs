@@ -46,3 +46,7 @@ test("a saved game is checked before it is used", () => {
   assert.equal(cleanSaved({ ...g, v: 2 }, ["op"]), null);
   assert.equal(cleanSaved(null, ["op"]), null);
 });
+test("an answer another team already gave scores 0", () => {
+  assert.deepEqual(scoreAnswer(5, rates, { steal: true, taken: true }), { pts: 0, why: "taken" });
+  assert.deepEqual(scoreAnswer(-1, rates, { taken: true }), { pts: 0, why: "miss" });
+});

@@ -37,8 +37,10 @@ export function commonIdx(rates, n = LOCKED_TOP) {
 
 // Points for one answer. idx: answer index or -1; rates: percent per answer.
 // Returns { pts, why: "ok" | "miss" | "locked" }.
-export function scoreAnswer(idx, rates, { double = false, locked = false, steal = false } = {}) {
+// taken: another team already gave this answer to this question, so it scores nothing now.
+export function scoreAnswer(idx, rates, { double = false, locked = false, steal = false, taken = false } = {}) {
   if (idx < 0) return { pts: 0, why: "miss" };
+  if (taken) return { pts: 0, why: "taken" };
   if (locked && commonIdx(rates).includes(idx)) return { pts: 0, why: "locked" };
   let pts = 100 - rates[idx];
   if (steal) pts = Math.round(pts / 2);
@@ -71,5 +73,27 @@ export function cleanSaved(g, knownIds) {
     if (!g.teams.every(t => typeof t.name === "string" && Number.isFinite(t.score) && t.helpers && typeof t.helpers === "object")) return null;
     if (!g.board.every(c => c.cells.every(x => Number.isInteger(x.qi) && x.qi >= 0 && typeof x.done === "boolean"))) return null;
     return g;
+  } catch { return null; }
+}
+
+// A game from somewhere we don't trust (this device's storage, or a room host): rebuilt field by field,
+// so only plain numbers, short names and known works get through, and colours always come from us.
+export function cleanGame(g, knownIds, qCount = () => Infinity) {
+  if (!cleanSaved(g, knownIds)) return null;
+  try {
+    const n = g.teams.length, int = (x, lo, hi) => Number.isInteger(x) && x >= lo && x <= hi;
+    const teams = g.teams.map((t, i) => ({
+      name: String(t.name).replace(/\s+/g, " ").trim().slice(0, 18) || TEAM_NAMES[i], color: TEAM_COLORS[i],
+      score: Math.max(-1e6, Math.min(1e6, Math.round(t.score))), locked: t.locked === true,
+      helpers: { double: t.helpers.double === true, lock: t.helpers.lock === true, hint: t.helpers.hint === true },
+    }));
+    const board = g.board.map(c => ({ id: c.id, cells: c.cells.slice(0, PER_CAT).map(x => {
+      if (!int(x.qi, 0, qCount(c.id) - 1)) throw 0;
+      return { qi: x.qi, n: int(x.n, 0, 999) ? x.n : 0, done: x.done, by: int(x.by, -1, n - 1) ? x.by : -1,
+        pts: int(x.pts, 0, 400) ? x.pts : 0, text: typeof x.text === "string" ? x.text.slice(0, 60) : "" };
+    }) }));
+    if (board.some(c => !c.cells.length)) return null;
+    return { v: 1, mode: g.mode === "room" ? "room" : "one", code: typeof g.code === "string" ? g.code.slice(0, 8) : "",
+      teams, board, turn: g.turn, timer: g.timer !== false, voice: g.voice !== false };
   } catch { return null; }
 }
