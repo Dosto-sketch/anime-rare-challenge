@@ -8,6 +8,8 @@ import { countVisit, countPlay, readStats, countAnswer, readAnswers, readCounts 
 import { blend, cleanRates } from "./rarity.js";
 import { loadSeen, clearSeen, markSeen, orderUnseen } from "./seen.js";
 import { shareResult } from "./share.js";
+import { teamsScreen, teamsBack, leaveTeams } from "./teams.js";
+import { PAGES } from "./pages.js";
 import { PROTOCOL, CODE_LEN, secureOK, newCode, cleanCode, validCode, roomSecrets, newIdentity, connect, bankId } from "./net.js";
 
 let G = GAMES.op;
@@ -96,7 +98,7 @@ const CAT_INFO = {
 let lastCat = null;
 const bestOf = g => { try { return +localStorage.getItem(g.store) || 0; } catch { return 0; } };
 function hubScreen() {
-  stopTimer(); leaveOnline(); S = null; screen = "hub"; lastCat = null;
+  stopTimer(); leaveOnline(); leaveTeams(); S = null; screen = "hub"; lastCat = null;
   toTop();
   applyTheme("hub"); hud.innerHTML = "";
   const all = Object.values(GAMES);
@@ -122,6 +124,11 @@ function hubScreen() {
       <button class="me-chip" id="hub-me" type="button">${avatar(me)}<span>${me.name ? `تلعب باسم <b>${esc(me.name)}</b>` : "سوّ ملفك: اسمك وصورتك"}</span>${ICONS.edit}</button>
       ${installHTML()}
     </section>
+    <button class="tm-entry" id="hub-teams" type="button">
+      <span class="tm-entry-icon" aria-hidden="true">${ICONS.users}</span>
+      <span class="tm-entry-body"><b>جَمعة: فرق على شاشة وحدة</b><span>من فريقين إلى أربعة. لوحة أقسام، سرقة، ووسائل مساعدة. اللعبة هي المقدّم.</span></span>
+      <span class="tm-entry-go">ابدأوا${ICONS.forward}</span>
+    </button>
     <section class="cat">
       <h2 class="cat-title">اختر القسم</h2>
       <div class="cat-tiles">${CATS.map(tile).join("")}</div>
@@ -136,6 +143,7 @@ function hubScreen() {
       ${tierLegend()}
     </section>
   </div>`;
+  app.querySelector("#hub-teams").onclick = () => openTeams();
   app.querySelectorAll(".cat-tile").forEach(b => {
     b.onclick = () => catScreen(b.dataset.cat);
     const first = all.find(g => g.cat === b.dataset.cat);
@@ -179,6 +187,21 @@ function catScreen(cat) {
   if (list[0]) showScene(list[0].id);
 }
 const backToList = () => catScreen(G.cat);
+// The plain pages (about, privacy), linked from the footer.
+function pageScreen(kind) {
+  const pg = PAGES[kind]; if (!pg) return hubScreen();
+  stopTimer(); leaveOnline(); leaveTeams(); S = null; screen = "page";
+  applyTheme("page"); hud.innerHTML = ""; toTop();
+  app.innerHTML = `<article class="sheet narrow page pop"><h1>${pg.title}</h1>${pg.body}
+    <div class="actions"><button class="link-btn" id="pg-home" type="button">الرئيسية</button></div></article>`;
+  app.querySelector("#pg-home").onclick = hubScreen;
+}
+document.querySelectorAll("[data-page]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); pageScreen(a.dataset.page); }));
+// Team mode lives in teams.js; it gets what it shares from here.
+function openTeams() {
+  stopTimer(); leaveOnline(); S = null;
+  teamsScreen({ app, hud, esc, applyTheme, toTop, hubScreen, tierOf, tierChip, ICONS, setScreen: s => { screen = s; } });
+}
 
 // How many came in and what they played (anonymous counts).
 async function statsScreen() {
@@ -1148,6 +1171,8 @@ async function shareMine() {
 // Back: in a round (solo or online) ask first, then go to this game's menu; from a game's menu go to the game list.
 document.getElementById("nav-back").onclick = () => {
   if (screen === "hub") return;
+  if (screen.startsWith("teams")) return teamsBack();
+  if (screen === "page") return hubScreen();
   if (screen === "cat") return hubScreen();
   if (screen === "profile") return profileBack();
   if (S && screen !== "finish") {
@@ -1158,7 +1183,8 @@ document.getElementById("nav-back").onclick = () => {
 };
 document.getElementById("nav-me").onclick = () => {
   if (S && screen !== "finish") return; // not in the middle of a round
-  profileScreen(screen === "hub" ? hubScreen : screen === "cat" ? () => (lastCat ? catScreen(lastCat) : hubScreen()) : home);
+  if (screen.startsWith("teams") && screen !== "teams-setup") return;
+  profileScreen(screen === "hub" || screen === "page" ? hubScreen : screen === "teams-setup" ? openTeams : screen === "cat" ? () => (lastCat ? catScreen(lastCat) : hubScreen()) : home);
 };
 const soundBtn = document.getElementById("nav-sound");
 document.getElementById("nav-back").innerHTML = ICONS.back;
@@ -1167,7 +1193,9 @@ soundBtn.onclick = () => { setSoundOn(!isSoundOn()); showSound(); sfx("click"); 
 showSound();
 smoothScroll();
 countVisit();
-if (location.hash === "#stats") statsScreen(); else hubScreen();
+if (location.hash === "#stats") statsScreen(); else if (location.hash === "#teams") openTeams(); else if (PAGES[location.hash.slice(1)]) pageScreen(location.hash.slice(1)); else hubScreen();
+// A link to #about, #privacy or #teams from inside the site (no reload).
+addEventListener("hashchange", () => { const h = location.hash.slice(1); if (PAGES[h]) pageScreen(h); else if (h === "teams") openTeams(); });
 
 // ---------- Install on the phone ----------
 // Android/desktop Chrome and Edge offer an install prompt we can trigger from a button;

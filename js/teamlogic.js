@@ -1,0 +1,75 @@
+// ---------- Team mode ("جَمعة"): the rules, with no screen in them (tests import this) ----------
+// Teams sit around one screen. A board of works, each with a few questions; the team whose turn it is picks
+// a question, agrees on one answer and types it. Points as everywhere: 100 − the answer's pick rate.
+// - Steal: a team that misses (wrong, skip or time) hands the question to the next team, for half points.
+// - Helpers, once per team per game:
+//     double  this question counts ×2 (a miss still scores 0)
+//     lock    pick a team: on its next own question, the three most common answers score 0
+//     hint    shows the first letter of three rarer answers
+// The turn always moves on to the next team after a question, whoever scored.
+
+export const TEAM_NAMES = ["الصقور", "النمور", "الذئاب", "النسور"];
+export const TEAM_COLORS = ["#ff8f45", "#4cc4ff", "#7be06b", "#d98bff"];
+export const MIN_TEAMS = 2, MAX_TEAMS = 4;
+export const MIN_CATS = 3, MAX_CATS = 6;
+export const PER_CAT = 3;            // questions under each work on the board
+export const LOCKED_TOP = 3;         // "lock" zeroes this many of the most common answers
+export const HELPERS = ["double", "lock", "hint"];
+
+export function newTeams(n, names = []) {
+  n = Math.min(MAX_TEAMS, Math.max(MIN_TEAMS, n | 0));
+  return Array.from({ length: n }, (_, i) => ({
+    name: String(names[i] || "").trim().slice(0, 18) || TEAM_NAMES[i], color: TEAM_COLORS[i], score: 0,
+    helpers: { double: true, lock: true, hint: true }, locked: false,
+  }));
+}
+
+// board: [{ id, cells: [{ qi, n (answers), done, by, pts }] }]; picks(id) gives that work's question indexes.
+export function newBoard(ids, picks) {
+  return ids.map(id => ({ id, cells: picks(id).slice(0, PER_CAT).map(([qi, n]) => ({ qi, n, done: false, by: -1, pts: 0, text: "" })) }));
+}
+export const cellsLeft = board => board.reduce((s, c) => s + c.cells.filter(x => !x.done).length, 0);
+
+// The most common answers of a question (indexes), for "lock". rates: percent per answer.
+export function commonIdx(rates, n = LOCKED_TOP) {
+  return rates.map((r, i) => [r, i]).sort((a, b) => b[0] - a[0]).slice(0, n).map(x => x[1]);
+}
+
+// Points for one answer. idx: answer index or -1; rates: percent per answer.
+// Returns { pts, why: "ok" | "miss" | "locked" }.
+export function scoreAnswer(idx, rates, { double = false, locked = false, steal = false } = {}) {
+  if (idx < 0) return { pts: 0, why: "miss" };
+  if (locked && commonIdx(rates).includes(idx)) return { pts: 0, why: "locked" };
+  let pts = 100 - rates[idx];
+  if (steal) pts = Math.round(pts / 2);
+  if (double) pts *= 2;
+  return { pts, why: "ok" };
+}
+
+// First letters of `n` rarer answers (rate ≤ 10%, else the rarest), for the hint. rnd: () => 0..1
+export function hintLetters(answers, rates, n = 3, rnd = Math.random) {
+  let pool = answers.map((a, i) => i).filter(i => rates[i] <= 10);
+  if (pool.length < n) pool = rates.map((r, i) => [r, i]).sort((a, b) => a[0] - b[0]).slice(0, n).map(x => x[1]);
+  for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+  return pool.slice(0, n).map(i => [...String(answers[i][0]).replace(/^(ال|الـ)/, "").trim()][0] || "؟");
+}
+
+// Final order: by score, ties share a place. Returns [{ team index, place }].
+export function standings(teams) {
+  const order = teams.map((t, i) => i).sort((a, b) => teams[b].score - teams[a].score);
+  let place = 0, prev = null;
+  return order.map((i, k) => { if (teams[i].score !== prev) { place = k + 1; prev = teams[i].score; } return { i, place }; });
+}
+
+// A saved game (from localStorage) checked before it is trusted. Returns the game or null.
+export function cleanSaved(g, knownIds) {
+  try {
+    if (!g || g.v !== 1 || !Array.isArray(g.teams) || !Array.isArray(g.board)) return null;
+    if (g.teams.length < MIN_TEAMS || g.teams.length > MAX_TEAMS) return null;
+    if (!g.board.length || g.board.length > MAX_CATS || !g.board.every(c => knownIds.includes(c.id) && Array.isArray(c.cells))) return null;
+    if (!Number.isInteger(g.turn) || g.turn < 0 || g.turn >= g.teams.length) return null;
+    if (!g.teams.every(t => typeof t.name === "string" && Number.isFinite(t.score) && t.helpers && typeof t.helpers === "object")) return null;
+    if (!g.board.every(c => c.cells.every(x => Number.isInteger(x.qi) && x.qi >= 0 && typeof x.done === "boolean"))) return null;
+    return g;
+  } catch { return null; }
+}

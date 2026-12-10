@@ -40,6 +40,9 @@ export const ICONS = {
   camera: svg(`<path d="M4.5 8.5h3l1.5-2.5h6l1.5 2.5h3v10h-15z"/><circle cx="12" cy="13" r="3.2"/>`),
   trash: svg(`<path d="M5.5 7.5h13M10 7.5V5.5h4v2M7 7.5l.8 11h8.4l.8-11"/>`),
   edit: svg(`<path d="M5 19l1-4 9.5-9.5 3 3L9 18z"/><path d="M13.5 7.5l3 3"/>`),
+  mic: svg(`<rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0013 0M12 18v2.5"/>`),
+  lock: svg(`<rect x="5.5" y="10.5" width="13" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 017 0v2.5"/>`),
+  bulb: svg(`<path d="M9 17.5h6M10 20.5h4"/><path d="M8.2 14.5a6 6 0 117.6 0c-.8.6-1.3 1.6-1.3 3h-5c0-1.4-.5-2.4-1.3-3z"/>`),
 };
 
 // The brand: ODDO. Three letters alike, and one O that is not: the rare answer, in the world's colour.
