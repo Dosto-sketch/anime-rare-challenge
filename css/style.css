@@ -716,9 +716,9 @@ html.lenis body {
 .av-picker { display: flex; flex-direction: column; gap: 14px; margin-top: 8px; }
 .av-title { font-size: 1.05rem; font-weight: 800; }
 .av-group h3 { font-size: .9rem; font-weight: 800; color: var(--accent); margin: 0 0 8px; }
-.av-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 10px; }
+.av-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 10px; }
 .av-pick { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 6px 4px; border: 0; border-radius: 12px; background: transparent; color: #fff; cursor: pointer; font: inherit; font-size: .78rem; font-weight: 700; min-height: 44px; transition: background .15s var(--ease), transform .15s var(--ease); }
-.av-pick img { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px var(--line); transition: box-shadow .15s var(--ease); }
+.av-pick img { width: 80px; height: 80px; border-radius: 18px; object-fit: cover; box-shadow: 0 0 0 2px var(--line); transition: box-shadow .15s var(--ease); }
 .av-pick span { line-height: 1.2; text-align: center; }
 .av-pick:hover { background: var(--block); }
 .av-pick:hover img { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 60%, transparent); }
