@@ -140,7 +140,7 @@ function catScreen(cat) {
           <img class="gc-art" src="img/bg/${g.id}-th.jpg" alt="" decoding="async" loading="lazy">
           <span class="gc-body">
             <span class="gc-name">${esc(g.name)}</span>
-            <span class="gc-meta">${bestOf(g) ? `أفضل نتيجة لك <b>${bestOf(g)}</b>` : `${g.count} سؤال`}</span>
+            <span class="gc-tags"><span class="gc-meta">${g.count} سؤال</span>${bestOf(g) ? `<span class="gc-best">أفضل نتيجة لك <b>${bestOf(g)}</b></span>` : ""}</span>
           </span>
         </button>`).join("")}</div>
   </div>`;
