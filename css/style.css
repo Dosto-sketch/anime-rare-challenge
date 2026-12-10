@@ -261,12 +261,15 @@ input[type="text"]:focus { outline: none; box-shadow: inset 0 0 0 3px var(--acce
 .game-card:hover, .game-card:focus-visible { transform: translateY(-5px); box-shadow: 0 11px 0 color-mix(in srgb, var(--c) 50%, #000), 0 0 0 4px var(--c); }
 .game-card:active { transform: translateY(3px); box-shadow: 0 2px 0 color-mix(in srgb, var(--c) 50%, #000); }
 .game-card:focus-visible { outline: 3px solid #fff; outline-offset: 6px; }
-.gc-art { position: absolute; inset: 0 0 68px; width: 100%; height: calc(100% - 68px); object-fit: cover; transition: transform .6s var(--ease); z-index: -2; }
+.gc-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); z-index: -2; }
+.game-card::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(to top, rgb(10 10 12 / .94) 0%, rgb(10 10 12 / .72) 30%, rgb(10 10 12 / 0) 62%); }
 .game-card:hover .gc-art { transform: scale(1.05); }
-.gc-body { position: absolute; inset: auto 0 0; min-height: 68px; padding: 10px 18px; display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--c); }
-.gc-name { font-family: var(--f-display); font-weight: 800; font-size: clamp(1.3rem, 1rem + 1.2vw, 1.75rem); line-height: 1.35; min-width: 0; text-wrap: balance; }
-.gc-meta { font-size: .95rem; font-weight: 700; white-space: nowrap; }
-.gc-meta b { font-size: 1.1rem; font-weight: 800; }
+.gc-body { position: absolute; inset: auto 0 0; padding: 14px 18px 16px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; color: #fff; }
+.gc-name { font-family: var(--f-display); font-weight: 800; font-size: clamp(1.15rem, .95rem + .7vw, 1.45rem); line-height: 1.3; max-width: 100%; text-wrap: balance;
+  text-shadow: 0 2px 10px rgb(0 0 0 / .6); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.gc-meta { font-size: .85rem; font-weight: 700; white-space: nowrap; color: #111214; background: var(--c); padding: 3px 11px; border-radius: 999px; }
+.gc-meta b { font-size: .95rem; font-weight: 800; }
 
 /* ---------- A game's title screen ---------- */
 .home { width: min(1000px, 100%); }
@@ -573,7 +576,7 @@ footer .credits { opacity: .85; }
 }
 @media (max-width: 420px) {
   .brand { font-size: 1.2rem; }
-  .gc-name { font-size: 1.35rem; }
+  .gc-name { font-size: 1.2rem; }
   .dots i { width: 18px; }
 }
 /* A TV across the room: everything a little larger. */
