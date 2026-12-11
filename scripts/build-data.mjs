@@ -45,15 +45,15 @@ export function shares(weights) {
 }
 
 const MEASURES = [["w", n => Math.pow(n, 1.5)], ["p", n => Math.pow(n, 0.75)]];
-export const usedMeasure = { w: 0, p: 0, fame: 0 };
+export const usedMeasure = { w: 0, p: 0, fame: 0, ai: 0 };
 // Weights for one question's answers [{key, fame, b}] (b: the question's boost for that answer).
 // Question kinds players found pointless (December 2026 playtest): you have to have memorised a title or a
 // credit, or the answer space is a whole season. They stay in data-src, but the game doesn't ask them.
 const BAD = [
   /أغني|أغان|مقطوع|موسيق|مغن|غنّ|شارة|إندينغ/,                 // songs and music
-  /\bحلقة|حلقات|الحلقة/,                                      // episode titles, "appeared in episode X"
+  /حلقة|حلقات/,                                      // episode titles, "appeared in episode X"
   /ممثل|مؤدي|مؤدية|صوت ياباني|نجمًا ظهر/,                       // actors and voice actors (not «طاقم»: pirate and mob crews)
-  /صناعة [^ا]*(?:ال)?[^ ]+$|وراء صناعة|استوديو|منتج|مخرج|ملحّن|ملحن/, // who made it
+  /صناعة [^ا]*(?:ال)?[^ ]+$|وراء صناعة|استوديو|صناع|صنّاع|منتج|مخرج|ملحّن|ملحن/, // who made it
   /ظهرت? لأول مرة|ظهرت? في (?:الموسم|قوس|أنمي|نسخة)|من الموسم|في الموسم|مواسم|المواسم/, // "appeared in season / arc / version"
 ];
 // Football questions whose true answers run into the hundreds: we can only ever list a few, so a right answer
@@ -99,6 +99,8 @@ async function build(id) {
   const famePath = new URL(`${id}.fame.json`, SRC);
   const fameOf = existsSync(famePath) ? JSON.parse(readFileSync(famePath, "utf8")) : {};
   const E = src.E, ents = [], index = new Map(), keyOf = [];
+  const aiPath = new URL(`ai/${id}.json`, SRC);
+  const ai = existsSync(aiPath) ? JSON.parse(readFileSync(aiPath, "utf8")) : {};
   const realPath = new URL(`wiki/${id}.json`, SRC);
   const real = existsSync(realPath) ? JSON.parse(readFileSync(realPath, "utf8")) : null;
   const entity = (key, inline) => {
@@ -124,7 +126,10 @@ async function build(id) {
     if (picks.length < 2) throw new Error(`${id} Q${qi}: needs 2+ answers`);
     if (picks.length > MAX_ANSWERS) throw new Error(`${id} Q${qi}: more than ${MAX_ANSWERS} answers`);
     if (new Set(picks.map(p => p.i)).size !== picks.length) throw new Error(`${id} Q${qi}: an answer is listed twice`);
-    const pct = shares(weights(picks.map(p => ({ key: keyOf[p.i], fame: ents[p.i][2], b: p.b })), real));
+    // First choice: the estimate of what fans say first (data-src/ai), when it covers every answer of the question.
+    const est = ai[q], fromAI = est && picks.every(p => est[ents[p.i][1]] > 0);
+    if (fromAI) usedMeasure.ai = (usedMeasure.ai || 0) + 1;
+    const pct = shares(fromAI ? picks.map(p => est[ents[p.i][1]]) : weights(picks.map(p => ({ key: keyOf[p.i], fame: ents[p.i][2], b: p.b })), real));
     return [q, picks.map((p, k) => [p.i, pct[k]]).sort((a, b) => b[1] - a[1])];
   });
   const seen = new Set();
@@ -147,7 +152,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   for (const id of ids) {
     Object.keys(usedMeasure).forEach(k => { usedMeasure[k] = 0; });
     counts[id] = await build(id);
-    console.log(`${id}: ${counts[id]} playable questions (5+ answers); rates from fan wiki ${usedMeasure.w}, Wikipedia ${usedMeasure.p}, fame ${usedMeasure.fame}`);
+    console.log(`${id}: ${counts[id]} playable questions (5+ answers); rates from AI estimate ${usedMeasure.ai || 0}, fan wiki ${usedMeasure.w}, Wikipedia ${usedMeasure.p}, fame ${usedMeasure.fame}`);
   }
   // how many questions each bank has, for the game list (without loading every bank)
   const countsPath = new URL("counts.js", OUT);

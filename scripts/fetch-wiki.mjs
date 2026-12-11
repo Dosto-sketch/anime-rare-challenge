@@ -132,7 +132,7 @@ async function fillWikipedia(id, keys, E, out) {
 }
 const saveBank = (id, keys, out) => {
   mkdirSync(new URL("../data-src/wiki/", import.meta.url), { recursive: true });
-  writeFileSync(new URL(`../data-src/wiki/${id}.json`, import.meta.url), "{\n" + keys.map(k => JSON.stringify(k) + ":" + JSON.stringify(out[k])).join(",\n") + "\n}\n");
+  writeFileSync(new URL(`../data-src/wiki/${id}.json`, import.meta.url), "{\n" + keys.filter(k => out[k] !== undefined).map(k => JSON.stringify(k) + ":" + JSON.stringify(out[k])).join(",\n") + "\n}\n");
 };
 const RETRY = process.argv.includes("--retry");
 for (const id of process.argv.slice(2).filter(a => !a.startsWith("--"))) {
