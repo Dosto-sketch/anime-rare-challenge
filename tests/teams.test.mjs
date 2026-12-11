@@ -10,16 +10,17 @@ test("teams: 2 to 4, default names, blank names filled", () => {
   assert.deepEqual(t.map(x => x.name), [TEAM_NAMES[0], "الأبطال", TEAM_NAMES[2]]);
   assert.ok(t.every(x => x.score === 0 && x.helpers.double && x.helpers.lock && x.helpers.hint && !x.locked));
 });
-test("points: 100 − rate; steal halves; double doubles; a miss is 0", () => {
-  assert.deepEqual(scoreAnswer(5, rates), { pts: 99, why: "ok" });
-  assert.deepEqual(scoreAnswer(5, rates, { steal: true }), { pts: 50, why: "ok" });
-  assert.deepEqual(scoreAnswer(4, rates, { double: true }), { pts: 192, why: "ok" });
+test("points against the favourite answer; steal halves; double doubles; a miss is 0", () => {
+  assert.deepEqual(scoreAnswer(0, rates), { pts: 10, why: "ok" });   // the favourite itself
+  assert.deepEqual(scoreAnswer(5, rates), { pts: 98, why: "ok" });   // 1% next to 40%
+  assert.deepEqual(scoreAnswer(5, rates, { steal: true }), { pts: 49, why: "ok" });
+  assert.deepEqual(scoreAnswer(4, rates, { double: true }), { pts: 182, why: "ok" });
   assert.deepEqual(scoreAnswer(-1, rates, { double: true }), { pts: 0, why: "miss" });
 });
 test("lock: the three most common answers score 0, the rest count", () => {
   assert.deepEqual(commonIdx(rates), [0, 1, 2]);
   assert.deepEqual(scoreAnswer(0, rates, { locked: true }), { pts: 0, why: "locked" });
-  assert.deepEqual(scoreAnswer(3, rates, { locked: true }), { pts: 90, why: "ok" });
+  assert.deepEqual(scoreAnswer(3, rates, { locked: true }), { pts: 78, why: "ok" });
 });
 test("hint: first letters of rarer answers, without «ال»", () => {
   const answers = [["لوفي"], ["زورو"], ["سانجي"], ["الأدميرال كيزارو"], ["بروك"], ["كايدو"]];

@@ -47,6 +47,31 @@ export function shares(weights) {
 const MEASURES = [["w", n => Math.pow(n, 1.5)], ["p", n => Math.pow(n, 0.75)]];
 export const usedMeasure = { w: 0, p: 0, fame: 0 };
 // Weights for one question's answers [{key, fame, b}] (b: the question's boost for that answer).
+// Question kinds players found pointless (December 2026 playtest): you have to have memorised a title or a
+// credit, or the answer space is a whole season. They stay in data-src, but the game doesn't ask them.
+const BAD = [
+  /أغني|أغان|مقطوع|موسيق|مغن|غنّ|شارة|إندينغ/,                 // songs and music
+  /\bحلقة|حلقات|الحلقة/,                                      // episode titles, "appeared in episode X"
+  /ممثل|مؤدي|مؤدية|صوت ياباني|نجمًا ظهر/,                       // actors and voice actors (not «طاقم»: pirate and mob crews)
+  /صناعة [^ا]*(?:ال)?[^ ]+$|وراء صناعة|استوديو|منتج|مخرج|ملحّن|ملحن/, // who made it
+  /ظهرت? لأول مرة|ظهرت? في (?:الموسم|قوس|أنمي|نسخة)|من الموسم|في الموسم|مواسم|المواسم/, // "appeared in season / arc / version"
+];
+// Football questions whose true answers run into the hundreds: we can only ever list a few, so a right answer
+// often wasn't counted. Closed sets stay (a squad of one year, award winners, hosts, the clubs of one player).
+const FB_OPEN = [
+  /^اذكر لاعبًا [^ ]+يًا(?: حاليًا)?$/, /^اذكر لاعبًا من الأوروغواي$/,           // "a Brazilian player"
+  /مشهور/,                                                                      // "a famous striker"
+  /^اذكر ناديًا (?:[^ ]+يًا|من )/,                                                // "an Italian club", "a club from London"
+  /^اذكر مدربًا (?:[^ ]+يًا|درّب (?!ميسي|كريستيانو))/,                             // "an Italian coach", "a coach of Chelsea"
+  /احترف|قائدًا ل|الهداف التاريخي|حارس مرمى سعوديًا|هداف الدوري|عربيًا لعب/,
+  /مصطلح|مهارة|شيئًا موجودًا|سببًا|جائزة فردية|خطة لعب|ديربي|بطولة كرة قدم|بطولة للمنتخبات/,
+  /^اذكر لاعبًا فاز (?:بدوري الأبطال|بالدوري [^ ]+) مع [^\d]+$/,                   // "won the league with Arsenal", any year
+  /^اذكر مدربًا فاز بالدوري/,                                                     // every coach who ever won a league
+];
+const fbOpen = q => FB_OPEN.some(re => re.test(q)) || (/ لعب (?:ل|في|مع)/.test(q) && !/\d{4}/.test(q)); // "played for X" with no year
+// Football seasons are real-world facts, not "who appeared in season 3": only the first patterns apply there.
+export const badQuestion = (q, id) => id === "fb" ? BAD.slice(0, 4).some(re => re.test(q)) || fbOpen(q) : BAD.some(re => re.test(q));
+
 export function weights(ans, real) {
   const fameW = a => Math.pow(a.fame * a.b, 2);
   if (!real) { usedMeasure.fame++; return ans.map(fameW); }
@@ -87,7 +112,9 @@ async function build(id) {
     }
     return index.get(key);
   };
-  const questions = src.Q.map(([q, spec], qi) => {
+  const dropped = src.Q.filter(([q]) => badQuestion(q, id));
+  if (dropped.length) console.log(`${id}: left out ${dropped.length} questions (songs, episodes, seasons, credits)`);
+  const questions = src.Q.filter(([q]) => !badQuestion(q, id)).map(([q, spec], qi) => {
     const list = typeof spec === "string" ? spec.trim().split(/\s+/) : spec;
     const picks = list.map(x => {
       if (typeof x === "string") return { i: entity(x), b: 1 };

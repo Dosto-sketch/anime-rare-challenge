@@ -1,6 +1,6 @@
 // A jam with a device per team, through the real public relays, so it needs internet. Skip with SKIP_ONLINE=1.
 import { test, expect } from "@playwright/test";
-import { question, rarest, commonest, watchErrors } from "./helpers.mjs";
+import { pointsOf, ptsOf, question, rarest, commonest, watchErrors } from "./helpers.mjs";
 
 test.skip(!!process.env.SKIP_ONLINE, "online test skipped");
 
@@ -44,8 +44,8 @@ test("jam room: a screen and two team phones; only the team on turn can act; a t
   await first.locator(`#tm-targets button[data-i='${1 - turn}']`).click();
   await expect(tv.locator(".host")).toContainText("قفّلوا", { timeout: 20_000 });
   await first.locator("#ans").fill(rarest(Q1)[0]); await first.locator("#ans").press("Enter");
-  await expect(tv.locator(".result-banner.ok .pts")).toHaveText(`+${100 - rarest(Q1)[2]}`, { timeout: 20_000 });
-  await expect(second.locator(".result-banner.ok .pts")).toHaveText(`+${100 - rarest(Q1)[2]}`, { timeout: 20_000 });
+  await expect(tv.locator(".result-banner.ok .pts")).toHaveText(`+${ptsOf(Q1, rarest(Q1))}`, { timeout: 20_000 });
+  await expect(second.locator(".result-banner.ok .pts")).toHaveText(`+${ptsOf(Q1, rarest(Q1))}`, { timeout: 20_000 });
   await first.locator("#tm-next").click();
 
   // 2. the locked team gives the most common answer: 0, and the first team may steal
@@ -53,7 +53,14 @@ test("jam room: a screen and two team phones; only the team on turn can act; a t
   await second.locator("button.tm-cell:not([disabled])").first().click();
   const Q2 = question(await tv.locator(".qtext").innerText({ timeout: 20_000 }));
   await expect(second.locator(".tm-warn")).toBeVisible();
+  // the locked answer is an X, shown on every device; two wrong ones use up the tries
   await second.locator("#ans").fill(commonest(Q2)[0]); await second.locator("#ans").press("Enter");
+  await expect(tv.locator(".strikes i.x")).toHaveCount(1, { timeout: 20_000 });
+  await expect(tv.locator(".tm-tried")).toContainText(commonest(Q2)[0]);
+  for (const [n, w] of ["ززز", "ققق"].entries()) {
+    await second.locator("#ans").fill(w); await second.locator("#ans").press("Enter");
+    if (n === 0) await expect(second.locator(".strikes i.x")).toHaveCount(2, { timeout: 20_000 });
+  }
   await expect(tv.locator(".result-banner .pts")).toHaveText("+0", { timeout: 20_000 });
   await first.locator("#tm-steal").click({ timeout: 20_000 });
 

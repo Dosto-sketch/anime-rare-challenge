@@ -1,6 +1,6 @@
 // Plays online through the real public relays, so it needs internet. Skip with SKIP_ONLINE=1.
 import { test, expect } from "@playwright/test";
-import { openGame, question, rarest, commonest, watchErrors } from "./helpers.mjs";
+import { pointsOf, ptsOf, openGame, question, rarest, commonest, watchErrors } from "./helpers.mjs";
 
 test.skip(!!process.env.SKIP_ONLINE, "online test skipped");
 const PIC = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==";
@@ -64,8 +64,8 @@ test("online: the host judges answers, opens questions together, and keeps the c
   await host.fill("#ans", commonest(Q1)[0]); await host.click("#f button[type=submit]");
   await expect(host.locator(".answers-now")).toContainText("Cheat", { timeout: 15_000 });
   await expect.poll(() => myAnswer(0), { timeout: 15_000 }).toMatchObject({ idx: -1, pts: 0 });
-  await expect(guest.locator("#hud")).toContainText(`Guest: ${100 - rarest(Q1)[2]}`, { timeout: 15_000 });
-  await expect(host.locator("#hud")).toContainText(`Host: ${100 - commonest(Q1)[2]}`);
+  await expect(guest.locator("#hud")).toContainText(`Guest: ${ptsOf(Q1, rarest(Q1))}`, { timeout: 15_000 });
+  await expect(host.locator("#hud")).toContainText(`Host: ${ptsOf(Q1, commonest(Q1))}`);
 
   // everyone done reading → the next question opens for all at once
   await host.click("#next");

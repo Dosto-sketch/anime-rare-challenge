@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { GAMES, CATS, openGame, question, twoAnswers, rarest, watchErrors } from "./helpers.mjs";
+import { pointsOf, ptsOf, GAMES, CATS, openGame, question, twoAnswers, rarest, watchErrors } from "./helpers.mjs";
 
 test("the game list shows every game, with a clean console", async ({ page }) => {
   const errors = watchErrors(page);
@@ -30,7 +30,16 @@ test("a whole solo game: several names, a skip, rare answers, final score", asyn
       await page.fill("#ans", `${a[0]} ${b[0]}`);
       await page.click("#f button[type=submit]");
       await expect(page.locator("#msg")).toContainText("اسم واحد");
-      await page.click("#f button[type=submit]"); // send it anyway
+      await expect(page.locator(".strikes i.x")).toHaveCount(0); // two names: told, not counted
+      // three wrong answers: an X each, the third ends the question
+      for (const [n, w] of ["ززز", "ققق"].entries()) {
+        await page.fill("#ans", w); await page.click("#f button[type=submit]");
+        await expect(page.locator(".strikes i.x")).toHaveCount(n + 1);
+      }
+      await page.fill("#ans", "ققق"); await page.click("#f button[type=submit]");
+      await expect(page.locator("#msg")).toContainText("جرّبت هذي قبل");   // the same wrong answer twice: no X
+      await expect(page.locator(".strikes i.x")).toHaveCount(2);
+      await page.fill("#ans", "ككك"); await page.click("#f button[type=submit]");
       await expect(page.locator(".result-banner.no")).toBeVisible();
     } else if (i === 1) {
       await page.click("#skip");
@@ -40,7 +49,7 @@ test("a whole solo game: several names, a skip, rare answers, final score", asyn
       await page.fill("#ans", a[0]);
       await page.click("#f button[type=submit]");
       await expect(page.locator(".result-banner.ok")).toContainText(a[0]);
-      score += 100 - a[2];
+      score += pointsOf(a[2], Q.a.map(x => x[2]));
     }
     await expect(page.locator("#hud")).toContainText(`أنت: ${score}`);
     await page.click("#next");

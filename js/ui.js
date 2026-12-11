@@ -1,21 +1,17 @@
 // ---------- Look: rarity tiers and icons ----------
 
-// Every correct answer gets a tier from how many people chose it (its %), like loot in a game.
-// Points are 100 minus that %, so each tier is also a range of points.
+import { pointsOf } from "./rarity.js";
+// Every correct answer gets a tier from its points, like loot in a game. Points compare an answer with the
+// most common answer of its own question (rarity.js), so each question has its common and its rare answers.
 export const TIERS = [
-  { id: "legendary", name: "أسطورية", max: 2 },
-  { id: "epic", name: "ملحمية", max: 5 },
-  { id: "rare", name: "نادرة", max: 11 },
-  { id: "uncommon", name: "غير شائعة", max: 24 },
-  { id: "common", name: "شائعة", max: 100 },
+  { id: "legendary", name: "أسطورية", min: 93 },
+  { id: "epic", name: "ملحمية", min: 82 },
+  { id: "rare", name: "نادرة", min: 64 },
+  { id: "uncommon", name: "غير شائعة", min: 40 },
+  { id: "common", name: "شائعة", min: 0 },
 ];
-export const tierOf = pct => TIERS.find(t => pct <= t.max);
-
-// Points range of each tier, highest first: [low, high]
-export function tierPoints(t) {
-  const i = TIERS.indexOf(t), prevMax = i ? TIERS[i - 1].max : 0;
-  return [100 - t.max, 99 - prevMax];
-}
+export const tierOfPoints = pts => TIERS.find(t => pts >= t.min);
+export const tierOf = (pct, rates) => tierOfPoints(pointsOf(pct, rates));
 
 const svg = (body, extra = "") => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ${extra}>${body}</svg>`;
 

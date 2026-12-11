@@ -15,6 +15,14 @@ export function blend(prior, counts, w = PRIOR_WEIGHT) {
   });
 }
 
+// Points for an answer, measured against the most common answer of the same question: that one is worth
+// 10, and the rarer an answer is next to it, the closer it gets to 100. (Plain 100 − % made almost every answer
+// "rare": ten answers share 100%, so even the favourite had only ~20%.)
+export function pointsOf(pct, rates) {
+  const top = Math.max(1, ...(rates || [pct]));
+  return Math.max(10, Math.min(100, Math.round(10 + 90 * (1 - pct / top))));
+}
+
 // A rates list from someone else (an online room): whole numbers 1–99, one per answer, or null.
 export const cleanRates = (r, len) =>
   Array.isArray(r) && r.length === len && r.every(x => Number.isInteger(x) && x >= 1 && x <= 99) ? r.slice() : null;

@@ -1,4 +1,5 @@
 // ---------- Team mode ("جَمعة"): the rules, with no screen in them (tests import this) ----------
+import { pointsOf } from "./rarity.js";
 // Teams sit around one screen. A board of works, each with a few questions; the team whose turn it is picks
 // a question, agrees on one answer and types it. Points as everywhere: 100 − the answer's pick rate.
 // - Steal: a team that misses (wrong, skip or time) hands the question to the next team, for half points.
@@ -42,7 +43,7 @@ export function scoreAnswer(idx, rates, { double = false, locked = false, steal 
   if (idx < 0) return { pts: 0, why: "miss" };
   if (taken) return { pts: 0, why: "taken" };
   if (locked && commonIdx(rates).includes(idx)) return { pts: 0, why: "locked" };
-  let pts = 100 - rates[idx];
+  let pts = pointsOf(rates[idx], rates);
   if (steal) pts = Math.round(pts / 2);
   if (double) pts *= 2;
   return { pts, why: "ok" };

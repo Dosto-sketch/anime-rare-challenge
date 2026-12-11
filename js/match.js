@@ -90,14 +90,38 @@ export function findAnswer(Q, input, strict = false) {
   }
   return best;
 }
-export const pointsFor = pct => 100 - pct;
+export { pointsOf as pointsFor } from "./rarity.js";
 
 // Prepare normalized aliases once per game, and give every question the list of all names in its game.
+// Words that mean the same thing in an answer: a player who types «العاصفة» for «الإعصار» is right.
+// Each group is swapped word for word (with or without «ال»), so «مشفى الولاية» also finds «مستشفى الولاية».
+const SYNONYMS = [
+  ["إعصار", "عاصفة", "زوبعة"], ["مستشفى", "مشفى"], ["طبيب", "دكتور"], ["شرطي", "بوليس"], ["محقق", "مخبر"],
+  ["بيت", "منزل", "دار"], ["قارب", "مركب", "سفينة"], ["سجن", "معتقل"], ["مدرسة", "أكاديمية"], ["جدار", "سور"],
+  ["غابة", "أدغال"], ["بحر", "محيط"], ["عملاق", "تيتان"], ["زعيم", "رئيس", "قائد"], ["معلم", "مدرس", "أستاذ"],
+  ["صديق", "رفيق"], ["أب", "والد"], ["أم", "والدة"], ["أخ", "شقيق"], ["أخت", "شقيقة"], ["عصابة", "مافيا"],
+  ["انفجار", "تفجير"], ["قنبلة", "متفجرات"], ["مخدرات", "مخدر"], ["مرض", "داء"], ["حرب", "معركة"],
+  ["موت", "وفاة"], ["اغتيال", "قتل"], ["سيف", "نصل"], ["طريق", "درب"], ["مدينة", "بلدة"], ["قلعة", "حصن"],
+];
+const SYN = new Map();
+for (const g of SYNONYMS) for (const w of g) SYN.set(norm(w), g);
+// Other ways to write a name: every synonym of each of its words, one word swapped at a time.
+function withSynonyms(name) {
+  const words = String(name).split(/\s+/), out = [];
+  words.forEach((w, i) => {
+    const al = /^(ال|وال)/.exec(w)?.[0] || "", g = SYN.get(norm(w.slice(al.length))) || SYN.get(norm(w));
+    if (!g) return;
+    for (const alt of g) if (norm(alt) !== norm(w.slice(al.length))) out.push([...words.slice(0, i), al + alt, ...words.slice(i + 1)].join(" "));
+  });
+  return out;
+}
+
 export function prepGame(g) {
   if (g.allNames) return;
   g.allNames = [];
   g.questions.forEach((Q, qi) => Q.a.forEach(ans => {
-    ans.aliases = [...new Set([ans[0], ans[1], ...ans[3]].map(norm).filter(Boolean))];
+    const names = [ans[0], ans[1], ...ans[3]];
+    ans.aliases = [...new Set([...names, ...names.flatMap(withSynonyms)].map(norm).filter(Boolean))];
     ans.loose = [...new Set(ans.aliases.map(loose).filter(Boolean))];
     ans.aliases.forEach(al => g.allNames.push({ n: al, l: loose(al), qi, ans }));
   }));

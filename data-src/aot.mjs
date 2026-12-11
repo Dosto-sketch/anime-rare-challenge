@@ -173,6 +173,7 @@ export const E = {
   "mid_east": ["حلف الشرق الأوسط", "Mid-East Allied Forces", 20, ["mid-east","الشرق الاوسط"]],
   "fort_salta": ["حصن سالتا", "Fort Salta", 20, ["fort salta","سالتا"]],
   "slava": ["جبل سلافا", "Fort Slava", 20, ["slava","سلافا"]],
+  "underground_city": ["المدينة السفلية", "Underground City", 45, ["underground","underground city","المدينة السفلية","المدينة تحت الارض","مدينة تحت الأرض","العالم السفلي"]],
   "odiha": ["أوديها (الميناء)", "Port of Odiha", 15, ["odiha","اوديها"]],
   "bertholdt_kick": ["ركلة العملاق الضخم للبوابة", "Colossal kick", 40, ["kick","الركله"]],
   "boulder": ["الصخرة الكبيرة لسد البوابة", "Boulder", 40, ["boulder","الصخره"]],
@@ -214,7 +215,7 @@ export const Q = [
   ["اذكر معدّة أو سلاحًا يستخدمه الجنود", "odm_gear blades thunder_spears cannons flare_gun anti_personnel_odm horses"],
   ["اذكر شخصية من مارلي (غير محاربي العمالقة)", "gabi falco willy_tybur magath colt yelena onyankopon udo zofia"],
   ["اذكر نوعًا من العمالقة أو عملاقًا غير التسعة", "pure_titan abnormal smiling_titan rod_reiss_titan wall_titans sawney_bean ilse_s_titan"],
-  ["اذكر مكانًا في عالم هجوم العمالقة", "shiganshina paradis trost marley liberio stohess forest_of_giant_trees utgard_castle ragako mitras karanes"],
+  ["اذكر مكانًا في عالم هجوم العمالقة", "shiganshina paradis trost marley liberio stohess forest_of_giant_trees utgard_castle ragako mitras karanes paths wall_maria wall_rose wall_sina underground_city hizuru fort_salta slava"],
   ["اذكر شخصية من الييغريست أو المتطوعين", "yelena floch onyankopon zeke louise eren"],
   ["اذكر شخصية من الشرطة العسكرية أو فرقة كيني", "kenny nile_dok annie hitch marlo traute djel_sannes ralph"],
   ["اذكر مصطلحًا أو قوة في عالم هجوم العمالقة", "the_rumbling the_coordinate hardening paths the_nape titan_serum eldians royal_blood curse_of_ymir"],
@@ -303,6 +304,5 @@ export const Q = [
   ["اذكر حدثًا كبيرًا في هجوم العمالقة", "fall_of_shiganshina battle_of_trost return_to_shiganshina female_titan_arc uprising clash_of_the_titans raid_on_liberio final_battle the_rumbling"],
   ["اذكر شخصًا من الدفعة 104", "eren mikasa armin jean connie sasha historia ymir reiner annie bertholdt marco thomas mina"],
   ["اذكر عملاقًا من العمالقة التسعة", "attack_titan colossal_titan armored_titan female_titan beast_titan founding_titan jaw_titan cart_titan war_hammer_titan"],
-  ["اذكر مكانًا في هجوم العمالقة", "shiganshina paradis trost marley liberio stohess forest_of_giant_trees utgard_castle ragako mitras karanes"],
   ["اذكر شيئًا أو شخصًا يرتبط بليفاي", "kenny kuchel isabel farlan erwin zeke petra"],
 ];

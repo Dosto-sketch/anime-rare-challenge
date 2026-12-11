@@ -1,5 +1,5 @@
 import { GAMES, CATS, loadGame } from "./games.js";
-import { TIERS, tierOf, tierPoints, ICONS, LOGO } from "./ui.js";
+import { TIERS, tierOf, ICONS, LOGO } from "./ui.js";
 import { findAnswer, pointsFor, prepGame, severalNames } from "./match.js";
 import { sfx, isSoundOn, setSoundOn } from "./sound.js";
 import { profile, setName, setPic, picFromFile, cleanName, cleanPic, initial, NAME_MAX } from "./profile.js";
@@ -96,7 +96,9 @@ const CAT_INFO = {
   sports: { sub: "كرة القدم: لاعبين وأندية وبطولات" },
 };
 let lastCat = null;
-const bestOf = g => { try { return +localStorage.getItem(g.store) || 0; } catch { return 0; } };
+// ":2": points became relative to each question in December 2026; older bests were on another scale.
+const bestKey = g => g.store + ":2";
+const bestOf = g => { try { return +localStorage.getItem(bestKey(g)) || 0; } catch { return 0; } };
 function hubScreen() {
   stopTimer(); leaveOnline(); leaveTeams(); S = null; screen = "hub"; lastCat = null;
   toTop();
@@ -305,8 +307,8 @@ let tick = null;
 
 function shuffle(arr) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c])); }
-function bestSolo() { try { return +localStorage.getItem(G.store) || 0; } catch { return 0; } }
-function saveBest(v) { try { if (v > bestSolo()) localStorage.setItem(G.store, String(v)); } catch {} }
+function bestSolo() { return bestOf(G); }
+function saveBest(v) { try { if (v > bestSolo()) localStorage.setItem(bestKey(G), String(v)); } catch {} }
 
 const app = document.getElementById("app");
 const hud = document.getElementById("hud");
@@ -358,7 +360,8 @@ let screen = "home";
 let installEvt = null; // the browser's install prompt, when it offers one
 const MAX_PLAYERS = 5;
 const BEAT = 3000;          // host re-sends the room, players ping, this often
-const GONE_AFTER = 20000;   // silence longer than this = that player (or the host) left
+const GONE_AFTER = 60000;   // silence longer than this = that player (or the host) left. Long on purpose: a phone
+                            // that locks its screen or switches apps goes quiet for a while, then comes back.
 const GRACE = 3000;         // extra time the host allows for an answer to arrive
 const REVEAL_WAIT = 25000;  // with the timer on, the next question opens this long after the results at the latest
 
@@ -474,6 +477,19 @@ function hostOnMsg(from, m) {
   const p = R.players.find(x => x.id === from);
   if (m.t === "hello") {
     if (p && !p.left) return hostBroadcast(); // they missed the room: send it again
+    const name0 = cleanName(m.name) || "لاعب";
+    // Back after a lost connection (same page): their place and points are still here.
+    if (p) { p.left = false; p.name = name0; O.pics[from] = cleanPic(m.pic); hostChanged(); return; }
+    // Back after reloading the page (a new id), mid-round: take over the dropped player with the same name.
+    const old = R.phase === "play" && R.players.find(x => x.id !== O.me && x.name === name0 && (x.left || Date.now() - (O.lastSeen.get(x.id) || 0) > 4000));
+    if (old) {
+      const was = old.id;
+      old.id = from; old.left = false;
+      if (R.answers[was]) { R.answers[from] = R.answers[was]; delete R.answers[was]; }
+      R.roster = R.roster.map(id => id === was ? from : id); R.ready = R.ready.map(id => id === was ? from : id);
+      O.pics[from] = cleanPic(m.pic) || O.pics[was] || "";
+      hostChanged(); hostSendPics(); return;
+    }
     if (R.phase === "play") return O.net.send("down", { t: "reject", to: from, why: "started" });
     if (activePlayers(R).length >= MAX_PLAYERS) return O.net.send("down", { t: "reject", to: from, why: "full" });
     const name = cleanName(m.name) || "لاعب";
@@ -495,7 +511,7 @@ function hostTakeAnswer(id, m) {
   const text = late ? "" : String(m.text ?? "").trim().slice(0, 60);
   const Q = QUESTIONS[O.fullOrder[R.r]], idx = text ? findAnswer(Q, text) : -1;
   const rates = (R.rates ||= {})["r" + R.r] ||= ratesNow(Q);
-  mine["r" + R.r] = { idx, pts: idx >= 0 ? pointsFor(rates[idx]) : 0, text, timedOut: late || !!m.timedOut };
+  mine["r" + R.r] = { idx, pts: idx >= 0 ? pointsFor(rates[idx], rates) : 0, text, timedOut: late || !!m.timedOut };
   if (allAnswered(R, R.r)) hostCloseQuestion();
   hostChanged();
 }
@@ -560,7 +576,7 @@ function hostSendPics() {
 function hostStartRound() {
   const O = S.online, R = O.room, now = Date.now();
   // anyone silent for a few seconds closed their page without saying bye
-  R.players.forEach(p => { if (p.id !== O.me && now - (O.lastSeen.get(p.id) || 0) > 8000) p.left = true; });
+  R.players.forEach(p => { if (p.id !== O.me && now - (O.lastSeen.get(p.id) || 0) > 30000) p.left = true; });
   R.players = activePlayers(R);
   if (R.players.length < 2) return;
   O.fullOrder = pickOrder();
@@ -579,6 +595,7 @@ async function joinRoom(code, name) {
   try { await prepareRoom(O); } catch { if (S?.online === O) fail("متصفحك ما يدعم اللعب أونلاين. جرّب متصفح ثاني."); return; }
   if (S?.online !== O) return;
   const hello = () => O.net?.send("up", { t: "hello", name, pic: profile().pic });
+  O.hello = hello;
   O.net = connect({ ...O.secrets, ident: O.ident, listen: "down", onMsg: (from, m) => { if (S?.online === O) guestOnMsg(from, m); }, onReady: () => {
     if (S?.online !== O) return;
     hello();
@@ -624,7 +641,12 @@ function guestOnMsg(from, m) {
   if (m.room.bank !== bankId(QUESTIONS)) return fail("نسخة اللعبة عند صاحب الغرفة مختلفة. خلّوا الكل يحدّث الصفحة.");
   const R = cleanRoom(m.room);
   if (!R) return;
-  if (!R.players.some(p => p.id === O.me && !p.left)) return fail("انقطع اتصالك بالغرفة. ادخل بالرمز مرة ثانية.");
+  if (!R.players.some(p => p.id === O.me && !p.left)) {
+    // The host dropped us while we were away: say hello again; it puts us back. Give up only if it keeps not.
+    if ((O.rejoins = (O.rejoins || 0) + 1) > 8) return fail("انقطع اتصالك بالغرفة. ادخل بالرمز مرة ثانية باسمك نفسه، وترجع بنقاطك.");
+    O.hello?.(); return;
+  }
+  O.rejoins = 0;
   O.hostId = from;
   O.joined = true;
   O.lastRoom = Date.now();
@@ -655,7 +677,7 @@ function cleanRoom(R) {
     order.forEach((qIdx, r) => {
       const a = src["r" + r]; if (!a || typeof a !== "object") return;
       const Q = QUESTIONS[qIdx], idx = int(a.idx, 0, Q.a.length - 1) ? a.idx : -1;
-      d["r" + r] = { idx, pts: idx >= 0 ? pointsFor((rates["r" + r] || priorOf(Q))[idx]) : 0, text: String(a.text ?? "").slice(0, 60), timedOut: !!a.timedOut };
+      d["r" + r] = { idx, pts: idx >= 0 ? pointsFor((rates["r" + r] || priorOf(Q))[idx], rates["r" + r] || priorOf(Q)) : 0, text: String(a.text ?? "").slice(0, 60), timedOut: !!a.timedOut };
     });
     answers[id] = d;
   }
@@ -859,31 +881,38 @@ function askScreen(p) {
       <input type="text" id="ans" aria-label="إجابتك" placeholder="اكتب إجابتك هنا" enterkeyhint="send">
       <button class="btn" type="submit" aria-label="أرسل"><span>أرسل</span>${ICONS.send}</button>
     </form>
+    <div class="ask-foot">${strikesHTML(0)}<button class="link-btn" id="skip" type="button">ما أعرف، تخطَّ</button></div>
     <div class="msg" id="msg" aria-live="polite"></div>
-    <div class="ask-foot"><span></span><button class="link-btn" id="skip" type="button">ما أعرف، تخطَّ</button></div>
   </section>`;
   const input = app.querySelector("#ans");
   input.focus();
   const msg = app.querySelector("#msg");
-  let tries = 0;
+  // Three tries: a wrong answer marks an X and you go again; the third X ends the question with 0.
+  let strikes = 0;
+  const tried = new Set();
   app.querySelector("#f").onsubmit = e => {
     e.preventDefault();
     const v = input.value.trim();
     if (!v) { msg.textContent = "اكتب إجابة أولًا."; return; }
     const idx = findAnswer(Q, v);
-    if (idx === -1 && tries === 0) {
-      tries++;
-      msg.textContent = severalNames(Q, v)
-        ? "اكتب اسم واحد بس. الإجابة اللي فيها أكثر من اسم ما تنحسب."
-        : "ما عرفنا هالإجابة. تأكد من الكتابة وجرّب مرة ثانية، أو أرسلها كما هي.";
-      return;
-    }
-    record(p, v, idx);
+    if (idx >= 0) return record(p, v, idx);
+    if (severalNames(Q, v)) { msg.textContent = "اكتب اسم واحد بس. الإجابة اللي فيها أكثر من اسم ما تنحسب."; return; }
+    const key = v.replace(/\s+/g, " ");
+    if (tried.has(key)) { msg.textContent = "جرّبت هذي قبل. اكتب غيرها."; return; }
+    tried.add(key); strikes++;
+    if (strikes >= MAX_STRIKES) return record(p, v, -1);
+    sfx("wrong"); markStrikes(strikes);
+    msg.textContent = `«${v}» مو من الإجابات. باقي لك ${MAX_STRIKES - strikes === 1 ? "محاولة وحدة" : "محاولتين"}.`;
+    input.select();
   };
-  input.oninput = () => { if (tries) { tries = 0; msg.textContent = ""; } };
+  input.oninput = () => { msg.textContent = ""; };
   app.querySelector("#skip").onclick = () => record(p, "", -1);
   if (S.timer) startTimer(S.online ? (S.online.askEnds - Date.now()) / 1000 : TIME_LIMIT, () => record(p, input.value.trim(), input.value.trim() ? findAnswer(Q, input.value) : -1, true));
 }
+
+const MAX_STRIKES = 3;
+const strikesHTML = n => `<span class="strikes" role="img" aria-label="المحاولات: ${MAX_STRIKES - n} من ${MAX_STRIKES} باقية">${Array.from({ length: MAX_STRIKES }, (_, i) => `<i class="${i < n ? "x" : ""}">${i < n ? ICONS.x : ""}</i>`).join("")}</span>`;
+function markStrikes(n) { const el = app.querySelector(".strikes"); if (el) el.outerHTML = strikesHTML(n); }
 
 function startTimer(seconds, onEnd) {
   stopTimer();
@@ -904,7 +933,7 @@ function record(p, text, idx, timedOut = false) {
   stopTimer();
   const Q = currentQ();
   const rates = (S.rates ||= [])[S.qi] ||= ratesNow(Q); // first answer of the question fixes them for everyone in it
-  const pts = idx >= 0 ? pointsFor(rates[idx]) : 0;
+  const pts = idx >= 0 ? pointsFor(rates[idx], rates) : 0;
   countAnswer(G.id, Q.q, idx >= 0 ? Q.a[idx][1] : "");
   if (S.online) { onlineRecord(text, timedOut); return; }
   S.players[p].score += pts;
@@ -928,7 +957,7 @@ function reveal() {
   const banners = S.answers.map(a => {
     const name = S.vs ? `<span class="who-name">${esc(S.players[a.p].name)}</span>` : "";
     if (a.idx >= 0) {
-      const ans = Q.a[a.idx], pct = rates[a.idx], t = tierOf(pct);
+      const ans = Q.a[a.idx], pct = rates[a.idx], t = tierOf(pct, rates);
       return `<div class="result-banner ok" data-tier="${t.id}">
         <span class="rb-icon">${ICONS.check}</span>
         <div class="rb-main">${name}<span class="ans">${esc(ans[0])}</span><span class="sub">${tierChip(t, "إجابة " + t.name)}<span>اختارها ${pct}٪</span></span></div>
@@ -957,11 +986,11 @@ function reveal() {
       <div class="board-head"><h3>كل الإجابات الصحيحة</h3><span>النسبة · النقاط</span></div>
       <ul class="board">
         ${sorted.map(({ a, i, pct }, n) => `
-          <li class="${pickedBy[i] ? "picked" : ""}" data-tier="${tierOf(pct).id}" style="--i:${Math.min(n, 20)}">
-            <span class="dot" title="${tierOf(pct).name}"></span>
+          <li class="${pickedBy[i] ? "picked" : ""}" data-tier="${tierOf(pct, rates).id}" style="--i:${Math.min(n, 20)}">
+            <span class="dot" title="${tierOf(pct, rates).name}"></span>
             <span class="name">${esc(a[0])}<small>${esc(a[1])}</small><span class="real" data-a="${esc(a[1])}"></span>${pickedBy[i] ? pickedBy[i].map(n => `<span class="tag">${S.vs ? esc(n) : "اخترتها"}</span>`).join("") : ""}</span>
             <span class="pct">${pct}٪</span>
-            <span class="p">${pointsFor(pct)}</span>
+            <span class="p">${pointsFor(pct, rates)}</span>
             <span class="bar" style="width:calc((100% - 28px) * ${(pct / maxPct).toFixed(3)})"></span>
           </li>`).join("")}
       </ul>
@@ -971,7 +1000,7 @@ function reveal() {
   countUp(app.querySelectorAll(".pts[data-count]"));
   showRealPicks(Q);
   const mine = S.answers.find(a => a.p === 0);
-  if (mine) sfx(mine.idx >= 0 ? (rates[mine.idx] <= 5 ? "rare" : "correct") : "wrong");
+  if (mine) sfx(mine.idx >= 0 ? (pointsFor(rates[mine.idx], rates) >= 82 ? "rare" : "correct") : "wrong");
   const btn = app.querySelector("#next");
   btn.focus();
   btn.onclick = () => {
@@ -1076,13 +1105,14 @@ function finish() {
   const pick = (h, pi) => {
     const Q = QUESTIONS.find(q => q.q === h.q);
     const a = h.answers.find(x => x.p === pi) || { idx: -1, pts: 0 };
-    return { a, ans: a.idx >= 0 ? Q.a[a.idx] : null, pct: a.idx >= 0 ? (h.rates || priorOf(Q))[a.idx] : 0 };
+    const rates = h.rates || priorOf(Q);
+    return { a, ans: a.idx >= 0 ? Q.a[a.idx] : null, pct: a.idx >= 0 ? rates[a.idx] : 0, rates };
   };
 
   let body;
   if (!S.vs) {
     const rows = S.history.map((h, i) => {
-      const { a, ans, pct } = pick(h, 0), t = ans && tierOf(pct);
+      const { a, ans, pct, rates } = pick(h, 0), t = ans && tierOf(pct, rates);
       const why = a.timedOut && !a.text ? "انتهى الوقت" : a.text ? "إجابة غلط" : "تخطّى";
       return `<li ${t ? `data-tier="${t.id}"` : ""}><span class="n">${i + 1}</span><span class="a">${ans ? `<span class="dot"></span>${esc(ans[0])}` : `<span class="muted">${why}</span>`}<small>${h.q}</small></span><span class="p">${a.pts}</span></li>`;
     }).join("");
@@ -1101,7 +1131,7 @@ function finish() {
     const wall = [];
     sorted.forEach((x, i) => i % 2 ? wall.push(x) : wall.unshift(x)); // winner in the middle
     const rows = S.history.map((h, i) => `<tr><td>${i + 1}</td><td class="q">${h.q}</td>${ps.map((_, pi) => {
-      const { a, ans, pct } = pick(h, pi), t = ans && tierOf(pct);
+      const { a, ans, pct, rates } = pick(h, pi), t = ans && tierOf(pct, rates);
       return `<td class="a">${ans ? `<span class="dot" data-tier="${t.id}"></span>${esc(ans[0])}` : `<span class="muted">—</span>`}</td><td class="num" ${t ? `data-tier="${t.id}"` : ""}>${a.pts}</td>`;
     }).join("")}</tr>`).join("");
     body = `
@@ -1221,3 +1251,10 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
   const reg = () => navigator.serviceWorker.register("sw.js").catch(() => {});
   if (document.readyState === "complete") reg(); else addEventListener("load", reg);
 }
+// Coming back to the tab (a phone unlocked, back from another app): tell the room at once instead of waiting
+// for the next heartbeat, so nobody is dropped and the screen catches up.
+document.addEventListener("visibilitychange", () => {
+  const O = S?.online;
+  if (document.visibilityState !== "visible" || !O || O.closing) return;
+  if (O.isHost) { if (O.room) hostBroadcast(); } else O.hello?.();
+});

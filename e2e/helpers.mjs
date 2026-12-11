@@ -14,6 +14,10 @@ export function twoAnswers(Q) {
   const distinct = Q.a.filter((x, i, all) => all.findIndex(y => y.ent === x.ent) === i);
   return distinct.slice(-2);
 }
+export { pointsOf } from "../js/rarity.js";
+import { pointsOf as _pts } from "../js/rarity.js";
+// points of answer a in question Q, as the game counts them (against the question's favourite)
+export const ptsOf = (Q, a) => _pts(a[2], Q.a.map(x => x[2]));
 export const rarest = Q => Q.a.reduce((m, a) => (a[2] < m[2] ? a : m));
 export const commonest = Q => Q.a.reduce((m, a) => (a[2] > m[2] ? a : m));
 

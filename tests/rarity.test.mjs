@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { blend, cleanRates, PRIOR_WEIGHT } from "../js/rarity.js";
+import { pointsOf, blend, cleanRates, PRIOR_WEIGHT } from "../js/rarity.js";
 
 const prior = [60, 30, 9, 1];
 test("no real picks: our estimate as is", () => {
@@ -31,4 +31,13 @@ test("rates from a room are checked", () => {
   assert.equal(cleanRates([5.5, 94], 2), null);
   assert.equal(cleanRates([5], 2), null);
   assert.equal(cleanRates("x", 2), null);
+});
+
+test("points: the favourite of a question is common, its rarest answers are worth the most", () => {
+  const hxh = [20, 20, 15, 15, 12, 8, 6, 4];
+  assert.equal(pointsOf(20, hxh), 10);
+  assert.equal(pointsOf(4, hxh), 82);
+  const flat = [12, 11, 11, 10, 10, 10, 9, 9, 9, 9];
+  assert.ok(pointsOf(9, flat) < 40, "a flat question has no rare answer"); // not "everything is rare"
+  assert.equal(pointsOf(1, [99, 1]), 99);
 });

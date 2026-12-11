@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { question, rarest, watchErrors } from "./helpers.mjs";
+import { pointsOf, ptsOf, question, rarest, watchErrors } from "./helpers.mjs";
 
 // Team mode: board, a doubled rare answer, a lock, a miss handed over as a steal, a reload, the final order.
 test("a team game: double, lock, steal, resume after a reload, final standings", async ({ page }) => {
@@ -20,8 +20,8 @@ test("a team game: double, lock, steal, resume after a reload, final standings",
   const Q1 = question(await page.locator(".qtext").innerText());
   await page.locator("#h-double").click();
   await page.locator("#ans").fill(rarest(Q1)[0]); await page.locator("#ans").press("Enter");
-  await expect(page.locator(".result-banner.ok .pts")).toHaveText(`+${(100 - rarest(Q1)[2]) * 2}`);
-  await expect(pill(first)).toHaveText(String((100 - rarest(Q1)[2]) * 2));
+  await expect(page.locator(".result-banner.ok .pts")).toHaveText(`+${(ptsOf(Q1, rarest(Q1))) * 2}`);
+  await expect(pill(first)).toHaveText(String((ptsOf(Q1, rarest(Q1))) * 2));
   await page.locator("#tm-next").click();
 
   // 2. the next team locks the starting team, then misses: the team after it steals for half
@@ -30,12 +30,12 @@ test("a team game: double, lock, steal, resume after a reload, final standings",
   const Q2 = question(await page.locator(".qtext").innerText());
   await page.locator("#h-lock").click();
   await page.locator(`#tm-targets button[data-i='${first}']`).click();
-  await page.locator("#ans").fill("زززز"); await page.locator("#ans").press("Enter"); await page.locator("#ans").press("Enter");
+  for (const w of ["ززز", "ققق", "ككك"]) { await page.locator("#ans").fill(w); await page.locator("#ans").press("Enter"); }
   await page.locator("#tm-steal").click();
   await expect(page.locator(".tm-helpers")).toHaveCount(0); // no helpers on a steal
   await page.locator("#ans").fill(rarest(Q2)[0]); await page.locator("#ans").press("Enter");
-  await expect(page.locator(".result-banner.ok .pts")).toHaveText(`+${Math.round((100 - rarest(Q2)[2]) / 2)}`);
-  await expect(pill(third)).toHaveText(String(Math.round((100 - rarest(Q2)[2]) / 2)));
+  await expect(page.locator(".result-banner.ok .pts")).toHaveText(`+${Math.round((ptsOf(Q2, rarest(Q2))) / 2)}`);
+  await expect(pill(third)).toHaveText(String(Math.round((ptsOf(Q2, rarest(Q2))) / 2)));
   await expect(pill(second)).toHaveText("0");
   await page.locator("#tm-next").click();
   await expect(page.locator(".tm-cell.done")).toHaveCount(2);

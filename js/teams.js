@@ -12,12 +12,13 @@ import { loadSeen, clearSeen, markSeen, orderUnseen } from "./seen.js";
 import { profile, cleanName } from "./profile.js";
 import { CODE_LEN, secureOK, newCode, cleanCode, validCode, roomSecrets, newIdentity, connect, bankId } from "./net.js";
 import { splitFlap } from "./fx.js";
+import { pointsOf } from "./rarity.js";
 import {
   newTeams, newBoard, cellsLeft, scoreAnswer, hintLetters, standings, cleanGame, commonIdx,
   MIN_TEAMS, MAX_TEAMS, MIN_CATS, MAX_CATS, PER_CAT, LOCKED_TOP, TEAM_NAMES, TEAM_COLORS,
 } from "./teamlogic.js";
 
-const TIME = 45, STEAL_TIME = 20, MIN_ANSWERS = 5, KEY = "oddo-teams", TV = 1;
+const TIME = 45, STEAL_TIME = 20, MIN_ANSWERS = 5, KEY = "oddo-teams-2", TV = 1;
 const ANY = -2;          // on one screen, anyone can act for any team
 let C = null;            // ctx from app.js: { app, hud, esc, applyTheme, toTop, hubScreen, tierOf, tierChip, ICONS, setScreen }
 let T = null;            // the game: { v, mode, code, teams, board, turn, timer, voice }
@@ -237,7 +238,7 @@ function newAsk(c, k, steal, first, taken) {
   const team = steal ? (first + 1) % T.teams.length : T.turn, t = T.teams[team];
   const Q = GAMES[T.board[c].id].questions[T.board[c].cells[k].qi];
   const cur = { c, k, team, steal, first, double: false, hint: null, lockOn: -1, taken: taken.slice(), locked: !steal && t.locked,
-    endsAt: T.timer ? Date.now() + (steal ? STEAL_TIME : TIME) * 1000 : 0 };
+    x: 0, wrong: [], endsAt: T.timer ? Date.now() + (steal ? STEAL_TIME : TIME) * 1000 : 0 };
   set({ part: "ask", cur,
     line: steal ? L("فرصة سرقة لـ ", team, "! نص النقاط.") : L("", team, `، سؤالكم من ${GAMES[T.board[c].id].name}:`),
     say: (steal ? `فرصة سرقة لـ ${t.name}! ` : `${t.name}، `) + Q.q });
@@ -248,8 +249,18 @@ function resolve(text, timedOut) {
   const t = T.teams[cur.team], rates = Q.a.map(a => a[2]);
   const idx = text ? findAnswer(Q, text) : -1, ent = idx >= 0 ? Q.a[idx].ent : -1;
   const taken = idx >= 0 && cur.taken.includes(ent);
+  let r = scoreAnswer(idx, rates, { double: cur.double, locked: cur.locked, steal: cur.steal, taken });
+  // A wrong, taken or locked answer is an X: the team goes again until its tries run out (one on a steal).
+  if (r.why !== "ok" && text && !timedOut) {
+    cur.x++; cur.wrong = [...cur.wrong, { text, why: r.why }];
+    if (r.why === "locked") cur.taken = [...cur.taken, ent]; // they said it: it is theirs, even at 0
+    if (cur.x < maxTries(cur)) {
+      const why = r.why === "taken" ? "قالها الفريق اللي قبلكم" : r.why === "locked" ? "مقفولة عليكم" : "مو من الإجابات";
+      const left = maxTries(cur) - cur.x;
+      return set({ ...P, cur, line: L(`«${text}» ${why}! باقي لـ `, cur.team, ` ${left === 1 ? "محاولة وحدة" : "محاولتين"}.`), say: `${why}. باقي ${left === 1 ? "محاولة وحدة" : "محاولتين"}`, snd: "wrong" });
+    }
+  }
   if (!cur.steal) t.locked = false; // a lock lasts one question
-  const r = scoreAnswer(idx, rates, { double: cur.double, locked: cur.locked, steal: cur.steal, taken });
   countAnswer(cat.id, Q.q, idx >= 0 ? Q.a[idx][1] : "");
   markSeen(cat.id, Q.q);
   if (idx >= 0 && !taken) cur.taken.push(ent); // nobody after them can use it on this question
@@ -260,11 +271,11 @@ function resolve(text, timedOut) {
     t.score += r.pts;
     T.turn = ((cur.steal ? cur.first : T.turn) + 1) % T.teams.length;
   }
-  const pct = idx >= 0 ? rates[idx] : 0;
+  const pts0 = idx >= 0 ? pointsOf(rates[idx], rates) : 0;
   let say, snd;
   if (r.why === "ok") {
-    const rare = pct <= 5;
-    say = rare ? pick(["يا سلام! إجابة نادرة.", "ما توقعناها! نادرة فعلًا.", "هذي ما يقولها إلا العارفين."]) : pct >= 25 ? pick(["صحيحة… بس نص الجَمعة كانت بتقولها.", "صح، بس شائعة."]) : pick(["صحيحة!", "إجابة حلوة."]);
+    const rare = pts0 >= 82;
+    say = rare ? pick(["يا سلام! إجابة نادرة.", "ما توقعناها! نادرة فعلًا.", "هذي ما يقولها إلا العارفين."]) : pts0 < 40 ? pick(["صحيحة… بس نص الجَمعة كانت بتقولها.", "صح، بس شائعة."]) : pick(["صحيحة!", "إجابة حلوة."]);
     snd = rare ? "rare" : "correct";
   } else if (r.why === "locked") { say = "صحيحة، بس مقفولة! من أشهر الإجابات، فتعطي صفر."; snd = "wrong"; }
   else if (r.why === "taken") { say = "هذي قالها الفريق اللي قبلكم! ما تنحسب."; snd = "wrong"; }
@@ -273,6 +284,10 @@ function resolve(text, timedOut) {
   if (canSteal) return set({ part: "steal", cur, res, line: L(`${say} فرصة سرقة لـ `, next, "!"), say: `${say} فرصة سرقة لـ ${T.teams[next].name}`, snd });
   set({ part: "result", cur, res, line: L(say), say: r.why === "ok" ? `${say} ${r.pts} نقطة لـ ${t.name}` : say, snd });
 }
+
+const MAX_TRIES = 3;
+const maxTries = cur => cur.steal ? 1 : MAX_TRIES;
+const strikesHTML = cur => `<span class="strikes" role="img" aria-label="المحاولات: ${maxTries(cur) - cur.x} من ${maxTries(cur)} باقية">${Array.from({ length: maxTries(cur) }, (_, i) => `<i class="${i < cur.x ? "x" : ""}">${i < cur.x ? C.ICONS.x : ""}</i>`).join("")}</span>`;
 
 function finish() {
   const st = standings(T.teams), top = st.filter(s => s.place === 1);
@@ -372,9 +387,10 @@ function drawAsk(same) {
       <input type="text" id="ans" aria-label="إجابة الفريق" placeholder="إجابة ${C.esc(t.name)}" enterkeyhint="send">
       <button class="btn" type="submit" aria-label="أرسل"><span>أرسل</span>${C.ICONS.send}</button>
     </form>
-    <div class="msg" id="msg" aria-live="polite"></div>
-    <div class="ask-foot"><span></span><button class="link-btn" id="skip" type="button">${cur.steal ? "ما نعرف" : "ما نعرف، تخطَّ"}</button></div>`
-    : waitLine(cur.team)}
+    <div class="ask-foot">${strikesHTML(cur)}<button class="link-btn" id="skip" type="button">${cur.steal ? "ما نعرف" : "ما نعرف، تخطَّ"}</button></div>
+    <div class="msg" id="msg" aria-live="polite"></div>`
+    : `<div class="ask-foot">${strikesHTML(cur)}<span></span></div>${waitLine(cur.team)}`}
+    ${cur.wrong.length ? `<p class="tm-tried">جرّبوا: ${cur.wrong.map(w => `<s>${C.esc(w.text)}</s>`).join(" · ")}</p>` : ""}
   </section>`;
   if (T.timer) {
     const total = (cur.steal ? STEAL_TIME : TIME) * 1000, bar = $("#tbar"), fill = bar.querySelector(".fill"), sec = $("#tsec");
@@ -387,21 +403,17 @@ function drawAsk(same) {
   }
   if (!mine) return;
   const input = $("#ans"), msg = $("#msg");
-  let tries = 0;
-  input.value = typed;
+  input.value = same && cur.x === (drawAsk.lastX ?? cur.x) ? typed : ""; drawAsk.lastX = cur.x;
   if (!same || hadFocus) input.focus();
   $("#f").onsubmit = e => {
     e.preventDefault();
     const v = input.value.trim();
     if (!v) { msg.textContent = "اكتبوا إجابة أولًا."; return; }
-    if (findAnswer(Q, v) === -1 && tries === 0) {
-      tries++;
-      msg.textContent = severalNames(Q, v) ? "إجابة وحدة بس. اللي فيها أكثر من اسم ما تنحسب." : "ما عرفنا هالإجابة. تأكدوا من الكتابة، أو أرسلوها كما هي.";
-      return;
-    }
+    if (findAnswer(Q, v) === -1 && severalNames(Q, v)) { msg.textContent = "إجابة وحدة بس. اللي فيها أكثر من اسم ما تنحسب."; return; }
+    if (cur.wrong.some(w => w.text.replace(/\s+/g, " ") === v.replace(/\s+/g, " "))) { msg.textContent = "جرّبتوها قبل. اكتبوا غيرها."; return; }
     act({ type: "answer", text: v });
   };
-  input.oninput = () => { if (tries) { tries = 0; msg.textContent = ""; } };
+  input.oninput = () => { msg.textContent = ""; };
   $("#skip").onclick = () => act({ type: "answer", text: "" });
   if ($("#h-double")) $("#h-double").onclick = () => act({ type: "double" });
   if ($("#h-hint")) $("#h-hint").onclick = () => act({ type: "hint" });
@@ -415,7 +427,7 @@ function drawAsk(same) {
 function drawResult() {
   const cur = P.cur, res = P.res, cat = T.board[cur.c], Q = curQ(), t = T.teams[cur.team];
   C.applyTheme(cat.id);
-  const rates = Q.a.map(a => a[2]), idx = res.idx, ans = idx >= 0 ? Q.a[idx] : null, pct = idx >= 0 ? rates[idx] : 0, tier = ans && C.tierOf(pct);
+  const rates = Q.a.map(a => a[2]), idx = res.idx, ans = idx >= 0 ? Q.a[idx] : null, pct = idx >= 0 ? rates[idx] : 0, tier = ans && C.tierOf(pct, rates);
   const flat = res.why === "locked" || res.why === "taken";
   const banner = ans
     ? `<div class="result-banner ok" data-tier="${flat ? "common" : tier.id}"><span class="rb-icon">${flat ? C.ICONS.lock : C.ICONS.check}</span>
@@ -448,10 +460,10 @@ function drawResult() {
       <div class="board-head"><h3>كل الإجابات الصحيحة</h3><span>النسبة · النقاط</span></div>
       <ul class="board">
         ${sorted.map(({ a, i, pct }, n) => `
-          <li class="${i === idx ? "picked" : ""}${lockedSet.has(i) ? " locked" : ""}" data-tier="${C.tierOf(pct).id}" style="--i:${Math.min(n, 20)}">
+          <li class="${i === idx ? "picked" : ""}${lockedSet.has(i) ? " locked" : ""}" data-tier="${C.tierOf(pct, rates).id}" style="--i:${Math.min(n, 20)}">
             <span class="dot"></span>
             <span class="name">${C.esc(a[0])}<small>${C.esc(a[1])}</small>${i === idx ? `<span class="tag">${C.esc(t.name)}</span>` : ""}${lockedSet.has(i) ? `<span class="tag">مقفولة</span>` : ""}${takenEnts.has(a.ent) && a.ent !== myEnt && i !== idx ? `<span class="tag">مأخوذة</span>` : ""}</span>
-            <span class="pct">${pct}٪</span><span class="p">${100 - pct}</span>
+            <span class="pct">${pct}٪</span><span class="p">${pointsOf(pct, rates)}</span>
             <span class="bar" style="width:calc((100% - 28px) * ${(pct / maxPct).toFixed(3)})"></span>
           </li>`).join("")}
       </ul>
@@ -575,7 +587,8 @@ function cleanPlay(p, g) {
       const Q = GAMES[g.board[c.c].id].questions[g.board[c.c].cells[c.k].qi];
       out.cur = { c: c.c, k: c.k, team: c.team, steal: c.steal === true, first: int(c.first, -1, n - 1) ? c.first : -1, double: c.double === true, locked: c.locked === true,
         hint: Array.isArray(c.hint) ? c.hint.slice(0, 3).map(x => str(x, 2)) : null, lockOn: int(c.lockOn, -1, n - 1) ? c.lockOn : -1,
-        taken: Array.isArray(c.taken) ? c.taken.filter(x => int(x, 0, Q.a.length - 1)).slice(0, 20) : [], endsAt: 0 };
+        taken: Array.isArray(c.taken) ? c.taken.filter(x => int(x, 0, Q.a.length - 1)).slice(0, 20) : [], endsAt: 0,
+        x: int(c.x, 0, 3) ? c.x : 0, wrong: Array.isArray(c.wrong) ? c.wrong.slice(0, 3).map(w => ({ text: str(w?.text, 60), why: ["miss", "taken", "locked"].includes(w?.why) ? w.why : "miss" })) : [] };
       if (p.part !== "ask") {
         const r = p.res || {};
         if (!int(r.idx, -1, Q.a.length - 1) || !["ok", "miss", "locked", "taken"].includes(r.why)) return null;
