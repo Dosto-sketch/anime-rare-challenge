@@ -50,7 +50,7 @@ async function selectGame(id) {
 // Each game is its own world: its scene behind everything, its colours and material on the panels (see style.css).
 const art = (id, small) => `img/bg/${id}${small ? "-sm" : ""}.jpg`;
 // Scenes that exist in real 4K (never upscaled): a 3840px file for big or sharp screens.
-const XL = new Set(["op", "hxh", "aot", "got", "hotd", "bb", "fb", "monster", "sopranos", "dexter", "dark", "aksk", "naruto", "jjk", "jojo", "bleach", "hp", "mcu", "dc", "re", "rdr", "tlou", "souls", "sh", "gow", "daily"]);
+const XL = new Set(["op", "hxh", "aot", "got", "hotd", "bb", "fb", "monster", "sopranos", "dexter", "dark", "aksk", "naruto", "jjk", "jojo", "bleach", "hp", "mcu", "dc", "re", "rdr", "tlou", "souls", "sh", "gow", "daily", "homealone"]);
 const artXL = id => XL.has(id) ? `img/bg/${id}-xl.jpg` : art(id);
 function applyTheme(id) {
   document.body.dataset.game = id;
@@ -185,6 +185,13 @@ function catScreen(cat) {
         </button>`).join("")}</div>
   </div>`;
   app.querySelector("#to-cats").onclick = hubScreen;
+  // A count missing from counts.js (an older saved copy of it): count the bank itself.
+  list.filter(g => !g.count).forEach(async g => {
+    await loadGame(g.id);
+    g.count = g.questions.filter(q => q.a.length >= 5).length;
+    const el = app.querySelector(`.game-card[data-id="${g.id}"] .gc-meta`);
+    if (el) el.textContent = `${g.count} سؤال`;
+  });
   app.querySelectorAll(".game-card[data-id]").forEach(b => {
     b.onclick = async () => { await selectGame(b.dataset.id); home(); };
     const show = () => showScene(b.dataset.id);
