@@ -1,0 +1,461 @@
+{
+ "اذكر قائدًا من قادة الفرق الثلاث عشرة (الأصليين)": {
+  "Byakuya Kuchiki": 15,
+  "Kenpachi Zaraki": 14,
+  "Toshiro Hitsugaya": 14,
+  "Sosuke Aizen": 12,
+  "Genryusai Yamamoto": 8,
+  "Gin Ichimaru": 7,
+  "Shunsui Kyoraku": 6,
+  "Mayuri Kurotsuchi": 5,
+  "Soi Fon": 4,
+  "Retsu Unohana": 4,
+  "Jushiro Ukitake": 4,
+  "Sajin Komamura": 4,
+  "Kaname Tosen": 3
+ },
+ "اذكر نائب قائد في الغوتي 13": {
+  "Renji Abarai": 25,
+  "Rangiku Matsumoto": 14,
+  "Momo Hinamori": 10,
+  "Izuru Kira": 8,
+  "Shuhei Hisagi": 8,
+  "Yachiru Kusajishi": 7,
+  "Nemu Kurotsuchi": 6,
+  "Nanao Ise": 5,
+  "Isane Kotetsu": 4,
+  "Marechiyo Omaeda": 3,
+  "Tetsuzaemon Iba": 3,
+  "Chojiro Sasakibe": 3,
+  "Kaien Shiba": 4
+ },
+ "اذكر عضوًا في الإسبادا": {
+  "Ulquiorra Cifer": 26,
+  "Grimmjow Jaegerjaquez": 25,
+  "Coyote Starrk": 10,
+  "Nnoitra Gilga": 8,
+  "Tier Harribel": 8,
+  "Yammy Llargo": 6,
+  "Barragan Luisenbarn": 6,
+  "Szayelaporro Granz": 5,
+  "Zommari Rureaux": 3,
+  "Aaroniero Arruruerie": 3
+ },
+ "اذكر صديقًا لإيتشيغو في عالم البشر": {
+  "Orihime Inoue": 30,
+  "Yasutora Sado": 22,
+  "Uryu Ishida": 22,
+  "Tatsuki Arisawa": 10,
+  "Keigo Asano": 8,
+  "Mizuiro Kojima": 4,
+  "Kon": 4
+ },
+ "اذكر فردًا من عائلة كوروساكي": {
+  "Isshin Kurosaki": 30,
+  "Karin Kurosaki": 22,
+  "Yuzu Kurosaki": 22,
+  "Masaki Kurosaki": 16,
+  "Ichigo Kurosaki": 10
+ },
+ "اذكر شخصًا في متجر أوراهارا": {
+  "Kisuke Urahara": 45,
+  "Tessai Tsukabishi": 18,
+  "Yoruichi Shihoin": 15,
+  "Jinta Hanakari": 11,
+  "Ururu Tsumugiya": 11
+ },
+ "اذكر عضوًا في الفايزرد": {
+  "Shinji Hirako": 35,
+  "Hiyori Sarugaki": 18,
+  "Kensei Muguruma": 10,
+  "Love Aikawa": 8,
+  "Rojuro Otoribashi": 8,
+  "Lisa Yadomaru": 8,
+  "Mashiro Kuna": 7,
+  "Hachigen Ushoda": 6
+ },
+ "اذكر اسم زانباكتو": {
+  "Zangetsu (sword)": 30,
+  "Senbonzakura": 18,
+  "Hyorinmaru": 12,
+  "Zabimaru": 8,
+  "Sode no Shirayuki": 7,
+  "Kyoka Suigetsu": 6,
+  "Benihime": 4,
+  "Ryujin Jakka": 3,
+  "Shinso": 3,
+  "Haineko": 2,
+  "Suzumebachi": 2,
+  "Katen Kyokotsu": 1,
+  "Ashisogi Jizo": 1,
+  "Tobiume": 1,
+  "Wabisuke": 0.5,
+  "Kazeshini": 0.5,
+  "Hozukimaru": 0.5
+ },
+ "اذكر اسم بانكاي": {
+  "Tensa Zangetsu": 35,
+  "Senbonzakura Kageyoshi": 18,
+  "Daiguren Hyorinmaru": 12,
+  "Hihio Zabimaru": 8,
+  "Kamishini no Yari": 6,
+  "Zanka no Tachi": 5,
+  "Hakka no Togame": 4,
+  "Kokujo Tengen Myo'o": 3,
+  "Konjiki Ashisogi Jizo": 3,
+  "Jakuho Raikoben": 2,
+  "Ryumon Hozukimaru": 2,
+  "Kannonbiraki Benihime Aratame": 1,
+  "Katen Kyokotsu: Karamatsu Shinju": 1
+ },
+ "اذكر مكانًا في عالم بليتش": {
+  "Soul Society": 25,
+  "Karakura Town": 20,
+  "Hueco Mundo": 15,
+  "Seireitei": 10,
+  "Las Noches": 8,
+  "Rukongai": 6,
+  "Urahara Shop": 5,
+  "Dangai": 3,
+  "Wandenreich": 3,
+  "Soul King Palace": 2,
+  "Shino Academy": 1,
+  "Muken": 1,
+  "Sokyoku": 1
+ },
+ "اذكر نوعًا من الكائنات في بليتش": {
+  "Shinigami": 30,
+  "Hollow": 25,
+  "Arrancar": 14,
+  "Quincy": 12,
+  "Visored": 8,
+  "Fullbringer": 4,
+  "Human": 4,
+  "Menos Grande": 3
+ },
+ "اذكر تقنية أو قدرة في بليتش": {
+  "Bankai": 25,
+  "Getsuga Tensho": 22,
+  "Cero": 12,
+  "Shikai": 10,
+  "Shunpo": 8,
+  "Kido": 6,
+  "Hollowfication": 5,
+  "Sonido": 4,
+  "Resurreccion": 4,
+  "Gran Rey Cero": 2,
+  "Hirenkyaku": 1,
+  "Hierro": 1
+ },
+ "اذكر شخصًا قاتل إيتشيغو": {
+  "Sosuke Aizen": 20,
+  "Byakuya Kuchiki": 15,
+  "Ulquiorra Cifer": 14,
+  "Grimmjow Jaegerjaquez": 13,
+  "Kenpachi Zaraki": 10,
+  "Renji Abarai": 10,
+  "Yhwach": 6,
+  "Kugo Ginjo": 4,
+  "Ikkaku Madarame": 3,
+  "Gin Ichimaru": 2,
+  "Shukuro Tsukishima": 1,
+  "Hollow Ichigo": 2
+ },
+ "اذكر شخصًا درّب إيتشيغو أو علّمه": {
+  "Kisuke Urahara": 30,
+  "Zangetsu": 18,
+  "Yoruichi Shihoin": 15,
+  "Rukia Kuchiki": 12,
+  "Shinji Hirako": 10,
+  "Isshin Kurosaki": 10,
+  "Hollow Ichigo": 5
+ },
+ "اذكر فتاة في بليتش": {
+  "Rukia Kuchiki": 25,
+  "Orihime Inoue": 22,
+  "Yoruichi Shihoin": 12,
+  "Rangiku Matsumoto": 9,
+  "Soi Fon": 6,
+  "Nelliel Tu Odelschwanck": 5,
+  "Retsu Unohana": 4,
+  "Tier Harribel": 4,
+  "Hiyori Sarugaki": 3,
+  "Tatsuki Arisawa": 2,
+  "Yachiru Kusajishi": 2,
+  "Nemu Kurotsuchi": 2,
+  "Momo Hinamori": 2,
+  "Karin Kurosaki": 1,
+  "Yuzu Kurosaki": 1
+ },
+ "اذكر شخصًا من الكوينسي": {
+  "Uryu Ishida": 40,
+  "Yhwach": 25,
+  "Ryuken Ishida": 8,
+  "Jugram Haschwalth": 7,
+  "Bambietta Basterbine": 5,
+  "Soken Ishida": 4,
+  "Askin Nakk Le Vaar": 3,
+  "Gerard Valkyrie": 2,
+  "Quilge Opie": 2,
+  "As Nodt": 1,
+  "Bazz-B": 1,
+  "Lille Barro": 1,
+  "Masaki Kurosaki": 1
+ },
+ "اذكر عضوًا في الحرس الملكي (الفرقة صفر)": {
+  "Ichibe Hyosube": 30,
+  "Tenjiro Kirinji": 18,
+  "Oetsu Nimaiya": 18,
+  "Kirio Hikifune": 17,
+  "Senjumaru Shutara": 17
+ },
+ "اذكر شخصًا من جماعة إكسكيوشن (الفولبرينغرز)": {
+  "Kugo Ginjo": 35,
+  "Shukuro Tsukishima": 25,
+  "Riruka Dokugamine": 15,
+  "Yukio Hans Vorarlberna": 10,
+  "Jackie Tristan": 8,
+  "Giriko Kutsuzawa": 7
+ },
+ "اذكر قوسًا من أقواس بليتش": {
+  "Soul Society arc": 30,
+  "Thousand-Year Blood War": 22,
+  "Hueco Mundo arc": 13,
+  "Arrancar arc": 10,
+  "Agent of the Shinigami": 7,
+  "Lost Agent arc": 7,
+  "Fake Karakura Town arc": 5,
+  "Bount arc": 4,
+  "Turn Back the Pendulum": 2
+ },
+ "اذكر شخصًا مات في بليتش": {
+  "Ulquiorra Cifer": 18,
+  "Genryusai Yamamoto": 14,
+  "Gin Ichimaru": 12,
+  "Retsu Unohana": 8,
+  "Kaien Shiba": 8,
+  "Masaki Kurosaki": 7,
+  "Jushiro Ukitake": 6,
+  "Coyote Starrk": 5,
+  "Kaname Tosen": 5,
+  "Nnoitra Gilga": 4,
+  "Yhwach": 4,
+  "Barragan Luisenbarn": 3,
+  "Zommari Rureaux": 2,
+  "Szayelaporro Granz": 2,
+  "Aaroniero Arruruerie": 1,
+  "Chojiro Sasakibe": 1
+ },
+ "اذكر شخصية من عائلة شيبا": {
+  "Kaien Shiba": 35,
+  "Isshin Kurosaki": 25,
+  "Ganju Shiba": 20,
+  "Kukaku Shiba": 20,
+  "Ichigo Kurosaki": 5
+ },
+ "اذكر شخصًا كان قائدًا ثم ترك منصبه أو طُرد": {
+  "Sosuke Aizen": 20,
+  "Gin Ichimaru": 15,
+  "Kisuke Urahara": 15,
+  "Kaname Tosen": 10,
+  "Shinji Hirako": 10,
+  "Isshin Kurosaki": 10,
+  "Kensei Muguruma": 5,
+  "Rojuro Otoribashi": 5,
+  "Love Aikawa": 4
+ },
+ "اذكر شخصًا ضحّى أو مات وهو يحمي غيره": {
+  "Masaki Kurosaki": 25,
+  "Jushiro Ukitake": 15,
+  "Retsu Unohana": 10,
+  "Gin Ichimaru": 20,
+  "Genryusai Yamamoto": 15
+ },
+ "اذكر شخصًا كان مع إيتشيغو في رحلة إنقاذ روكيا": {
+  "Orihime Inoue": 28,
+  "Uryu Ishida": 25,
+  "Yasutora Sado": 25,
+  "Yoruichi Shihoin": 12,
+  "Ganju Shiba": 10
+ },
+ "اذكر شخصًا كان مع إيتشيغو في هويكو موندو لإنقاذ أوريهيمي": {
+  "Uryu Ishida": 25,
+  "Yasutora Sado": 25,
+  "Renji Abarai": 15,
+  "Rukia Kuchiki": 15,
+  "Nelliel Tu Odelschwanck": 10,
+  "Pesche Guatiche": 5,
+  "Dondochakka": 5
+ },
+ "اذكر تابعًا (فراسيون) لأحد الإسبادا": {
+  "Lilynette Gingerbuck": 22,
+  "Apacci": 12,
+  "Mila Rose": 10,
+  "Sung-Sun": 10,
+  "Ggio Vega": 10,
+  "Shaolong Koufang": 6,
+  "Pesche Guatiche": 4,
+  "Dondochakka": 4
+ },
+ "اذكر شخصًا استخدم قناع الهولو": {
+  "Ichigo Kurosaki": 40,
+  "Shinji Hirako": 20,
+  "Hiyori Sarugaki": 10,
+  "Kensei Muguruma": 8,
+  "Mashiro Kuna": 6,
+  "Love Aikawa": 5,
+  "Rojuro Otoribashi": 4,
+  "Lisa Yadomaru": 4,
+  "Hachigen Ushoda": 3
+ },
+ "اذكر شخصًا يعرف الشونبو بسرعة خارقة": {
+  "Yoruichi Shihoin": 40,
+  "Soi Fon": 25,
+  "Byakuya Kuchiki": 15,
+  "Kisuke Urahara": 10,
+  "Ichigo Kurosaki": 10
+ },
+ "اذكر شخصًا كان في الفرقة 12 أو معهد الأبحاث": {
+  "Mayuri Kurotsuchi": 45,
+  "Nemu Kurotsuchi": 25,
+  "Kisuke Urahara": 20,
+  "Hiyori Sarugaki": 10,
+  "Akon": 5
+ },
+ "اذكر شخصًا هزم أحد الإسبادا": {
+  "Ichigo Kurosaki": 30,
+  "Kenpachi Zaraki": 15,
+  "Shunsui Kyoraku": 10,
+  "Byakuya Kuchiki": 8,
+  "Renji Abarai": 6,
+  "Uryu Ishida": 6,
+  "Mayuri Kurotsuchi": 6,
+  "Rukia Kuchiki": 6,
+  "Soi Fon": 5
+ },
+ "اذكر شيئًا يرتبط بإيتشيغو": {
+  "Getsuga Tensho": 22,
+  "Zangetsu (sword)": 20,
+  "Tensa Zangetsu": 15,
+  "Hollow Ichigo": 12,
+  "Mugetsu": 8,
+  "Karakura Town": 8,
+  "Kurosaki Clinic": 5,
+  "Rukia Kuchiki": 5,
+  "Hollowfication": 5
+ },
+ "اذكر شيئًا يرتبط بآيزن": {
+  "Kyoka Suigetsu": 30,
+  "Hogyoku": 25,
+  "Gin Ichimaru": 10,
+  "Kaname Tosen": 8,
+  "Las Noches": 8,
+  "Momo Hinamori": 8,
+  "Muken": 6,
+  "Arrancar": 5
+ },
+ "اذكر شيئًا يرتبط ببياكويا": {
+  "Senbonzakura": 35,
+  "Rukia Kuchiki": 25,
+  "Senbonzakura Kageyoshi": 15,
+  "Hisana Kuchiki": 12,
+  "Renji Abarai": 8,
+  "Shunpo": 5
+ },
+ "اذكر شيئًا يرتبط بأوراهارا": {
+  "Urahara Shop": 30,
+  "Hogyoku": 25,
+  "Benihime": 20,
+  "Yoruichi Shihoin": 10,
+  "Tessai Tsukabishi": 8,
+  "Kannonbiraki Benihime Aratame": 7
+ },
+ "اذكر شيئًا يرتبط بهيتسوغايا": {
+  "Hyorinmaru": 35,
+  "Daiguren Hyorinmaru": 20,
+  "Rangiku Matsumoto": 20,
+  "Momo Hinamori": 20,
+  "Karin Kurosaki": 5
+ },
+ "اذكر شيئًا يرتبط بياماموتو": {
+  "Ryujin Jakka": 40,
+  "Zanka no Tachi": 25,
+  "Chojiro Sasakibe": 10,
+  "Shunsui Kyoraku": 8,
+  "Jushiro Ukitake": 8,
+  "Yhwach": 9
+ },
+ "اذكر شيئًا يرتبط بكينباتشي": {
+  "Yachiru Kusajishi": 30,
+  "Ikkaku Madarame": 15,
+  "Retsu Unohana": 15,
+  "Ichigo Kurosaki": 15,
+  "Yumichika Ayasegawa": 10,
+  "Nnoitra Gilga": 8,
+  "Reiatsu": 7
+ },
+ "اذكر شيئًا يرتبط بأولكيورا": {
+  "Orihime Inoue": 35,
+  "Ichigo Kurosaki": 25,
+  "Las Noches": 15,
+  "Cero": 15,
+  "Resurreccion": 10
+ },
+ "اذكر شيئًا يرتبط بغريمجو": {
+  "Ichigo Kurosaki": 40,
+  "Gran Rey Cero": 15,
+  "Cero": 10,
+  "Orihime Inoue": 15,
+  "Las Noches": 10,
+  "Resurreccion": 10
+ },
+ "اذكر شيئًا يرتبط بروكيا": {
+  "Sode no Shirayuki": 30,
+  "Ichigo Kurosaki": 25,
+  "Byakuya Kuchiki": 15,
+  "Renji Abarai": 10,
+  "Kaien Shiba": 8,
+  "Hakka no Togame": 7,
+  "Hisana Kuchiki": 5
+ },
+ "اذكر شيئًا يرتبط بجين إيتشيمارو": {
+  "Shinso": 35,
+  "Rangiku Matsumoto": 30,
+  "Sosuke Aizen": 25,
+  "Kamishini no Yari": 10,
+  "Izuru Kira": 8
+ },
+ "اذكر شخصًا عاش في الروكونغاي قبل أن يصير شينيغامي": {
+  "Renji Abarai": 30,
+  "Rukia Kuchiki": 25,
+  "Toshiro Hitsugaya": 15,
+  "Rangiku Matsumoto": 15,
+  "Gin Ichimaru": 10,
+  "Momo Hinamori": 5,
+  "Kenpachi Zaraki": 5
+ },
+ "اذكر عدوًا رئيسيًا في بليتش": {
+  "Sosuke Aizen": 45,
+  "Yhwach": 30,
+  "Kugo Ginjo": 8,
+  "Gin Ichimaru": 7,
+  "Ulquiorra Cifer": 5,
+  "Grimmjow Jaegerjaquez": 5
+ },
+ "اذكر شخصًا يقاتل بيديه أو بجسده أكثر من السيف": {
+  "Yasutora Sado": 30,
+  "Yoruichi Shihoin": 25,
+  "Soi Fon": 15,
+  "Yammy Llargo": 10,
+  "Tatsuki Arisawa": 10
+ },
+ "اذكر شخصًا بشريًا يملك قوى في بليتش": {
+  "Ichigo Kurosaki": 25,
+  "Orihime Inoue": 20,
+  "Yasutora Sado": 20,
+  "Uryu Ishida": 20,
+  "Kugo Ginjo": 5,
+  "Shukuro Tsukishima": 5,
+  "Karin Kurosaki": 5
+ }
+}

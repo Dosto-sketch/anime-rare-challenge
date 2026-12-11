@@ -1,0 +1,200 @@
+{
+ "اذكر عضوًا في رابطة العدالة": {
+  "Batman": 25,
+  "Superman": 22,
+  "Wonder Woman": 18,
+  "The Flash": 13,
+  "Aquaman": 12,
+  "Cyborg": 7,
+  "Green Lantern": 2,
+  "Martian Manhunter": 1
+ },
+ "اذكر بطلًا خارقًا من دي سي": {
+  "Batman": 28,
+  "Superman": 25,
+  "Wonder Woman": 12,
+  "The Flash": 10,
+  "Aquaman": 8,
+  "Shazam": 4,
+  "Cyborg": 3,
+  "Green Lantern": 3,
+  "Black Adam": 2,
+  "Supergirl": 2,
+  "Martian Manhunter": 1,
+  "Robin": 1,
+  "Nightwing": 1
+ },
+ "اذكر شريرًا من أعداء باتمان": {
+  "Joker": 35,
+  "Bane": 15,
+  "Riddler": 10,
+  "Penguin": 9,
+  "Two-Face": 8,
+  "Catwoman": 6,
+  "Scarecrow": 5,
+  "Harley Quinn": 4,
+  "Ra's al Ghul": 4,
+  "Poison Ivy": 2,
+  "Mr. Freeze": 1,
+  "Killer Croc": 1
+ },
+ "اذكر شريرًا في عالم دي سي": {
+  "Joker": 30,
+  "Lex Luthor": 15,
+  "Darkseid": 8,
+  "General Zod": 7,
+  "Bane": 8,
+  "Doomsday": 6,
+  "Steppenwolf": 5,
+  "Ares": 4,
+  "Black Adam": 3,
+  "Harley Quinn": 4,
+  "Cheetah": 2,
+  "Black Manta": 3,
+  "Reverse-Flash": 2,
+  "Sinestro": 1,
+  "Riddler": 2
+ },
+ "اذكر عضوًا في فرقة الانتحار (Suicide Squad)": {
+  "Harley Quinn": 35,
+  "Deadshot": 18,
+  "King Shark": 10,
+  "Bloodsport": 8,
+  "Peacemaker": 8,
+  "Captain Boomerang": 6,
+  "Killer Croc": 4,
+  "El Diablo": 3,
+  "Enchantress": 2,
+  "Ratcatcher 2": 2,
+  "Polka-Dot Man": 2,
+  "Katana": 2
+ },
+ "اذكر شخصًا يساعد باتمان": {
+  "Alfred": 35,
+  "Robin": 20,
+  "Commissioner Gordon": 18,
+  "Lucius Fox": 10,
+  "Catwoman": 6,
+  "Batgirl": 5,
+  "Nightwing": 4,
+  "Rachel Dawes": 2
+ },
+ "اذكر شيئًا يرتبط بسوبرمان": {
+  "Krypton": 20,
+  "Kryptonite": 18,
+  "Lois Lane": 15,
+  "Metropolis": 10,
+  "Red cape": 8,
+  "Lex Luthor": 8,
+  "Daily Planet": 5,
+  "Smallville": 4,
+  "General Zod": 4,
+  "Fortress of Solitude": 3,
+  "Martha Kent": 2,
+  "Jor-El": 2,
+  "Doomsday": 1
+ },
+ "اذكر شيئًا من أدوات باتمان": {
+  "Batmobile": 30,
+  "Batarang": 18,
+  "Batsuit": 12,
+  "Utility belt": 12,
+  "Bat-Signal": 10,
+  "Batcave": 8,
+  "Grappling gun": 5,
+  "Batwing": 5
+ },
+ "اذكر مدينة أو مكانًا في عالم دي سي": {
+  "Gotham": 35,
+  "Metropolis": 22,
+  "Themyscira": 8,
+  "Atlantis": 10,
+  "Krypton": 8,
+  "Central City": 6,
+  "Arkham Asylum": 4,
+  "Smallville": 3,
+  "Batcave": 2,
+  "Wayne Manor": 1,
+  "Daily Planet": 1
+ },
+ "اذكر شيئًا يرتبط بوندر وومن": {
+  "Lasso of Truth": 30,
+  "Themyscira": 18,
+  "Steve Trevor": 15,
+  "Amazons": 10,
+  "Ares": 8,
+  "Bracelets": 8,
+  "Cheetah": 6,
+  "Hippolyta": 5
+ },
+ "اذكر شيئًا يرتبط بأكوامان": {
+  "Atlantis": 35,
+  "Trident": 25,
+  "Mera": 15,
+  "Black Manta": 12,
+  "Ocean Master": 10,
+  "Vulko": 3
+ },
+ "اذكر شيئًا يرتبط بفلاش": {
+  "Speed Force": 30,
+  "Central City": 20,
+  "Iris West": 15,
+  "Reverse-Flash": 15,
+  "Lightning": 15,
+  "Nora Allen": 8
+ },
+ "اذكر شخصًا من عائلة سوبرمان أو المقربين منه": {
+  "Lois Lane": 35,
+  "Martha Kent": 20,
+  "Jonathan Kent": 15,
+  "Jor-El": 15,
+  "Supergirl": 10,
+  "Jimmy Olsen": 3,
+  "Perry White": 2
+ },
+ "اذكر شريرًا واجه سوبرمان": {
+  "Lex Luthor": 40,
+  "General Zod": 30,
+  "Doomsday": 20,
+  "Darkseid": 5,
+  "Black Adam": 5
+ },
+ "اذكر شخصًا من عائلة باتمان (الخفافيش)": {
+  "Robin": 30,
+  "Alfred": 25,
+  "Batgirl": 15,
+  "Nightwing": 15,
+  "Catwoman": 15
+ },
+ "اذكر شخصية مجنونة أو تعيش في مصحة أركهام": {
+  "Joker": 35,
+  "Harley Quinn": 25,
+  "Scarecrow": 12,
+  "Riddler": 10,
+  "Two-Face": 8,
+  "Poison Ivy": 5,
+  "Killer Croc": 5
+ },
+ "اذكر شخصية من فيلم The Dark Knight": {
+  "Batman": 25,
+  "Joker": 30,
+  "Two-Face": 15,
+  "Alfred": 10,
+  "Commissioner Gordon": 8,
+  "Rachel Dawes": 6,
+  "Lucius Fox": 5,
+  "Scarecrow": 1
+ },
+ "اذكر شيئًا يرتبط بالجوكر": {
+  "Harley Quinn": 20,
+  "The smile": 15,
+  "Batman": 15,
+  "Playing cards": 12,
+  "\"Why so serious?\"": 10,
+  "Clown": 8,
+  "The stairs": 6,
+  "Purple suit": 6,
+  "Gotham": 5,
+  "Arkham Asylum": 3
+ }
+}

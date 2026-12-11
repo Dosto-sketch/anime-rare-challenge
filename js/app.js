@@ -50,7 +50,7 @@ async function selectGame(id) {
 // Each game is its own world: its scene behind everything, its colours and material on the panels (see style.css).
 const art = (id, small) => `img/bg/${id}${small ? "-sm" : ""}.jpg`;
 // Scenes that exist in real 4K (never upscaled): a 3840px file for big or sharp screens.
-const XL = new Set(["op", "hxh", "aot", "got", "hotd", "bb", "fb", "monster", "sopranos", "dexter", "dark", "aksk", "naruto", "jjk", "jojo"]);
+const XL = new Set(["op", "hxh", "aot", "got", "hotd", "bb", "fb", "monster", "sopranos", "dexter", "dark", "aksk", "naruto", "jjk", "jojo", "bleach", "hp", "mcu", "dc", "re", "rdr", "tlou", "souls", "sh", "gow", "daily"]);
 const artXL = id => XL.has(id) ? `img/bg/${id}-xl.jpg` : art(id);
 function applyTheme(id) {
   document.body.dataset.game = id;
@@ -89,11 +89,15 @@ const tierChip = (t, label = t.name) => `<span class="chip" data-tier="${t.id}">
 const tierLegend = () => `<div class="legend"><span class="muted">مستويات الندرة:</span>${[...TIERS].reverse().map(t => tierChip(t)).join("")}</div>`;
 const numAr = n => n.toLocaleString("ar-SA-u-nu-latn");
 
-// The front door: pick a category first (anime, series, sports), then a work inside it.
+// The front door: pick a category first (anime, series, movies, games, sports, daily life, general), then a work inside it.
 const CAT_INFO = {
   anime: { sub: "ون بيس، ناروتو، هجوم العمالقة وغيرها" },
   series: { sub: "صراع العروش، بريكنغ باد، دارك وغيرها" },
+  movies: { sub: "هاري بوتر، مارفل، سيد الخواتم وغيرها" },
+  games: { sub: "ريزدنت إيفل، ريد ديد، غاد أوف وار وغيرها" },
   sports: { sub: "كرة القدم: لاعبين وأندية وبطولات" },
+  daily: { sub: "جيعان وش تاكل؟ صحيت وش أول شي تسويه؟" },
+  general: { sub: "كلمات مرتبطة: كلمة وحدة وأنت تربط" },
 };
 let lastCat = null;
 // ":2": points became relative to each question in December 2026; older bests were on another scale.

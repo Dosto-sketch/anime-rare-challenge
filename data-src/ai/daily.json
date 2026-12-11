@@ -1,0 +1,327 @@
+{
+ "لو كنت جيعان، وش بتاكل؟": {
+  "Shawarma": 22,
+  "Burger": 20,
+  "Kabsa": 15,
+  "Pizza": 12,
+  "Broast": 9,
+  "Sandwich": 7,
+  "Indomie": 6,
+  "Shakshuka": 4,
+  "Sushi": 3,
+  "Pasta": 2
+ },
+ "لو قمت من النوم، وش أول شي بتسويه؟": {
+  "Check my phone": 34,
+  "Pray": 16,
+  "Bathroom": 12,
+  "Wash my face": 10,
+  "Sleep more": 9,
+  "Turn off the alarm": 7,
+  "Drink water": 5,
+  "Brush my teeth": 4,
+  "Stretch": 2,
+  "Make the bed": 1
+ },
+ "لو عطشان، وش بتشرب؟": {
+  "Water": 50,
+  "Juice": 14,
+  "Soft drink": 12,
+  "Tea": 7,
+  "Coffee": 7,
+  "Milk": 5,
+  "Energy drink": 5
+ },
+ "وش تشرب الصبح؟": {
+  "Coffee": 45,
+  "Tea": 25,
+  "Water": 10,
+  "Juice": 8,
+  "Milk": 7,
+  "Energy drink": 5
+ },
+ "لو زهقان في البيت، وش بتسوي؟": {
+  "Check my phone": 30,
+  "Watch TV": 22,
+  "Play games": 16,
+  "Sleep": 10,
+  "Go out": 10,
+  "Eat": 6,
+  "Read": 3,
+  "Clean": 3
+ },
+ "وش آخر شي تسويه قبل تنام؟": {
+  "Check my phone": 45,
+  "Brush my teeth": 15,
+  "Pray": 15,
+  "Turn off the alarm": 9,
+  "Bathroom": 7,
+  "Read": 4,
+  "Wash my face": 5
+ },
+ "لو جاك صداع، وش بتسوي؟": {
+  "Panadol": 45,
+  "Sleep it off": 25,
+  "Water": 12,
+  "Coffee": 8,
+  "Tea": 5,
+  "Hospital": 5
+ },
+ "لو جاك زكام، وش بتسوي؟": {
+  "Panadol": 30,
+  "Rest": 20,
+  "Honey": 14,
+  "Lemon": 10,
+  "Ginger": 8,
+  "Hospital": 8,
+  "Soup": 6,
+  "Vicks": 4
+ },
+ "وش أكثر شي تحطه في الشاي؟": {
+  "Sugar": 45,
+  "Mint": 25,
+  "Milk": 15,
+  "Cardamom": 8,
+  "Saffron": 4,
+  "Nothing": 3
+ },
+ "وش تحط على البطاطس المقلية؟": {
+  "Ketchup": 45,
+  "Salt": 25,
+  "Mayonnaise": 12,
+  "Cheese": 8,
+  "Hot sauce": 6,
+  "Garlic": 4
+ },
+ "وش أول شي تتأكد إنه معك قبل تطلع من البيت؟": {
+  "Phone": 45,
+  "Keys": 20,
+  "Wallet": 18,
+  "Perfume": 6,
+  "Glasses": 3,
+  "ID card": 4,
+  "Headphones": 2,
+  "Watch": 2
+ },
+ "وش الشي اللي تدوره في البيت كل شوي؟": {
+  "Phone": 25,
+  "Remote": 22,
+  "Keys": 20,
+  "Charger": 15,
+  "Wallet": 8,
+  "Glasses": 5,
+  "Headphones": 5
+ },
+ "وش أكثر شي يضيع منك؟": {
+  "Keys": 28,
+  "Phone": 20,
+  "Charger": 15,
+  "Remote": 12,
+  "Wallet": 10,
+  "Headphones": 6,
+  "Pen": 5,
+  "Glasses": 4
+ },
+ "وش أكثر شي يضايقك في الصيف؟": {
+  "Heat": 55,
+  "Mosquitoes": 15,
+  "Traffic": 10,
+  "Battery": 5,
+  "Bills": 10,
+  "Noise": 5
+ },
+ "وش أكثر شي يضايقك في يومك؟": {
+  "Traffic": 25,
+  "Early mornings": 18,
+  "Work": 15,
+  "Slow internet": 12,
+  "Noise": 10,
+  "Queue": 8,
+  "Battery": 7,
+  "Bills": 5
+ },
+ "وش أكثر شغلة بيت تكرهها؟": {
+  "Washing dishes": 35,
+  "Laundry": 18,
+  "Ironing": 15,
+  "Vacuuming": 12,
+  "Taking out the trash": 8,
+  "Cooking": 7,
+  "Groceries": 5
+ },
+ "كيف تروح دوامك أو مدرستك؟": {
+  "Car": 60,
+  "Uber": 12,
+  "Bus": 10,
+  "Metro": 8,
+  "On foot": 7,
+  "Bike": 3
+ },
+ "وين تروح لو بغيت تطلع مع ربعك؟": {
+  "Café": 35,
+  "Restaurant": 22,
+  "Mall": 15,
+  "Desert trip": 10,
+  "Beach": 8,
+  "Cinema": 5,
+  "Park": 5
+ },
+ "وين تروح في الإجازة؟": {
+  "Travel": 35,
+  "Beach": 15,
+  "Desert trip": 12,
+  "Grandma's house": 12,
+  "Home": 10,
+  "Mall": 8,
+  "Park": 4,
+  "Cinema": 4
+ },
+ "وش تقول لو أحد ساعدك؟": {
+  "Thanks": 70,
+  "Welcome": 10,
+  "Sorry": 5,
+  "Wallah": 5,
+  "Inshallah": 5,
+  "Yalla": 5
+ },
+ "وش أول كلمة تقولها لما تدخل مكان فيه ناس؟": {
+  "Peace be upon you": 70,
+  "Hi": 15,
+  "Good morning": 8,
+  "Welcome": 4,
+  "Yalla": 3
+ },
+ "وش تقول لما تطلع من عند أحد؟": {
+  "Bye": 55,
+  "Peace be upon you": 15,
+  "Thanks": 15,
+  "Yalla": 8,
+  "Inshallah": 7
+ },
+ "وش أكثر كلمة تقولها في يومك؟": {
+  "Inshallah": 25,
+  "Wallah": 25,
+  "Yalla": 20,
+  "Thanks": 12,
+  "Peace be upon you": 10,
+  "Sorry": 8
+ },
+ "وش عذرك لما تتأخر؟": {
+  "Stuck": 45,
+  "Overslept": 25,
+  "Car broke down": 10,
+  "Sick": 10,
+  "Forgot": 10
+ },
+ "لو صار عندك مليون ريال، وش أول شي تشتريه؟": {
+  "New car": 40,
+  "A house": 30,
+  "iPhone": 8,
+  "Travel": 12,
+  "PlayStation": 5,
+  "Laptop": 5
+ },
+ "مين أول شخص تتصل عليه لو صار لك شي؟": {
+  "Mom": 35,
+  "Dad": 20,
+  "My friend": 15,
+  "My brother": 12,
+  "My wife": 10,
+  "My sister": 6,
+  "Nobody": 2
+ },
+ "مين تكلم أكثر واحد في يومك؟": {
+  "Mom": 25,
+  "My friend": 30,
+  "My wife": 15,
+  "My brother": 12,
+  "My sister": 8,
+  "Dad": 10
+ },
+ "وش أكثر شي تحتاجه في حياتك؟": {
+  "Money": 25,
+  "Family": 20,
+  "Happiness": 15,
+  "Peace of mind": 12,
+  "Health": 12,
+  "Love": 8,
+  "Time": 5,
+  "Sleep": 3
+ },
+ "وش أول شي تسويه لما توصل البيت؟": {
+  "Shower": 20,
+  "Eat": 20,
+  "Sleep": 15,
+  "Get dressed": 15,
+  "Check my phone": 10,
+  "Pray": 10,
+  "Watch TV": 5,
+  "Drink water": 5
+ },
+ "وش أول شي تسويه لما تقوم يوم الجمعة؟": {
+  "Shower": 30,
+  "Pray": 20,
+  "Eat": 15,
+  "Sleep more": 12,
+  "Check my phone": 12,
+  "Perfume": 6,
+  "Make coffee": 5
+ },
+ "وش تاكل وأنت تشوف فيلم؟": {
+  "Snack": 40,
+  "Pizza": 15,
+  "Burger": 10,
+  "Sandwich": 8,
+  "Fruit": 7,
+  "Indomie": 5,
+  "Shawarma": 8,
+  "Dates": 2,
+  "Juice": 5
+ },
+ "وش أكثر شي تشتريه من البقالة؟": {
+  "Water": 25,
+  "Snack": 25,
+  "Soft drink": 15,
+  "Juice": 10,
+  "Milk": 10,
+  "Indomie": 8,
+  "Energy drink": 7
+ },
+ "وش تسوي إذا ما جاك نوم؟": {
+  "Check my phone": 45,
+  "Watch TV": 15,
+  "Read": 10,
+  "Play games": 10,
+  "Listen to music": 8,
+  "Eat": 5,
+  "Walk": 4,
+  "Pray": 3
+ },
+ "وش تسوي لما تعصب؟": {
+  "Nothing": 25,
+  "Scream": 20,
+  "Go out": 15,
+  "Sleep": 10,
+  "Walk": 10,
+  "Cry": 8,
+  "Eat": 7,
+  "Listen to music": 5
+ },
+ "وش تسوي أول ما ينزل الراتب؟": {
+  "Groceries": 25,
+  "Bills": 25,
+  "Restaurant": 15,
+  "Mall": 15,
+  "Travel": 10,
+  "Café": 10
+ },
+ "وش تسوي في الويكند؟": {
+  "Sleep in": 25,
+  "Go out": 25,
+  "Grandma's house": 15,
+  "Desert trip": 10,
+  "Watch TV": 10,
+  "Play games": 10,
+  "Gym": 5
+ }
+}
