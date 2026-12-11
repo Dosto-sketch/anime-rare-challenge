@@ -16,7 +16,17 @@
 //        answers: "k1 k2 k3", or an array of: "key" | ["key", boost] | [arabic, english, fame, [aliases]]
 //        boost (default 1) scales a fame inside one question, for an answer that question makes obvious
 //        (the swordsman in "name a swordsman").
+//
+// Real numbers: when data-src/wiki/<id>.json exists (from fetch-wiki.mjs), a question's rates come from
+// one real measure for all its answers, the one that covers most of them:
+//   fan-wiki links to the answer's page (weight = links^1.5: links alone run flatter than how often people
+//   name the lead), or
+//   views of its Wikipedia article (weight = views^0.75: views run from thousands to millions).
+// The measure must cover at least 60% of the answers (and 2). An answer it does not cover gets a weight
+// from its fame, put on the same scale as the covered answers (the median ratio between the two). A question
+// no measure covers keeps fame^2 as above.
 import { readdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
+import { pathToFileURL } from "node:url";
 
 const SRC = new URL("../data-src/", import.meta.url), OUT = new URL("../js/data/", import.meta.url);
 const MAX_ANSWERS = 60;
@@ -34,11 +44,38 @@ export function shares(weights) {
   return out.map(v => Math.min(99, v));
 }
 
+const MEASURES = [["w", n => Math.pow(n, 1.5)], ["p", n => Math.pow(n, 0.75)]];
+export const usedMeasure = { w: 0, p: 0, fame: 0 };
+// Weights for one question's answers [{key, fame, b}] (b: the question's boost for that answer).
+export function weights(ans, real) {
+  const fameW = a => Math.pow(a.fame * a.b, 2);
+  if (!real) { usedMeasure.fame++; return ans.map(fameW); }
+  let best = null;
+  for (const [m, f] of MEASURES) {
+    const cov = ans.filter(a => real[a.key]?.[m]?.[1] > 0).length;
+    if (cov >= 2 && cov >= 0.6 * ans.length && (!best || cov > best.cov)) best = { m, f, cov };
+  }
+  if (!best) { usedMeasure.fame++; return ans.map(fameW); }
+  usedMeasure[best.m]++;
+  const val = a => real[a.key]?.[best.m]?.[1] > 0 ? best.f(real[a.key][best.m][1]) : null;
+  // scale fame to the measure: weight ~ fame^2, so compare sqrt(weight) with fame
+  const ratios = ans.filter(a => val(a) !== null).map(a => Math.sqrt(val(a)) / a.fame).sort((x, y) => x - y);
+  const k = ratios[ratios.length >> 1];
+  const realW = ans.map(a => (val(a) ?? Math.pow(a.fame * k, 2)) * a.b * a.b);
+  // Blend with the estimate (geometric mean of the two shares): link counts move the order, but one noisy
+  // count (a navbox that links every main character, a page that shares its name) can't take a question over.
+  const share = w => { const t = w.reduce((x, y) => x + y, 0); return w.map(x => x / t); };
+  const r = share(realW), f = share(ans.map(fameW));
+  return r.map((x, i) => Math.sqrt(x * f[i]));
+}
+
 async function build(id) {
   const src = await import(new URL(`${id}.mjs`, SRC).href);
   const famePath = new URL(`${id}.fame.json`, SRC);
   const fameOf = existsSync(famePath) ? JSON.parse(readFileSync(famePath, "utf8")) : {};
-  const E = src.E, ents = [], index = new Map();
+  const E = src.E, ents = [], index = new Map(), keyOf = [];
+  const realPath = new URL(`wiki/${id}.json`, SRC);
+  const real = existsSync(realPath) ? JSON.parse(readFileSync(realPath, "utf8")) : null;
   const entity = (key, inline) => {
     if (inline) { const k = "\u0000" + inline[1]; if (!index.has(k)) { index.set(k, ents.length); ents.push(inline); } return index.get(k); }
     if (!E[key]) throw new Error(`${id}: unknown entity "${key}"`);
@@ -46,7 +83,7 @@ async function build(id) {
       const [ar, en, fame, al] = E[key];
       const f = fame ?? fameOf[en];
       if (!(f >= 1)) throw new Error(`${id}: "${key}" (${en}) has no fame`);
-      index.set(key, ents.length); ents.push([ar, en, f, al || []]);
+      index.set(key, ents.length); keyOf[ents.length] = key; ents.push([ar, en, f, al || []]);
     }
     return index.get(key);
   };
@@ -60,7 +97,7 @@ async function build(id) {
     if (picks.length < 2) throw new Error(`${id} Q${qi}: needs 2+ answers`);
     if (picks.length > MAX_ANSWERS) throw new Error(`${id} Q${qi}: more than ${MAX_ANSWERS} answers`);
     if (new Set(picks.map(p => p.i)).size !== picks.length) throw new Error(`${id} Q${qi}: an answer is listed twice`);
-    const pct = shares(picks.map(p => Math.pow(ents[p.i][2] * p.b, 2)));
+    const pct = shares(weights(picks.map(p => ({ key: keyOf[p.i], fame: ents[p.i][2], b: p.b })), real));
     return [q, picks.map((p, k) => [p.i, pct[k]]).sort((a, b) => b[1] - a[1])];
   });
   const seen = new Set();
@@ -75,12 +112,19 @@ async function build(id) {
   return questions.filter(([, a]) => a.length >= 5).length; // playable: the game only asks questions with 5+ answers
 }
 
-const ids = process.argv.slice(2).length ? process.argv.slice(2)
-  : readdirSync(SRC).filter(f => /^[a-z0-9]+\.mjs$/.test(f)).map(f => f.replace(".mjs", ""));
-const counts = {};
-for (const id of ids) { counts[id] = await build(id); console.log(`${id}: ${counts[id]} playable questions (5+ answers)`); }
-// how many questions each bank has, for the game list (without loading every bank)
-const countsPath = new URL("counts.js", OUT);
-const all = existsSync(countsPath) ? JSON.parse(readFileSync(countsPath, "utf8").match(/= (\{.*\});/)[1]) : {};
-Object.assign(all, counts);
-writeFileSync(countsPath, `// Generated by scripts/build-data.mjs\nexport const COUNTS = ${JSON.stringify(all)};\n`);
+// Build only when run (the tests import weights() from here).
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const ids = process.argv.slice(2).length ? process.argv.slice(2)
+    : readdirSync(SRC).filter(f => /^[a-z0-9]+\.mjs$/.test(f)).map(f => f.replace(".mjs", ""));
+  const counts = {};
+  for (const id of ids) {
+    Object.keys(usedMeasure).forEach(k => { usedMeasure[k] = 0; });
+    counts[id] = await build(id);
+    console.log(`${id}: ${counts[id]} playable questions (5+ answers); rates from fan wiki ${usedMeasure.w}, Wikipedia ${usedMeasure.p}, fame ${usedMeasure.fame}`);
+  }
+  // how many questions each bank has, for the game list (without loading every bank)
+  const countsPath = new URL("counts.js", OUT);
+  const all = existsSync(countsPath) ? JSON.parse(readFileSync(countsPath, "utf8").match(/= (\{.*\});/)[1]) : {};
+  Object.assign(all, counts);
+  writeFileSync(countsPath, `// Generated by scripts/build-data.mjs\nexport const COUNTS = ${JSON.stringify(all)};\n`);
+}
