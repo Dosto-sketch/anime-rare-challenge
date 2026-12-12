@@ -12,6 +12,7 @@ import { loadSeen, clearSeen, markSeen, orderUnseen } from "./seen.js";
 import { shareResult } from "./share.js";
 import { teamsScreen, teamsBack, leaveTeams } from "./teams.js";
 import { PAGES } from "./pages.js";
+import { AVATARS } from "./avatars.js";
 import { WORLDS, loadFaces, loadCardFaces, cardAt, framing } from "./worlds.js";
 import { PROTOCOL, CODE_LEN, secureOK, newCode, cleanCode, validCode, roomSecrets, newIdentity, connect, bankId } from "./net.js";
 
@@ -274,20 +275,13 @@ async function statsScreen() {
   app.querySelector("#st-back").onclick = hubScreen;
 }
 
-// Ready-made pictures: the two best-known characters of each work (img/av/<game>-<n>.jpg).
-const AVATARS = {
-  op: ["لوفي", "زورو"], aot: ["إيرين", "ليفاي"], hxh: ["غون", "كيلوا"], naruto: ["ناروتو", "ساسكي"], jjk: ["غوجو", "إيتادوري"],
-  jojo: ["جوتارو", "ديو"], fma: ["إدوارد", "ألفونس"], berserk: ["غاتس", "غريفيث"], monster: ["تينما", "يوهان"],
-  got: ["جون سنو", "دينيريس"], hotd: ["راينيرا", "دايمون"], bb: ["والتر وايت", "جيسي"], office: ["مايكل سكوت", "دوايت"],
-  dexter: ["دكستر", "ديبرا"], sopranos: ["توني سوبرانو", "كريستوفر"], dark: ["يوناس", "مارثا"], aksk: ["دنك", "إيغ"],
-  fb: ["ميسي", "رونالدو"],
-};
-const avatarGrid = () => CATS.map(([cat, label]) => {
-  const ids = Object.keys(AVATARS).filter(id => GAMES[id]?.cat === cat);
-  if (!ids.length) return "";
-  return `<div class="av-group"><h3>${label}</h3><div class="av-row">${ids.flatMap(id => AVATARS[id].map((name, i) =>
-    `<button type="button" class="av-pick" data-src="img/av/${id}-${i + 1}.jpg" title="${esc(name)} · ${esc(GAMES[id].name)}" aria-label="${esc(name)} من ${esc(GAMES[id].name)}"><img src="img/av/${id}-${i + 1}.jpg" alt="" loading="lazy" decoding="async"><span>${esc(name)}</span></button>`)).join("")}</div></div>`;
-}).join("");
+// Ready-made pictures: the site's own sections, and under the open one its works' characters.
+const avatarCats = CATS.filter(([cat]) => Object.keys(AVATARS).some(id => GAMES[id]?.cat === cat));
+const avatarTabs = open => avatarCats.map(([cat, label]) =>
+  `<button type="button" class="av-cat" data-cat="${cat}" aria-pressed="${cat === open}"><img src="img/cat/${cat}-sm.jpg" alt=""><span>${label}</span></button>`).join("");
+const avatarGrid = cat => Object.keys(AVATARS).filter(id => GAMES[id]?.cat === cat).map(id =>
+  `<div class="av-group"><h3>${esc(GAMES[id].name)}</h3><div class="av-row">${AVATARS[id].map((name, i) =>
+    `<button type="button" class="av-pick" data-src="img/av/${id}-${i + 1}.jpg" aria-label="${esc(name)} من ${esc(GAMES[id].name)}" aria-pressed="false"><img src="img/av/${id}-${i + 1}.jpg" alt="" loading="lazy"><span>${esc(name)}</span></button>`).join("")}</div></div>`).join("");
 
 // ---------- Profile: name and picture, on this device ----------
 let profileBack = null;
@@ -295,7 +289,8 @@ function profileScreen(back) {
   stopTimer(); screen = "profile"; profileBack = back;
   toTop();
   const me = profile();
-  let pic = me.pic;
+  let pic = me.pic, picked = "";
+  let avCat = avatarCats.some(([c]) => c === G?.cat) ? G.cat : avatarCats[0][0];
   app.innerHTML = `
   <section class="sheet narrow pop">
     <button class="link-btn top-back" id="pf-back" type="button">${ICONS.back}<span>رجوع</span></button>
@@ -312,7 +307,8 @@ function profileScreen(back) {
     </div>
     <div class="av-picker">
       <h3 class="av-title">أو اختر صورة جاهزة</h3>
-      ${avatarGrid()}
+      <div class="av-cats">${avatarTabs(avCat)}</div>
+      <div class="av-list" id="av-list"></div>
     </div>
   </section>`;
   const msg = app.querySelector("#pf-msg"), nameIn = app.querySelector("#pf-name");
@@ -326,16 +322,25 @@ function profileScreen(back) {
   app.querySelector("#pf-file").onchange = async e => {
     const f = e.target.files?.[0]; if (!f) return;
     msg.textContent = "";
-    try { pic = await picFromFile(f); draw(); }
+    try { pic = await picFromFile(f); picked = ""; draw(); mark(); }
     catch { msg.textContent = "ما قدرنا نقرأ هالصورة. جرّب صورة ثانية (JPG أو PNG)."; }
   };
-  app.querySelector("#pf-clear").onclick = () => { pic = ""; draw(); };
-  app.querySelectorAll(".av-pick").forEach(b => b.onclick = async () => {
+  app.querySelector("#pf-clear").onclick = () => { pic = ""; picked = ""; draw(); mark(); };
+  const list = app.querySelector("#av-list");
+  const mark = () => list.querySelectorAll(".av-pick").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.src === picked)));
+  const openCat = cat => {
+    avCat = cat; list.innerHTML = avatarGrid(cat); mark();
+    app.querySelectorAll(".av-cat").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.cat === cat)));
+  };
+  openCat(avCat);
+  app.querySelectorAll(".av-cat").forEach(b => b.onclick = () => openCat(b.dataset.cat));
+  list.onclick = async e => {
+    const b = e.target.closest(".av-pick"); if (!b) return;
     msg.textContent = "";
-    try { pic = await picFromFile(await (await fetch(b.dataset.src)).blob()); draw(); toTop(); } // up to the preview and the save button
-    catch { msg.textContent = "ما قدرنا نحمّل الصورة. جرّب مرة ثانية."; toTop(); return; }
-    app.querySelectorAll(".av-pick").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
-  });
+    try { pic = await picFromFile(await (await fetch(b.dataset.src)).blob()); picked = b.dataset.src; draw(); mark(); } // up to the preview and the save button
+    catch { msg.textContent = "ما قدرنا نحمّل الصورة. جرّب مرة ثانية."; }
+    toTop();
+  };
   app.querySelector("#pf-back").onclick = back;
   app.querySelector("#pf-save").onclick = () => {
     setName(nameIn.value); setPic(pic);
