@@ -53,7 +53,7 @@
   "Check my phone": 40,
   "Brush my teeth": 18,
   "Pray": 14,
-  "Turn off the alarm": 10,
+  "Set the alarm": 10,
   "Bathroom": 8,
   "Wash my face": 6,
   "Read": 4
@@ -213,9 +213,9 @@
   "Alarm didn't ring": 6,
   "Forgot": 6
  },
- "لو صار عندك مليون ريال، وش أول شي تشتريه؟": {
-  "New car": 34,
-  "A house": 32,
+ "لو صار عندك مليون ريال، وش أول شي تسويه فيه؟": {
+  "Buy a car": 34,
+  "Buy a house": 32,
   "Travel": 12,
   "Pay off debts": 9,
   "Invest": 8,
@@ -252,7 +252,7 @@
   "Eat": 26,
   "Shower": 18,
   "Sleep": 18,
-  "Get dressed": 14,
+  "Change clothes": 14,
   "Check my phone": 10,
   "Pray": 8,
   "Watch TV": 4,
@@ -264,7 +264,7 @@
   "Eat": 14,
   "Sleep more": 12,
   "Check my phone": 12,
-  "Perfume": 6,
+  "Put on perfume": 6,
   "Make coffee": 4
  },
  "وش تاكل وأنت تشوف فيلم؟": {
