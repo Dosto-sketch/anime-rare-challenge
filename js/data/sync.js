@@ -1,4 +1,4 @@
-// The same-word game ("توارد أفكار"): one word on screen, every player writes ONE word they link to it,
+// The same-word game ("كود نيمز"): one word on screen, every player writes ONE word they link to it,
 // and the room scores only when everybody wrote the same word. No answer list: any word goes.
 // same: words counted as one (a plural, a common other spelling), compared after norm() in match.js.
 const W = [

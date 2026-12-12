@@ -39,7 +39,7 @@ function prefetchRates(Q) {
 }
 const TIME_LIMIT = 30;
 
-// ---------- The same-word game ("توارد أفكار", G.mode "sync") ----------
+// ---------- The same-word game ("كود نيمز", G.mode "sync") ----------
 // A word on screen; every player in the room writes one word; the room scores only when ALL wrote the same one.
 const isSync = () => G.mode === "sync";
 const SYNC_PTS = 100;
@@ -71,7 +71,7 @@ async function selectGame(id) {
 // Each game is its own world: its scene behind everything, its colours and material on the panels (see style.css).
 const art = (id, small) => `img/bg/${id}${small ? "-sm" : ""}.jpg`;
 // Scenes that exist in real 4K (never upscaled): a 3840px file for big or sharp screens.
-const XL = new Set(["op", "hxh", "aot", "got", "hotd", "bb", "fb", "monster", "sopranos", "dexter", "dark", "aksk", "naruto", "jjk", "jojo", "bleach", "hp", "mcu", "dc", "re", "rdr", "tlou", "souls", "sh", "gow", "daily", "homealone", "vinland", "bcs", "st", "spl", "ucl", "epl", "clasico", "letters", "sync"]);
+const XL = new Set(["op", "hxh", "aot", "got", "hotd", "bb", "fb", "monster", "sopranos", "dexter", "dark", "aksk", "naruto", "jjk", "jojo", "bleach", "hp", "mcu", "dc", "re", "rdr", "tlou", "souls", "sh", "gow", "daily", "homealone", "vinland", "bcs", "st", "spl", "ucl", "epl", "clasico"]);
 const artXL = id => XL.has(id) ? `img/bg/${id}-xl.jpg` : art(id);
 function applyTheme(id) {
   document.body.dataset.game = id;
@@ -118,7 +118,7 @@ const CAT_INFO = {
   games: { sub: "ريزدنت إيفل، ريد ديد، غاد أوف وار وغيرها" },
   sports: { sub: "الدوري السعودي، دوري الأبطال، الكلاسيكو وغيرها" },
   daily: { sub: "جيعان وش تاكل؟ صحيت وش أول شي تسويه؟" },
-  general: { sub: "كلمات مرتبطة، اسم حيوان جماد، توارد أفكار" },
+  general: { sub: "كلمات مرتبطة، اسم حيوان جماد، كود نيمز" },
 };
 let lastCat = null;
 // ":2": points became relative to each question in December 2026; older bests were on another scale.
@@ -132,10 +132,9 @@ function hubScreen() {
   const me = profile();
   const tile = ([cat, label], i) => {
     const list = all.filter(g => g.cat === cat);
-    const pics = list.slice(0, 3);
     return `
       <button class="cat-tile" data-cat="${cat}" style="--i:${i}" type="button">
-        <span class="ct-art n${pics.length}" aria-hidden="true">${pics.map(g => `<img src="img/bg/${g.id}-th.jpg" alt="" decoding="async">`).join("")}</span>
+        <img class="ct-art" src="img/cat/${cat}.jpg" alt="">
         <span class="ct-body">
           <span class="ct-name">${label}</span>
           <span class="ct-sub">${CAT_INFO[cat]?.sub || ""}</span>
@@ -194,14 +193,14 @@ function catScreen(cat) {
     <section class="hub-hero cat-head pop">
       <button class="link-btn" id="to-cats" type="button">${ICONS.back}<span>كل الأقسام</span></button>
       <h1>${label}</h1>
-      <p class="lead">اختر العمل اللي تعرفه زين.</p>
+      <p class="lead">${cat === "general" || cat === "daily" ? "اختر اللعبة اللي تعجبك." : "اختر العمل اللي تعرفه زين."}</p>
     </section>
     <div class="games">${list.map((g, i) => `
         <button class="game-card" data-id="${g.id}" style="--i:${i}">
           <img class="gc-art" src="img/bg/${g.id}-th.jpg" alt="" decoding="async" loading="lazy">
           <span class="gc-body">
             <span class="gc-name">${esc(g.name)}</span>
-            <span class="gc-tags"><span class="gc-meta">${g.count} سؤال</span>${bestOf(g) ? `<span class="gc-best">أفضل نتيجة لك <b>${bestOf(g)}</b></span>` : ""}</span>
+            <span class="gc-tags"><span class="gc-meta">${g.count} ${g.mode === "sync" ? "كلمة" : "سؤال"}</span>${bestOf(g) ? `<span class="gc-best">أفضل نتيجة لك <b>${bestOf(g)}</b></span>` : ""}</span>
           </span>
         </button>`).join("")}</div>
   </div>`;
@@ -1090,7 +1089,7 @@ function syncReveal() {
   here.forEach((a, i) => { const k = keys[i] || "∅" + i; if (!groups.has(k)) groups.set(k, { text: a.text, who: [] }); groups.get(k).who.push(S.players[a.p].name); });
   const list = [...groups.values()].sort((x, y) => y.who.length - x.who.length);
   const best = list[0]?.who.length || 0;
-  const line = all ? pickOne(["توارد أفكار! نفس الكلمة بالضبط.", "عقل واحد في كم جسم! كلكم نفس الكلمة.", "تخاطر رسمي! نفس الكلمة."])
+  const line = all ? pickOne(["شفرة وحدة! نفس الكلمة بالضبط.", "عقل واحد في كم جسم! كلكم نفس الكلمة.", "تخاطر رسمي! نفس الكلمة."])
     : best > 1 ? `قربتوا! ${best} من ${here.length} كتبوا نفس الكلمة، بس لازم الكل.` : pickOne(["ولا واحد فيكم يفكّر مثل الثاني!", "كل واحد في وادي.", "تفرّقت الأفكار هالمرة."]);
   const last = S.qi === TOTAL_Q - 1;
   app.innerHTML = `

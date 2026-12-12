@@ -316,12 +316,12 @@ export const GAMES = {
     poster: { kind: "card", t: "NAME · ANIMAL · THING", d: "بالحرف", foot: "", pre: "", mult: 1, post: " نقطة", best: "أفضل نتيجة لك", label: "التقييم" },
   },
   sync: {
-    id: "sync", cat: "general", mode: "sync", count: 89, name: "توارد أفكار", title: "تحدي توارد الأفكار", tagline: "كلكم لازم تكتبون نفس الكلمة",
+    id: "sync", cat: "general", mode: "sync", count: 89, name: "كود نيمز", title: "تحدي كود نيمز", tagline: "كلكم لازم تكتبون نفس الكلمة",
     hero: "تفكّرون بنفس الطريقة؟", questions: null, store: "rare-best-sync", ph: ["دكتور", "تخرج"],
-    accent: "#ff6fae", start: "افتح غرفة",
+    accent: "#4cc9f0", start: "افتح غرفة",
     ranks: [[700, "عقل واحد"], [500, "توأم روح"], [300, "أصحاب من زمان"], [100, "تعرفون بعض شوي"], [0, "غرباء"]],
     crown: "عقل واحد", winner: "هم عقل واحد",
-    poster: { kind: "card", t: "MIND MELD", d: "نفس الكلمة", foot: "", pre: "", mult: 1, post: " نقطة", best: "أفضل نتيجة", label: "التقييم" },
+    poster: { kind: "card", t: "CODENAMES", d: "نفس الكلمة", foot: "", pre: "", mult: 1, post: " نقطة", best: "أفضل نتيجة", label: "التقييم" },
   },
   fb: {
     id: "fb", cat: "sports", name: "كرة القدم", title: "تحدي كرة القدم النادر", tagline: "سجّل بالإجابة اللي ما يتوقعها أحد",

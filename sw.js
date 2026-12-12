@@ -1,7 +1,7 @@
 // Offline and fast repeat visits. Pages, code and data: network first, so an update shows at once,
 // with the saved copy when there is no connection. Pictures and fonts: saved copy first.
 // Live counts (abacus) and online rooms always go to the network.
-const CACHE = "oddo-v12"; // bump when pictures change: they are served from the saved copy first
+const CACHE = "oddo-v13"; // bump when pictures change: they are served from the saved copy first
 const SHELL = ["./", "index.html", "manifest.webmanifest", "img/favicon.svg", "img/icons/icon-192.png"];
 
 self.addEventListener("install", e => {
