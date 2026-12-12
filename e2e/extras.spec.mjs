@@ -69,3 +69,27 @@ test("share my score without a share sheet: the picture downloads and the link i
   expect(await page.evaluate(() => navigator.clipboard.readText())).toContain("هجوم العمالقة");
   expect(errors).toEqual([]);
 });
+
+test("install as an app: the button opens pictures of the steps for this device", async ({ browser }) => {
+  for (const [ua, name, steps] of [
+    ["Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1", "آيفون", 4],
+    ["Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36", "أندرويد", 4],
+    [undefined, "كمبيوتر", 3],
+  ]) {
+    const ctx = await browser.newContext(ua ? { userAgent: ua, viewport: { width: 390, height: 844 } } : {});
+    const page = await ctx.newPage(), errors = watchErrors(page);
+    await page.goto("/");
+    await page.getByRole("button", { name: "تبيه تحمّله كتطبيق؟" }).click();
+    await expect(page.locator("dialog.inst .seg[aria-pressed=true]")).toHaveText(name);
+    await expect(page.locator(".inst-steps .shot")).toHaveCount(steps);
+    await page.locator("dialog.inst .seg", { hasText: "آيفون" }).click();
+    await expect(page.locator(".inst-steps")).toContainText("إضافة إلى الشاشة الرئيسية");
+    // the browser's own install prompt, when it comes, gets a button that uses it once
+    await page.evaluate(() => { const e = new Event("beforeinstallprompt"); e.prompt = () => { window.__asked = true; }; e.userChoice = Promise.resolve({ outcome: "accepted" }); dispatchEvent(e); });
+    await page.locator("#inst-now").click();
+    expect(await page.evaluate(() => window.__asked)).toBe(true);
+    await expect(page.locator("dialog.inst")).toBeHidden();
+    expect(errors).toEqual([]);
+    await ctx.close();
+  }
+});

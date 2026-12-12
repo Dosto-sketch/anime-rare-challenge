@@ -3,6 +3,7 @@ import { tierOf, ICONS, LOGO, esc } from "./ui.js";
 import { drawLeaderboard } from "./board.js";
 import { findAnswer, pointsFor, prepGame, severalNames, norm } from "./match.js";
 import { sfx, isSoundOn, setSoundOn } from "./sound.js";
+import { installHTML, bindInstall } from "./install.js";
 import { profile, setName, setPic, picFromFile, cleanName, cleanPic, initial, NAME_MAX } from "./profile.js";
 import { smoothScroll, toTop, rollNumbers, tilt, splitFlap } from "./fx.js";
 import { countVisit, countPlay, readStats, countAnswer, readAnswers, readCounts } from "./stats.js";
@@ -172,7 +173,7 @@ function hubScreen() {
     b.addEventListener("pointerenter", show); b.addEventListener("focus", show);
   });
   app.querySelector("#hub-me").onclick = () => profileScreen(hubScreen);
-  bindInstall();
+  bindInstall(app);
   showScene(all[0].id);
 }
 
@@ -389,7 +390,6 @@ function home() {
 // Messages are encrypted and signed (see net.js).
 let db = typeof globalThis.mqtt !== "undefined" && secureOK; // online play needs the messaging library and https
 let screen = "home";
-let installEvt = null; // the browser's install prompt, when it offers one
 const MAX_PLAYERS = 5;
 const BEAT = 3000;          // host re-sends the room, players ping, this often
 const GONE_AFTER = 60000;   // silence longer than this = that player (or the host) left. Long on purpose: a phone
@@ -1377,26 +1377,6 @@ if (location.hash === "#stats") statsScreen(); else if (location.hash === "#team
 // A link to #about, #privacy or #teams from inside the site (no reload).
 addEventListener("hashchange", () => { const h = location.hash.slice(1); if (PAGES[h]) pageScreen(h); else if (h === "teams") openTeams(); else if (h.startsWith("tj=")) openTeams({ join: h.slice(3) }); });
 
-// ---------- Install on the phone ----------
-// Android/desktop Chrome and Edge offer an install prompt we can trigger from a button;
-// iPhone Safari has none, so it gets a one-line how-to instead. Hidden once installed.
-function standalone() { return matchMedia("(display-mode: standalone)").matches || navigator.standalone === true; }
-function isIOS() { return /iphone|ipad|ipod/i.test(navigator.userAgent) && !/crios|fxios|edgios/i.test(navigator.userAgent); }
-function installHTML() {
-  if (standalone()) return "";
-  if (installEvt) return `<button class="install-chip" id="install" type="button">${ICONS.download}<span>ثبّت أودو على جوالك</span></button>`;
-  if (isIOS()) return `<p class="install-hint">${ICONS.download}<span>تبيه تطبيق؟ اضغط زر المشاركة في سفاري ثم «إضافة إلى الشاشة الرئيسية».</span></p>`;
-  return "";
-}
-function bindInstall() {
-  const b = app.querySelector("#install");
-  if (b) b.onclick = async () => { const e = installEvt; installEvt = null; b.remove(); if (e) { e.prompt(); try { await e.userChoice; } catch {} } };
-}
-addEventListener("beforeinstallprompt", e => {
-  e.preventDefault(); installEvt = e;
-  if (screen === "hub" && !app.querySelector("#install")) { app.querySelector(".hub-hero")?.insertAdjacentHTML("beforeend", installHTML()); bindInstall(); }
-});
-addEventListener("appinstalled", () => { installEvt = null; app.querySelector("#install")?.remove(); });
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
   const reg = () => navigator.serviceWorker.register("sw.js").catch(() => {});
   if (document.readyState === "complete") reg(); else addEventListener("load", reg);
