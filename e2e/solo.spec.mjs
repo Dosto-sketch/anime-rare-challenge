@@ -94,3 +94,25 @@ test("a profile: name and picture are kept on this device and land on the winner
   await expect(page.locator("#nav-me img")).toHaveCount(0);
   expect(errors).toEqual([]);
 });
+
+test("play now: straight into a round, and it remembers the last game", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/");
+  await expect(page.locator("#hub-play")).toBeInViewport(); // the first thing to do, without scrolling
+  await expect(page.locator("#hub-play")).toContainText("ون بيس");
+  await page.click("#hub-play");
+  const Q = question(await page.locator(".qtext").textContent()), a = rarest(Q);
+  await page.fill("#ans", a[0]);
+  await page.click("#f button[type=submit]");
+  const pts = pointsOf(a[2], Q.a.map(x => x[2]));
+  await expect(page.locator(".bounty .by-sum")).toContainText(`${pts},000,000`); // the answer's own WANTED poster
+  await expect(page.locator(".bounty .pts")).toHaveText(`+${pts}`);
+  await expect(page.locator("#hud")).toContainText(`${pts}`);
+  await expect(page.locator("#next")).toBeInViewport(); // next stays in reach however long the list is
+  await page.goto("/");
+  await openGame(page, "aot");
+  await page.click("#go");
+  await page.goto("/");
+  await expect(page.locator("#hub-play")).toContainText(GAMES.aot.name);
+  expect(errors).toEqual([]);
+});

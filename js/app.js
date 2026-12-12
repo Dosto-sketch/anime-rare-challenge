@@ -76,6 +76,7 @@ const XL = new Set(["op", "hxh", "aot", "got", "hotd", "bb", "fb", "monster", "s
 const artXL = id => XL.has(id) ? `img/bg/${id}-xl.jpg` : art(id);
 // A real picture element, not a CSS background: browsers' night modes repaint backgrounds and would wipe the scene.
 function setScene(back, id) {
+  back.dataset.scene = id; // each scene has its own framing (style.css)
   const [sm, xl] = back.querySelectorAll("source"), img = back.querySelector("img");
   if (img.getAttribute("src") === art(id)) return;
   sm.srcset = art(id, true); xl.srcset = artXL(id); img.src = art(id);
@@ -123,6 +124,9 @@ const CAT_INFO = {
   general: { sub: "كلمات مرتبطة، اسم حيوان جماد، كود نيمز" },
 };
 let lastCat = null;
+// "Play now" opens the game played last on this device, or One Piece the first time.
+const LAST = "oddo-last";
+function quickGame() { let id; try { id = localStorage.getItem(LAST); } catch {} const g = GAMES[id]; return g && g.mode !== "sync" ? g : GAMES.op; }
 // ":2": points became relative to each question in December 2026; older bests were on another scale.
 const bestKey = g => g.store + ":2";
 const bestOf = g => { try { return +localStorage.getItem(bestKey(g)) || 0; } catch { return 0; } };
@@ -131,7 +135,7 @@ function hubScreen() {
   toTop();
   applyTheme("hub"); hud.innerHTML = "";
   const all = Object.values(GAMES);
-  const me = profile();
+  const me = profile(), quick = quickGame();
   const tile = ([cat, label], i) => {
     const list = all.filter(g => g.cat === cat);
     return `
@@ -146,7 +150,7 @@ function hubScreen() {
   };
   app.innerHTML = `
   <div class="hub">
-    <section class="hub-hero pop">
+    <section class="hub-hero front pop">
       <h1><em>الأندر يكسب.</em></h1>
       <p class="lead">جاوب صح، بس بشي ما يخطر على بال الكل.</p>
       <div class="how-eg" role="note" aria-label="مثال على طريقة اللعب">
@@ -154,20 +158,25 @@ function hubScreen() {
         <span class="eg">لوفي <small>الكل يقولها</small><b>+10</b></span>
         <span class="eg rare">فرانكي <small>قليل يتذكره</small><b>+86</b></span>
       </div>
-      <button class="me-chip" id="hub-me" type="button">${avatar(me)}<span>${me.name ? `تلعب باسم <b>${esc(me.name)}</b>` : "سوّ ملفك: اسمك وصورتك"}</span>${ICONS.edit}</button>
-      ${installHTML()}
+      <div class="front-go">
+        <button class="btn lg" id="hub-play" type="button"><span>العب الحين<small>${esc(quick.name)}</small></span>${ICONS.forward}</button>
+        <button class="btn ghost lg" id="hub-teams" type="button">${ICONS.users}<span>جَمعة<small>لعب بالفرق</small></span></button>
+      </div>
     </section>
-    <button class="tm-entry" id="hub-teams" type="button">
-      <span class="tm-entry-icon" aria-hidden="true">${ICONS.users}</span>
-      <span class="tm-entry-body"><b>جَمعة: فرق على شاشة وحدة</b><span>من فريقين إلى أربعة. لوحة أقسام، سرقة، ووسائل مساعدة. اللعبة هي المقدّم.</span></span>
-      <span class="tm-entry-go">ابدأوا${ICONS.forward}</span>
-    </button>
     <section class="cat">
       <h2 class="cat-title">اختر القسم</h2>
       <div class="cat-tiles">${CATS.map(tile).join("")}</div>
     </section>
+    <section class="hub-extra">
+      <button class="me-chip" id="hub-me" type="button">${avatar(me)}<span>${me.name ? `تلعب باسم <b>${esc(me.name)}</b>` : "سوّ ملفك: اسمك وصورتك"}</span>${ICONS.edit}</button>
+      ${installHTML()}
+    </section>
   </div>`;
   app.querySelector("#hub-teams").onclick = () => openTeams();
+  app.querySelector("#hub-play").onclick = async e => {
+    e.currentTarget.disabled = true; // the questions may take a moment to load
+    await selectGame(quick.id); setup.mode = "solo"; start();
+  };
   app.querySelectorAll(".cat-tile").forEach(b => {
     b.onclick = () => catScreen(b.dataset.cat);
     const first = all.find(g => g.cat === b.dataset.cat);
@@ -353,6 +362,12 @@ function renderHud() {
   drawLeaderboard(hud, S.players.map(p => ({ id: p.id, name: p.name, score: p.score, pic: avatar(p), on: p.id === S.online.me, gain: open ? ansOf(R.answers[p.id], R.r)?.pts || 0 : 0 })), open);
 }
 
+// ---------- Worlds ----------
+// A game with its own world (so far One Piece) plays on that world's paper, and each answer lands as its document.
+const world = () => G.world || "";
+const paper = (html, cls = "") => world() ? `<div class="paper ${cls}" data-world="${world()}">${html}</div>` : html;
+const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+
 // ---------- Screens ----------
 function home() {
   stopTimer(); leaveOnline(); S = null; applyTheme(G.id); renderHud(); screen = "home";
@@ -360,7 +375,7 @@ function home() {
   const online = setup.mode === "online" || isSync(); // the same-word game needs friends
   const me = profile();
   app.innerHTML = `
-  <section class="sheet home pop">
+  <section class="sheet home pop">${paper(`
     <div class="home-head">
       <h1>${G.hero.replace(G.work || G.name, w => `<em class="work">${w}</em>`)}</h1>
       ${G.how ? `<p class="lead how-line">${G.how}</p>` : ""}
@@ -375,7 +390,7 @@ function home() {
         <label class="switch">${ICONS.clock}<span class="grow">مؤقت ${TIME_LIMIT} ثانية لكل سؤال</span><input type="checkbox" id="tmr" ${setup.timer ? "checked" : ""}><span class="track"></span></label>
       </div>
     </div>
-    <div class="actions"><button class="link-btn" id="to-hub">ألعاب القسم</button><button class="btn lg" id="go">${G.start}${ICONS.forward}</button></div>
+    <div class="actions"><button class="link-btn" id="to-hub">ألعاب القسم</button><button class="btn lg" id="go">${G.start}${ICONS.forward}</button></div>`)}
   </section>`;
   app.querySelector("#to-hub").onclick = backToList;
   const keep = () => { setup.timer = app.querySelector("#tmr").checked; };
@@ -896,6 +911,7 @@ function start() {
     qi: 0, turn: 0, answers: [], history: [], rates: [],
   };
   countPlay(G.id);
+  try { localStorage.setItem(LAST, G.id); } catch {}
   renderHud();
   beginQuestion();
 }
@@ -933,7 +949,7 @@ function askScreen(p) {
   toTop();
   const Q = currentQ();
   app.innerHTML = `
-  <section class="sheet narrow pop">
+  <section class="sheet narrow pop">${paper(`
     <div class="qnum"><span class="eyebrow">السؤال ${S.qi + 1} من ${TOTAL_Q}</span>${dots()}</div>
     ${S.vs && !S.online ? `<span class="who">${ICONS.user}يجاوب الآن: ${esc(S.players[p].name)}</span>` : ""}
     ${S.online ? `<span class="who">${ICONS.users}غرفة <span dir="ltr">${S.online.code}</span> · ${S.players.length} لاعبين</span>` : ""}
@@ -946,7 +962,7 @@ function askScreen(p) {
       <button class="btn" type="submit" aria-label="أرسل"><span>أرسل</span>${ICONS.send}</button>
     </form>
     <div class="ask-foot">${strikesHTML(0)}<button class="link-btn" id="skip" type="button">ما أعرف، تخطَّ</button></div>
-    <div class="msg" id="msg" aria-live="polite"></div>
+    <div class="msg" id="msg" aria-live="polite"></div>`)}
   </section>`;
   const input = app.querySelector("#ans");
   input.focus();
@@ -1014,6 +1030,7 @@ function record(p, text, idx, timedOut = false) {
 // One player's result: the answer, its rarity and points (or why it scored nothing).
 function bannerHTML(a, Q, rates, name) {
   if (isSync()) return `<div class="result-banner ok"><span class="rb-icon">${ICONS.edit}</span><div class="rb-main">${name}<span class="ans">${a.text ? esc(a.text) : "ما كتب شي"}</span><span class="sub">الكلمة اللي كتبتها</span></div></div>`;
+  if (world() === "wanted") return bountyHTML(a, Q, rates, name);
   if (a.idx >= 0) {
     const ans = Q.a[a.idx], pct = rates[a.idx], t = tierOf(pct, rates);
     return `<div class="result-banner ok" data-tier="${t.id}">
@@ -1021,8 +1038,20 @@ function bannerHTML(a, Q, rates, name) {
       <div class="rb-main">${name}<span class="ans">${esc(ans[0])}</span><span class="sub">${tierChip(t, "إجابة " + t.name)}<span>اختارها ${pct}٪</span></span></div>
       <div class="pts" data-count="${a.pts}">+${a.pts}</div></div>`;
   }
-  const why = a.timedOut && !a.text ? "انتهى الوقت" : a.text ? `«${esc(a.text)}» مو من الإجابات` : "تخطّى السؤال";
+  const why = missText(a);
   return `<div class="result-banner no"><span class="rb-icon">${ICONS.x}</span><div class="rb-main">${name}<span class="ans">${why}</span></div><div class="pts">+0</div></div>`;
+}
+const missText = a => a.timedOut && !a.text ? "انتهى الوقت" : a.text ? `«${esc(a.text)}» مو من الإجابات` : "تخطّى السؤال";
+// One Piece: the answer itself is wanted, and its points are its bounty.
+function bountyHTML(a, Q, rates, name) {
+  const hit = a.idx >= 0, pct = hit ? rates[a.idx] : 0, t = hit && tierOf(pct, rates), ans = hit ? Q.a[a.idx][0] : missText(a);
+  return `<article class="result-banner bounty ${hit ? "ok" : "no"}" ${hit ? `data-tier="${t.id}"` : ""}>
+    <span class="by-head" lang="en">${hit ? "WANTED" : "ESCAPED"}</span>
+    ${name}
+    <span class="ans${ans.length > 14 ? " long" : ""}">${hit ? esc(ans) : ans}</span>
+    ${hit ? `<span class="by-sum" dir="ltr">${money(a.pts)}</span><span class="sub">اختارها ${pct}٪</span>` : ""}
+    <span class="by-stamp">${hit ? `<small>${t.name}</small>` : ""}<b class="pts" ${hit ? `data-count="${a.pts}"` : ""}>+${a.pts}</b></span>
+  </article>`;
 }
 
 function reveal() {
@@ -1041,11 +1070,15 @@ function reveal() {
 
   const last = S.qi === TOTAL_Q - 1;
 
+  // In a world the answers turn over one by one, the commonest first, and yours lands last.
+  const step = Math.min(110, 900 / sorted.length), land = world() && !still() ? Math.round(sorted.length * step + 150) : 0;
+  const head = `<div class="qnum"><span class="eyebrow">السؤال ${S.qi + 1} من ${TOTAL_Q}</span>${dots()}</div>
+    <p class="q-mini">${Q.q}</p>`;
   app.innerHTML = `
-  <section class="sheet narrow pop">
-    <div class="qnum"><span class="eyebrow">السؤال ${S.qi + 1} من ${TOTAL_Q}</span>${dots()}</div>
-    <p class="q-mini">${Q.q}</p>
+  <section class="sheet narrow pop${world() ? " in-world" : ""}" style="--step:${step}ms;--land:${land}ms">
+    ${world() ? "" : head}
     <div class="answers-now">${banners}</div>
+    ${paper(`${world() ? head : ""}
     <div>
       <p class="real-total" id="real-total" aria-live="polite" hidden></p>
       <div class="board-head"><h3>كل الإجابات الصحيحة</h3><span>النسبة · النقاط</span></div>
@@ -1059,13 +1092,18 @@ function reveal() {
             <span class="bar" style="width:calc((100% - 28px) * ${(pct / maxPct).toFixed(3)})"></span>
           </li>`).join("")}
       </ul>
-    </div>
-    <div class="actions"><span></span><button class="btn lg" id="next">${last ? "شوف النتيجة النهائية" : "السؤال التالي"}${ICONS.forward}</button></div>
+    </div>`)}
+    <div class="actions next-bar"><span></span><button class="btn lg" id="next">${last ? "شوف النتيجة النهائية" : "السؤال التالي"}${ICONS.forward}</button></div>
   </section>`;
-  countUp(app.querySelectorAll(".pts[data-count]"));
+  countUp(app.querySelectorAll(".pts[data-count]"), land);
   showRealPicks(Q);
+  if (land && !S.online) { // the total waits for the poster too
+    const mineNow = S.answers.find(a => a.p === 0), total = hud.querySelector(".pill b");
+    if (mineNow && total) { total.textContent = S.players[0].score - mineNow.pts; setTimeout(renderHud, land + 420); }
+  }
   const mine = S.answers.find(a => a.p === 0);
-  if (mine) sfx(mine.idx >= 0 ? (pointsFor(rates[mine.idx], rates) >= 82 ? "rare" : "correct") : "wrong");
+  const shown = app.querySelector(".answers-now");
+  if (mine) setTimeout(() => { if (shown.isConnected) sfx(mine.idx >= 0 ? (pointsFor(rates[mine.idx], rates) >= 82 ? "rare" : "correct") : "wrong"); }, land);
   const btn = app.querySelector("#next");
   btn.focus({ preventScroll: true }); // stay at the top: the leaderboard and the results come first
   btn.onclick = () => {
@@ -1125,12 +1163,12 @@ async function showRealPicks(Q) {
 }
 
 // Points roll up from zero, unless the player asked for less motion.
-function countUp(els) {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+function countUp(els, delay = 0) {
+  if (still()) return;
   els.forEach(el => {
-    const to = +el.dataset.count, t0 = performance.now(), dur = 700;
+    const to = +el.dataset.count, t0 = performance.now() + delay, dur = 700;
     const step = now => {
-      const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      const k = Math.min(1, Math.max(0, (now - t0) / dur)), e = 1 - Math.pow(1 - k, 3);
       el.textContent = "+" + Math.round(to * e);
       if (k < 1 && el.isConnected) requestAnimationFrame(step);
     };

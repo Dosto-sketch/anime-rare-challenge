@@ -4,7 +4,7 @@ import { COUNTS } from "./data/counts.js";
 export const CATS = [["anime", "أنميات"], ["series", "مسلسلات"], ["movies", "أفلام"], ["games", "ألعاب فيديو"], ["sports", "رياضة"], ["daily", "الحياة اليومية"], ["general", "عام"]];
 export const GAMES = {
   op: {
-    id: "op", cat: "anime", name: "ون بيس", title: "تحدي ون بيس النادر", tagline: "كل ما كانت إجابتك أندر، كانت مكافأتك أعلى",
+    id: "op", cat: "anime", world: "wanted", name: "ون بيس", title: "تحدي ون بيس النادر", tagline: "كل ما كانت إجابتك أندر، كانت مكافأتك أعلى",
     hero: "هل تعرف ون بيس فعلًا؟", questions: null, store: "op-rare-best", ph: ["لوفي", "زورو"],
     accent: "#ff8f45", start: "ابدأ الرحلة",
     ranks: [[700, "ملك القراصنة"], [550, "إمبراطور البحر (يونكو)"], [400, "أحد أسياد الحرب السبعة"], [250, "سوبر نوفا من الجيل الأسوأ"], [100, "قرصان مبتدئ في بحر الشرق"], [0, "بحّار تايه"]],

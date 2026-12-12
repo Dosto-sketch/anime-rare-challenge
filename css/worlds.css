@@ -1,0 +1,159 @@
+/* ==========================================================================
+   The front door and the worlds.
+   1. The hub opens on one clear picture with one thing to do: play.
+   2. A game with a world (body of the screen in .paper) plays on that world's
+      own material. So far: One Piece, on the paper of its WANTED posters.
+   ========================================================================== */
+
+/* ---------- Clear scenes: the face shows, the fade starts where the type sits ---------- */
+.backdrop[data-scene="op"] img { object-position: 78% center; }
+body:has(.front, .paper) { --scene-mask: linear-gradient(180deg, rgba(0, 0, 0, .5) 0%, rgba(0, 0, 0, .95) 12%, rgba(0, 0, 0, .95) 40%, rgba(0, 0, 0, .3) 62%, rgba(0, 0, 0, .08) 86%, transparent 100%); }
+/* On the hub the picture leaves with the page, so the categories sit on plain dark. */
+body:has(.front) .backdrop { position: absolute; inset: 0 0 auto; height: 100vh; height: 100svh; }
+
+/* ---------- Hub: the front ---------- */
+.hub:has(.front) { padding-top: 0; }
+.front { justify-content: flex-end; gap: 14px; min-height: calc(100vh - 100px); min-height: calc(100svh - 100px); padding-bottom: clamp(16px, 4vh, 44px); }
+.front h1 { font-size: clamp(3.3rem, 8vw, 6rem); line-height: 1.1; }
+.front .lead { font-size: 1.2rem; font-weight: 500; }
+.front-go { display: flex; gap: 12px; align-self: stretch; margin-top: 6px; }
+.front-go .btn { min-height: 72px; min-width: 0; padding-inline: 24px; }
+.front-go .btn > span { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.25; }
+.front-go small { font-size: .9rem; font-weight: 600; }
+.front-go .ghost small { color: var(--muted); }
+#hub-play { flex: 1.35; justify-content: space-between; font-size: 1.45rem; }
+#hub-teams { flex: 1; justify-content: flex-start; }
+.hub-extra { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.hub-extra .install-chip { margin: 0; min-height: 56px; border-radius: var(--r); }
+@media (max-width: 560px) {
+  .front .how-eg { gap: 6px; font-size: 1rem; }
+  .front .how-eg .q { background: none; padding: 0; min-height: 0; text-shadow: 0 1px 8px rgba(0, 0, 0, .9); }
+  .front .how-eg small { display: none; }
+  .front-go { gap: 10px; }
+  .front-go .btn { padding-inline: 14px; gap: 8px; }
+  .front-go small { font-size: .82rem; }
+  .front-go .btn.ghost { padding-inline: 12px; }
+  .hub-extra { align-items: stretch; flex-direction: column; }
+  .hub-extra .install-chip { justify-content: center; }
+}
+/* Wide screens: the picture's subject stands on the right, the words on the left. */
+@media (min-width: 1000px) {
+  .front { width: min(560px, 48%); margin-inline-start: auto; justify-content: center; }
+  .front .how-eg .q { flex-basis: 100%; background: none; padding: 0; min-height: 0; }
+  .front .how-eg .eg { flex: 1; }
+  .front .how-eg b { margin-inline-start: auto; }
+  body:has(.front, .paper) .backdrop img {
+    --side: linear-gradient(90deg, rgba(0, 0, 0, .16) 0%, rgba(0, 0, 0, .26) 44%, #000 64%);
+    --foot: linear-gradient(180deg, rgba(0, 0, 0, .6) 0%, #000 14%, #000 62%, transparent 100%);
+    -webkit-mask-image: var(--side), var(--foot); mask-image: var(--side), var(--foot);
+    -webkit-mask-composite: source-in; mask-composite: intersect;
+  }
+}
+
+/* ---------- One Piece: the paper ---------- */
+.paper[data-world="wanted"], .bounty {
+  --ink: #2a1d12; --muted: #6a4f30; --accent: #a8281b; --accent-ink: #fff3d9; --bad: #a8281b;
+  --block: rgba(255, 249, 230, .62); --line: rgba(42, 29, 18, .3);
+  color: var(--ink); background-color: #efdfba;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .32 0 0 0 0 .16 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.paper[data-world="wanted"] {
+  display: flex; flex-direction: column; gap: 16px; padding: 30px clamp(18px, 4vw, 34px) 28px;
+  box-shadow: inset 0 0 34px rgba(140, 95, 40, .38), inset 0 0 7px rgba(110, 70, 25, .5);
+  clip-path: polygon(0 5px, 9% 0, 22% 4px, 37% 0, 52% 6px, 68% 0, 83% 4px, 100% 1px, calc(100% - 4px) 17%, 100% 34%, calc(100% - 3px) 58%, 100% 80%, calc(100% - 2px) 100%, 86% calc(100% - 5px), 70% 100%, 54% calc(100% - 6px), 38% 100%, 21% calc(100% - 4px), 6% 100%, 0 calc(100% - 4px), 4px 78%, 0 60%, 3px 38%, 0 20%);
+}
+.paper :is(h1, .qtext, .q-mini, .hint, .link-btn, .msg, .eyebrow, .lead, h3), .paper .timer .sec { text-shadow: none; }
+.paper :is(.hint, .link-btn, .lead) { color: var(--ink); }
+.paper .link-btn { text-decoration-color: rgba(42, 29, 18, .4); }
+.paper .link-btn:hover { color: var(--accent); }
+.paper input[type="text"] { background: #fff9e6; color: var(--ink); }
+.paper input[type="text"]::placeholder { color: #7a6344; }
+.paper .dots i { background: rgba(42, 29, 18, .2); }
+.paper .dots i.done { background: rgba(42, 29, 18, .62); }
+.paper .dots i.on { background: var(--accent); box-shadow: none; }
+.paper .switch .track { background: rgba(42, 29, 18, .32); }
+.paper .switch .track::after { background: #fff9e6; }
+.paper :is(.mode, .me-chip, .who) { color: var(--ink); }
+.paper .mode[aria-pressed="true"] { color: var(--accent-ink); }
+.paper .btn { --edge: #6a150d; }
+.paper .qtext { font-size: clamp(1.85rem, 4.4vw, 2.9rem); line-height: 1.25; }
+
+/* the title screen */
+.home h1 .work { white-space: nowrap; }
+.home .paper .home-head h1 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.25; }
+.home:has(.paper) { width: min(760px, 100%); }
+.paper .modes { grid-template-columns: 1fr 1fr; }
+
+/* the answers, one after the other */
+.in-world .board li { animation: turn .3s var(--ease) both; animation-delay: calc(var(--i) * var(--step)); background: rgba(255, 249, 230, .5); }
+.in-world .board li .bar { background: color-mix(in srgb, var(--tier) 34%, transparent); }
+.in-world .board li.picked { box-shadow: inset 0 0 0 3px var(--ink); }
+.in-world .board .tag { background: var(--ink); color: #fff3d9; }
+@keyframes turn { from { opacity: 0; transform: perspective(600px) rotateX(-70deg); } }
+/* Next stays in reach however long the list is. */
+.in-world .next-bar { position: sticky; bottom: max(10px, env(safe-area-inset-bottom)); z-index: 4; }
+.in-world .next-bar > span { display: none; }
+.in-world .next-bar .btn { flex: 1; }
+
+.wrap:has(.bounty) { overflow-x: clip; } /* the poster drops in from closer than the screen */
+
+/* the poster an answer lands on */
+.bounty.result-banner {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 0; text-align: center; border-radius: 3px;
+  padding: 16px 20px 18px; rotate: -1.4deg; border: 0;
+  box-shadow: inset 0 0 0 6px #efdfba, inset 0 0 0 9px #2a1d12, inset 0 0 40px rgba(140, 95, 40, .45), 0 14px 30px rgba(0, 0, 0, .5);
+}
+.bounty.ok { animation: slam .36s var(--land, 0ms) cubic-bezier(.23, 1, .32, 1) both !important; }
+.bounty.no { filter: saturate(.55); animation: pop .3s var(--land, 0ms) var(--ease) both; }
+@keyframes slam { from { opacity: 0; transform: scale(1.55) rotate(-7deg); } }
+.by-head { font-family: var(--f-print); font-size: clamp(3rem, 15vw, 4.6rem); line-height: 1; letter-spacing: .04em; }
+.bounty.no { padding-left: 106px; }
+.bounty.no .by-head { font-size: clamp(2.2rem, 10vw, 3.2rem); opacity: .75; }
+.bounty .who-name { color: var(--muted); font-size: 1rem; }
+.bounty .ans { font-family: var(--f-display); font-weight: 800; font-size: clamp(2rem, 9vw, 3.1rem); line-height: 1.2; overflow-wrap: anywhere; }
+.bounty .ans.long, .bounty.no .ans { font-size: clamp(1.35rem, 5.6vw, 1.9rem); line-height: 1.35; }
+.by-sum { font-family: var(--f-print); font-size: clamp(1.5rem, 7.4vw, 2.3rem); line-height: 1.2; font-variant-numeric: lining-nums; }
+.bounty.ok :is(.by-sum, .sub) { margin-left: 92px; align-self: stretch; } /* the stamp's corner */
+.bounty .sub { justify-content: center; color: var(--muted); font-size: 1rem; font-weight: 600; }
+.by-stamp {
+  position: absolute; inset-block-end: 14px; inset-inline-end: 18px; rotate: -11deg; display: flex; flex-direction: column; align-items: center;
+  min-width: 76px; padding: 4px 10px 6px; border: 3px solid var(--accent); border-radius: 8px; color: var(--accent); background: rgba(239, 223, 186, .82);
+}
+.by-stamp small { font-size: .92rem; font-weight: 800; line-height: 1.3; }
+.bounty.result-banner .by-stamp .pts { color: inherit; font-size: 1.9rem; animation: none; }
+.bounty.ok .by-stamp { animation: stamp .24s calc(var(--land, 0ms) + 420ms) cubic-bezier(.23, 1, .32, 1) both; }
+@keyframes stamp { from { opacity: 0; transform: scale(1.9); } }
+/* a room: everyone's poster on one wall */
+.answers-now:has(.bounty + .bounty) { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; }
+.answers-now:has(.bounty + .bounty) .bounty { padding: 14px 14px 16px; justify-content: flex-start; min-width: 0; }
+.answers-now:has(.bounty + .bounty) .bounty:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.answers-now:has(.bounty + .bounty) .by-head { font-size: 1.9rem; }
+.answers-now:has(.bounty + .bounty) .ans { font-size: 1.4rem; }
+.answers-now:has(.bounty + .bounty) :is(.ans.long, .no .ans) { font-size: 1.1rem; }
+.answers-now:has(.bounty + .bounty) .by-sum { display: none; }
+.answers-now:has(.bounty + .bounty) .sub { margin: 0; font-size: .92rem; }
+.answers-now:has(.bounty + .bounty) .by-stamp { position: static; margin-top: auto; rotate: -4deg; flex-direction: row; gap: 8px; padding: 1px 10px; border-width: 2px; }
+.answers-now:has(.bounty + .bounty) .bounty .by-stamp .pts { font-size: 1.4rem; }
+.bounty + .bounty:nth-child(even) { rotate: 1.2deg; }
+
+@media (min-width: 1000px) {
+  .sheet:has(.paper) { width: min(600px, 54%); margin-inline: auto 0; }
+}
+@media (max-width: 560px) {
+  .sheet:has(.paper) { padding-bottom: 4px; }
+  .paper[data-world="wanted"] { gap: 13px; padding: 24px 16px 22px; margin-inline: -6px; }
+  .paper .mode { flex-direction: column; align-items: flex-start; gap: 4px; padding: 12px 14px; }
+  .paper .mode > svg { width: 26px; height: 26px; }
+  .paper .mode span span { font-size: .88rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .in-world .board li, .bounty.ok, .bounty.no, .bounty.ok .by-stamp { animation: none !important; }
+}
+
+/* A lifted button keeps its old bottom edge live, so a pointer resting there does not make it jitter. */
+.btn { position: relative; }
+.btn:hover::after { content: ""; position: absolute; inset: 0 0 -7px; }
+@media (max-width: 420px) {
+  body:not([data-game="hub"]) .logo { height: 22px; }
+  .brand { padding-inline-start: 10px; font-size: 1.1rem; }
+}
