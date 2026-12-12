@@ -13,8 +13,8 @@ test("a team game: double, lock, steal, resume after a reload, final standings",
   await expect(page.locator(".tm-board .tm-col")).toHaveCount(4);
   await expect(page.locator("button.tm-cell")).toHaveCount(12);
 
-  const pill = i => page.locator("#hud .pill.team").nth(i).locator("b");
-  const first = await page.locator("#hud .pill.team.me").evaluate(el => [...el.parentNode.children].indexOf(el));
+  const row = i => page.locator(`#hud .lb-row[data-id=t${i}]`), pill = i => row(i).locator("b");
+  const first = await page.locator("#hud .lb-row.on").evaluate(el => +el.dataset.id.slice(1));
   // 1. the starting team doubles and gives the rarest answer
   await page.locator("button.tm-cell").first().click();
   const Q1 = question(await page.locator(".qtext").innerText());
@@ -48,17 +48,23 @@ test("a team game: double, lock, steal, resume after a reload, final standings",
 
   // 3. the third team skips, the starting team does not steal it either; then it is the starting team's
   //    own turn, with the common answers locked
-  await expect(page.locator("#hud .pill.team").nth(third)).toHaveClass(/me/);
+  await expect(row(third)).toHaveClass(/\bon\b/);
   await page.locator("button.tm-cell").first().click();
   await page.locator("#skip").click();
   await page.locator("#tm-steal").click();
   await page.locator("#skip").click();
   await page.locator("#tm-next").click();
-  await expect(page.locator("#hud .pill.team").nth(first)).toHaveClass(/me/);
+  await expect(row(first)).toHaveClass(/\bon\b/);
   await expect(page.locator(".tm-warn")).toBeVisible();
+  // the leaderboard is in score order
+  const scores = (await page.locator("#hud .lb-row b").allInnerTexts()).map(Number);
+  expect(scores).toEqual([...scores].sort((a, b) => b - a));
+  const leader = (await row(first).locator(".lb-name").evaluate(el => el.firstChild.textContent)).trim();
   page.on("dialog", d => d.accept());
   await page.locator("#tm-end").click();
   await expect(page.locator(".tm-rank li")).toHaveCount(3);
-  await expect(page.locator(".tm-rank li.first .nm")).toHaveText(await page.locator("#hud .pill.team").nth(first).evaluate(el => el.firstChild.textContent.trim()));
+  await expect(page.locator(".tm-rank li.first .nm")).toHaveText(leader);
+  await expect(page.locator(".champ-name")).toHaveText(leader);
+  await expect(page.locator(".roast")).toHaveCSS("opacity", "1");
   expect(errors).toEqual([]);
 });

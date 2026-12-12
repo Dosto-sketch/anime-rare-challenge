@@ -1,0 +1,135 @@
+{
+ "اذكر شخصية من فينلاند ساغا": {
+  "Thorfinn": 28,
+  "Askeladd": 22,
+  "Canute": 12,
+  "Thorkell": 11,
+  "Thors": 8,
+  "Einar": 5,
+  "Bjorn": 4,
+  "Leif Erikson": 3,
+  "Ketil": 2,
+  "Snake": 2,
+  "Arnheid": 1.5,
+  "Hild": 1.5
+ },
+ "اذكر شخصية ماتت في فينلاند ساغا": {
+  "Askeladd": 34,
+  "Thors": 24,
+  "Bjorn": 12,
+  "King Sweyn": 10,
+  "Ragnar": 8,
+  "Arnheid": 7,
+  "Gardar": 5
+ },
+ "اذكر شخصية من مزرعة كيتيل": {
+  "Einar": 30,
+  "Thorfinn": 24,
+  "Ketil": 14,
+  "Arnheid": 10,
+  "Snake": 8,
+  "Olmar": 6,
+  "Gardar": 4,
+  "Sverkel": 4
+ },
+ "اذكر محارب من الجومسفايكنغ": {
+  "Thorkell": 32,
+  "Floki": 22,
+  "Thors": 16,
+  "Garm": 12,
+  "Vagn": 10,
+  "Baldr": 8
+ },
+ "اذكر شخص من عائلة ثورفين": {
+  "Thors": 34,
+  "Helga": 20,
+  "Ylva": 20,
+  "Gudrid": 16,
+  "Karli": 10
+ },
+ "اذكر مكان راح له ثورفين": {
+  "Iceland": 26,
+  "England": 24,
+  "Vinland": 18,
+  "Denmark": 12,
+  "Wales": 6,
+  "Greenland": 5,
+  "London": 5,
+  "Jomsborg": 4
+ },
+ "اذكر شخصية نسائية من فينلاند ساغا": {
+  "Ylva": 24,
+  "Helga": 20,
+  "Arnheid": 20,
+  "Hild": 18,
+  "Gudrid": 18
+ },
+ "اذكر شخصية من الموسم الأول": {
+  "Thorfinn": 26,
+  "Askeladd": 24,
+  "Thorkell": 12,
+  "Canute": 10,
+  "Bjorn": 8,
+  "Thors": 8,
+  "King Sweyn": 4,
+  "Leif Erikson": 3,
+  "Ragnar": 2,
+  "Floki": 1.5,
+  "Willibald": 1.5
+ },
+ "اذكر شخصية من الموسم الثاني": {
+  "Einar": 26,
+  "Thorfinn": 26,
+  "Ketil": 12,
+  "Canute": 10,
+  "Snake": 8,
+  "Arnheid": 7,
+  "Olmar": 5,
+  "Gardar": 3,
+  "Thorkell": 2,
+  "Sverkel": 1
+ },
+ "اذكر شخصية تعيش في آيسلندا (قرية ثورفين)": {
+  "Thors": 26,
+  "Thorfinn": 22,
+  "Leif Erikson": 16,
+  "Helga": 12,
+  "Ylva": 12,
+  "Halfdan": 6,
+  "Gudrid": 6
+ },
+ "اذكر شخصية حاولت تقتل ثورفين أو حاربته": {
+  "Askeladd": 34,
+  "Thorkell": 24,
+  "Hild": 14,
+  "Garm": 12,
+  "Floki": 10,
+  "Snake": 6
+ },
+ "اذكر شخصية من الجيش الدنماركي": {
+  "Canute": 26,
+  "Thorkell": 22,
+  "Askeladd": 18,
+  "King Sweyn": 14,
+  "Bjorn": 8,
+  "Thorfinn": 8,
+  "Ragnar": 4
+ },
+ "اذكر شخصية قائد أو زعيم في فينلاند ساغا": {
+  "Askeladd": 30,
+  "Canute": 26,
+  "Thorkell": 12,
+  "King Sweyn": 12,
+  "Floki": 6,
+  "Vagn": 6,
+  "Ketil": 4,
+  "Thors": 4
+ },
+ "اذكر شخصية راحت معهم في الرحلة إلى فينلاند": {
+  "Thorfinn": 34,
+  "Einar": 22,
+  "Gudrid": 20,
+  "Leif Erikson": 12,
+  "Karli": 12
+ }
+}

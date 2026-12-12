@@ -61,6 +61,12 @@ test("online: the host judges answers, opens questions together, and keeps the c
   const r = await lastRoom();
   await cheat.evaluate(m => window.cheat.send(m), { t: "answer", round: r.round, r: 0, text: "zzzz", idx: Q1.a.indexOf(rarest(Q1)), pts: 99 });
   await guest.fill("#ans", rarest(Q1)[0]); await guest.click("#f button[type=submit]");
+  // answered, the host not yet: the guest sees only their own answer, its rarity and points; no totals move yet
+  await expect(guest.locator("#w-mine")).toContainText(rarest(Q1)[0], { timeout: 15_000 });
+  await expect(guest.locator("#w-mine")).toContainText(`+${ptsOf(Q1, rarest(Q1))}`);
+  await expect(guest.locator(".board")).toHaveCount(0);
+  await expect(guest.locator("#hud")).toContainText("Guest: 0");
+  await expect(host.locator("#hud")).toContainText("Guest: 0");
   await host.fill("#ans", commonest(Q1)[0]); await host.click("#f button[type=submit]");
   await expect(host.locator(".answers-now")).toContainText("Cheat", { timeout: 15_000 });
   await expect.poll(() => myAnswer(0), { timeout: 15_000 }).toMatchObject({ idx: -1, pts: 0 });
@@ -85,5 +91,42 @@ test("online: the host judges answers, opens questions together, and keeps the c
   await expect(host.locator(".answers-now")).toContainText("Cheat", { timeout: 15_000 });
   await expect.poll(() => myAnswer(1), { timeout: 15_000 }).toMatchObject({ pts: 0, timedOut: true });
 
+  expect(errors.flat()).toEqual([]);
+});
+
+test("same-word game: the room scores only when everyone wrote the same word", async ({ browser }) => {
+  test.setTimeout(120_000);
+  const [host, guest] = await Promise.all([0, 1].map(async () => (await browser.newContext()).newPage()));
+  const errors = [host, guest].map(watchErrors);
+  await host.goto("/");
+  await openGame(host, "sync");
+  await expect(host.locator("#m-solo")).toBeDisabled();
+  await host.locator("#go").click();
+  await host.fill("#on-name", "Host");
+  await host.click("#on-create");
+  const code = (await host.locator(".code").textContent({ timeout: 30_000 })).trim();
+  await openOnline(guest, "op", "Guest");
+  await guest.fill("#on-code", code);
+  await guest.click("#on-join");
+  await expect(host.locator(".plist")).toContainText("Guest", { timeout: 30_000 });
+  await host.click("#lb-start");
+  await expect(guest.locator(".sync-word")).toBeVisible({ timeout: 15_000 });
+
+  // the same word, spelled a little differently ("ال", ة/ه): +100 for both
+  await host.fill("#ans", "الطاولة"); await host.click("#f button[type=submit]");
+  await expect(host.locator("#w-mine")).toContainText("الطاولة");
+  await expect(host.locator("#hud")).toContainText("Host: 0");
+  await guest.fill("#ans", "طاوله"); await guest.click("#f button[type=submit]");
+  await expect(host.locator(".sync-verdict.hit")).toContainText("+100", { timeout: 15_000 });
+  await expect(guest.locator(".sync-verdict.hit")).toContainText("+100", { timeout: 15_000 });
+  await expect(guest.locator("#hud")).toContainText("Guest: 100");
+
+  // different words: nobody scores
+  await host.click("#next"); await guest.click("#next");
+  await expect(host.locator(".qnum .eyebrow")).toHaveText("السؤال 2 من 9", { timeout: 15_000 });
+  await host.fill("#ans", "بحر"); await host.click("#f button[type=submit]");
+  await guest.fill("#ans", "جبل"); await guest.click("#f button[type=submit]");
+  await expect(host.locator(".sync-verdict.miss")).toContainText("+0", { timeout: 15_000 });
+  await expect(host.locator("#hud")).toContainText("Host: 100");
   expect(errors.flat()).toEqual([]);
 });

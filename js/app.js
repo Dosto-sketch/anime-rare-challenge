@@ -1,6 +1,7 @@
 import { GAMES, CATS, loadGame } from "./games.js";
-import { TIERS, tierOf, ICONS, LOGO } from "./ui.js";
-import { findAnswer, pointsFor, prepGame, severalNames } from "./match.js";
+import { TIERS, tierOf, ICONS, LOGO, esc } from "./ui.js";
+import { drawLeaderboard } from "./board.js";
+import { findAnswer, pointsFor, prepGame, severalNames, norm } from "./match.js";
 import { sfx, isSoundOn, setSoundOn } from "./sound.js";
 import { profile, setName, setPic, picFromFile, cleanName, cleanPic, initial, NAME_MAX } from "./profile.js";
 import { smoothScroll, toTop, rollNumbers, tilt, splitFlap } from "./fx.js";
@@ -20,7 +21,7 @@ const TOTAL_Q = 9; // questions per game, drawn at random from the bank
 const MIN_ANSWERS = 5; // a question needs room for rare answers: fewer than five is never asked
 // Questions you have not played yet come first; when they run out, a new cycle starts.
 function pickOrder() {
-  const open = shuffle(QUESTIONS.map((_, i) => i)).filter(i => QUESTIONS[i].a.length >= MIN_ANSWERS);
+  const open = shuffle(QUESTIONS.map((_, i) => i)).filter(i => isSync() || QUESTIONS[i].a.length >= MIN_ANSWERS);
   const { order, reset } = orderUnseen(open, i => QUESTIONS[i].q, loadSeen(G.id), TOTAL_Q);
   if (reset) clearSeen(G.id);
   return order;
@@ -38,6 +39,26 @@ function prefetchRates(Q) {
 }
 const TIME_LIMIT = 30;
 
+// ---------- The same-word game ("توارد أفكار", G.mode "sync") ----------
+// A word on screen; every player in the room writes one word; the room scores only when ALL wrote the same one.
+const isSync = () => G.mode === "sync";
+const SYNC_PTS = 100;
+function syncKey(Q, text) {
+  let k = norm(text);
+  if (k.length >= 5) k = k.replace(/^ال/, "");
+  for (const group of Q.same || []) {
+    const keys = group.map(w => { const n = norm(w); return n.length >= 5 ? n.replace(/^ال/, "") : n; });
+    if (keys.includes(k)) return keys[0];
+  }
+  return k;
+}
+// Everyone's answers to one question -> each player's points (all or nothing).
+function syncScore(Q, texts) {
+  const keys = texts.map(t => t ? syncKey(Q, t) : "");
+  const all = keys.length > 1 && keys[0] && keys.every(k => k === keys[0]);
+  return { all, pts: all ? SYNC_PTS : 0, keys };
+}
+
 
 // ---------- Switching games ----------
 async function selectGame(id) {
@@ -50,7 +71,7 @@ async function selectGame(id) {
 // Each game is its own world: its scene behind everything, its colours and material on the panels (see style.css).
 const art = (id, small) => `img/bg/${id}${small ? "-sm" : ""}.jpg`;
 // Scenes that exist in real 4K (never upscaled): a 3840px file for big or sharp screens.
-const XL = new Set(["op", "hxh", "aot", "got", "hotd", "bb", "fb", "monster", "sopranos", "dexter", "dark", "aksk", "naruto", "jjk", "jojo", "bleach", "hp", "mcu", "dc", "re", "rdr", "tlou", "souls", "sh", "gow", "daily", "homealone"]);
+const XL = new Set(["op", "hxh", "aot", "got", "hotd", "bb", "fb", "monster", "sopranos", "dexter", "dark", "aksk", "naruto", "jjk", "jojo", "bleach", "hp", "mcu", "dc", "re", "rdr", "tlou", "souls", "sh", "gow", "daily", "homealone", "vinland", "bcs", "st", "spl", "ucl", "epl", "clasico", "letters", "sync"]);
 const artXL = id => XL.has(id) ? `img/bg/${id}-xl.jpg` : art(id);
 function applyTheme(id) {
   document.body.dataset.game = id;
@@ -95,9 +116,9 @@ const CAT_INFO = {
   series: { sub: "صراع العروش، بريكنغ باد، دارك وغيرها" },
   movies: { sub: "هاري بوتر، مارفل، سيد الخواتم وغيرها" },
   games: { sub: "ريزدنت إيفل، ريد ديد، غاد أوف وار وغيرها" },
-  sports: { sub: "كرة القدم: لاعبين وأندية وبطولات" },
+  sports: { sub: "الدوري السعودي، دوري الأبطال، الكلاسيكو وغيرها" },
   daily: { sub: "جيعان وش تاكل؟ صحيت وش أول شي تسويه؟" },
-  general: { sub: "كلمات مرتبطة: كلمة وحدة وأنت تربط" },
+  general: { sub: "كلمات مرتبطة، اسم حيوان جماد، توارد أفكار" },
 };
 let lastCat = null;
 // ":2": points became relative to each question in December 2026; older bests were on another scale.
@@ -317,7 +338,6 @@ let setup = { mode: "solo", names: [profile().name, ""], timer: true };
 let tick = null;
 
 function shuffle(arr) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
-function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c])); }
 function bestSolo() { return bestOf(G); }
 function saveBest(v) { try { if (v > bestSolo()) localStorage.setItem(bestKey(G), String(v)); } catch {} }
 
@@ -327,14 +347,19 @@ const hud = document.getElementById("hud");
 function renderHud() {
   const pill = (label, n, me) => `<span class="pill${me ? " me" : ""}">${label}<span class="sr">: </span><b>${n}</b></span>`;
   if (!S) { const b = bestSolo(); hud.innerHTML = b ? pill("أفضل نتيجة", b) : ""; return; }
-  hud.innerHTML = S.players.map((p, i) => pill(esc(p.name), p.score, i === 0 && (!S.vs || S.online))).join("");
+  if (!S.online) { hud.innerHTML = S.players.map((p, i) => pill(esc(p.name), p.score, i === 0 && !S.vs)).join(""); return; }
+  // With friends: a leaderboard. It unfolds with the results of each question; the final screen has its own ranking.
+  const R = S.online.room;
+  if (!R || !inMyRound() || R.phase === "done") { hud.innerHTML = ""; return; }
+  const open = R.stage === "reveal";
+  drawLeaderboard(hud, S.players.map(p => ({ id: p.id, name: p.name, score: p.score, pic: avatar(p), on: p.id === S.online.me, gain: open ? ansOf(R.answers[p.id], R.r)?.pts || 0 : 0 })), open);
 }
 
 // ---------- Screens ----------
 function home() {
   stopTimer(); leaveOnline(); S = null; applyTheme(G.id); renderHud(); screen = "home";
   toTop();
-  const online = setup.mode === "online";
+  const online = setup.mode === "online" || isSync(); // the same-word game needs friends
   const me = profile();
   app.innerHTML = `
   <section class="sheet home pop">
@@ -343,7 +368,7 @@ function home() {
     </div>
     <div class="setup">
       <div class="modes" role="group" aria-label="طريقة اللعب">
-        <button class="mode" id="m-solo" aria-pressed="${!online}">${ICONS.user}<span><b>لحالي</b><span>اكسر أفضل نتيجة لك</span></span></button>
+        <button class="mode" id="m-solo" aria-pressed="${!online}" ${isSync() ? "disabled" : ""}>${ICONS.user}<span><b>لحالي</b><span>${isSync() ? "هاللعبة تنلعب مع أصحابك بس" : "اكسر أفضل نتيجة لك"}</span></span></button>
         <button class="mode" id="m-on" aria-pressed="${online}" ${db ? "" : "disabled"}>${ICONS.users}<span><b>أونلاين</b><span>${db ? "مع أصحابك، برمز غرفة" : secureOK ? "ما قدرنا نحمّل أداة الاتصال. حدّث الصفحة." : "يشتغل من رابط https فقط."}</span></span></button>
       </div>
       <div class="setup-row">
@@ -358,7 +383,7 @@ function home() {
   app.querySelector("#home-me").onclick = () => { keep(); profileScreen(home); };
   app.querySelector("#m-solo").onclick = () => { keep(); setup.mode = "solo"; home(); };
   app.querySelector("#m-on").onclick = () => { keep(); setup.mode = "online"; home(); };
-  app.querySelector("#go").onclick = () => { keep(); if (setup.mode === "online") onlineScreen(); else start(); };
+  app.querySelector("#go").onclick = () => { keep(); if (online) onlineScreen(); else start(); };
 }
 
 // ---------- Online (2–5 browsers with a room code; the room creator's browser runs the room) ----------
@@ -520,7 +545,7 @@ function hostTakeAnswer(id, m) {
   if (mine["r" + R.r]) return;
   const late = R.timer && Date.now() > O.deadline;
   const text = late ? "" : String(m.text ?? "").trim().slice(0, 60);
-  const Q = QUESTIONS[O.fullOrder[R.r]], idx = text ? findAnswer(Q, text) : -1;
+  const Q = QUESTIONS[O.fullOrder[R.r]], idx = text && !isSync() ? findAnswer(Q, text) : -1;
   const rates = (R.rates ||= {})["r" + R.r] ||= ratesNow(Q);
   mine["r" + R.r] = { idx, pts: idx >= 0 ? pointsFor(rates[idx], rates) : 0, text, timedOut: late || !!m.timedOut };
   if (allAnswered(R, R.r)) hostCloseQuestion();
@@ -538,6 +563,11 @@ function hostTakeReady(id, m) {
 function hostCloseQuestion() {
   const O = S.online, R = O.room;
   for (const id of R.roster) if (!ansOf(R.answers[id], R.r)) (R.answers[id] ||= {})["r" + R.r] = { idx: -1, pts: 0, text: "", timedOut: true };
+  if (isSync()) { // the room scores only if every player still here wrote the same word
+    const ids = R.roster.filter(id => !isLeft(R, id)), Q = QUESTIONS[O.fullOrder[R.r]];
+    const { pts } = syncScore(Q, ids.map(id => ansOf(R.answers[id], R.r).text));
+    ids.forEach(id => { R.answers[id]["r" + R.r].pts = pts; });
+  }
   (R.rates ||= {})["r" + R.r] ||= ratesNow(QUESTIONS[O.fullOrder[R.r]]);
   R.stage = "reveal"; R.ready = []; O.revealAt = Date.now();
 }
@@ -689,6 +719,7 @@ function cleanRoom(R) {
       const a = src["r" + r]; if (!a || typeof a !== "object") return;
       const Q = QUESTIONS[qIdx], idx = int(a.idx, 0, Q.a.length - 1) ? a.idx : -1;
       d["r" + r] = { idx, pts: idx >= 0 ? pointsFor((rates["r" + r] || priorOf(Q))[idx], rates["r" + r] || priorOf(Q)) : 0, text: String(a.text ?? "").slice(0, 60), timedOut: !!a.timedOut };
+      if (isSync()) d["r" + r].pts = a.pts === SYNC_PTS ? SYNC_PTS : 0; // no answer list to work it out from: the host compared the words
     });
     answers[id] = d;
   }
@@ -705,7 +736,9 @@ function syncPlayers() {
   const ordered = ids.includes(O.me) ? [O.me, ...ids.filter(id => id !== O.me)] : ids;
   S.players = ordered.map(id => {
     const p = R.players.find(x => x.id === id);
-    const score = inMyRound() ? Object.values(R.answers[id] || {}).reduce((s, a) => s + (a.pts || 0), 0) : 0;
+    // The open question's points stay hidden until everyone has answered: nobody's total moves before the results.
+    const open = R.phase === "play" && R.stage === "ask" ? "r" + R.r : "";
+    const score = inMyRound() ? Object.entries(R.answers[id] || {}).reduce((s, [k, a]) => s + (k === open ? 0 : a.pts || 0), 0) : 0;
     return { id, name: p?.name || "لاعب", pic: O.pics[id] || "", score, left: !!p?.left };
   });
   renderHud();
@@ -723,11 +756,11 @@ function applyRoom() {
   const key = `${R.round}:${R.r}:${R.stage}`;
   if (R.stage === "ask") {
     const sent = ansOf(R.answers[O.me], R.r) || (O.pending && O.pending.round === R.round && O.pending.r === R.r);
-    if (sent) { if (O.shown !== key + "w" || screen === "wait") { O.shown = key + "w"; waitScreen(); } }
+    if (sent) { if (O.shown !== key + "w" || screen !== "wait") { O.shown = key + "w"; waitScreen(); } else refreshWait(); }
     else if (O.shown !== key) { O.shown = key; O.askEnds = Date.now() + R.left; screen = "ask"; askScreen(0); }
   } else {
     const done = R.ready.includes(O.me) || (O.ready && O.ready.round === R.round && O.ready.r === R.r);
-    if (done) { if (O.shown !== key + "+" || screen === "wait") { O.shown = key + "+"; waitScreen(); } }
+    if (done) { if (O.shown !== key + "+" || screen !== "wait") { O.shown = key + "+"; waitScreen(); } else refreshWait(); }
     else if (O.shown !== key) { O.shown = key; onlineReveal(); }
   }
 }
@@ -768,18 +801,39 @@ function lobby() {
   if (st) st.onclick = hostStartRound;
 }
 
+// Waiting for the others. After answering you see only your own answer, its rarity and its points;
+// everyone else's answers, the full list and the new totals open when the whole room has answered.
 function waitScreen() {
   stopTimer(); screen = "wait";
   const R = S.online.room, asking = R.stage === "ask";
-  const waiting = S.players.filter(p => !p.left && (asking ? !ansOf(R.answers[p.id], S.qi) : !R.ready.includes(p.id))).map(p => esc(p.name));
   app.innerHTML = `
   <section class="sheet narrow pass pop">
     <p class="count">السؤال ${S.qi + 1} من ${TOTAL_Q}</p>
-    <h2><span class="spin"></span>ننتظر ${waiting.length ? waiting.join("، ") : "الباقين"}</h2>
-    <p class="lead">${asking ? `إجابتك انرسلت. النتيجة تطلع أول ما يجاوب الكل${R.timer ? " أو يخلص الوقت" : ""}.` : `السؤال الجاي يطلع للكل مع بعض أول ما يخلصون قراءة النتائج${R.timer ? "، أو بعد شوي" : ""}.`}</p>
+    ${asking ? `<p class="q-mini">${currentQ().q}</p><div class="answers-now" id="w-mine"></div>` : ""}
+    <h2 id="w-names"></h2>
+    <p class="lead">${asking ? (isSync() ? `كلمات الباقين تطلع أول ما يكتب الكل${R.timer ? " أو يخلص الوقت" : ""}.` : `إجابات الباقين ونقاطهم تطلع أول ما يجاوب الكل${R.timer ? " أو يخلص الوقت" : ""}.`) : `السؤال الجاي يطلع للكل مع بعض أول ما يخلصون قراءة النتائج${R.timer ? "، أو بعد شوي" : ""}.`}</p>
     <button class="link-btn" id="w-back">اطلع من الغرفة</button>
   </section>`;
   app.querySelector("#w-back").onclick = home;
+  refreshWait();
+}
+// Updates the wait screen in place: who is still answering, and my own result once the host checked it.
+function refreshWait() {
+  const O = S.online, R = O.room, asking = R.stage === "ask";
+  const waiting = S.players.filter(p => !p.left && (asking ? !ansOf(R.answers[p.id], S.qi) : !R.ready.includes(p.id))).map(p => esc(p.name));
+  const names = `<span class="spin"></span>ننتظر ${waiting.length ? waiting.join("، ") : "الباقين"}`;
+  const h = app.querySelector("#w-names");
+  if (h && h.dataset.k !== names) { h.dataset.k = names; h.innerHTML = names; }
+  const box = app.querySelector("#w-mine");
+  if (!box) return;
+  const a = ansOf(R.answers[O.me], S.qi) || (O.pending?.r === S.qi && O.pending?.round === R.round && isSync() ? { text: O.pending.text, idx: -1, pts: 0 } : null);
+  const k = a ? `${a.idx}:${a.pts}:${a.text}` : "-";
+  if (box.dataset.k === k) return;
+  box.dataset.k = k;
+  if (!a) { box.innerHTML = `<div class="result-banner"><span class="spin"></span><div class="rb-main"><span class="ans">نتحقق من إجابتك…</span></div></div>`; return; }
+  box.innerHTML = bannerHTML(a, currentQ(), R.rates?.["r" + S.qi] || priorOf(currentQ()), "");
+  countUp(box.querySelectorAll(".pts[data-count]"));
+  if (!isSync()) sfx(a.idx >= 0 ? (a.pts >= 82 ? "rare" : "correct") : "wrong");
 }
 
 // My answer: the host checks it. (idx and pts worked out on this screen are not sent.)
@@ -885,8 +939,9 @@ function askScreen(p) {
     <div class="qnum"><span class="eyebrow">السؤال ${S.qi + 1} من ${TOTAL_Q}</span>${dots()}</div>
     ${S.vs && !S.online ? `<span class="who">${ICONS.user}يجاوب الآن: ${esc(S.players[p].name)}</span>` : ""}
     ${S.online ? `<span class="who">${ICONS.users}غرفة <span dir="ltr">${S.online.code}</span> · ${S.players.length} لاعبين</span>` : ""}
-    <p class="qtext">${Q.q}</p>
-    <p class="hint">فيه <b>${Q.a.length}</b> إجابة صحيحة. فكّر في الأندر.</p>
+    ${isSync() ? `<p class="sync-word">${esc(Q.word)}</p>
+    <p class="hint">اكتب <b>كلمة وحدة</b> مرتبطة فيها. النقاط تنحسب بس إذا كتبتوا <b>كلكم نفس الكلمة</b>، ففكّر وش بيكتبون أصحابك.</p>` : `<p class="qtext">${Q.q}</p>
+    <p class="hint">فيه <b>${Q.a.length}</b> إجابة صحيحة. فكّر في الأندر.</p>`}
     ${S.timer ? `<div class="timer" id="tbar"><div class="track"><div class="fill"></div></div><span class="sec">${ICONS.clock}<b id="tsec"></b></span></div>` : ""}
     <form id="f" class="answer-form" autocomplete="off">
       <input type="text" id="ans" aria-label="إجابتك" placeholder="اكتب إجابتك هنا" enterkeyhint="send">
@@ -905,6 +960,10 @@ function askScreen(p) {
     e.preventDefault();
     const v = input.value.trim();
     if (!v) { msg.textContent = "اكتب إجابة أولًا."; return; }
+    if (isSync()) {
+      if (v.split(/\s+/).length > 2) { msg.textContent = "كلمة وحدة بس."; return; }
+      return record(p, v, -1);
+    }
     const idx = findAnswer(Q, v);
     if (idx >= 0) return record(p, v, idx);
     if (severalNames(Q, v)) { msg.textContent = "اكتب اسم واحد بس. الإجابة اللي فيها أكثر من اسم ما تنحسب."; return; }
@@ -945,7 +1004,7 @@ function record(p, text, idx, timedOut = false) {
   const Q = currentQ();
   const rates = (S.rates ||= [])[S.qi] ||= ratesNow(Q); // first answer of the question fixes them for everyone in it
   const pts = idx >= 0 ? pointsFor(rates[idx], rates) : 0;
-  countAnswer(G.id, Q.q, idx >= 0 ? Q.a[idx][1] : "");
+  if (!isSync()) countAnswer(G.id, Q.q, idx >= 0 ? Q.a[idx][1] : "");
   if (S.online) { onlineRecord(text, timedOut); return; }
   S.players[p].score += pts;
   S.answers.push({ p, text, idx, pts, timedOut });
@@ -954,7 +1013,22 @@ function record(p, text, idx, timedOut = false) {
   if (S.turn < turnOrder().length) nextTurn(); else reveal();
 }
 
+// One player's result: the answer, its rarity and points (or why it scored nothing).
+function bannerHTML(a, Q, rates, name) {
+  if (isSync()) return `<div class="result-banner ok"><span class="rb-icon">${ICONS.edit}</span><div class="rb-main">${name}<span class="ans">${a.text ? esc(a.text) : "ما كتب شي"}</span><span class="sub">الكلمة اللي كتبتها</span></div></div>`;
+  if (a.idx >= 0) {
+    const ans = Q.a[a.idx], pct = rates[a.idx], t = tierOf(pct, rates);
+    return `<div class="result-banner ok" data-tier="${t.id}">
+      <span class="rb-icon">${ICONS.check}</span>
+      <div class="rb-main">${name}<span class="ans">${esc(ans[0])}</span><span class="sub">${tierChip(t, "إجابة " + t.name)}<span>اختارها ${pct}٪</span></span></div>
+      <div class="pts" data-count="${a.pts}">+${a.pts}</div></div>`;
+  }
+  const why = a.timedOut && !a.text ? "انتهى الوقت" : a.text ? `«${esc(a.text)}» مو من الإجابات` : "تخطّى السؤال";
+  return `<div class="result-banner no"><span class="rb-icon">${ICONS.x}</span><div class="rb-main">${name}<span class="ans">${why}</span></div><div class="pts">+0</div></div>`;
+}
+
 function reveal() {
+  if (isSync()) return syncReveal();
   toTop();
   const Q = currentQ();
   const rates = (S.rates ||= [])[S.qi] ||= ratesNow(Q);
@@ -965,25 +1039,8 @@ function reveal() {
   const sorted = Q.a.map((a, i) => ({ a, i, pct: rates[i] })).sort((x, y) => y.pct - x.pct);
   const maxPct = sorted[0].pct;
 
-  const banners = S.answers.map(a => {
-    const name = S.vs ? `<span class="who-name">${esc(S.players[a.p].name)}</span>` : "";
-    if (a.idx >= 0) {
-      const ans = Q.a[a.idx], pct = rates[a.idx], t = tierOf(pct, rates);
-      return `<div class="result-banner ok" data-tier="${t.id}">
-        <span class="rb-icon">${ICONS.check}</span>
-        <div class="rb-main">${name}<span class="ans">${esc(ans[0])}</span><span class="sub">${tierChip(t, "إجابة " + t.name)}<span>اختارها ${pct}٪</span></span></div>
-        <div class="pts" data-count="${a.pts}">+${a.pts}</div></div>`;
-    }
-    const why = a.timedOut && !a.text ? "انتهى الوقت" : a.text ? `«${esc(a.text)}» مو من الإجابات` : "تخطّى السؤال";
-    return `<div class="result-banner no"><span class="rb-icon">${ICONS.x}</span><div class="rb-main">${name}<span class="ans">${why}</span></div><div class="pts">+0</div></div>`;
-  }).join("");
+  const banners = S.answers.map(a => bannerHTML(a, Q, rates, S.vs ? `<span class="who-name">${esc(S.players[a.p].name)}</span>` : "")).join("");
 
-  let lead = "";
-  if (S.vs && S.players.length > 1) {
-    const [a, b] = [...S.players].sort((x, y) => y.score - x.score);
-    lead = a.score === b.score ? `<p class="lead-line">تعادل على الصدارة بـ ${a.score} نقطة.</p>` :
-      `<p class="lead-line">المتصدّر الآن: <b>${esc(a.name)}</b> بفارق ${a.score - b.score} عن ${esc(b.name)}.</p>`;
-  }
   const last = S.qi === TOTAL_Q - 1;
 
   app.innerHTML = `
@@ -991,7 +1048,6 @@ function reveal() {
     <div class="qnum"><span class="eyebrow">السؤال ${S.qi + 1} من ${TOTAL_Q}</span>${dots()}</div>
     <p class="q-mini">${Q.q}</p>
     <div class="answers-now">${banners}</div>
-    ${lead}
     <div>
       <p class="real-total" id="real-total" aria-live="polite" hidden></p>
       <div class="board-head"><h3>كل الإجابات الصحيحة</h3><span>النسبة · النقاط</span></div>
@@ -1013,13 +1069,46 @@ function reveal() {
   const mine = S.answers.find(a => a.p === 0);
   if (mine) sfx(mine.idx >= 0 ? (pointsFor(rates[mine.idx], rates) >= 82 ? "rare" : "correct") : "wrong");
   const btn = app.querySelector("#next");
-  btn.focus();
+  btn.focus({ preventScroll: true }); // stay at the top: the leaderboard and the results come first
   btn.onclick = () => {
     if (S.online) onlineNext();
     else if (last) finish();
     else { S.qi++; beginQuestion(); }
   };
 }
+
+// The same-word game's results: every word, grouped; a full match lights up.
+function syncReveal() {
+  toTop();
+  const Q = currentQ();
+  S.history.push({ q: Q.q, answers: S.answers.slice(), rates: [] });
+  markSeen(G.id, Q.q);
+  const here = S.answers.filter(a => !S.players[a.p]?.left);
+  const { all, keys } = syncScore(Q, here.map(a => a.text));
+  // groups of players who wrote the same word, biggest first
+  const groups = new Map();
+  here.forEach((a, i) => { const k = keys[i] || "∅" + i; if (!groups.has(k)) groups.set(k, { text: a.text, who: [] }); groups.get(k).who.push(S.players[a.p].name); });
+  const list = [...groups.values()].sort((x, y) => y.who.length - x.who.length);
+  const best = list[0]?.who.length || 0;
+  const line = all ? pickOne(["توارد أفكار! نفس الكلمة بالضبط.", "عقل واحد في كم جسم! كلكم نفس الكلمة.", "تخاطر رسمي! نفس الكلمة."])
+    : best > 1 ? `قربتوا! ${best} من ${here.length} كتبوا نفس الكلمة، بس لازم الكل.` : pickOne(["ولا واحد فيكم يفكّر مثل الثاني!", "كل واحد في وادي.", "تفرّقت الأفكار هالمرة."]);
+  const last = S.qi === TOTAL_Q - 1;
+  app.innerHTML = `
+  <section class="sheet narrow pop">
+    <div class="qnum"><span class="eyebrow">الكلمة ${S.qi + 1} من ${TOTAL_Q}</span>${dots()}</div>
+    <p class="sync-word sm">${esc(Q.word)}</p>
+    <div class="sync-verdict ${all ? "hit" : "miss"}"><b>${all ? `+${SYNC_PTS}` : "+0"}</b><span>${line}</span></div>
+    <ul class="sync-groups">${list.map(g => `
+      <li class="${g.who.length === best && best > 1 ? "lead" : ""}"><span class="w">${g.text ? esc(g.text) : `<span class="muted">ما كتب شي</span>`}</span><span class="who">${g.who.map(n => `<span class="tag">${esc(n)}</span>`).join("")}</span></li>`).join("")}
+    </ul>
+    <div class="actions"><span></span><button class="btn lg" id="next">${last ? "شوف النتيجة النهائية" : "الكلمة الجاية"}${ICONS.forward}</button></div>
+  </section>`;
+  sfx(all ? "rare" : "wrong");
+  const btn = app.querySelector("#next");
+  btn.focus({ preventScroll: true }); // stay at the top: the leaderboard and the results come first
+  btn.onclick = () => onlineNext();
+}
+const pickOne = a => a[Math.floor(Math.random() * a.length)];
 
 // What players on the site really answered to this question (anonymous counts, filled in when they arrive).
 async function showRealPicks(Q) {
@@ -1098,6 +1187,7 @@ function finish() {
   screen = "finish";
   if (S.online) { syncPlayers(); S.history = onlineHistory(); }
   S.history.forEach(h => markSeen(G.id, h.q));
+  if (isSync()) return syncFinish();
   const ps = S.players;
   const max = Math.max(...ps.map(p => p.score));
   const tie = S.vs && ps.filter(p => p.score === max).length > 1;
@@ -1159,6 +1249,7 @@ function finish() {
   app.innerHTML = `
   <section class="finish pop">
     <h1 class="finish-title">${headline}</h1>
+    ${S.vs && !tie && ps.length > 1 ? roastHTML(ps) : ""}
     ${body}
     ${S.online ? `<div class="msg" id="room-info" aria-live="polite"></div>` : ""}
     <div class="actions">
@@ -1180,6 +1271,58 @@ function finish() {
   app.querySelector("#menu").onclick = home;
   const share = app.querySelector("#share");
   if (share) share.onclick = shareMine;
+}
+
+// The last player gets roasted (the same line on every device: it comes from the scores).
+const ROASTS = [
+  "{L}: «What a save!»… قالها لنفسه بعد كل إجابة غلط.",
+  "{L} جاوب اللي يجاوبه الكل. نسخ ولصق من أول سؤال لآخر سؤال.",
+  "نصيحة لـ{L}: المرة الجاية خلّ الجوال يجاوب عنك.",
+  "{L} طلب إعادة. الطلب مرفوض.",
+  "{L} طلع بـ{s} نقطة. حتى الحكم زعلان عليه.",
+  "رسالة من {W} إلى {L}: «Calculated.»",
+  "{L} لعبها على الآمن… والآمن ما يكسب هنا.",
+  "{W} يقول لـ{L}: تعال بعد ما تذاكر.",
+];
+function roastHTML(ps) {
+  const sorted = [...ps].sort((a, b) => b.score - a.score), w = sorted[0], l = sorted[sorted.length - 1];
+  if (w.score === l.score) return "";
+  const line = ROASTS[(w.score * 7 + l.score * 13) % ROASTS.length].replaceAll("{L}", l.name).replaceAll("{W}", w.name).replaceAll("{s}", l.score);
+  return `<p class="roast" style="--team:var(--bad)"><span class="roast-mark" aria-hidden="true">${ICONS.mic}</span><span>${esc(line)}</span></p>`;
+}
+
+// The same-word game's end: one team score for the room, and every word each player wrote.
+function syncFinish() {
+  const ps = S.players, hits = S.history.filter(h => h.answers.some(a => a.pts > 0)).length;
+  const total = hits * SYNC_PTS;
+  const rank = G.ranks.find(([min]) => total >= min)[1];
+  sfx(hits >= TOTAL_Q / 2 ? "win" : "end");
+  const rows = S.history.map((h, i) => {
+    const Q = QUESTIONS.find(q => q.q === h.q), hit = h.answers.some(a => a.pts > 0);
+    return `<tr class="${hit ? "hit" : ""}"><td>${i + 1}</td><td class="q">${esc(Q?.word || "")}</td>${ps.map((_, pi) => {
+      const a = h.answers.find(x => x.p === pi);
+      return `<td class="a">${a?.text ? esc(a.text) : `<span class="muted">—</span>`}</td>`;
+    }).join("")}<td class="num">${hit ? "+" + SYNC_PTS : "0"}</td></tr>`;
+  }).join("");
+  app.innerHTML = `
+  <section class="finish pop">
+    <h1 class="finish-title">${hits ? `توافقتوا في ${hits} من ${TOTAL_Q}` : "ولا كلمة وحدة اتفقتوا عليها!"}</h1>
+    <div class="sync-total"><b>${total}</b><span>نقطة للفريق كله · ${esc(rank)}</span></div>
+    <div class="tbl-wrap"><table class="sync-table">
+      <thead><tr><th>#</th><th>الكلمة</th>${ps.map(p => `<th>${esc(p.name)}</th>`).join("")}<th></th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table></div>
+    <div class="msg" id="room-info" aria-live="polite"></div>
+    <div class="actions">
+      <button class="link-btn" id="menu">اطلع من الغرفة</button>
+      ${S.online.isHost ? `<button class="btn lg" id="again">${ICONS.replay}جولة جديدة بنفس الغرفة</button>` : ""}
+    </div>
+  </section>`;
+  renderHud();
+  const again = app.querySelector("#again");
+  if (again) again.onclick = hostStartRound;
+  finishRoomInfo();
+  app.querySelector("#menu").onclick = home;
 }
 
 // Share my own result: in a game with friends, my row; alone, the only one.

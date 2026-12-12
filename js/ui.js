@@ -15,6 +15,7 @@ export const tierOf = (pct, rates) => tierOfPoints(pointsOf(pct, rates));
 
 const svg = (body, extra = "") => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ${extra}>${body}</svg>`;
 
+export function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
 export const ICONS = {
   back: svg(`<path d="M9 6l6 6-6 6"/>`),                       // points right: "back" in a right-to-left page
   forward: svg(`<path d="M15 6l-6 6 6 6"/>`),

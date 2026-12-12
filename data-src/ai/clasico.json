@@ -1,0 +1,104 @@
+{
+ "اذكر لاعب لعب في الكلاسيكو": {
+  "Lionel Messi": 30,
+  "Cristiano Ronaldo": 28,
+  "Sergio Ramos": 8,
+  "Karim Benzema": 6,
+  "Vinícius Júnior": 6,
+  "Xavi": 4,
+  "Andrés Iniesta": 4,
+  "Luka Modrić": 4,
+  "Lamine Yamal": 4,
+  "Gerard Piqué": 3,
+  "Robert Lewandowski": 3
+ },
+ "اذكر لاعب من هدافي الكلاسيكو": {
+  "Lionel Messi": 54,
+  "Cristiano Ronaldo": 20,
+  "Alfredo Di Stéfano": 12,
+  "Raúl": 6,
+  "Karim Benzema": 5,
+  "Paco Gento": 3
+ },
+ "اذكر لاعب لعب لريال مدريد وبرشلونة": {
+  "Luís Figo": 50,
+  "Ronaldo Nazário": 18,
+  "Michael Laudrup": 10,
+  "Luis Enrique": 10,
+  "Samuel Eto'o": 4,
+  "Bernd Schuster": 4,
+  "Gheorghe Hagi": 4
+ },
+ "اذكر مدرب درّب ريال مدريد": {
+  "Carlo Ancelotti": 34,
+  "Zinedine Zidane": 30,
+  "José Mourinho": 16,
+  "Vicente del Bosque": 6,
+  "Xabi Alonso": 6,
+  "Fabio Capello": 4
+ },
+ "اذكر مدرب درّب برشلونة": {
+  "Pep Guardiola": 40,
+  "Xavi": 14,
+  "Hansi Flick": 12,
+  "Luis Enrique": 10,
+  "Johan Cruyff": 10,
+  "Frank Rijkaard": 6,
+  "Ronald Koeman": 4,
+  "Ernesto Valverde": 4
+ },
+ "اذكر أسطورة من أساطير ريال مدريد": {
+  "Cristiano Ronaldo": 30,
+  "Raúl": 12,
+  "Zinedine Zidane": 12,
+  "Sergio Ramos": 10,
+  "Alfredo Di Stéfano": 8,
+  "Iker Casillas": 8,
+  "Luka Modrić": 8,
+  "Karim Benzema": 6,
+  "Ferenc Puskás": 3,
+  "Fernando Hierro": 3
+ },
+ "اذكر أسطورة من أساطير برشلونة": {
+  "Lionel Messi": 46,
+  "Andrés Iniesta": 14,
+  "Xavi": 12,
+  "Ronaldinho": 10,
+  "Johan Cruyff": 6,
+  "Carles Puyol": 6,
+  "Sergio Busquets": 3,
+  "Diego Maradona": 3
+ },
+ "اذكر لاعب في ريال مدريد الحالي": {
+  "Kylian Mbappé": 26,
+  "Vinícius Júnior": 22,
+  "Jude Bellingham": 18,
+  "Federico Valverde": 8,
+  "Thibaut Courtois": 8,
+  "Rodrygo": 6,
+  "Aurélien Tchouaméni": 4,
+  "Eduardo Camavinga": 3,
+  "Éder Militão": 3,
+  "Arda Güler": 2
+ },
+ "اذكر لاعب في برشلونة الحالي": {
+  "Lamine Yamal": 30,
+  "Robert Lewandowski": 18,
+  "Pedri": 16,
+  "Raphinha": 12,
+  "Gavi": 8,
+  "Frenkie de Jong": 5,
+  "Ronald Araújo": 3,
+  "Jules Koundé": 3,
+  "Marc-André ter Stegen": 3,
+  "Dani Olmo": 2
+ },
+ "اذكر لاعب عربي لعب لريال مدريد أو برشلونة": {
+  "Achraf Hakimi": 40,
+  "Brahim Díaz": 30,
+  "Abde Ezzalzouli": 10,
+  "Munir El Haddadi": 10,
+  "Karim Benzema": 5,
+  "Zinedine Zidane": 5
+ }
+}

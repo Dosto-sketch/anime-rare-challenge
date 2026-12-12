@@ -1,0 +1,505 @@
+{
+ "حيوان يبدأ بحرف الألف": {
+  "Lion": 40,
+  "Rabbit": 22,
+  "Viper": 9,
+  "Goose": 6,
+  "Octopus": 6,
+  "Deer": 4,
+  "Anaconda": 3,
+  "Jackal": 3,
+  "Alpaca": 2,
+  "Gecko": 2
+ },
+ "حيوان يبدأ بحرف الباء": {
+  "Cow": 30,
+  "Duck": 20,
+  "Parrot": 14,
+  "Penguin": 10,
+  "Owl": 8,
+  "Camel": 6,
+  "Mule": 4,
+  "Panda": 3,
+  "Swan": 2,
+  "Flea": 2,
+  "Mosquito": 1
+ },
+ "حيوان يبدأ بحرف التاء": {
+  "Crocodile": 44,
+  "Billy goat": 16,
+  "Dragon": 10,
+  "Tuna": 9,
+  "Turtle": 6,
+  "Tapir": 3,
+  "Ibex": 2,
+  "Pheasant": 2
+ },
+ "حيوان يبدأ بحرف الجيم": {
+  "Camel (jamal)": 52,
+  "Locust": 12,
+  "Buffalo": 10,
+  "Jerboa": 7,
+  "Kid goat": 5,
+  "Puppy": 4,
+  "Shrimp": 4,
+  "Lobster": 3,
+  "Jaguar": 2,
+  "Rat": 1
+ },
+ "حيوان يبدأ بحرف الحاء": {
+  "Horse": 38,
+  "Donkey": 20,
+  "Whale": 14,
+  "Pigeon": 10,
+  "Chameleon": 6,
+  "Snail": 4,
+  "Squid": 3,
+  "Zebra": 3,
+  "Insect": 1,
+  "Kite (bird)": 1
+ },
+ "حيوان يبدأ بحرف الخاء": {
+  "Sheep": 46,
+  "Pig": 18,
+  "Horses": 10,
+  "Bat": 10,
+  "Beetle": 6,
+  "Mole": 3,
+  "Rhino": 3,
+  "Swallow": 2
+ },
+ "حيوان يبدأ بحرف الدال": {
+  "Chicken": 40,
+  "Bear": 22,
+  "Dolphin": 14,
+  "Rooster": 10,
+  "Worm": 5,
+  "Dinosaur": 4,
+  "Turkey": 2,
+  "Wasp": 2
+ },
+ "حيوان يبدأ بحرف الزاي": {
+  "Giraffe": 48,
+  "Starling": 8,
+  "Hornet": 12,
+  "Zebra (zebra)": 16,
+  "Tortoise": 4
+ },
+ "حيوان يبدأ بحرف السين": {
+  "Fish": 30,
+  "Squirrel": 18,
+  "Tortoise (salhafa)": 18,
+  "Lizard": 10,
+  "Crab": 8,
+  "Swallow (sunono)": 4,
+  "Salamander": 3,
+  "Saluki": 3,
+  "Salmon": 3,
+  "Cat (sinnawr)": 2,
+  "Cuttlefish": 1
+ },
+ "حيوان يبدأ بحرف الضاد": {
+  "Spiny-tailed lizard": 50,
+  "Frog": 32,
+  "Hyena": 14,
+  "Sheep (da'n)": 3,
+  "Lion (durgham)": 1
+ },
+ "حيوان يبدأ بحرف الطاء": {
+  "Peacock": 34,
+  "Bird": 20,
+  "Toucan": 5,
+  "Hummingbird": 4,
+  "Grouse": 2,
+  "Gull": 6,
+  "Lamb": 18
+ },
+ "حيوان يبدأ بحرف العين": {
+  "Sparrow": 34,
+  "Scorpion": 20,
+  "Spider": 18,
+  "Goat": 10,
+  "Eagle": 8,
+  "Calf": 5,
+  "Nightingale": 3,
+  "Moth": 1,
+  "Lizard (adaya)": 1
+ },
+ "حيوان يبدأ بحرف الغين": {
+  "Gazelle": 52,
+  "Crow": 24,
+  "Gorilla": 16,
+  "Sheep (ghanam)": 6,
+  "Badger": 2
+ },
+ "حيوان يبدأ بحرف الفاء": {
+  "Elephant": 54,
+  "Mouse": 22,
+  "Cheetah": 12,
+  "Butterfly": 7,
+  "Seal": 3,
+  "Hippo": 2
+ },
+ "حيوان يبدأ بحرف القاف": {
+  "Cat": 40,
+  "Monkey": 30,
+  "Hedgehog": 10,
+  "Shark": 8,
+  "Beaver": 3,
+  "Louse": 2,
+  "Sandgrouse": 2,
+  "Prawn": 2,
+  "Lark": 1
+ },
+ "حيوان يبدأ بحرف الكاف": {
+  "Dog": 52,
+  "Kangaroo": 18,
+  "Cobra": 10,
+  "Koala": 8,
+  "Ram": 5,
+  "Rhinoceros": 3,
+  "Canary": 3,
+  "Curlew": 1
+ },
+ "حيوان يبدأ بحرف النون": {
+  "Tiger": 44,
+  "Ostrich": 20,
+  "Bee": 16,
+  "Ant": 12,
+  "Vulture": 5,
+  "Seagull": 2,
+  "Porcupine": 1
+ },
+ "حيوان يبدأ بحرف الواو": {
+  "Rhino": 36,
+  "Goose (wazza)": 20,
+  "Monitor lizard": 14,
+  "Bat (watwat)": 14,
+  "Ibex (wa'l)": 10
+ },
+ "حيوان يبدأ بحرف الياء": {
+  "Dove": 50,
+  "Jerboa (yarbou)": 24,
+  "Dragonfly": 12,
+  "Yak": 8,
+  "Larva": 4
+ },
+ "بلد يبدأ بحرف الألف (من غير «ال»)": {
+  "USA": 36,
+  "Germany": 20,
+  "Italy": 14,
+  "Spain": 10,
+  "England": 8,
+  "Australia": 4,
+  "Iran": 3,
+  "Indonesia": 2,
+  "Ethiopia": 1,
+  "Afghanistan": 1
+ },
+ "بلد يبدأ بحرف الباء": {
+  "Bahrain": 40,
+  "Brazil": 28,
+  "Britain": 10,
+  "Belgium": 8,
+  "Pakistan": 6,
+  "Portugal": 4,
+  "Bangladesh": 2,
+  "Poland": 1,
+  "Peru": 1
+ },
+ "بلد يبدأ بحرف التاء": {
+  "Turkey (country)": 48,
+  "Tunisia": 30,
+  "Thailand": 12,
+  "Tanzania": 4,
+  "Chile": 3,
+  "Chad": 2,
+  "Taiwan": 1
+ },
+ "بلد يبدأ بحرف السين": {
+  "Saudi Arabia": 56,
+  "Syria": 18,
+  "Sudan": 10,
+  "Switzerland": 8,
+  "Sweden": 4,
+  "Singapore": 2,
+  "Sri Lanka": 1,
+  "Senegal": 1
+ },
+ "بلد يبدأ بحرف الكاف": {
+  "Kuwait": 54,
+  "Canada": 18,
+  "Korea": 12,
+  "Croatia": 6,
+  "Colombia": 4,
+  "Cuba": 3,
+  "Kenya": 2,
+  "Kazakhstan": 1
+ },
+ "بلد يبدأ بحرف الميم": {
+  "Egypt": 46,
+  "Morocco": 24,
+  "Malaysia": 10,
+  "Mexico": 8,
+  "Mauritania": 4,
+  "Maldives": 4,
+  "Mali": 2,
+  "Madagascar": 1,
+  "Mongolia": 1
+ },
+ "بلد يبدأ بحرف الفاء": {
+  "France": 56,
+  "Palestine": 26,
+  "Philippines": 8,
+  "Finland": 4,
+  "Venezuela": 4,
+  "Vietnam": 2
+ },
+ "بلد يبدأ بحرف الياء": {
+  "Yemen": 62,
+  "Japan": 30,
+  "Greece": 7,
+  "Yugoslavia": 1
+ },
+ "بلد يبدأ بحرف الجيم": {
+  "Algeria": 46,
+  "Djibouti": 14,
+  "Jamaica": 10,
+  "Georgia": 10,
+  "Comoros": 8,
+  "South Africa": 8,
+  "South Sudan": 2
+ },
+ "جماد يبدأ بحرف الباء": {
+  "Door": 40,
+  "House": 14,
+  "Blanket": 10,
+  "Tower": 8,
+  "Balloon": 8,
+  "Tiles": 6,
+  "Barrel": 5,
+  "Compass": 4,
+  "Battery": 3,
+  "Bisht": 2
+ },
+ "جماد يبدأ بحرف الكاف": {
+  "Chair": 46,
+  "Book": 18,
+  "Cup": 12,
+  "Computer": 8,
+  "Ball": 6,
+  "Sofa": 5,
+  "Tire": 3,
+  "Camera": 2
+ },
+ "جماد يبدأ بحرف الميم": {
+  "Key": 30,
+  "Desk": 16,
+  "Pillow": 12,
+  "Ruler": 10,
+  "Fan": 9,
+  "Mirror": 8,
+  "Spoon": 7,
+  "Scissors": 5,
+  "Broom": 2,
+  "Nail": 1
+ },
+ "جماد يبدأ بحرف السين": {
+  "Bed": 34,
+  "Car": 26,
+  "Clock": 16,
+  "Knife": 10,
+  "Carpet": 6,
+  "Stairs": 4,
+  "Headphones": 3,
+  "Board": 1
+ },
+ "جماد يبدأ بحرف الشين": {
+  "Window": 30,
+  "Bag": 22,
+  "Candle": 14,
+  "Charger": 10,
+  "Fork": 8,
+  "Shemagh": 6,
+  "Screen": 6
+ },
+ "جماد يبدأ بحرف القاف": {
+  "Pen": 54,
+  "Necklace": 10,
+  "Bottle": 8,
+  "Hat": 8,
+  "Lock": 8,
+  "Pot": 6,
+  "Flask": 4,
+  "Train": 2
+ },
+ "جماد يبدأ بحرف الطاء": {
+  "Table": 58,
+  "Plate": 16,
+  "Brick": 10,
+  "Plane": 8,
+  "Ashtray": 4,
+  "Drum": 3,
+  "Cap": 1
+ },
+ "جماد يبدأ بحرف الحاء": {
+  "Stone": 38,
+  "Shoe": 18,
+  "Briefcase": 14,
+  "Wall": 12,
+  "Rope": 8,
+  "Laptop": 6,
+  "Belt": 4
+ },
+ "نبات يبدأ بحرف التاء": {
+  "Apple": 50,
+  "Dates": 20,
+  "Berry": 12,
+  "Fig": 10,
+  "Lupin": 4,
+  "Tulip": 3,
+  "Tobacco": 1
+ },
+ "نبات يبدأ بحرف الخاء": {
+  "Cucumber": 40,
+  "Lettuce": 22,
+  "Peach": 18,
+  "Lavender": 8,
+  "Carob": 5,
+  "Mallow": 4,
+  "Artichoke": 3
+ },
+ "نبات يبدأ بحرف الباء": {
+  "Orange": 34,
+  "Watermelon": 26,
+  "Onion": 14,
+  "Potato": 12,
+  "Parsley": 5,
+  "Eggplant": 5,
+  "Okra": 3,
+  "Broccoli": 1
+ },
+ "نبات يبدأ بحرف الميم": {
+  "Banana": 44,
+  "Mango": 24,
+  "Apricot": 12,
+  "Molokhia": 8,
+  "Sage": 5,
+  "Cabbage": 4
+ },
+ "نبات يبدأ بحرف الراء": {
+  "Pomegranate": 46,
+  "Basil": 20,
+  "Rice": 16,
+  "Fresh dates": 10,
+  "Cress": 4,
+  "Rosemary": 4,
+  "Purslane": 2
+ },
+ "نبات يبدأ بحرف الزاي": {
+  "Olive": 46,
+  "Thyme": 22,
+  "Ginger": 12,
+  "Flower": 10,
+  "Raisins": 6,
+  "Saffron": 4
+ },
+ "نبات يبدأ بحرف الفاء": {
+  "Strawberry": 40,
+  "Pepper": 22,
+  "Radish": 12,
+  "Fava beans": 10,
+  "Pistachio": 8,
+  "Mushroom": 6,
+  "Beans": 2
+ },
+ "اسم ولد يبدأ بحرف الألف": {
+  "Ahmed": 44,
+  "Ibrahim": 16,
+  "Anas": 10,
+  "Osama": 8,
+  "Ayman": 6,
+  "Ismail": 5,
+  "Iyad": 4,
+  "Anwar": 3,
+  "Adeeb": 2
+ },
+ "اسم ولد يبدأ بحرف الميم": {
+  "Mohammed": 56,
+  "Mishal": 8,
+  "Majid": 8,
+  "Mansour": 8,
+  "Mazin": 6,
+  "Malik": 6,
+  "Muath": 5,
+  "Muhannad": 3
+ },
+ "اسم ولد يبدأ بحرف العين": {
+  "Abdullah": 40,
+  "Ali": 22,
+  "Omar": 16,
+  "Abdulrahman": 10,
+  "Othman": 6,
+  "Adel": 4,
+  "Azzam": 2
+ },
+ "اسم ولد يبدأ بحرف السين": {
+  "Saud": 30,
+  "Salman": 24,
+  "Saad": 18,
+  "Sami": 10,
+  "Sultan": 10,
+  "Saif": 6,
+  "Suhail": 2
+ },
+ "اسم بنت يبدأ بحرف النون": {
+  "Noura": 40,
+  "Nouf": 20,
+  "Najla": 12,
+  "Nesreen": 8,
+  "Nadia": 8,
+  "Nujood": 6,
+  "Nuha": 4,
+  "Nawal": 2
+ },
+ "اسم بنت يبدأ بحرف الراء": {
+  "Reem": 36,
+  "Rahaf": 22,
+  "Rana": 14,
+  "Raghad": 12,
+  "Rawan": 10,
+  "Razan": 4,
+  "Rehab": 2
+ },
+ "اسم بنت يبدأ بحرف السين": {
+  "Sara": 52,
+  "Salma": 16,
+  "Sadeem": 10,
+  "Salwa": 8,
+  "Samah": 8,
+  "Samira": 6
+ },
+ "أكلة تبدأ بحرف الكاف": {
+  "Kabsa": 52,
+  "Kebab": 18,
+  "Kunafa": 12,
+  "Cake": 10,
+  "Croissant": 6,
+  "Koshari": 2
+ },
+ "أكلة تبدأ بحرف الميم": {
+  "Mandi": 46,
+  "Pasta": 26,
+  "Mutabbaq": 12,
+  "Moussaka": 6,
+  "Madhbi": 6,
+  "Margoog": 4
+ },
+ "أكلة تبدأ بحرف الشين": {
+  "Shawarma": 60,
+  "Shakshuka": 20,
+  "Soup": 14,
+  "Chips": 4,
+  "Shish tawook": 2
+ }
+}

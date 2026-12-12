@@ -5,7 +5,7 @@ import { GAMES, loadAll } from "../js/games.js";
 await loadAll();
 import { norm } from "../js/match.js";
 
-for (const g of Object.values(GAMES)) test(`${g.id}: question bank is well formed`, () => {
+for (const g of Object.values(GAMES).filter(g => !g.mode)) test(`${g.id}: question bank is well formed`, () => {
   assert.ok(g.questions.length >= 9, "needs at least 9 questions for one game");
   const seen = new Set();
   g.questions.forEach((Q, qi) => {
@@ -24,4 +24,11 @@ for (const g of Object.values(GAMES)) test(`${g.id}: question bank is well forme
       }
     });
   });
+});
+
+test("sync: the same-word game has enough distinct words", () => {
+  const g = GAMES.sync;
+  assert.ok(g.questions.length >= 9);
+  assert.equal(new Set(g.questions.map(q => q.word)).size, g.questions.length);
+  assert.equal(g.count, g.questions.length, "count in games.js matches the word list");
 });

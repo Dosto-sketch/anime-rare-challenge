@@ -21,6 +21,10 @@ const SFX = {
   win() { [523, 659, 784, 1047].forEach((f, i) => tone(f, i * .12, .26, { vol: .16 })); [784, 1047, 1319].forEach(f => tone(f, .52, .8, { vol: .1 })); },
   end() { [523, 659, 784].forEach((f, i) => tone(f, i * .11, .24, { vol: .14 })); },
   lose() { [392, 370, 349, 311].forEach((f, i) => tone(f, i * .22, .32, { vol: .12 })); },
+  // wah-wah-wah-waaah: for whoever came last
+  trombone() { [[311, 0], [294, .42], [277, .84]].forEach(([fr, t]) => tone(fr, t, .38, { type: "sawtooth", vol: .07, slide: .96 })); tone(262, 1.26, 1.1, { type: "sawtooth", vol: .07, slide: .9 }); },
+  // the winner's horn
+  horn() { [0, .18, .36].forEach(t => [466, 587, 698].forEach(fr => tone(fr, t, .16, { type: "square", vol: .05 }))); [466, 587, 698, 932].forEach(fr => tone(fr, .56, .7, { type: "square", vol: .05 })); },
   click() { tone(880, 0, .07, { type: "sine", vol: .12 }); },
 };
 let lastSfx = "";

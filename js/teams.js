@@ -12,6 +12,7 @@ import { loadSeen, clearSeen, markSeen, orderUnseen } from "./seen.js";
 import { profile, cleanName } from "./profile.js";
 import { CODE_LEN, secureOK, newCode, cleanCode, validCode, roomSecrets, newIdentity, connect, bankId } from "./net.js";
 import { splitFlap } from "./fx.js";
+import { drawLeaderboard } from "./board.js";
 import { pointsOf } from "./rarity.js";
 import {
   newTeams, newBoard, cellsLeft, scoreAnswer, hintLetters, standings, cleanGame, commonIdx,
@@ -27,6 +28,8 @@ let R = null;            // the room, when every team has its own device
 let draft = null;        // the setup form while it is being filled
 let shown = "", lastSnd = -1, localEnds = 0, sentTimeout = false, dTick = null, aTick = null;
 
+// Games with their own rules (the same-word game) are not on the team board.
+const teamIds = () => Object.keys(GAMES).filter(id => !GAMES[id].mode);
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const authority = () => !R || R.host;
 const save = () => { if (authority() && T) try { localStorage.setItem(KEY, JSON.stringify(T)); } catch {} };
@@ -61,22 +64,22 @@ const actor = () => P.part === "board" ? T.turn : P.part === "steal" ? P.res.nex
 const canAct = () => myTeam() === ANY || myTeam() === actor();
 
 function hudTeams() {
-  if (!T || !P || P.part === "lobby") { C.hud.innerHTML = ""; return; }
-  const a = P.part === "final" ? -1 : actor();
-  C.hud.innerHTML = T.teams.map((t, i) => `<span class="pill team${i === a ? " me" : ""}${R && R.team === i ? " mine" : ""}" style="--team:${TEAM_COLORS[i]}">${C.esc(t.name)}${R && R.team === i ? `<small>أنتم</small>` : ""}<span class="sr">: </span><b>${t.score}</b></span>`).join("");
+  if (!T || !P || P.part === "lobby" || P.part === "final") { C.hud.innerHTML = ""; return; }
+  const a = actor(), open = P.part === "result";
+  drawLeaderboard(C.hud, T.teams.map((t, i) => ({ id: "t" + i, name: t.name, score: t.score, color: TEAM_COLORS[i], on: i === a, mine: !!R && R.team === i, tag: R && R.team === i ? "أنتم" : "", gain: open && P.cur.team === i ? P.res.pts : 0 })), open);
 }
 
 // ======================= setup =======================
 export function teamsScreen(ctx, opts = {}) {
   C = ctx; stopTicks(); closeRoom(); T = null; P = null;
   C.applyTheme("teams");
-  draft ||= { mode: "one", n: 2, names: [], ids: shuffle(Object.keys(GAMES)).slice(0, 4), timer: true, voice: true };
+  draft ||= { mode: "one", n: 2, names: [], ids: shuffle(teamIds()).slice(0, 4), timer: true, voice: true };
   if (opts.join) draft.mode = "room";
   const resume = saved();
   C.setScreen("teams-setup"); C.toTop(); C.hud.innerHTML = "";
   const online = secureOK && !!globalThis.mqtt;
   const works = CATS.map(([cat, label]) => {
-    const list = Object.values(GAMES).filter(g => g.cat === cat);
+    const list = Object.values(GAMES).filter(g => g.cat === cat && !g.mode);
     return `<div class="tm-cat"><h3>${label}</h3><div class="tm-works">${list.map(g => `
       <button type="button" class="tm-work" data-id="${g.id}" aria-pressed="${draft.ids.includes(g.id)}" style="--accent:${g.accent}">
         <img src="img/bg/${g.id}-th.jpg" alt="" decoding="async"><span>${C.esc(g.name)}</span></button>`).join("")}</div></div>`;
@@ -133,7 +136,7 @@ export function teamsScreen(ctx, opts = {}) {
     draft.ids = on ? draft.ids.filter(x => x !== id) : [...draft.ids, id];
     b.setAttribute("aria-pressed", String(!on)); $("#tm-msg").textContent = ""; showSel(); sfx("click");
   });
-  $("#tm-rand").onclick = () => { draft.ids = shuffle(Object.keys(GAMES)).slice(0, 4); redraw(); };
+  $("#tm-rand").onclick = () => { draft.ids = shuffle(teamIds()).slice(0, 4); redraw(); };
   $("#tm-timer").onchange = e => { draft.timer = e.target.checked; };
   if ($("#tm-voice")) $("#tm-voice").onchange = e => { draft.voice = e.target.checked; };
   if ($("#tm-join")) $("#tm-join").onsubmit = e => {
@@ -291,9 +294,36 @@ const strikesHTML = cur => `<span class="strikes" role="img" aria-label="الم�
 
 function finish() {
   const st = standings(T.teams), top = st.filter(s => s.place === 1);
-  const say = top.length > 1 ? `تعادل على المركز الأول بين ${top.map(s => T.teams[s.i].name).join(" و")}!` : `الفايز: ${T.teams[top[0].i].name}! الأندر كسب.`;
-  set({ part: "final", line: L(say), say, snd: "win" });
+  const b = brag(st);
+  const say = top.length > 1 ? `تعادل على المركز الأول بين ${top.map(s => T.teams[s.i].name).join(" و")}!` : `الفايز: ${T.teams[top[0].i].name}! ${b.verdict}. ${b.taunt}`;
+  set({ part: "final", line: L(top.length > 1 ? say : `الفايز: `, top.length > 1 ? -1 : top[0].i, top.length > 1 ? "" : `! ${b.verdict}.`), say, snd: "win" });
   if (authority()) drop();
+}
+
+// ----- the end: the winner gets to gloat, the last team gets roasted -----
+// Every device picks the same lines: they come from the scores, not from chance.
+const TAUNTS = [
+  "{L}: «What a save!»… قالوها لأنفسهم بعد كل إجابة غلط.",
+  "{L} جاوبوا اللي يجاوبه الكل. نسخ ولصق من أول سؤال لآخر سؤال.",
+  "نصيحة لـ{L}: المرة الجاية خلّوا الجوال يجاوب عنكم.",
+  "{L} طلبوا إعادة. الطلب مرفوض.",
+  "{L}، كان ودنا نقول «حظ أوفر»… بس ما كان حظ.",
+  "{L} طلعوا بـ{s} نقطة. حتى الحكم زعلان عليهم.",
+  "{W} يقولون لـ{L}: تعالوا بعد ما تذاكرون.",
+  "{L}: الإجابات النادرة كانت قدامكم، وما شفتوها.",
+  "رسالة من {W} إلى {L}: «Calculated.»",
+  "{L} لعبوا على الآمن طول الجَمعة… والآمن ما يكسب هنا.",
+];
+const CHATS = ["What a save!", "Calculated.", "Nice shot!", "Wow!", "Close one!", "Thanks!", "OMG!", "No problem.", "Great pass!", "$#@%!"];
+function brag(st) {
+  const top = st.filter(s => s.place === 1);
+  if (top.length > 1) return { tie: true, verdict: "تعادل", taunt: "حتى الفوز ما قدرتوا تحسمونه. جَمعة ثانية؟", chats: [] };
+  const w = T.teams[st[0].i], l = T.teams[st[st.length - 1].i], gap = w.score - l.score;
+  const verdict = gap >= 300 ? "مسح فيهم الأرض" : gap >= 120 ? "فوز مستحق" : gap >= 40 ? "فوز نظيف" : "فوز على الحافة";
+  const h = w.score * 7 + l.score * 13;
+  const taunt = TAUNTS[h % TAUNTS.length].replaceAll("{L}", l.name).replaceAll("{W}", w.name).replaceAll("{s}", l.score);
+  const chats = [0, 1, 2, 3].map(k => CHATS[(h + k * 3) % CHATS.length]);
+  return { tie: false, verdict, taunt, chats, gap, w: st[0].i, l: st[st.length - 1].i };
 }
 
 // ======================= drawing: every device draws the same state =======================
@@ -444,7 +474,7 @@ function drawResult() {
       ${ans ? `<p class="muted-line">«${C.esc(ans[0])}» صارت مأخوذة: لو قالها ${C.esc(T.teams[res.next].name)} ما تنحسب.</p>` : ""}
       <div class="actions"><span></span>${mine ? `<button class="btn lg" id="tm-steal" type="button">${C.esc(T.teams[res.next].name)}: حاولوا تسرقونها${C.ICONS.forward}</button>` : waitLine(res.next)}</div>
     </section>`;
-    if ($("#tm-steal")) { $("#tm-steal").onclick = () => act({ type: "steal" }); $("#tm-steal").focus(); }
+    if ($("#tm-steal")) { $("#tm-steal").onclick = () => act({ type: "steal" }); $("#tm-steal").focus({ preventScroll: true }); }
     return;
   }
   const sorted = Q.a.map((a, i) => ({ a, i, pct: rates[i] })).sort((x, y) => y.pct - x.pct), maxPct = sorted[0].pct;
@@ -470,21 +500,42 @@ function drawResult() {
     </div>
     <div class="actions"><span></span>${mine ? `<button class="btn lg" id="tm-next" type="button">${cellsLeft(T.board) ? "رجوع للوحة" : "النتيجة النهائية"}${C.ICONS.forward}</button>` : waitLine(cur.team)}</div>
   </section>`;
-  if ($("#tm-next")) { $("#tm-next").focus(); $("#tm-next").onclick = () => act({ type: "next" }); }
+  if ($("#tm-next")) { $("#tm-next").focus({ preventScroll: true }); $("#tm-next").onclick = () => act({ type: "next" }); }
 }
 
-function drawFinal() {
+function drawFinal(same) {
   C.applyTheme("teams");
-  const st = standings(T.teams);
+  const st = standings(T.teams), b = brag(st), last = st[st.length - 1];
+  const w = b.tie ? null : T.teams[b.w];
+  const confetti = b.tie ? "" : `<div class="confetti" aria-hidden="true">${Array.from({ length: 36 }, (_, k) =>
+    `<i style="--x:${(k * 37) % 100}%;--d:${(k % 9) * .12}s;--r:${(k * 53) % 360}deg;--c:${k % 3 ? TEAM_COLORS[b.w] : "#ffd54a"}"></i>`).join("")}</div>`;
   C.app.innerHTML = `
   <section class="sheet narrow pop tm-final">
-    ${lineHTML(P.line)}
+    ${confetti}
+    ${b.tie ? lineHTML(P.line) : `
+    <div class="champ" style="--team:${TEAM_COLORS[b.w]}">
+      <span class="champ-crown">${C.ICONS.crown}</span>
+      <span class="champ-eyebrow">${C.esc(b.verdict)} · بفارق ${b.gap} نقطة</span>
+      <h2 class="champ-name">${C.esc(w.name)}</h2>
+      <p class="champ-pts"><b>${w.score}</b> نقطة</p>
+      <div class="chats" aria-label="رسائل الفايز">${b.chats.map((c, k) => `<span class="chat" style="--k:${k}"><b>${C.esc(w.name)}:</b> ${C.esc(c)}</span>`).join("")}</div>
+    </div>
+    <p class="roast" style="--team:${TEAM_COLORS[b.l]}"><span class="roast-mark" aria-hidden="true">${C.ICONS.mic}</span><span>${C.esc(b.taunt)}</span></p>`}
     <ol class="tm-rank">${st.map(({ i, place }) => `
-      <li class="${place === 1 ? "first" : ""}" style="--team:${TEAM_COLORS[i]}"><span class="place">${place}</span><span class="nm">${C.esc(T.teams[i].name)}</span><b>${T.teams[i].score}</b></li>`).join("")}</ol>
+      <li class="${place === 1 ? "first" : ""} ${!b.tie && i === last.i && st.length > 1 ? "last" : ""}" style="--team:${TEAM_COLORS[i]}"><span class="place">${place}</span><span class="nm">${C.esc(T.teams[i].name)}${!b.tie && i === last.i ? `<small>${C.esc(lastStat(i))}</small>` : ""}</span><b>${T.teams[i].score}</b></li>`).join("")}</ol>
     <div class="actions"><button class="link-btn" id="tm-home" type="button">الرئيسية</button><button class="btn lg" id="tm-again" type="button">جَمعة جديدة${C.ICONS.replay}</button></div>
   </section>`;
   $("#tm-again").onclick = () => teamsScreen(C);
   $("#tm-home").onclick = () => { leaveTeams(); C.hubScreen(); };
+  // the fanfare plays with the screen (P.snd); then a sad trombone for the last team
+  if (!same && !b.tie) { clearTimeout(trombone); trombone = setTimeout(() => sfx("trombone"), 1500); }
+}
+let trombone = null;
+// One true line about the last team's game, for under its name.
+function lastStat(i) {
+  const cells = T.board.flatMap(c => c.cells).filter(x => x.done && x.by === i);
+  const best = cells.reduce((m, x) => Math.max(m, x.pts || 0), 0);
+  return !cells.length ? "ولا سؤال جابوا فيه نقطة" : cells.length === 1 ? `سؤال واحد بس جابوا فيه نقاط (${best})` : `أحسن إجابة عندهم: ${best} نقطة بس`;
 }
 
 // ======================= the room: every team on its own device =======================

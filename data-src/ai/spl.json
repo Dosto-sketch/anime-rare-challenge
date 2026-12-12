@@ -1,0 +1,121 @@
+{
+ "اذكر نادي في الدوري السعودي": {
+  "Al Hilal": 30,
+  "Al Nassr": 26,
+  "Al Ittihad": 18,
+  "Al Ahli": 12,
+  "Al Shabab": 4,
+  "Al Ettifaq": 3,
+  "Al Taawoun": 2,
+  "Al Qadsiah": 2,
+  "Al Fateh": 1.5,
+  "Al Fayha": 1.5
+ },
+ "اذكر لاعب أجنبي لعب في الدوري السعودي": {
+  "Cristiano Ronaldo": 34,
+  "Karim Benzema": 16,
+  "Neymar": 12,
+  "Sadio Mané": 8,
+  "Aleksandar Mitrović": 6,
+  "N'Golo Kanté": 5,
+  "Riyad Mahrez": 5,
+  "Roberto Firmino": 4,
+  "Milinković-Savić": 3,
+  "Malcom": 3,
+  "Abderrazak Hamdallah": 2,
+  "Anderson Talisca": 1.5,
+  "Ivan Toney": 1.5
+ },
+ "اذكر لاعب سعودي (حالي أو سابق)": {
+  "Salem Al-Dawsari": 24,
+  "Sami Al-Jaber": 20,
+  "Majed Abdullah": 16,
+  "Yasser Al-Qahtani": 14,
+  "Mohammed Al-Owais": 6,
+  "Firas Al-Buraikan": 5,
+  "Nawaf Al-Abed": 4,
+  "Mohammed Noor": 4,
+  "Mohammed Al-Shalhoub": 3,
+  "Hussein Abdulghani": 2,
+  "Mohamed Al-Deayea": 2
+ },
+ "اذكر لقب نادي سعودي": {
+  "The Boss (Hilal)": 30,
+  "The Global (Nassr)": 26,
+  "The Dean (Ittihad)": 18,
+  "The Classy (Ahli)": 14,
+  "The Lion (Shabab)": 6,
+  "Knight of Dahna (Ettifaq)": 4,
+  "The Model (Fateh)": 2
+ },
+ "اذكر أسطورة من أساطير الهلال": {
+  "Sami Al-Jaber": 36,
+  "Yasser Al-Qahtani": 20,
+  "Salem Al-Dawsari": 16,
+  "Mohamed Al-Deayea": 9,
+  "Mohammed Al-Shalhoub": 9,
+  "Nawaf Al-Abed": 5,
+  "Aleksandar Mitrović": 5
+ },
+ "اذكر أسطورة من أساطير النصر": {
+  "Majed Abdullah": 44,
+  "Cristiano Ronaldo": 24,
+  "Hussein Abdulghani": 10,
+  "Mohammed Al-Sahlawi": 8,
+  "Anderson Talisca": 6,
+  "Abderrazak Hamdallah": 5,
+  "Sadio Mané": 3
+ },
+ "اذكر أسطورة من أساطير الاتحاد": {
+  "Mohammed Noor": 36,
+  "Karim Benzema": 20,
+  "Hamad Al-Montashari": 16,
+  "Mabrouk Zaid": 12,
+  "N'Golo Kanté": 8,
+  "Abderrazak Hamdallah": 8
+ },
+ "اذكر لاعب لعب في الأهلي": {
+  "Omar Al Somah": 28,
+  "Riyad Mahrez": 24,
+  "Roberto Firmino": 14,
+  "Hussein Abdulghani": 10,
+  "Taiseer Al-Jassim": 9,
+  "Ivan Toney": 7,
+  "Édouard Mendy": 5,
+  "Mohammed Al-Owais": 3
+ },
+ "اذكر حارس مرمى لعب في الدوري السعودي": {
+  "Mohammed Al-Owais": 22,
+  "Bono": 20,
+  "Mohamed Al-Deayea": 16,
+  "Édouard Mendy": 10,
+  "David Ospina": 8,
+  "Yasser Al-Mosailem": 8,
+  "Mabrouk Zaid": 8,
+  "Nawaf Al-Aqidi": 8
+ },
+ "اذكر مدرب درّب في الدوري السعودي": {
+  "Jorge Jesus": 32,
+  "Ramón Díaz": 14,
+  "Nuno Espírito Santo": 10,
+  "Răzvan Lucescu": 8,
+  "Laurent Blanc": 8,
+  "Stefano Pioli": 8,
+  "Matthias Jaissle": 8,
+  "Rudi Garcia": 6
+ },
+ "اذكر ملعب في الدوري السعودي": {
+  "King Fahd Stadium": 32,
+  "King Abdullah Sports City": 26,
+  "Al-Awwal Park": 16,
+  "Kingdom Arena": 14,
+  "Prince Faisal bin Fahd Stadium": 12
+ },
+ "اذكر ديربي أو مواجهة كبيرة في الدوري السعودي": {
+  "Riyadh Derby": 42,
+  "Jeddah Derby": 28,
+  "Saudi Clasico": 18,
+  "Nassr vs Ahli": 6,
+  "Eastern Derby": 6
+ }
+}

@@ -251,6 +251,78 @@ export const GAMES = {
     crown: "عبقري الكلمات", winner: "هو عبقري الكلمات",
     poster: {kind: "card", t: "WORD LINK", d: "أبعد ربط يكسب", foot: "", pre: "", mult: 1, post: " نقطة", best: "أفضل نتيجة لك", label: "التقييم"},
   },
+  vinland: {
+    id: "vinland", cat: "anime", name: "فينلاند ساغا", title: "تحدي فينلاند ساغا النادر", tagline: "المحارب الحقيقي ما يحتاج سيف، يحتاج إجابة نادرة",
+    hero: "هل تعرف فينلاند ساغا فعلًا؟", questions: null, store: "rare-best-vinland", ph: ["ثورفين", "أشيلاد"],
+    accent: "#8fb8d8", start: "ارفع الشراع",
+    ranks: [[700, "محارب حقيقي"], [550, "قائد السفينة"], [400, "محارب جومسفايكنغ"], [250, "فايكنغ في الغارة"], [100, "عبد في المزرعة"], [0, "قروي في آيسلندا"]],
+    crown: "المحارب الحقيقي", winner: "هو المحارب الحقيقي",
+    poster: { kind: "wanted", t: "SAGA", d: "VINLAND", foot: "", pre: "", mult: 1, post: " سيف", best: "أفضل نتيجة لك", label: "الأسطورة" },
+  },
+  bcs: {
+    id: "bcs", cat: "series", name: "بيتر كول سول", title: "تحدي بيتر كول سول النادر", tagline: "وكّل محاميك على الإجابة النادرة",
+    hero: "هل تعرف بيتر كول سول فعلًا؟", questions: null, store: "rare-best-bcs", ph: ["كيم", "ناتشو"],
+    accent: "#f2c230", start: "افتح القضية",
+    ranks: [[700, "سول غودمان نفسه"], [550, "شريك في HHM"], [400, "محامي دفاع"], [250, "محامي محكمة"], [100, "موظف غرفة البريد"], [0, "عميل في سينابون"]],
+    crown: "أشطر محامي", winner: "هو أشطر محامي",
+    poster: { kind: "case", t: "CASE FILE", d: "ALBUQUERQUE, NM", foot: "SAUL GOODMAN & ASSOCIATES", pre: "$", mult: 1000, post: "", best: "أعلى أتعاب لك", label: "الأتعاب" },
+  },
+  st: {
+    id: "st", cat: "series", name: "سترينجر ثينقز", title: "تحدي سترينجر ثينقز النادر", tagline: "الإجابة النادرة تفتح البوابة",
+    hero: "هل تعرف سترينجر ثينقز فعلًا؟", questions: null, store: "rare-best-st", ph: ["إيلفن", "ديمو"],
+    accent: "#e5383b", start: "ادخل العالم المقلوب",
+    ranks: [[700, "إيلفن نفسها"], [550, "قائد الحفلة"], [400, "عضو في الشلة"], [250, "طالب في ثانوية هوكينز"], [100, "زبون في ستاركورت مول"], [0, "ساكن في هوكينز ما يدري بشي"]],
+    crown: "بطل هوكينز", winner: "هو بطل هوكينز",
+    poster: { kind: "file", t: "HAWKINS LAB", d: "CLASSIFIED", foot: "", pre: "", mult: 1, post: " نقطة", best: "أفضل نتيجة لك", label: "التصنيف" },
+  },
+  spl: {
+    id: "spl", cat: "sports", name: "الدوري السعودي", title: "تحدي الدوري السعودي النادر", tagline: "دوري روشن: الإجابة النادرة تسجل",
+    hero: "هل تعرف الدوري السعودي فعلًا؟", questions: null, store: "rare-best-spl", ph: ["الهلال", "سالم الدوسري"],
+    accent: "#1fae6b", start: "ابدأ الديربي",
+    ranks: [[700, "أسطورة الدوري"], [550, "قائد الفريق"], [400, "لاعب دولي"], [250, "لاعب أساسي"], [100, "لاعب في الدكة"], [0, "مشجع في المدرج"]],
+    crown: "هدّاف الدوري", winner: "هو هدّاف الدوري",
+    poster: { kind: "card", t: "PLAYER CARD", d: "ROSHN SAUDI LEAGUE", foot: "", pre: "", mult: 1, post: " نقطة", best: "أفضل نتيجة لك", label: "التقييم" },
+  },
+  ucl: {
+    id: "ucl", cat: "sports", name: "دوري أبطال أوروبا", title: "تحدي دوري الأبطال النادر", tagline: "ليالي الأبطال للإجابة النادرة",
+    hero: "هل تعرف دوري الأبطال فعلًا؟", questions: null, store: "rare-best-ucl", ph: ["ريال مدريد", "بنزيما"],
+    accent: "#4f7cff", start: "اسمع النشيد",
+    ranks: [[700, "صاحب ذات الأذنين"], [550, "نجم النهائي"], [400, "لاعب في الأدوار الإقصائية"], [250, "لاعب في دور المجموعات"], [100, "لاعب في التصفيات"], [0, "يتفرج من القهوة"]],
+    crown: "بطل أوروبا", winner: "رفع ذات الأذنين",
+    poster: { kind: "card", t: "PLAYER CARD", d: "CHAMPIONS LEAGUE", foot: "", pre: "", mult: 1, post: " نقطة", best: "أفضل نتيجة لك", label: "التقييم" },
+  },
+  epl: {
+    id: "epl", cat: "sports", name: "الدوري الإنجليزي", title: "تحدي البريميرليغ النادر", tagline: "أقوى دوري، وأندر إجابة",
+    hero: "هل تعرف الدوري الإنجليزي فعلًا؟", questions: null, store: "rare-best-epl", ph: ["آرسنال", "شيرر"],
+    accent: "#b66dff", start: "ابدأ الموسم",
+    ranks: [[700, "أسطورة البريميرليغ"], [550, "بطل الدوري"], [400, "لاعب في المربع الذهبي"], [250, "لاعب في وسط الجدول"], [100, "فريق يصارع الهبوط"], [0, "يتابع الملخصات بس"]],
+    crown: "بطل البريميرليغ", winner: "هو بطل البريميرليغ",
+    poster: { kind: "card", t: "PLAYER CARD", d: "PREMIER LEAGUE", foot: "", pre: "", mult: 1, post: " نقطة", best: "أفضل نتيجة لك", label: "التقييم" },
+  },
+  clasico: {
+    id: "clasico", cat: "sports", name: "الكلاسيكو", title: "تحدي الكلاسيكو النادر", tagline: "ريال مدريد وبرشلونة: الأندر يفوز بالكلاسيكو",
+    hero: "هل تعرف الكلاسيكو فعلًا؟", questions: null, store: "rare-best-clasico", ph: ["ميسي", "راؤول"],
+    accent: "#e8c35a", start: "ابدأ الكلاسيكو",
+    ranks: [[700, "أسطورة الكلاسيكو"], [550, "هدّاف الكلاسيكو"], [400, "لاعب أساسي في الكلاسيكو"], [250, "بديل يدخل آخر عشر دقايق"], [100, "لاعب في الكاستيا أو لاماسيا"], [0, "مشجع يتفرج من المدرج"]],
+    crown: "ملك الكلاسيكو", winner: "هو ملك الكلاسيكو",
+    poster: { kind: "card", t: "PLAYER CARD", d: "EL CLÁSICO", foot: "", pre: "", mult: 1, post: " نقطة", best: "أفضل نتيجة لك", label: "التقييم" },
+  },
+  letters: {
+    id: "letters", cat: "general", name: "اسم حيوان جماد", title: "تحدي اسم حيوان جماد", tagline: "حرف واحد، والكلمة اللي ما يقولها أحد تكسب",
+    hero: "اسم، حيوان، جماد… بالحرف!", questions: null, store: "rare-best-letters", ph: ["يمامة", "ياقوت"],
+    accent: "#ff9b54", start: "عطني الحرف",
+    ranks: [[700, "ملك اسم حيوان جماد"], [550, "قاموس يمشي"], [400, "سريع البديهة"], [250, "لاعب عادي"], [100, "أول كلمة تجي"], [0, "وقف عند الحرف"]],
+    crown: "ملك الحروف", winner: "هو ملك الحروف",
+    poster: { kind: "card", t: "NAME · ANIMAL · THING", d: "بالحرف", foot: "", pre: "", mult: 1, post: " نقطة", best: "أفضل نتيجة لك", label: "التقييم" },
+  },
+  sync: {
+    id: "sync", cat: "general", mode: "sync", count: 89, name: "توارد أفكار", title: "تحدي توارد الأفكار", tagline: "كلكم لازم تكتبون نفس الكلمة",
+    hero: "تفكّرون بنفس الطريقة؟", questions: null, store: "rare-best-sync", ph: ["دكتور", "تخرج"],
+    accent: "#ff6fae", start: "افتح غرفة",
+    ranks: [[700, "عقل واحد"], [500, "توأم روح"], [300, "أصحاب من زمان"], [100, "تعرفون بعض شوي"], [0, "غرباء"]],
+    crown: "عقل واحد", winner: "هم عقل واحد",
+    poster: { kind: "card", t: "MIND MELD", d: "نفس الكلمة", foot: "", pre: "", mult: 1, post: " نقطة", best: "أفضل نتيجة", label: "التقييم" },
+  },
   fb: {
     id: "fb", cat: "sports", name: "كرة القدم", title: "تحدي كرة القدم النادر", tagline: "سجّل بالإجابة اللي ما يتوقعها أحد",
     hero: "هل تعرف كرة القدم فعلًا؟", questions: null, store: "rare-best-fb", ph: ["ميسي", "رونالدو"],
@@ -262,7 +334,7 @@ export const GAMES = {
 };
 
 // Question banks are big: each one loads when its game is opened.
-for (const g of Object.values(GAMES)) g.count = COUNTS[g.id] || 0;
+for (const g of Object.values(GAMES)) g.count = COUNTS[g.id] || g.count || 0;
 export async function loadGame(id) {
   const g = GAMES[id];
   if (g && !g.questions) g.questions = (await import(`./data/${id}.js`)).QUESTIONS;

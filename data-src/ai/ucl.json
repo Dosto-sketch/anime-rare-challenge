@@ -1,0 +1,118 @@
+{
+ "اذكر نادي فاز بدوري أبطال أوروبا": {
+  "Real Madrid": 40,
+  "Barcelona": 14,
+  "Liverpool": 9,
+  "Bayern Munich": 9,
+  "AC Milan": 7,
+  "Manchester United": 5,
+  "Chelsea": 4,
+  "Manchester City": 3,
+  "Inter Milan": 3,
+  "PSG": 2,
+  "Juventus": 1.5,
+  "Porto": 1,
+  "Ajax": 1,
+  "Dortmund": 0.5,
+  "Nottingham Forest": 0.5,
+  "Aston Villa": 0.5
+ },
+ "اذكر لاعب من هدافي دوري الأبطال": {
+  "Cristiano Ronaldo": 40,
+  "Lionel Messi": 28,
+  "Robert Lewandowski": 10,
+  "Karim Benzema": 7,
+  "Raúl": 4,
+  "Kylian Mbappé": 4,
+  "Erling Haaland": 3,
+  "Mohamed Salah": 2,
+  "Thomas Müller": 2
+ },
+ "اذكر لاعب فاز بدوري الأبطال مع ريال مدريد": {
+  "Cristiano Ronaldo": 24,
+  "Luka Modrić": 14,
+  "Karim Benzema": 12,
+  "Sergio Ramos": 12,
+  "Toni Kroos": 8,
+  "Raúl": 6,
+  "Iker Casillas": 6,
+  "Vinícius Júnior": 6,
+  "Zinedine Zidane": 5,
+  "Gareth Bale": 4,
+  "Marcelo": 3
+ },
+ "اذكر لاعب فاز بدوري الأبطال مع برشلونة": {
+  "Lionel Messi": 40,
+  "Andrés Iniesta": 14,
+  "Xavi": 12,
+  "Ronaldinho": 10,
+  "Carles Puyol": 6,
+  "Luis Suárez": 5,
+  "Neymar": 5,
+  "Samuel Eto'o": 4,
+  "Sergio Busquets": 2,
+  "Gerard Piqué": 2
+ },
+ "اذكر مدرب فاز بدوري الأبطال": {
+  "Carlo Ancelotti": 30,
+  "Pep Guardiola": 24,
+  "Zinedine Zidane": 18,
+  "Jürgen Klopp": 9,
+  "Alex Ferguson": 8,
+  "José Mourinho": 6,
+  "Luis Enrique": 3,
+  "Jupp Heynckes": 1,
+  "Hansi Flick": 1,
+  "Thomas Tuchel": 1,
+  "Roberto Di Matteo": 0.5
+ },
+ "اذكر لاعب عربي فاز بدوري الأبطال": {
+  "Mohamed Salah": 46,
+  "Achraf Hakimi": 20,
+  "Riyad Mahrez": 16,
+  "Rabah Madjer": 10,
+  "Karim Benzema": 4,
+  "Zinedine Zidane": 4
+ },
+ "اذكر حارس مرمى فاز بدوري الأبطال": {
+  "Iker Casillas": 22,
+  "Thibaut Courtois": 18,
+  "Manuel Neuer": 14,
+  "Alisson": 10,
+  "Keylor Navas": 8,
+  "Ederson": 6,
+  "Oliver Kahn": 5,
+  "Petr Čech": 5,
+  "Edwin van der Sar": 4,
+  "Dida": 4,
+  "Jerzy Dudek": 4
+ },
+ "اذكر نادي إنجليزي فاز بدوري الأبطال": {
+  "Liverpool": 34,
+  "Manchester United": 24,
+  "Chelsea": 16,
+  "Manchester City": 14,
+  "Nottingham Forest": 6,
+  "Aston Villa": 6
+ },
+ "اذكر لاعب فاز بدوري الأبطال مع ناديين مختلفين": {
+  "Cristiano Ronaldo": 40,
+  "Samuel Eto'o": 12,
+  "Toni Kroos": 12,
+  "Clarence Seedorf": 10,
+  "David Alaba": 8,
+  "Gerard Piqué": 8,
+  "Marcel Desailly": 6,
+  "Achraf Hakimi": 4
+ },
+ "اذكر ملعب مشهور في دوري الأبطال": {
+  "Santiago Bernabéu": 30,
+  "Camp Nou": 24,
+  "Anfield": 12,
+  "Old Trafford": 10,
+  "Wembley": 8,
+  "Allianz Arena": 6,
+  "San Siro": 6,
+  "Signal Iduna Park": 4
+ }
+}

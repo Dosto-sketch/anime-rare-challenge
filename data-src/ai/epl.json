@@ -1,0 +1,121 @@
+{
+ "اذكر نادي في الدوري الإنجليزي": {
+  "Manchester United": 24,
+  "Liverpool": 22,
+  "Arsenal": 14,
+  "Chelsea": 14,
+  "Manchester City": 14,
+  "Tottenham": 6,
+  "Newcastle": 3,
+  "Everton": 1,
+  "Aston Villa": 1,
+  "West Ham": 1
+ },
+ "اذكر نادي فاز بالبريميرليغ": {
+  "Manchester City": 30,
+  "Manchester United": 24,
+  "Liverpool": 14,
+  "Chelsea": 12,
+  "Arsenal": 12,
+  "Leicester City": 6,
+  "Blackburn Rovers": 2
+ },
+ "اذكر هداف من هدافي البريميرليغ": {
+  "Alan Shearer": 20,
+  "Wayne Rooney": 16,
+  "Harry Kane": 14,
+  "Mohamed Salah": 14,
+  "Thierry Henry": 10,
+  "Erling Haaland": 10,
+  "Sergio Agüero": 9,
+  "Frank Lampard": 4,
+  "Andy Cole": 3
+ },
+ "اذكر أسطورة من أساطير مانشستر يونايتد": {
+  "Cristiano Ronaldo": 22,
+  "Wayne Rooney": 16,
+  "David Beckham": 12,
+  "Ryan Giggs": 12,
+  "Paul Scholes": 10,
+  "Eric Cantona": 10,
+  "Roy Keane": 6,
+  "Rio Ferdinand": 4,
+  "Ole Gunnar Solskjær": 4,
+  "Nemanja Vidić": 4
+ },
+ "اذكر أسطورة من أساطير ليفربول": {
+  "Steven Gerrard": 34,
+  "Mohamed Salah": 24,
+  "Virgil van Dijk": 8,
+  "Kenny Dalglish": 6,
+  "Jamie Carragher": 6,
+  "Fernando Torres": 6,
+  "Luis Suárez": 6,
+  "Robbie Fowler": 5,
+  "Michael Owen": 5
+ },
+ "اذكر أسطورة من أساطير آرسنال": {
+  "Thierry Henry": 46,
+  "Dennis Bergkamp": 14,
+  "Patrick Vieira": 12,
+  "Bukayo Saka": 8,
+  "Ian Wright": 6,
+  "Tony Adams": 6,
+  "Mesut Özil": 4,
+  "Robert Pirès": 4
+ },
+ "اذكر أسطورة من أساطير تشيلسي": {
+  "Didier Drogba": 32,
+  "Frank Lampard": 30,
+  "John Terry": 18,
+  "Eden Hazard": 12,
+  "Petr Čech": 4,
+  "Gianfranco Zola": 4
+ },
+ "اذكر مدرب درّب في البريميرليغ": {
+  "Alex Ferguson": 26,
+  "Pep Guardiola": 22,
+  "Jürgen Klopp": 18,
+  "Arsène Wenger": 14,
+  "José Mourinho": 12,
+  "Mikel Arteta": 4,
+  "Carlo Ancelotti": 2,
+  "Antonio Conte": 2
+ },
+ "اذكر ملعب في الدوري الإنجليزي": {
+  "Old Trafford": 26,
+  "Anfield": 24,
+  "Emirates Stadium": 14,
+  "Stamford Bridge": 14,
+  "Etihad Stadium": 12,
+  "Tottenham Hotspur Stadium": 4,
+  "St James' Park": 3,
+  "Highbury": 2,
+  "Goodison Park": 1
+ },
+ "اذكر ديربي في الدوري الإنجليزي": {
+  "Manchester Derby": 30,
+  "North West Derby": 22,
+  "North London Derby": 22,
+  "Merseyside Derby": 20,
+  "Tyne-Wear Derby": 6
+ },
+ "اذكر لاعب عربي لعب في البريميرليغ": {
+  "Mohamed Salah": 50,
+  "Riyad Mahrez": 20,
+  "Omar Marmoush": 8,
+  "Mohamed Elneny": 7,
+  "Hakim Ziyech": 6,
+  "Trezeguet (Mahmoud Hassan)": 5,
+  "Saïd Benrahma": 4
+ },
+ "اذكر لقب نادي إنجليزي": {
+  "Red Devils": 30,
+  "Gunners": 22,
+  "The Reds": 18,
+  "The Blues": 16,
+  "Citizens": 10,
+  "Toffees": 2,
+  "Magpies": 2
+ }
+}

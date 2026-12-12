@@ -29,7 +29,7 @@ test("jam room: a screen and two team phones; only the team on turn can act; a t
   await tv.locator("#tm-start").click();
   for (const p of [tv, a, b]) await expect(p.locator(".tm-board")).toBeVisible({ timeout: 20_000 });
 
-  const turn = await tv.locator("#hud .pill.team.me").evaluate(el => [...el.parentNode.children].indexOf(el));
+  const turn = await tv.locator("#hud .lb-row.on").evaluate(el => +el.dataset.id.slice(1));
   const phone = i => (i === 0 ? a : b), first = phone(turn), second = phone(1 - turn);
   // not your turn: the board is shown but locked; the screen can't pick either
   await expect(second.locator("button.tm-cell").first()).toBeDisabled();
