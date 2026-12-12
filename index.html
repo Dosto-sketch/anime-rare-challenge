@@ -17,10 +17,14 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="أودو">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="stylesheet" href="css/style.css?v=202612130050">
+<link rel="stylesheet" href="css/style.css?v=202612130110">
 </head>
 <body data-game="hub">
-<div class="backdrop" id="backdrop" aria-hidden="true"></div>
+<div class="backdrop" id="backdrop" aria-hidden="true"><picture>
+  <source media="(max-width: 760px)">
+  <source media="(min-width: 1921px), (min-width: 761px) and (min-resolution: 1.5dppx)"><!-- 4K screens and sharp laptops -->
+  <img alt="">
+</picture></div>
 <div class="wrap">
   <header class="top">
     <button class="icon-btn" id="nav-back" type="button" aria-label="رجوع" title="رجوع"></button>
@@ -38,6 +42,6 @@
   </footer>
 </div>
 <script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
-<script type="module" src="js/app.js?v=202612130050"></script>
+<script type="module" src="js/app.js?v=202612130110"></script>
 </body>
 </html>

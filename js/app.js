@@ -74,13 +74,17 @@ const art = (id, small) => `img/bg/${id}${small ? "-sm" : ""}.jpg`;
 // Scenes that exist in real 4K (never upscaled): a 3840px file for big or sharp screens.
 const XL = new Set(["op", "hxh", "aot", "got", "hotd", "bb", "fb", "monster", "sopranos", "dexter", "dark", "aksk", "lotr", "words", "naruto", "jjk", "jojo", "bleach", "mcu", "dc", "re", "rdr", "tlou", "souls", "sh", "gow", "daily", "homealone", "vinland", "bcs", "st", "spl", "ucl", "epl", "clasico"]);
 const artXL = id => XL.has(id) ? `img/bg/${id}-xl.jpg` : art(id);
+// A real picture element, not a CSS background: browsers' night modes repaint backgrounds and would wipe the scene.
+function setScene(back, id) {
+  const [sm, xl] = back.querySelectorAll("source"), img = back.querySelector("img");
+  if (img.getAttribute("src") === art(id)) return;
+  sm.srcset = art(id, true); xl.srcset = artXL(id); img.src = art(id);
+}
 function applyTheme(id) {
   document.body.dataset.game = id;
   const g = GAMES[id];
   const back = document.getElementById("backdrop");
-  back.style.setProperty("--bg-lg", g ? `url("${new URL(art(id), document.baseURI)}")` : "none");
-  back.style.setProperty("--bg-xl", g ? `url("${new URL(artXL(id), document.baseURI)}")` : "none");
-  back.style.setProperty("--bg-sm", g ? `url("${new URL(art(id, true), document.baseURI)}")` : "none");
+  if (g) setScene(back, id);
   back.classList.toggle("on", !!g);
   document.getElementById("emblem").innerHTML = LOGO;
   document.getElementById("brand").innerHTML = g ? esc(g.name) : "";
@@ -90,9 +94,7 @@ function applyTheme(id) {
 // Hub only: put a game's scene behind the game list while it is pointed at or focused.
 function showScene(id) {
   const back = document.getElementById("backdrop");
-  back.style.setProperty("--bg-lg", `url("${new URL(art(id), document.baseURI)}")`);
-  back.style.setProperty("--bg-xl", `url("${new URL(artXL(id), document.baseURI)}")`);
-  back.style.setProperty("--bg-sm", `url("${new URL(art(id, true), document.baseURI)}")`);
+  setScene(back, id);
   back.classList.add("on");
 }
 // The profile button in the top bar.
