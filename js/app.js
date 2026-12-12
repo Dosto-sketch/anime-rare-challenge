@@ -114,6 +114,7 @@ const tierChip = (t, label = t.name) => `<span class="chip" data-tier="${t.id}">
 const numAr = n => n.toLocaleString("ar-SA-u-nu-latn");
 
 // The front door: pick a category first (anime, series, movies, games, sports, daily life, general), then a work inside it.
+// The "?v=" on the pictures below: bump it when a section picture changes, so no device shows an older one.
 const CAT_INFO = {
   anime: { sub: "ون بيس، ناروتو، هجوم العمالقة وغيرها" },
   series: { sub: "صراع العروش، بريكنغ باد، دارك وغيرها" },
@@ -140,7 +141,7 @@ function hubScreen() {
     const list = all.filter(g => g.cat === cat);
     return `
       <button class="cat-tile" data-cat="${cat}" style="--i:${i}" type="button">
-        <img class="ct-art" src="img/cat/${cat}.jpg" alt="">
+        <img class="ct-art" src="img/cat/${cat}.jpg?v=3" alt="">
         <span class="ct-body">
           <span class="ct-name">${label}</span>
           <span class="ct-sub">${CAT_INFO[cat]?.sub || ""}</span>
