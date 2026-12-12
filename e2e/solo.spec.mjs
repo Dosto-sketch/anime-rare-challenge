@@ -69,6 +69,7 @@ test("a profile: name and picture are kept on this device and land on the winner
   await page.fill("#pf-name", "  Luffy   D  ");
   await page.setInputFiles("#pf-file", { name: "me.png", mimeType: "image/png", buffer: DOT });
   await expect(page.locator("#pf-pic img")).toHaveAttribute("src", /^data:image\/jpeg;base64,/);
+  await expect(page.locator("#pf-save")).toBeInViewport(); // right under the name: no scrolling to save
   await page.locator("#pf-save").click();
   await expect(page.locator(".cat-tile").first()).toBeVisible();
 

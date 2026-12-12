@@ -775,6 +775,8 @@ html.lenis body {
 @media (prefers-reduced-motion: reduce) { .cat-tile { animation: none !important; } }
 
 /* ---------- Profile: ready-made pictures ---------- */
+.profile-edit .field .btn { margin-top: 10px; width: 100%; }
+.profile-edit .msg:empty { display: none; }
 .av-picker { display: flex; flex-direction: column; gap: 14px; margin-top: 8px; }
 .av-title { font-size: 1.05rem; font-weight: 800; }
 .av-group h3 { font-size: .9rem; font-weight: 800; color: var(--accent); margin: 0 0 8px; }
@@ -1085,12 +1087,18 @@ button.tm-cell:disabled:hover { background: var(--block); }
 .sh-site.wide { background-image: url("../img/install/wide.jpg"); }
 .sh-site.veil::before { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, .55); }
 .sh-bar { position: absolute; inset: auto 10px 12px; display: flex; align-items: center; gap: 10px; padding: 6px; border-radius: 999px; background: #f1f2f4; }
+.sh-bar:not(.up) { gap: 6px; padding: 0; background: none; }
+.sh-bar:not(.up) > .sh-ic { width: 42px; height: 42px; flex: none; background: #f1f2f4; color: #4a4f57; }
+.sh-pill { flex: 1; min-width: 0; display: flex; align-items: center; gap: 4px; padding: 4px 10px 4px 4px; border-radius: 999px; background: #f1f2f4; }
+.sh-pill > svg { color: #4a4f57; }
+.sh-pill .sh-url { background: none; padding: 5px 2px; }
+.sh-pill .sh-ic { flex: none; }
 .sh-bar.up { inset: 0 0 auto; border-radius: 0; padding: 7px 10px; }
 .sh-site:has(.sh-bar.up) { background-position: center 48px; }
 .sh-url { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: center; font-size: .85rem; color: #4a4f57; padding: 5px 8px; border-radius: 999px; background: #fff; }
 .sh-ic { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #fff; }
 .sh-pop { position: absolute; inset-inline-end: 10px; width: min(215px, 100% - 20px); padding: 6px; border-radius: 12px; background: #fff; box-shadow: 0 6px 20px rgba(0, 0, 0, .4); }
-.sh-pop.low { bottom: 72px; }
+.sh-pop.low { bottom: 72px; inset-inline-end: 40px; width: min(190px, 100% - 60px); }
 .sh-pop.high { top: 24px; }
 .sh-row { display: flex; align-items: center; gap: 9px; min-height: 42px; padding: 4px 10px; border-radius: 9px; line-height: 1.25; }
 .sh-row.dim { color: #626871; }

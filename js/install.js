@@ -6,7 +6,9 @@ import { ICONS } from "./ui.js";
 const svg = body => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
 const I = {
   iosShare: svg(`<path d="M12 15V3.5M8 7l4-4 4 4"/><path d="M8 10.5H6v10h12v-10h-2"/>`),
-  dotsH: svg(`<g fill="currentColor" stroke="none"><circle cx="5.5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="18.5" cy="12" r="1.9"/></g>`),
+  menu: svg(`<path d="M5 7h14M5 12h14M9 17h10"/>`), // Safari's page menu
+  reload: svg(`<path d="M18.5 12a6.5 6.5 0 11-2-4.7L18.5 9"/><path d="M18.5 4.5V9H14"/>`),
+  tabs: svg(`<rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V7a3 3 0 00-3-3H7a3 3 0 00-3 3v6a3 3 0 003 3h1"/>`),
   dotsV: svg(`<g fill="currentColor" stroke="none"><circle cx="12" cy="5.5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="18.5" r="1.9"/></g>`),
   addBox: svg(`<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/>`),
   star: svg(`<path d="M12 4l2.5 5.2 5.7.8-4.1 4 1 5.7L12 17l-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/>`),
@@ -21,8 +23,8 @@ const GUIDES = {
   ios: {
     name: "آيفون",
     steps: [
-      [`<div class="sh sh-site foot"><div class="sh-pop low">${hit("sh-row", `${I.iosShare}مشاركة`)}<span class="sh-row dim">${ICONS.copy}نسخ</span></div><div class="sh-bar">${HOST}${hit("sh-ic", I.dotsH)}</div></div>`,
-        "افتح الموقع في سفاري، واضغط النقاط الثلاث ثم «مشاركة»", "إذا زر المشاركة ظاهر قدامك، اضغطه على طول."],
+      [`<div class="sh sh-site foot"><div class="sh-pop low">${hit("sh-row", `${I.iosShare}مشاركة`)}<span class="sh-row dim">${ICONS.copy}نسخ</span></div><div class="sh-bar"><span class="sh-ic">${ICONS.back}</span><span class="sh-pill">${I.reload}${HOST}${hit("sh-ic", I.menu)}</span><span class="sh-ic">${I.tabs}</span></div></div>`,
+        "افتح الموقع في سفاري، واضغط علامة الخطوط جنب الرابط، ثم «مشاركة»", "ما لقيت الخطوط؟ اضغط زر المشاركة أو النقاط الثلاث تحت."],
       [`<div class="sh sh-sheet"><span class="sh-grab"></span><span class="sh-row dim">${I.star}إضافة إلى المفضلة</span>${hit("sh-row", `${I.addBox}إضافة إلى الشاشة الرئيسية`)}<span class="sh-row dim">${ICONS.copy}نسخ</span></div>`,
         "انزل تحت واختر «إضافة إلى الشاشة الرئيسية»"],
       [`<div class="sh sh-sheet"><div class="sh-head"><span>إلغاء</span>${hit("sh-do", "إضافة")}</div><div class="sh-name">${APP}<b>أودو</b></div><span class="sh-row">فتح كتطبيق ويب<em class="sh-tog"></em></span></div>`,

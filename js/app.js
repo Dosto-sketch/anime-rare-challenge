@@ -291,14 +291,13 @@ function profileScreen(back) {
         <input type="file" id="pf-file" accept="image/*" hidden>
         <button class="link-btn sm" id="pf-clear" type="button">${ICONS.trash}<span>احذف الصورة</span></button>
       </div>
-      <div class="field grow"><label for="pf-name">اسمك</label><input type="text" id="pf-name" maxlength="${NAME_MAX}" placeholder="مثلًا: ${esc(G.ph[0])}" value="${esc(me.name)}" autocomplete="nickname"></div>
+      <div class="field grow"><label for="pf-name">اسمك</label><input type="text" id="pf-name" maxlength="${NAME_MAX}" placeholder="مثلًا: ${esc(G.ph[0])}" value="${esc(me.name)}" autocomplete="nickname" enterkeyhint="done"><button class="btn" id="pf-save" type="button">احفظ</button><div class="msg" id="pf-msg" aria-live="polite"></div></div>
     </div>
     <div class="av-picker">
       <h3 class="av-title">أو اختر صورة جاهزة</h3>
       ${avatarGrid()}
     </div>
-    <div class="msg" id="pf-msg" aria-live="polite"></div>
-    <div class="actions"><button class="link-btn" id="pf-back" type="button">رجوع</button><button class="btn lg" id="pf-save" type="button">احفظ</button></div>
+    <div class="actions"><button class="link-btn" id="pf-back" type="button">رجوع</button></div>
   </section>`;
   const msg = app.querySelector("#pf-msg"), nameIn = app.querySelector("#pf-name");
   const draw = () => {
@@ -307,6 +306,7 @@ function profileScreen(back) {
   };
   draw();
   nameIn.oninput = () => { if (!pic) draw(); };
+  nameIn.onkeydown = e => { if (e.key === "Enter" && !e.isComposing) app.querySelector("#pf-save").click(); };
   app.querySelector("#pf-file").onchange = async e => {
     const f = e.target.files?.[0]; if (!f) return;
     msg.textContent = "";
@@ -316,8 +316,8 @@ function profileScreen(back) {
   app.querySelector("#pf-clear").onclick = () => { pic = ""; draw(); };
   app.querySelectorAll(".av-pick").forEach(b => b.onclick = async () => {
     msg.textContent = "";
-    try { pic = await picFromFile(await (await fetch(b.dataset.src)).blob()); draw(); }
-    catch { msg.textContent = "ما قدرنا نحمّل الصورة. جرّب مرة ثانية."; return; }
+    try { pic = await picFromFile(await (await fetch(b.dataset.src)).blob()); draw(); toTop(); } // up to the preview and the save button
+    catch { msg.textContent = "ما قدرنا نحمّل الصورة. جرّب مرة ثانية."; toTop(); return; }
     app.querySelectorAll(".av-pick").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
   });
   app.querySelector("#pf-back").onclick = back;
