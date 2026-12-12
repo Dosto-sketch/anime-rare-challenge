@@ -667,3 +667,9 @@ body:has(.front) .backdrop { position: absolute; inset: 0 0 auto; height: 100vh;
 }
 .answers-now:has(.bounty + .bounty) .bounty[data-world="spl"] { background-image: none; }
 .answers-now:has(.bounty[data-world="naruto"] + .bounty) { row-gap: 32px; }
+
+/* Night modes that repaint pages anyway turn the ink light but can leave a pale gradient under it:
+   there the sheets lie flat, in the colour the night mode picked to go with its ink. */
+html[data-darkreader-scheme="dark"] :is(.paper, .bounty.bounty:not([data-world="souls"] *, [data-world="souls"]), .obj .gc-body, .obj.obj.game-card[data-id], .d-paper) { background-image: none !important; }
+html[data-darkreader-scheme="dark"] .bounty[data-world="words"] .by-head { color: var(--ink) !important; }
+html[data-darkreader-scheme="dark"] .obj.game-card[data-id="daily"]::after { background: #4d4100 !important; }
