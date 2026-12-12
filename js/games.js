@@ -22,7 +22,7 @@ export const GAMES = {
   hxh: {
     id: "hxh", cat: "anime", name: "هنتر × هنتر", title: "تحدي هنتر × هنتر النادر", tagline: "إجابتك النادرة هي رخصتك",
     hero: "هل تعرف هنتر × هنتر فعلًا؟", questions: null, store: "anime-rare-best-hxh", ph: ["غون", "كيلوا"],
-    accent: "#62d896", start: "ابدأ امتحان الهنتر",
+    accent: "#4fd685", start: "ابدأ امتحان الهنتر",
     ranks: [[700, "هنتر بثلاث نجوم"], [550, "هنتر بنجمتين"], [400, "هنتر محترف"], [250, "ناجح في امتحان الهنتر"], [100, "متسابق في الامتحان"], [0, "ما يعرف شي عن النين"]],
     crown: "أفضل هنتر", winner: "هو أفضل هنتر",
     poster: { kind: "license", t: "HUNTER LICENSE", d: "HUNTER ASSOCIATION", foot: "No.", pre: "", mult: 1000000, post: " جيني", best: "أعلى مكافأة لك", label: "قيمة الرخصة" },
@@ -62,7 +62,7 @@ export const GAMES = {
   berserk: {
     id: "berserk", cat: "anime", name: "بيرسيرك", title: "تحدي بيرسيرك النادر", tagline: "الإجابة الأندر تقطع أعمق",
     hero: "هل تعرف بيرسيرك فعلًا؟", questions: null, store: "rare-best-berserk", ph: ["جودو", "زود"],
-    accent: "#c8433a", start: "ارفع قاتل التنين",
+    accent: "#ef5a50", start: "ارفع قاتل التنين",
     ranks: [[700, "المحارب الأسود"], [550, "قائد في فرقة الصقر"], [400, "فارس مخضرم"], [250, "مرتزق"], [100, "جندي مشاة"], [0, "قربان في الكسوف"]],
     crown: "المحارب الأسود", winner: "هو المحارب الأسود",
     poster: { kind: "wanted", t: "WANTED", d: "BY ORDER OF MIDLAND", foot: "MIDLAND", pre: "", mult: 100, post: " قطعة ذهب", best: "أعلى مكافأة لك", label: "المكافأة" },
@@ -94,7 +94,7 @@ export const GAMES = {
   bb: {
     id: "bb", cat: "series", name: "بريكنغ باد", title: "تحدي بريكنغ باد النادر", tagline: "إجابة نقية ٩٩٪ = نقاط أكثر",
     hero: "هل تعرف بريكنغ باد فعلًا؟", questions: null, store: "rare-best-bb", ph: ["والتر", "جيسي"],
-    accent: "#5cd0e6", start: "ابدأ الطبخة",
+    accent: "#f2c230", start: "ابدأ الطبخة",
     ranks: [[700, "هايزنبرغ نفسه"], [550, "صاحب الإمبراطورية"], [400, "شريك في المختبر"], [250, "موزّع"], [100, "طالب في حصة الكيمياء"], [0, "زبون في مطعم الدجاج"]],
     crown: "صاحب الإمبراطورية", winner: "هو صاحب الإمبراطورية",
     poster: { kind: "case", t: "CASE FILE", d: "ALBUQUERQUE, NM", foot: "DEA · EVIDENCE", pre: "$", mult: 10000, post: "", best: "أعلى ثروة لك", label: "قيمة الإمبراطورية" },
@@ -118,7 +118,7 @@ export const GAMES = {
   dexter: {
     id: "dexter", cat: "series", name: "دكستر", title: "تحدي دكستر النادر", tagline: "اتبع قانون هاري: الإجابة النادرة فقط",
     hero: "هل تعرف دكستر فعلًا؟", questions: null, store: "rare-best-dexter", ph: ["دوكس", "ماسوكا"],
-    accent: "#e04646", start: "حضّر الشرائح",
+    accent: "#f2555a", start: "حضّر الشرائح",
     ranks: [[700, "جزّار باي هاربر"], [550, "محلل بقع الدم"], [400, "محقق في جرائم القتل"], [250, "شرطي في ميامي"], [100, "متدرب في المختبر"], [0, "ضحية على الطاولة"]],
     crown: "جزّار باي هاربر", winner: "هو جزّار باي هاربر",
     poster: { kind: "case", t: "CASE FILE", d: "MIAMI METRO HOMICIDE", foot: "EVIDENCE · BLOOD SPATTER", pre: "", mult: 1, post: " شريحة", best: "أكبر مجموعة لك", label: "شرائح الدم" },
@@ -150,7 +150,7 @@ export const GAMES = {
   hp: {
     id: "hp", cat: "movies", name: "هاري بوتر", title: "تحدي هاري بوتر النادر", tagline: "الإجابة النادرة تعطي بيتك نقاط أكثر",
     hero: "هل تعرف هاري بوتر فعلًا؟", questions: null, store: "rare-best-hp", ph: ["لوبين","بيلاتريكس"],
-    accent: "#d9a441", start: "اركب قطار هوغورتس",
+    accent: "#f2b84b", start: "اركب قطار هوغورتس",
     ranks: [[700,"مدير هوغورتس"],[550,"أستاذ في هوغورتس"],[400,"أورور في الوزارة"],[250,"رئيس بيت"],[100,"طالب في السنة الأولى"],[0,"مغل ما عنده خبر"]],
     crown: "كأس البيوت", winner: "فاز بكأس البيوت",
     poster: {kind: "file", t: "HOGWARTS", d: "ملف طالب", foot: "MINISTRY OF MAGIC", pre: "", mult: 1, post: " نقطة", best: "أفضل نتيجة لك", label: "التقييم"},
@@ -158,7 +158,7 @@ export const GAMES = {
   mcu: {
     id: "mcu", cat: "movies", name: "عالم مارفل", title: "تحدي مارفل النادر", tagline: "كن البطل اللي ما توقعه أحد",
     hero: "هل تعرف عالم مارفل فعلًا؟", questions: null, store: "rare-best-mcu", ph: ["فالكون","شوري"],
-    accent: "#e23b3b", start: "اجمع الأفنجرز",
+    accent: "#ff5252", start: "اجمع الأفنجرز",
     ranks: [[700,"أقوى أفنجر"],[550,"عضو أساسي في الأفنجرز"],[400,"عميل في شيلد"],[250,"بطل حي"],[100,"متدرب عند ستارك"],[0,"مدني في نيويورك"]],
     crown: "أقوى أفنجر", winner: "هو أقوى أفنجر",
     poster: {kind: "file", t: "S.H.I.E.L.D.", d: "ملف بطل", foot: "AVENGERS INITIATIVE", pre: "", mult: 1, post: " نقطة", best: "أفضل نتيجة لك", label: "التقييم"},
@@ -166,15 +166,15 @@ export const GAMES = {
   dc: {
     id: "dc", cat: "movies", name: "عالم دي سي", title: "تحدي دي سي النادر", tagline: "غوثام تحتاج إجابة ما أحد يتوقعها",
     hero: "هل تعرف عالم دي سي فعلًا؟", questions: null, store: "rare-best-dc", ph: ["ألفريد","ريدلر"],
-    accent: "#4f7bd9", start: "أضئ إشارة الوطواط",
+    accent: "#7ba2ff", start: "أضئ إشارة الوطواط",
     ranks: [[700,"مؤسس رابطة العدالة"],[550,"عضو في رابطة العدالة"],[400,"حارس غوثام"],[250,"محقق مع غوردون"],[100,"مراسل في ديلي بلانيت"],[0,"مواطن في غوثام"]],
     crown: "بطل رابطة العدالة", winner: "هو بطل رابطة العدالة",
     poster: {kind: "case", t: "GOTHAM CITY POLICE", d: "ملف قضية", foot: "GCPD", pre: "", mult: 1, post: " نقطة", best: "أفضل نتيجة لك", label: "التقييم"},
   },
   lotr: {
-    id: "lotr", cat: "movies", name: "سيد الخواتم", title: "تحدي سيد الخواتم النادر", tagline: "خاتم واحد، وإجابة نادرة تحكمهم كلهم",
+    work: "الأرض الوسطى", id: "lotr", cat: "movies", name: "سيد الخواتم", title: "تحدي سيد الخواتم النادر", tagline: "خاتم واحد، وإجابة نادرة تحكمهم كلهم",
     hero: "هل تعرف الأرض الوسطى فعلًا؟", questions: null, store: "rare-best-lotr", ph: ["فارامير","إيوين"],
-    accent: "#c9a24e", start: "انطلق من الشاير",
+    accent: "#7fb6e6", start: "انطلق من الشاير",
     ranks: [[700,"ملك غوندور العائد"],[550,"عضو في رفقة الخاتم"],[400,"فارس من روهان"],[250,"حارس من الشمال"],[100,"هوبيت مغامر"],[0,"هوبيت ما طلع من الشاير"]],
     crown: "ملك غوندور", winner: "هو ملك غوندور",
     poster: {kind: "decree", t: "بأمر ملك غوندور", d: "إلى أهل الأرض الوسطى", foot: "MINAS TIRITH", pre: "", mult: 10, post: " قطعة ميثريل", best: "أعلى جائزة لك", label: "الجائزة"},
@@ -182,7 +182,7 @@ export const GAMES = {
   homealone: {
     id: "homealone", cat: "movies", name: "وحيد في المنزل", title: "تحدي وحيد في المنزل النادر", tagline: "فخ نادر = نقاط أكثر",
     hero: "هل تعرف وحيد في المنزل فعلًا؟", questions: null, store: "rare-best-homealone", ph: ["مارف","سيدة الحمام"],
-    accent: "#d8463a", start: "جهّز الفخاخ",
+    accent: "#62cf83", start: "جهّز الفخاخ",
     ranks: [[700,"سيد الفخاخ"],[550,"حامي البيت"],[400,"مخطط بارع"],[250,"ولد شاطر"],[100,"نسيوه في البيت"],[0,"وقع في الفخ"]],
     crown: "سيد الفخاخ", winner: "هو سيد الفخاخ",
     poster: {kind: "wanted", t: "WANTED", d: "WET BANDITS", foot: "CHICAGO PD", pre: "$", mult: 100, post: "", best: "أعلى مكافأة لك", label: "المكافأة"},
@@ -190,7 +190,7 @@ export const GAMES = {
   re: {
     id: "re", cat: "games", name: "ريزدنت إيفل", title: "تحدي ريزدنت إيفل النادر", tagline: "انجُ بإجابة ما يعرفها أحد",
     hero: "هل تعرف ريزدنت إيفل فعلًا؟", questions: null, store: "rare-best-re", ph: ["ريبيكا","باري"],
-    accent: "#7fb24a", start: "ادخل راكون سيتي",
+    accent: "#9bd14b", start: "ادخل راكون سيتي",
     ranks: [[700,"قائد في BSAA"],[550,"عضو في S.T.A.R.S"],[400,"شرطي في راكون سيتي"],[250,"ناجي من الكارثة"],[100,"مدني محاصر"],[0,"زومبي جديد"]],
     crown: "الناجي الأخير", winner: "هو الناجي الأخير",
     poster: {kind: "file", t: "UMBRELLA CORP.", d: "ملف ناجي", foot: "RACCOON CITY", pre: "", mult: 1, post: " نقطة", best: "أفضل نتيجة لك", label: "التقييم"},
@@ -198,7 +198,7 @@ export const GAMES = {
   rdr: {
     id: "rdr", cat: "games", name: "ريد ديد ريدمبشن", title: "تحدي ريد ديد ريدمبشن النادر", tagline: "إجابة نادرة ترفع مكافأتك في الغرب",
     hero: "هل تعرف ريد ديد ريدمبشن فعلًا؟", questions: null, store: "rare-best-rdr", ph: ["هوزيا","سيدي"],
-    accent: "#c0462e", start: "اركب حصانك",
+    accent: "#ffc233", start: "اركب حصانك",
     ranks: [[700,"أسطورة الغرب"],[550,"يد داتش اليمنى"],[400,"خارج عن القانون"],[250,"صياد مكافآت"],[100,"راعي بقر"],[0,"غريب في فالنتاين"]],
     crown: "أسطورة الغرب", winner: "هو أسطورة الغرب",
     poster: {kind: "wanted", t: "WANTED", d: "DEAD OR ALIVE", foot: "PINKERTON", pre: "$", mult: 10, post: "", best: "أعلى مكافأة لك", label: "المكافأة"},
@@ -206,15 +206,15 @@ export const GAMES = {
   tlou: {
     id: "tlou", cat: "games", name: "ذا لاست أوف أس", title: "تحدي ذا لاست أوف أس النادر", tagline: "ابحث عن الإجابة النادرة وسط الأنقاض",
     hero: "هل تعرف ذا لاست أوف أس فعلًا؟", questions: null, store: "rare-best-tlou", ph: ["تيس","دينا"],
-    accent: "#8fae5c", start: "اطلع من المنطقة الآمنة",
+    accent: "#b5cf72", start: "اطلع من المنطقة الآمنة",
     ranks: [[700,"أسطورة الفايرفلايز"],[550,"ناجي مخضرم"],[400,"مهرّب محترف"],[250,"ساكن في جاكسون"],[100,"ناجي جديد"],[0,"مصاب بالكورديسيبس"]],
     crown: "آخر الناجين", winner: "هو آخر الناجين",
     poster: {kind: "file", t: "FIREFLIES", d: "ملف ناجي", foot: "LOOK FOR THE LIGHT", pre: "", mult: 1, post: " نقطة", best: "أفضل نتيجة لك", label: "التقييم"},
   },
   souls: {
-    id: "souls", cat: "games", name: "ألعاب السولز", title: "تحدي ألعاب السولز النادر", tagline: "مُت كثير، بس جاوب نادر",
+    work: "ألعاب فروم سوفتوير", id: "souls", cat: "games", name: "ألعاب السولز", title: "تحدي ألعاب السولز النادر", tagline: "مُت كثير، بس جاوب نادر",
     hero: "هل تعرف ألعاب فروم سوفتوير فعلًا؟", questions: null, store: "rare-best-souls", ph: ["سولير","راني"],
-    accent: "#d4a85a", start: "أشعل النار",
+    accent: "#e6b85c", start: "أشعل النار",
     ranks: [[700,"سيد الرماد"],[550,"حامل الشظايا"],[400,"فارس مخضرم"],[250,"تارنيشد"],[100,"هولو"],[0,"YOU DIED"]],
     crown: "سيد الإلدن", winner: "صار سيد الإلدن",
     poster: {kind: "card", t: "SOUL LEVEL", d: "ESTUS · SOULS · RUNES", foot: "", pre: "", mult: 1, post: " نقطة", best: "أفضل نتيجة لك", label: "المستوى"},
@@ -222,7 +222,7 @@ export const GAMES = {
   sh: {
     id: "sh", cat: "games", name: "سايلنت هيل", title: "تحدي سايلنت هيل النادر", tagline: "في الضباب، الإجابة النادرة هي المخرج",
     hero: "هل تعرف سايلنت هيل فعلًا؟", questions: null, store: "rare-best-sh", ph: ["أنجيلا","إيدي"],
-    accent: "#a9b0b8", start: "ادخل الضباب",
+    accent: "#d08a66", start: "ادخل الضباب",
     ranks: [[700,"من نجا من العالم الآخر"],[550,"من فهم سر البلدة"],[400,"محقق في البلدة"],[250,"زائر يحمل راديو"],[100,"تايه في الضباب"],[0,"ما رجع من سايلنت هيل"]],
     crown: "من فهم سايلنت هيل", winner: "هو اللي فهم سايلنت هيل",
     poster: {kind: "case", t: "SILENT HILL", d: "ملف مفقود", foot: "TOLUCA LAKE", pre: "", mult: 1, post: " نقطة", best: "أفضل نتيجة لك", label: "التقييم"},
@@ -230,12 +230,13 @@ export const GAMES = {
   gow: {
     id: "gow", cat: "games", name: "غاد أوف وار", title: "تحدي غاد أوف وار النادر", tagline: "إجابة نادرة تهز الأوليمب",
     hero: "هل تعرف غاد أوف وار فعلًا؟", questions: null, store: "rare-best-gow", ph: ["ميمير","بروك"],
-    accent: "#c8342b", start: "ارفع الفأس",
+    accent: "#6cc4f2", start: "ارفع الفأس",
     ranks: [[700,"إله الحرب"],[550,"شبح إسبرطة"],[400,"محارب إسبرطي"],[250,"قاتل وحوش"],[100,"جندي إسبرطي"],[0,"تاجر في أثينا"]],
     crown: "إله الحرب", winner: "هو إله الحرب",
     poster: {kind: "decree", t: "بأمر آلهة الأوليمب", d: "إلى المحارب الإسبرطي", foot: "MOUNT OLYMPUS", pre: "", mult: 1, post: " نقطة", best: "أفضل نتيجة لك", label: "المجد"},
   },
   daily: {
+    how: "أسئلة عن يومك، زي «وش أول شي تسويه إذا صحيت؟». جاوب بشي منطقي ما يجاوبه غيرك.",
     id: "daily", cat: "daily", name: "الحياة اليومية", title: "تحدي الحياة اليومية النادر", tagline: "جاوب بشي ما يجاوبه غيرك",
     hero: "وش تسوي أنت؟", questions: null, store: "rare-best-daily", ph: ["شكشوكة","أتمطط"],
     accent: "#f2b544", start: "ابدأ اليوم",
@@ -244,9 +245,10 @@ export const GAMES = {
     poster: {kind: "card", t: "DAILY LIFE", d: "ما يشبه أحد", foot: "", pre: "", mult: 1, post: " نقطة", best: "أفضل نتيجة لك", label: "التقييم"},
   },
   words: {
+    how: "تطلع لك كلمة زي «بحر»، واكتب كلمة لها علاقة فيها. كل ما كانت أندر زادت نقاطك.",
     id: "words", cat: "general", name: "كلمات مرتبطة", title: "تحدي الكلمات المرتبطة", tagline: "قل الكلمة اللي ما خطرت على بال أحد",
     hero: "كم كلمة تربطها بالكلمة؟", questions: null, store: "rare-best-words", ph: ["ميناء","لؤلؤ"],
-    accent: "#5fc4c9", start: "ابدأ الربط",
+    accent: "#ffd23f", start: "ابدأ الربط",
     ranks: [[700,"عبقري الكلمات"],[550,"قاموس يمشي"],[400,"ذهن سريع"],[250,"تفكير عادي"],[100,"أول كلمة تجي"],[0,"ما ربط شي"]],
     crown: "عبقري الكلمات", winner: "هو عبقري الكلمات",
     poster: {kind: "card", t: "WORD LINK", d: "أبعد ربط يكسب", foot: "", pre: "", mult: 1, post: " نقطة", best: "أفضل نتيجة لك", label: "التقييم"},
@@ -270,7 +272,7 @@ export const GAMES = {
   st: {
     id: "st", cat: "series", name: "سترينجر ثينقز", title: "تحدي سترينجر ثينقز النادر", tagline: "الإجابة النادرة تفتح البوابة",
     hero: "هل تعرف سترينجر ثينقز فعلًا؟", questions: null, store: "rare-best-st", ph: ["إيلفن", "ديمو"],
-    accent: "#e5383b", start: "ادخل العالم المقلوب",
+    accent: "#ff4b55", start: "ادخل العالم المقلوب",
     ranks: [[700, "إيلفن نفسها"], [550, "قائد الحفلة"], [400, "عضو في الشلة"], [250, "طالب في ثانوية هوكينز"], [100, "زبون في ستاركورت مول"], [0, "ساكن في هوكينز ما يدري بشي"]],
     crown: "بطل هوكينز", winner: "هو بطل هوكينز",
     poster: { kind: "file", t: "HAWKINS LAB", d: "CLASSIFIED", foot: "", pre: "", mult: 1, post: " نقطة", best: "أفضل نتيجة لك", label: "التصنيف" },
@@ -278,7 +280,7 @@ export const GAMES = {
   spl: {
     id: "spl", cat: "sports", name: "الدوري السعودي", title: "تحدي الدوري السعودي النادر", tagline: "دوري روشن: الإجابة النادرة تسجل",
     hero: "هل تعرف الدوري السعودي فعلًا؟", questions: null, store: "rare-best-spl", ph: ["الهلال", "سالم الدوسري"],
-    accent: "#1fae6b", start: "ابدأ الديربي",
+    accent: "#35cf88", start: "ابدأ الديربي",
     ranks: [[700, "أسطورة الدوري"], [550, "قائد الفريق"], [400, "لاعب دولي"], [250, "لاعب أساسي"], [100, "لاعب في الدكة"], [0, "مشجع في المدرج"]],
     crown: "هدّاف الدوري", winner: "هو هدّاف الدوري",
     poster: { kind: "card", t: "PLAYER CARD", d: "ROSHN SAUDI LEAGUE", foot: "", pre: "", mult: 1, post: " نقطة", best: "أفضل نتيجة لك", label: "التقييم" },
@@ -286,7 +288,7 @@ export const GAMES = {
   ucl: {
     id: "ucl", cat: "sports", name: "دوري أبطال أوروبا", title: "تحدي دوري الأبطال النادر", tagline: "ليالي الأبطال للإجابة النادرة",
     hero: "هل تعرف دوري الأبطال فعلًا؟", questions: null, store: "rare-best-ucl", ph: ["ريال مدريد", "بنزيما"],
-    accent: "#4f7cff", start: "اسمع النشيد",
+    accent: "#7396ff", start: "اسمع النشيد",
     ranks: [[700, "صاحب ذات الأذنين"], [550, "نجم النهائي"], [400, "لاعب في الأدوار الإقصائية"], [250, "لاعب في دور المجموعات"], [100, "لاعب في التصفيات"], [0, "يتفرج من القهوة"]],
     crown: "بطل أوروبا", winner: "رفع ذات الأذنين",
     poster: { kind: "card", t: "PLAYER CARD", d: "CHAMPIONS LEAGUE", foot: "", pre: "", mult: 1, post: " نقطة", best: "أفضل نتيجة لك", label: "التقييم" },
@@ -308,6 +310,7 @@ export const GAMES = {
     poster: { kind: "card", t: "PLAYER CARD", d: "EL CLÁSICO", foot: "", pre: "", mult: 1, post: " نقطة", best: "أفضل نتيجة لك", label: "التقييم" },
   },
   letters: {
+    how: "يجيك سؤال زي «بلد يبدأ بحرف التاء». الجواب البديهي نقاطه قليلة، والنادر نقاطه أعلى.",
     id: "letters", cat: "general", name: "اسم حيوان جماد", title: "تحدي اسم حيوان جماد", tagline: "حرف واحد، والكلمة اللي ما يقولها أحد تكسب",
     hero: "اسم، حيوان، جماد… بالحرف!", questions: null, store: "rare-best-letters", ph: ["يمامة", "ياقوت"],
     accent: "#ff9b54", start: "عطني الحرف",
@@ -316,6 +319,7 @@ export const GAMES = {
     poster: { kind: "card", t: "NAME · ANIMAL · THING", d: "بالحرف", foot: "", pre: "", mult: 1, post: " نقطة", best: "أفضل نتيجة لك", label: "التقييم" },
   },
   sync: {
+    how: "عكس الباقي: تطلع كلمة للكل، وكل واحد يكتب كلمة مرتبطة فيها. تكسبون بس إذا كتبتوا كلكم نفس الكلمة.",
     id: "sync", cat: "general", mode: "sync", count: 89, name: "كود نيمز", title: "تحدي كود نيمز", tagline: "كلكم لازم تكتبون نفس الكلمة",
     hero: "تفكّرون بنفس الطريقة؟", questions: null, store: "rare-best-sync", ph: ["دكتور", "تخرج"],
     accent: "#4cc9f0", start: "افتح غرفة",

@@ -71,7 +71,7 @@ async function selectGame(id) {
 // Each game is its own world: its scene behind everything, its colours and material on the panels (see style.css).
 const art = (id, small) => `img/bg/${id}${small ? "-sm" : ""}.jpg`;
 // Scenes that exist in real 4K (never upscaled): a 3840px file for big or sharp screens.
-const XL = new Set(["op", "hxh", "aot", "got", "hotd", "bb", "fb", "monster", "sopranos", "dexter", "dark", "aksk", "naruto", "jjk", "jojo", "bleach", "hp", "mcu", "dc", "re", "rdr", "tlou", "souls", "sh", "gow", "daily", "homealone", "vinland", "bcs", "st", "spl", "ucl", "epl", "clasico"]);
+const XL = new Set(["op", "hxh", "aot", "got", "hotd", "bb", "fb", "monster", "sopranos", "dexter", "dark", "aksk", "lotr", "words", "naruto", "jjk", "jojo", "bleach", "mcu", "dc", "re", "rdr", "tlou", "souls", "sh", "gow", "daily", "homealone", "vinland", "bcs", "st", "spl", "ucl", "epl", "clasico"]);
 const artXL = id => XL.has(id) ? `img/bg/${id}-xl.jpg` : art(id);
 function applyTheme(id) {
   document.body.dataset.game = id;
@@ -192,14 +192,15 @@ function catScreen(cat) {
   <div class="hub">
     <section class="hub-hero cat-head pop">
       <button class="link-btn" id="to-cats" type="button">${ICONS.back}<span>كل الأقسام</span></button>
-      <h1>${label}</h1>
+      <h1 data-cat="${cat}">${label}</h1>
       <p class="lead">${cat === "general" || cat === "daily" ? "اختر اللعبة اللي تعجبك." : "اختر العمل اللي تعرفه زين."}</p>
     </section>
     <div class="games">${list.map((g, i) => `
-        <button class="game-card" data-id="${g.id}" style="--i:${i}">
+        <button class="game-card${g.how ? " has-how" : ""}" data-id="${g.id}" style="--i:${i}">
           <img class="gc-art" src="img/bg/${g.id}-th.jpg" alt="" decoding="async" loading="lazy">
           <span class="gc-body">
             <span class="gc-name">${esc(g.name)}</span>
+            ${g.how ? `<span class="gc-how">${g.how}</span>` : ""}
             <span class="gc-tags"><span class="gc-meta">${g.count} ${g.mode === "sync" ? "كلمة" : "سؤال"}</span>${bestOf(g) ? `<span class="gc-best">أفضل نتيجة لك <b>${bestOf(g)}</b></span>` : ""}</span>
           </span>
         </button>`).join("")}</div>
@@ -363,7 +364,8 @@ function home() {
   app.innerHTML = `
   <section class="sheet home pop">
     <div class="home-head">
-      <h1>${G.hero}</h1>
+      <h1>${G.hero.replace(G.work || G.name, w => `<em class="work">${w}</em>`)}</h1>
+      ${G.how ? `<p class="lead how-line">${G.how}</p>` : ""}
     </div>
     <div class="setup">
       <div class="modes" role="group" aria-label="طريقة اللعب">

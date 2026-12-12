@@ -39,8 +39,8 @@
 
 /* ---------- Each game's colour (taken from the show) ---------- */
 body[data-game="op"]   { --accent: #f0782d; }
-body[data-game="hxh"]  { --accent: #3cc16f; }
-body[data-game="aot"]  { --accent: #c49a5a; }
+body[data-game="hxh"]  { --accent: #4fd685; }
+body[data-game="aot"]  { --accent: #d9b878; }
 body[data-game="got"]  { --accent: #9cc3e6; }
 body[data-game="hotd"] { --accent: #e8574d; }
 body[data-game="bb"]   { --accent: #f2c230; }
@@ -49,40 +49,40 @@ body[data-game="naruto"]  { --accent: #ff8a2a; }
 body[data-game="jjk"]     { --accent: #8f7bff; }
 body[data-game="jojo"]    { --accent: #e45bc4; }
 body[data-game="fma"]     { --accent: #e5534a; }
-body[data-game="berserk"] { --accent: #c8433a; }
+body[data-game="berserk"] { --accent: #ef5a50; }
 body[data-game="monster"] { --accent: #c9b38f; }
 body[data-game="office"]  { --accent: #8fb6e8; }
 body[data-game="dark"]    { --accent: #e2c15a; }
-body[data-game="dexter"]  { --accent: #e04646; }
+body[data-game="dexter"]  { --accent: #f2555a; }
 body[data-game="sopranos"] { --accent: #d6a446; }
 body[data-game="aksk"]    { --accent: #c9a86a; }
 body[data-game="bleach"] { --accent: #f08a3c; }
-body[data-game="hp"] { --accent: #d9a441; }
-body[data-game="mcu"] { --accent: #e23b3b; }
-body[data-game="dc"] { --accent: #4f7bd9; }
-body[data-game="lotr"] { --accent: #c9a24e; }
-body[data-game="homealone"] { --accent: #d8463a; }
-body[data-game="re"] { --accent: #7fb24a; }
-body[data-game="rdr"] { --accent: #c0462e; }
-body[data-game="tlou"] { --accent: #8fae5c; }
-body[data-game="souls"] { --accent: #d4a85a; }
-body[data-game="sh"] { --accent: #a9b0b8; }
-body[data-game="gow"] { --accent: #c8342b; }
+body[data-game="hp"] { --accent: #f2b84b; }
+body[data-game="mcu"] { --accent: #ff5252; }
+body[data-game="dc"] { --accent: #7ba2ff; }
+body[data-game="lotr"] { --accent: #7fb6e6; }
+body[data-game="homealone"] { --accent: #62cf83; }
+body[data-game="re"] { --accent: #9bd14b; }
+body[data-game="rdr"] { --accent: #ffc233; }
+body[data-game="tlou"] { --accent: #b5cf72; }
+body[data-game="souls"] { --accent: #e6b85c; }
+body[data-game="sh"] { --accent: #d08a66; }
+body[data-game="gow"] { --accent: #6cc4f2; }
 body[data-game="daily"] { --accent: #f2b544; }
-body[data-game="words"] { --accent: #5fc4c9; }
+body[data-game="words"] { --accent: #ffd23f; }
 body[data-game="vinland"] { --accent: #8fb8d8; }
 body[data-game="bcs"] { --accent: #f2c230; }
-body[data-game="st"] { --accent: #e5383b; }
-body[data-game="spl"] { --accent: #1fae6b; }
-body[data-game="ucl"] { --accent: #4f7cff; }
+body[data-game="st"] { --accent: #ff4b55; }
+body[data-game="spl"] { --accent: #35cf88; }
+body[data-game="ucl"] { --accent: #7396ff; }
 body[data-game="epl"] { --accent: #b66dff; }
 body[data-game="clasico"] { --accent: #e8c35a; }
 body[data-game="letters"] { --accent: #ff9b54; }
 body[data-game="sync"] { --accent: #4cc9f0; }
 body[data-game] { --accent-ink: #111214; }
 .game-card[data-id="op"]   { --c: #f0782d; }
-.game-card[data-id="hxh"]  { --c: #3cc16f; }
-.game-card[data-id="aot"]  { --c: #c49a5a; }
+.game-card[data-id="hxh"]  { --c: #4fd685; }
+.game-card[data-id="aot"]  { --c: #d9b878; }
 .game-card[data-id="got"]  { --c: #9cc3e6; }
 .game-card[data-id="hotd"] { --c: #e8574d; }
 .game-card[data-id="bb"]   { --c: #f2c230; }
@@ -91,32 +91,32 @@ body[data-game] { --accent-ink: #111214; }
 .game-card[data-id="jjk"]     { --c: #8f7bff; }
 .game-card[data-id="jojo"]    { --c: #e45bc4; }
 .game-card[data-id="fma"]     { --c: #e5534a; }
-.game-card[data-id="berserk"] { --c: #c8433a; }
+.game-card[data-id="berserk"] { --c: #ef5a50; }
 .game-card[data-id="monster"] { --c: #c9b38f; }
 .game-card[data-id="office"]  { --c: #8fb6e8; }
 .game-card[data-id="dark"]    { --c: #e2c15a; }
-.game-card[data-id="dexter"]  { --c: #e04646; }
+.game-card[data-id="dexter"]  { --c: #f2555a; }
 .game-card[data-id="sopranos"] { --c: #d6a446; }
 .game-card[data-id="aksk"]    { --c: #c9a86a; }
 .game-card[data-id="bleach"] { --c: #f08a3c; }
-.game-card[data-id="hp"] { --c: #d9a441; }
-.game-card[data-id="mcu"] { --c: #e23b3b; }
-.game-card[data-id="dc"] { --c: #4f7bd9; }
-.game-card[data-id="lotr"] { --c: #c9a24e; }
-.game-card[data-id="homealone"] { --c: #d8463a; }
-.game-card[data-id="re"] { --c: #7fb24a; }
-.game-card[data-id="rdr"] { --c: #c0462e; }
-.game-card[data-id="tlou"] { --c: #8fae5c; }
-.game-card[data-id="souls"] { --c: #d4a85a; }
-.game-card[data-id="sh"] { --c: #a9b0b8; }
-.game-card[data-id="gow"] { --c: #c8342b; }
+.game-card[data-id="hp"] { --c: #f2b84b; }
+.game-card[data-id="mcu"] { --c: #ff5252; }
+.game-card[data-id="dc"] { --c: #7ba2ff; }
+.game-card[data-id="lotr"] { --c: #7fb6e6; }
+.game-card[data-id="homealone"] { --c: #62cf83; }
+.game-card[data-id="re"] { --c: #9bd14b; }
+.game-card[data-id="rdr"] { --c: #ffc233; }
+.game-card[data-id="tlou"] { --c: #b5cf72; }
+.game-card[data-id="souls"] { --c: #e6b85c; }
+.game-card[data-id="sh"] { --c: #d08a66; }
+.game-card[data-id="gow"] { --c: #6cc4f2; }
 .game-card[data-id="daily"] { --c: #f2b544; }
-.game-card[data-id="words"] { --c: #5fc4c9; }
+.game-card[data-id="words"] { --c: #ffd23f; }
 .game-card[data-id="vinland"] { --c: #8fb8d8; }
 .game-card[data-id="bcs"] { --c: #f2c230; }
-.game-card[data-id="st"] { --c: #e5383b; }
-.game-card[data-id="spl"] { --c: #1fae6b; }
-.game-card[data-id="ucl"] { --c: #4f7cff; }
+.game-card[data-id="st"] { --c: #ff4b55; }
+.game-card[data-id="spl"] { --c: #35cf88; }
+.game-card[data-id="ucl"] { --c: #7396ff; }
 .game-card[data-id="epl"] { --c: #b66dff; }
 .game-card[data-id="clasico"] { --c: #e8c35a; }
 .game-card[data-id="letters"] { --c: #ff9b54; }
@@ -162,6 +162,15 @@ svg { width: 1.25em; height: 1.25em; flex: none; }
 .backdrop::after { content: ""; position: absolute; inset: 0; background: var(--scrim); }
 body[data-game="bb"] .backdrop::before { background-position: center 35%; }
 body[data-game="fb"] .backdrop::before { background-position: center 40%; }
+body[data-game="re"] .backdrop::before { background-position: 29% center; }
+body[data-game="rdr"] .backdrop::before { background-position: 78% center; }
+body[data-game="tlou"] .backdrop::before { background-position: 74% center; }
+body[data-game="souls"] .backdrop::before { background-position: 80% center; }
+body[data-game="sh"] .backdrop::before { background-position: 45% center; }
+body[data-game="gow"] .backdrop::before { background-position: 68% center; }
+body[data-game="hp"] .backdrop::before { background-position: 20% center; }
+body[data-game="lotr"] .backdrop::before { background-position: 63% center; }
+body[data-game="mcu"] .backdrop::before { background-position: 27% center; }
 body[data-game="letters"] .backdrop::before { background-position: 24% center; }
 body[data-game="sync"] .backdrop::before { background-position: 40% center; }
 
@@ -740,13 +749,13 @@ html.lenis body {
   animation: card-in .5s var(--ease) both; animation-delay: calc(var(--i, 0) * 60ms);
 }
 .cat-tile:nth-child(-n + 3) { grid-column: span 4; }
-.cat-tile[data-cat="anime"]   { --c: #ff8f45; --at: 50% 30%; }
-.cat-tile[data-cat="series"]  { --c: #f2c230; --at: 50% 35%; }
-.cat-tile[data-cat="movies"]  { --c: #f0776a; --at: 45% 40%; }
-.cat-tile[data-cat="games"]   { --c: #b98cff; --at: 46% 50%; }
-.cat-tile[data-cat="sports"]  { --c: #c8f04a; --at: 60% 45%; }
-.cat-tile[data-cat="daily"]   { --c: #7fd069; --at: 76% 50%; }
-.cat-tile[data-cat="general"] { --c: #ffd84d; --at: 33% 45%; }
+[data-cat="anime"]   { --c: #ff8f45; --at: 60% 20%; }
+[data-cat="series"]  { --c: #ff5a5f; --at: 50% 20%; }
+[data-cat="movies"]  { --c: #ff7a6b; --at: 47% 30%; }
+[data-cat="games"]   { --c: #ff9ad5; --at: 45% 60%; }
+[data-cat="sports"]  { --c: #c8f04a; --at: 60% 45%; }
+[data-cat="daily"]   { --c: #ffc26b; --at: 62% 40%; }
+[data-cat="general"] { --c: #ffd84d; --at: 33% 45%; }
 .cat-tile:hover, .cat-tile:focus-visible { transform: translateY(-5px); box-shadow: 0 11px 0 color-mix(in srgb, var(--c) 45%, #000), 0 0 0 4px var(--c); }
 .cat-tile:active { transform: translateY(3px); box-shadow: 0 2px 0 color-mix(in srgb, var(--c) 45%, #000); }
 .cat-tile:focus-visible { outline: 3px solid #fff; outline-offset: 6px; }
@@ -1029,3 +1038,12 @@ button.tm-cell:disabled:hover { background: var(--block); }
 @media (prefers-reduced-motion: reduce) { .lb-gain { animation: none; } }
 .lb-gain, .lb-move { direction: ltr; unicode-bidi: isolate; }
 .lb.open .lb-gain, .lb.open .lb-move { text-align: left; }
+
+/* ---------- Names in their own world's colour, and how the unusual games work ---------- */
+.gc-name, .ct-name { color: var(--c); }
+.home h1 .work { font-style: normal; color: var(--accent); }
+.how-line { margin-top: 10px; max-width: 46ch; }
+.gc-how { font-size: .95rem; line-height: 1.6; color: #eceef1; text-shadow: 0 1px 6px rgba(0, 0, 0, .8); }
+.game-card.has-how { aspect-ratio: auto; height: 310px; }
+.game-card.has-how::after { background: linear-gradient(to top, rgba(8, 9, 11, .96) 0%, rgba(8, 9, 11, .86) 46%, rgba(8, 9, 11, 0) 84%); }
+.cat-head h1 { color: var(--c); }
