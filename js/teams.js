@@ -15,7 +15,7 @@ import { splitFlap } from "./fx.js";
 import { drawLeaderboard } from "./board.js";
 import { pointsOf } from "./rarity.js";
 import {
-  newTeams, newBoard, cellsLeft, scoreAnswer, hintLetters, standings, cleanGame, commonIdx,
+  newTeams, newBoard, cellsLeft, scoreAnswer, hintPicks, maskAnswer, standings, cleanGame, commonIdx,
   MIN_TEAMS, MAX_TEAMS, MIN_CATS, MAX_CATS, PER_CAT, LOCKED_TOP, TEAM_NAMES, TEAM_COLORS,
 } from "./teamlogic.js";
 
@@ -214,7 +214,7 @@ function apply(a, who) {
       if (!t.helpers[a.type]) return;
       const cur = { ...P.cur };
       if (a.type === "double") { cur.double = true; t.helpers.double = false; return set({ ...P, cur, line: L("", P.cur.team, " دبّلوا! يا كلها يا بلاش."), say: `${t.name} دبّلوا! يا كلها يا بلاش`, snd: "rare" }); }
-      if (a.type === "hint") { const Q = curQ(); cur.hint = hintLetters(Q.a, Q.a.map(x => x[2])); t.helpers.hint = false; return set({ ...P, cur, snd: "click" }); }
+      if (a.type === "hint") { const Q = curQ(); cur.hint = hintPicks(Q.a, Q.a.map(x => x[2]), { taken: cur.taken }); t.helpers.hint = false; return set({ ...P, cur, snd: "click" }); }
       const target = a.i;
       if (!Number.isInteger(target) || target < 0 || target >= n || target === P.cur.team) return;
       T.teams[target].locked = true; t.helpers.lock = false; cur.lockOn = target;
@@ -391,6 +391,14 @@ function drawBoard() {
   if ($("#tm-end")) $("#tm-end").onclick = () => { if (confirm("تنهون الجَمعة الحين؟ النتيجة تُحسب على اللي لعبتوه.")) act({ type: "end" }); };
 }
 
+// The hint: two answers with half their letters, and what each is worth.
+function hintHTML(Q, cur) {
+  const rates = Q.a.map(a => a[2]);
+  return `<div class="tm-clue">${C.ICONS.bulb}<ul>${cur.hint.map(i => {
+    const words = maskAnswer(Q.a[i][0]), n = words.flat().length;
+    return `<li><span class="clue-word" role="img" aria-label="${n} حروف: ${C.esc(words.map(w => w.map(x => x || "فراغ").join(" ")).join("، "))}">${words.map(w => `<span class="cw">${w.map(x => `<i${x ? "" : ' class="gap"'}>${x ? C.esc(x) : ""}</i>`).join("")}</span>`).join("")}</span><b>+${pointsOf(rates[i], rates) * (cur.double ? 2 : 1)}</b></li>`;
+  }).join("")}</ul></div>`;
+}
 function drawAsk(same) {
   const cur = P.cur, cat = T.board[cur.c], Q = curQ(), t = T.teams[cur.team], own = !cur.steal, mine = canAct();
   C.applyTheme(cat.id);
@@ -405,7 +413,7 @@ function drawAsk(same) {
     <p class="hint">فيه <b>${Q.a.length}</b> إجابة صحيحة. ${cur.taken.length ? `<b>${cur.taken.length}</b> منها مأخوذة وما تنحسب. ` : ""}اتفقوا على وحدة، والأندر أحسن.</p>
     ${cur.locked ? `<p class="tm-warn">${C.ICONS.lock}<span>أشهر ${LOCKED_TOP} إجابات مقفولة على ${C.esc(t.name)} في هالسؤال: تعطي صفر.</span></p>` : ""}
     ${cur.double ? `<p class="tm-hint"><b class="x2" dir="ltr">×2</b><span>${C.esc(t.name)} دبّلوا نقاط هالسؤال.</span></p>` : ""}
-    ${cur.hint ? `<p class="tm-hint">${C.ICONS.bulb}<span>فيه إجابات نادرة تبدأ بـ: ${cur.hint.map(x => `<b>${C.esc(x)}</b>`).join(" · ")}</span></p>` : ""}
+    ${cur.hint?.length ? hintHTML(Q, cur) : ""}
     ${cur.lockOn >= 0 ? `<p class="tm-hint">${C.ICONS.lock}<span>قفّلتوا الشائعة على ${teamTag(cur.lockOn)} في سؤالهم الجاي.</span></p>` : ""}
     ${hasHelpers ? `<div class="tm-helpers" role="group" aria-label="وسائل المساعدة">
       ${helper("double", "دبّل نقاطك", `<b class="x2" dir="ltr">×2</b>`)}
@@ -637,7 +645,7 @@ function cleanPlay(p, g) {
       if (!int(c.c, 0, g.board.length - 1) || !int(c.k, 0, g.board[c.c].cells.length - 1) || !int(c.team, 0, n - 1)) return null;
       const Q = GAMES[g.board[c.c].id].questions[g.board[c.c].cells[c.k].qi];
       out.cur = { c: c.c, k: c.k, team: c.team, steal: c.steal === true, first: int(c.first, -1, n - 1) ? c.first : -1, double: c.double === true, locked: c.locked === true,
-        hint: Array.isArray(c.hint) ? c.hint.slice(0, 3).map(x => str(x, 2)) : null, lockOn: int(c.lockOn, -1, n - 1) ? c.lockOn : -1,
+        hint: Array.isArray(c.hint) ? c.hint.filter(x => int(x, 0, Q.a.length - 1)).slice(0, 2) : null, lockOn: int(c.lockOn, -1, n - 1) ? c.lockOn : -1,
         taken: Array.isArray(c.taken) ? c.taken.filter(x => int(x, 0, Q.a.length - 1)).slice(0, 20) : [], endsAt: 0,
         x: int(c.x, 0, 3) ? c.x : 0, wrong: Array.isArray(c.wrong) ? c.wrong.slice(0, 3).map(w => ({ text: str(w?.text, 60), why: ["miss", "taken", "locked"].includes(w?.why) ? w.why : "miss" })) : [] };
       if (p.part !== "ask") {

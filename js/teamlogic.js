@@ -6,7 +6,7 @@ import { pointsOf } from "./rarity.js";
 // - Helpers, once per team per game:
 //     double  this question counts ×2 (a miss still scores 0)
 //     lock    pick a team: on its next own question, the three most common answers score 0
-//     hint    shows the first letter of three rarer answers
+//     hint    shows two answers worth more than the obvious ones, with about half their letters
 // The turn always moves on to the next team after a question, whoever scored.
 
 export const TEAM_NAMES = ["الصقور", "النمور", "الذئاب", "النسور"];
@@ -49,12 +49,21 @@ export function scoreAnswer(idx, rates, { double = false, locked = false, steal 
   return { pts, why: "ok" };
 }
 
-// First letters of `n` rarer answers (rate ≤ 10%, else the rarest), for the hint. rnd: () => 0..1
-export function hintLetters(answers, rates, n = 3, rnd = Math.random) {
-  let pool = answers.map((a, i) => i).filter(i => rates[i] <= 10);
-  if (pool.length < n) pool = rates.map((r, i) => [r, i]).sort((a, b) => a[0] - b[0]).slice(0, n).map(x => x[1]);
-  for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
-  return pool.slice(0, n).map(i => [...String(answers[i][0]).replace(/^(ال|الـ)/, "").trim()][0] || "؟");
+// The hint: two answers the team can still score with, as indexes into `answers`: a fairly known one, then a rarer one.
+// Skips the obvious ones (everybody has those already), taken ones, and the very last (nobody would get it).
+export function hintPicks(answers, rates, { taken = [] } = {}) {
+  const common = commonIdx(rates), free = i => !taken.includes(answers[i].ent ?? -1);
+  const all = answers.map((_, i) => i).filter(free).sort((a, b) => rates[b] - rates[a]);
+  const pool = all.filter(i => !common.includes(i)), use = pool.length >= 2 ? pool : all;
+  return [...new Set([use[0], use[Math.round((use.length - 1) * .6)]])].filter(i => i !== undefined);
+}
+// An answer as words of letters, every other letter hidden (null): "بروك" → [["ب", null, "و", null]]. A leading "ال" shows.
+export function maskAnswer(name) {
+  const clean = String(name).replace(/\(.*?\)/g, " ").split("/")[0].replace(/[\u064B-\u0652\u0640]/g, "").trim();
+  return clean.split(/\s+/).filter(Boolean).map(w => {
+    const al = /^ال.{2,}/.test(w) ? 2 : 0;
+    return [...w].map((ch, i) => i < al || (i - al) % 2 === 0 ? ch : null);
+  });
 }
 
 // Final order: by score, ties share a place. Returns [{ team index, place }].

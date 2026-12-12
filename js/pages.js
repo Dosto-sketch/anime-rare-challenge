@@ -6,7 +6,7 @@ export const PAGES = {
     body: `
     <p class="lead">أودو لعبة أسئلة عن الأعمال اللي تحبها: أنميات، مسلسلات، وكرة القدم. لكل سؤال إجابات صحيحة كثيرة، والفكرة إنك تجيب الصحيحة اللي ما يتذكرها أحد.</p>
     <h2>كيف تنحسب النقاط</h2>
-    <p>كل إجابة لها نسبة: كم واحد من كل مية يقولها. نقاطك = 100 − النسبة. الإجابة اللي يقولها الكل تعطي نقاط قليلة، والنادرة تعطي نقاط كثيرة، والغلط صفر.</p>
+    <p>كل إجابة لها نسبة: كم واحد من كل مية يقولها. أشهر إجابة في السؤال تعطيك 10 نقاط، وكل ما كانت إجابتك أندر منها قرّبت من 100. الغلط والتخطي صفر.</p>
     <h2>من وين تجي النسب</h2>
     <p>بدأت النسب من أرقام حقيقية عن شهرة كل إجابة: كم صفحة في ويكي المعجبين حق العمل تذكرها، أو كم زيارة لصفحتها في ويكيبيديا، أو كم معجب حاطها في مفضلته في MyAnimeList. ومع كل لاعب تتعدّل حسب الإجابات اللي يعطيها الناس في الموقع فعلًا.</p>
     <h2>طرق اللعب</h2>
@@ -16,7 +16,24 @@ export const PAGES = {
       <li><b>جَمعة:</b> فرق على شاشة وحدة، لوحة أقسام، سرقة، ووسائل مساعدة. اللعبة هي المقدّم.</li>
     </ul>
     <h2>الحقوق</h2>
-    <p>أودو مشروع معجبين مستقل، وما له علاقة رسمية بأصحاب الأعمال. أسماء الأعمال والشخصيات وصورها حقوقها لأصحابها، ومذكورين أسفل كل صفحة.</p>`,
+    <p>أودو مشروع معجبين مستقل، وما له علاقة رسمية بأصحاب الأعمال. أسماء الأعمال والشخصيات وصورها حقوقها لأصحابها، وتلقاهم في صفحة «الحقوق».</p>`,
+  },
+  // The stadium photos' licences (CC BY, CC BY-SA) need their photographers named: keep them here.
+  rights: {
+    title: "الحقوق",
+    body: `
+    <p class="lead">الصور حقوقها لأصحابها، وأودو مشروع معجبين ما له علاقة رسمية فيهم.</p>
+    <h2>صور الأعمال</h2>
+    <p>صور من الأعمال نفسها، بعضها عبر TMDB.</p>
+    <p dir="ltr">Toei Animation · Madhouse · Wit Studio · MAPPA · Studio Pierrot · David Production · Bones · OLM · Twin Engine · HBO · AMC · Netflix · NBC · Showtime · Sony Pictures Television · Marvel Studios · Warner Bros. · DC Studios · New Line Cinema · 20th Century Studios · Capcom · Rockstar Games · Naughty Dog · FromSoftware · Konami · Santa Monica Studio · Czech Games Edition</p>
+    <h2>رسومات المعجبين</h2>
+    <p>عبر wallhaven: المطبخ (Omorphia)، مالينيا (WLOP)، غوكو (5002 bus)، الأفنجرز (Ryan Meinerding).</p>
+    <h2>صور الملاعب (ويكيميديا كومنز)</h2>
+    <ul>
+      <li>Krzysztof Popławski (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)</li>
+      <li>أولد ترافورد: Stacey MacNaught (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>)</li>
+      <li>الجوهرة: saudipics (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>)</li>
+    </ul>`,
   },
   privacy: {
     title: "الخصوصية",

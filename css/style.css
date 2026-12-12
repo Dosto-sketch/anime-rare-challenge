@@ -172,7 +172,7 @@ body[data-game="hp"] .backdrop::before { background-position: 20% center; }
 body[data-game="lotr"] .backdrop::before { background-position: 63% center; }
 body[data-game="mcu"] .backdrop::before { background-position: 27% center; }
 body[data-game="letters"] .backdrop::before { background-position: 24% center; }
-body[data-game="sync"] .backdrop::before { background-position: 40% center; }
+body[data-game="sync"] .backdrop::before { background-position: 46% center; }
 
 .wrap { width: min(1160px, 100%); margin: 0 auto; padding: 0 clamp(14px, 3.4vw, 32px) 20px; min-height: 100dvh; display: flex; flex-direction: column; }
 main { flex: 1; display: flex; flex-direction: column; }
@@ -302,9 +302,6 @@ input[type="text"]:focus { outline: none; box-shadow: inset 0 0 0 3px var(--acce
 .me-chip > span:not(.avatar) { flex: 1; }
 .me-chip svg { color: var(--muted); }
 
-/* ---------- Rarity legend ---------- */
-.legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: .95rem; }
-.legend > .muted { color: #e6e9ed; font-weight: 600; text-shadow: 0 1px 8px rgba(0, 0, 0, .7); }
 .chip { display: inline-flex; align-items: center; gap: 7px; padding: 3px 12px; border-radius: 7px; background: var(--block); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tier) 45%, transparent); color: #fff; font-weight: 700; }
 .chip .dot, .dot { width: 10px; height: 10px; border-radius: 3px; background: var(--tier, var(--muted)); flex: none; display: inline-block; }
 
@@ -345,11 +342,6 @@ input[type="text"]:focus { outline: none; box-shadow: inset 0 0 0 3px var(--acce
 .home { width: min(1000px, 100%); }
 .home-head { display: flex; flex-direction: column; gap: 12px; }
 .home-head h1 { font-size: clamp(2.8rem, 8vw, 5.6rem); line-height: 1.15; text-wrap: balance; }
-.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 12px; counter-reset: s; }
-.steps li { counter-increment: s; display: grid; grid-template-columns: 44px 1fr; column-gap: 14px; align-items: center; padding: 14px 16px; border-radius: var(--r); background: var(--block); box-shadow: inset 0 0 0 1px var(--line); font-size: .95rem; color: var(--muted); }
-.steps li::before { content: counter(s); grid-column: 1; grid-row: 1 / span 2; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 9px; font-weight: 800; font-size: 1.4rem; background: var(--accent); color: var(--accent-ink); }
-.steps li > * { grid-column: 2; }
-.steps b { color: #fff; font-size: 1.05rem; font-weight: 800; }
 .setup { display: flex; flex-direction: column; gap: 12px; }
 .modes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .mode {
@@ -624,13 +616,10 @@ body[data-game="hotd"] .doc[data-kind="decree"] .d-seal { background: #b0281f; }
 
 /* ---------- Footer ---------- */
 footer { margin-top: 24px; padding: 14px 0 0; border-top: 1px solid var(--line); color: #b9bfc7; font-size: .82rem; display: flex; flex-direction: column; gap: 4px; }
-footer .credits { opacity: .85; }
 
 /* ---------- Small screens ---------- */
 @media (max-width: 760px) {
   .sheet { min-height: calc(100dvh - 130px); }
-  .steps { grid-template-columns: 1fr; gap: 8px; }
-  .steps li { padding: 10px 14px; }
   .modes, .setup-row, .split { grid-template-columns: 1fr; }
   .mode { min-height: 72px; }
   .finish-solo { grid-template-columns: minmax(0, 360px); }
@@ -749,10 +738,10 @@ html.lenis body {
   animation: card-in .5s var(--ease) both; animation-delay: calc(var(--i, 0) * 60ms);
 }
 .cat-tile:nth-child(-n + 3) { grid-column: span 4; }
-[data-cat="anime"]   { --c: #ff8f45; --at: 60% 20%; }
-[data-cat="series"]  { --c: #ff5a5f; --at: 50% 20%; }
+[data-cat="anime"]   { --c: #ff8f45; --at: 45% 10%; }
+[data-cat="series"]  { --c: #ff5a5f; --at: 34% 60%; }
 [data-cat="movies"]  { --c: #ff7a6b; --at: 47% 30%; }
-[data-cat="games"]   { --c: #ff9ad5; --at: 45% 60%; }
+[data-cat="games"]   { --c: #8fd0f5; --at: 53% 25%; }
 [data-cat="sports"]  { --c: #c8f04a; --at: 60% 45%; }
 [data-cat="daily"]   { --c: #ffc26b; --at: 62% 40%; }
 [data-cat="general"] { --c: #ffd84d; --at: 33% 45%; }
@@ -762,6 +751,7 @@ html.lenis body {
 .ct-art { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: var(--at); transition: transform .6s var(--ease); }
 .cat-tile::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(8, 9, 11, .94) 0%, rgba(8, 9, 11, .8) 30%, rgba(8, 9, 11, 0) 68%); }
 .cat-tile:hover .ct-art { transform: scale(1.05); }
+[data-cat="series"] .ct-art { filter: brightness(1.3); }
 .ct-body { display: flex; flex-direction: column; gap: 2px; width: 100%; padding: 16px 18px; }
 .ct-name { font-family: var(--f-display); font-weight: 800; font-size: 2rem; line-height: 1.25; }
 .ct-sub { color: #d5d9df; font-size: .92rem; line-height: 1.5; }
@@ -1047,3 +1037,24 @@ button.tm-cell:disabled:hover { background: var(--block); }
 .game-card.has-how { aspect-ratio: auto; height: 310px; }
 .game-card.has-how::after { background: linear-gradient(to top, rgba(8, 9, 11, .96) 0%, rgba(8, 9, 11, .86) 46%, rgba(8, 9, 11, 0) 84%); }
 .cat-head h1 { color: var(--c); }
+
+/* ---------- How to play: one example under the headline ---------- */
+.how-eg { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-weight: 800; font-size: 1.1rem; }
+.how-eg > span { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 4px 14px; border-radius: 10px; background: var(--block); }
+.how-eg .q { font-weight: 700; color: #d5d9df; }
+.how-eg small { font-size: .9rem; font-weight: 600; color: #b9bfc8; }
+.how-eg b { font-family: var(--f-display); font-size: 1.35rem; color: #b9bfc8; direction: ltr; }
+.how-eg .rare { box-shadow: inset 0 0 0 2px var(--accent); }
+.how-eg .rare b { color: var(--accent); }
+@media (max-width: 560px) { .how-eg { align-self: stretch; } .how-eg > span { flex: 1 1 auto; } .how-eg .q { flex-basis: 100%; } .how-eg b { margin-inline-start: auto; } }
+
+/* ---------- Team mode: the hint ---------- */
+.tm-clue { display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; border-radius: 10px; background: var(--block); box-shadow: inset 0 0 0 2px var(--t-epic); }
+.tm-clue > svg { width: 24px; height: 24px; flex: none; margin-top: 8px; color: var(--t-epic); }
+.tm-clue ul { flex: 1; min-width: 0; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.tm-clue li { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.tm-clue li > b { font-family: var(--f-display); font-size: 1.25rem; direction: ltr; color: var(--t-epic); }
+.clue-word { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+.cw { display: inline-flex; gap: 4px; }
+.cw i { display: grid; place-items: center; width: 28px; height: 38px; border-radius: 6px; font-style: normal; font-weight: 800; font-size: 1.2rem; line-height: 1; background: rgba(255, 255, 255, .14); }
+.cw i.gap { background: none; box-shadow: inset 0 -3px 0 rgba(255, 255, 255, .55); border-radius: 0; }

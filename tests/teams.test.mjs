@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { newTeams, newBoard, cellsLeft, scoreAnswer, commonIdx, hintLetters, standings, cleanSaved, TEAM_NAMES } from "../js/teamlogic.js";
+import { newTeams, newBoard, cellsLeft, scoreAnswer, commonIdx, hintPicks, maskAnswer, standings, cleanSaved, TEAM_NAMES } from "../js/teamlogic.js";
 
 const rates = [40, 30, 15, 10, 4, 1];
 test("teams: 2 to 4, default names, blank names filled", () => {
@@ -22,11 +22,17 @@ test("lock: the three most common answers score 0, the rest count", () => {
   assert.deepEqual(scoreAnswer(0, rates, { locked: true }), { pts: 0, why: "locked" });
   assert.deepEqual(scoreAnswer(3, rates, { locked: true }), { pts: 78, why: "ok" });
 });
-test("hint: first letters of rarer answers, without «ال»", () => {
-  const answers = [["لوفي"], ["زورو"], ["سانجي"], ["الأدميرال كيزارو"], ["بروك"], ["كايدو"]];
-  const L = hintLetters(answers, rates, 3, () => 0);
-  assert.equal(L.length, 3);
-  assert.ok(L.every(x => ["أ", "ب", "ك"].includes(x)), String(L));
+test("hint: a known answer and a rarer one, never the obvious, the taken or the last", () => {
+  const answers = [["لوفي"], ["زورو"], ["سانجي"], ["كيزارو"], ["بروك"], ["كايدو"]].map((a, i) => Object.assign(a, { ent: i }));
+  const r = [30, 25, 20, 12, 8, 5];
+  assert.deepEqual(hintPicks(answers, r), [3, 4]);
+  assert.deepEqual(hintPicks(answers, r, { taken: [3] }), [4, 5]);
+  assert.deepEqual(hintPicks(answers.slice(0, 1), [99]), [0]);
+});
+test("hint: half the letters show, «ال» and brackets do not waste it", () => {
+  assert.deepEqual(maskAnswer("بروك"), [["ب", null, "و", null]]);
+  assert.deepEqual(maskAnswer("الكابتن (كيد)"), [["ا", "ل", "ك", null, "ب", null, "ن"]]);
+  assert.equal(maskAnswer("جون سنو").length, 2);
 });
 test("board and cells left", () => {
   const b = newBoard(["op", "bb"], () => [[1, 7], [4, 12], [9, 5], [11, 6]]);

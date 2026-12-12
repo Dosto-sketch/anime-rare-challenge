@@ -1,5 +1,5 @@
 import { GAMES, CATS, loadGame } from "./games.js";
-import { TIERS, tierOf, ICONS, LOGO, esc } from "./ui.js";
+import { tierOf, ICONS, LOGO, esc } from "./ui.js";
 import { drawLeaderboard } from "./board.js";
 import { findAnswer, pointsFor, prepGame, severalNames, norm } from "./match.js";
 import { sfx, isSoundOn, setSoundOn } from "./sound.js";
@@ -107,7 +107,6 @@ function showMe() {
 
 // The five tiers as a row of chips (or a ladder of bars on the game list).
 const tierChip = (t, label = t.name) => `<span class="chip" data-tier="${t.id}"><span class="dot"></span>${label}</span>`;
-const tierLegend = () => `<div class="legend"><span class="muted">مستويات الندرة:</span>${[...TIERS].reverse().map(t => tierChip(t)).join("")}</div>`;
 const numAr = n => n.toLocaleString("ar-SA-u-nu-latn");
 
 // The front door: pick a category first (anime, series, movies, games, sports, daily life, general), then a work inside it.
@@ -146,7 +145,12 @@ function hubScreen() {
   <div class="hub">
     <section class="hub-hero pop">
       <h1><em>الأندر يكسب.</em></h1>
-      <p class="lead">جاوب بإجابة صحيحة ما يتذكرها أحد، وخذ نقاط أكثر.</p>
+      <p class="lead">جاوب صح، بس بشي ما يخطر على بال الكل.</p>
+      <div class="how-eg" role="note" aria-label="مثال على طريقة اللعب">
+        <span class="q">اذكر عضو في طاقم قبعة القش</span>
+        <span class="eg">لوفي <small>الكل يقولها</small><b>+10</b></span>
+        <span class="eg rare">بروك <small>قليل يتذكره</small><b>+82</b></span>
+      </div>
       <button class="me-chip" id="hub-me" type="button">${avatar(me)}<span>${me.name ? `تلعب باسم <b>${esc(me.name)}</b>` : "سوّ ملفك: اسمك وصورتك"}</span>${ICONS.edit}</button>
       ${installHTML()}
     </section>
@@ -158,15 +162,6 @@ function hubScreen() {
     <section class="cat">
       <h2 class="cat-title">اختر القسم</h2>
       <div class="cat-tiles">${CATS.map(tile).join("")}</div>
-    </section>
-    <section class="cat how">
-      <h2 class="cat-title">طريقة اللعب</h2>
-      <ol class="steps">
-        <li><b>اكتب إجابة وحدة</b><span>بالعربي أو الإنجليزي، والأخطاء الإملائية البسيطة مقبولة.</span></li>
-        <li><b>نقاطك = 100 − النسبة</b><span>إجابة اختارها 30٪ تعطيك 70، واللي اختارها 1٪ تعطيك 99. والنسب تتحدّث مع كل لاعب حسب اللي يجاوبونه فعلًا.</span></li>
-        <li><b>الغلط = صفر</b><span>والتخطي أو انتهاء الوقت كذلك.</span></li>
-      </ol>
-      ${tierLegend()}
     </section>
   </div>`;
   app.querySelector("#hub-teams").onclick = () => openTeams();
