@@ -245,6 +245,7 @@ async function statsScreen() {
   const rows = games.map(g => [g, st.per[g.id]]).sort((a, b) => b[1] - a[1]);
   const top = Math.max(1, ...rows.map(r => r[1]));
   app.querySelector(".stats").innerHTML = `
+    <button class="link-btn top-back" id="st-back" type="button">${ICONS.back}<span>رجوع</span></button>
     <h2>الإحصائيات</h2>
     <div class="st-nums">
       <div><b>${numAr(st.players)}</b><span>لاعب دخل الموقع</span></div>
@@ -253,8 +254,7 @@ async function statsScreen() {
     </div>
     <h3>وش لعبوا</h3>
     <ol class="st-list">${rows.map(([g, n]) => `<li><span class="st-name">${esc(g.name)}</span><span class="st-bar"><i style="width:${Math.round(n / top * 100)}%"></i></span><b>${numAr(n)}</b></li>`).join("")}</ol>
-    <p class="muted">أرقام مجهولة فقط: ما نحفظ أسماء ولا أي شي عن اللاعب.</p>
-    <div class="actions"><button class="link-btn" id="st-back" type="button">رجوع</button></div>`;
+    <p class="muted">أرقام مجهولة فقط: ما نحفظ أسماء ولا أي شي عن اللاعب.</p>`;
   app.querySelector("#st-back").onclick = hubScreen;
 }
 
@@ -282,6 +282,7 @@ function profileScreen(back) {
   let pic = me.pic;
   app.innerHTML = `
   <section class="sheet narrow pop">
+    <button class="link-btn top-back" id="pf-back" type="button">${ICONS.back}<span>رجوع</span></button>
     <h2>ملفك</h2>
     <p class="lead">اسمك وصورتك يطلعون على ورقة الفوز، وعند أصحابك في الأونلاين. محفوظين على هذا الجهاز بس.</p>
     <div class="profile-edit">
@@ -297,7 +298,6 @@ function profileScreen(back) {
       <h3 class="av-title">أو اختر صورة جاهزة</h3>
       ${avatarGrid()}
     </div>
-    <div class="actions"><button class="link-btn" id="pf-back" type="button">رجوع</button></div>
   </section>`;
   const msg = app.querySelector("#pf-msg"), nameIn = app.querySelector("#pf-name");
   const draw = () => {

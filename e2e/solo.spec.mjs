@@ -66,6 +66,10 @@ test("a profile: name and picture are kept on this device and land on the winner
   const errors = watchErrors(page);
   await page.goto("/");
   await page.locator("#nav-me").click();
+  await expect(page.locator("#pf-back")).toBeInViewport(); // back is at the top
+  await page.locator("#pf-back").click();
+  await expect(page.locator(".cat-tile").first()).toBeVisible();
+  await page.locator("#nav-me").click();
   await page.fill("#pf-name", "  Luffy   D  ");
   await page.setInputFiles("#pf-file", { name: "me.png", mimeType: "image/png", buffer: DOT });
   await expect(page.locator("#pf-pic img")).toHaveAttribute("src", /^data:image\/jpeg;base64,/);
