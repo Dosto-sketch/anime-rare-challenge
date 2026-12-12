@@ -2,11 +2,18 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<!-- The site is dark already. Browsers' night modes (Brave on phones) repaint it and make its cards unreadable:
+     ask them not to, first thing, and switch off the colours they add if they did not listen. -->
+<meta name="darkreader-lock">
+<script>(() => {
+  const off = () => { for (const s of document.querySelectorAll("style.darkreader")) if (s.media !== "not all") s.media = "not all"; };
+  new MutationObserver(off).observe(document, { childList: true, subtree: true, attributes: true, attributeFilter: ["media"] });
+  off();
+})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="ODDO (أودو): تحديات أسئلة: أنميات (ون بيس، هجوم العمالقة، هنتر × هنتر)، مسلسلات (صراع العروش، آل التنين، بريكنغ باد) وكرة القدم. الإجابة الأندر تعطيك نقاط أكثر. العب لحالك أو أونلاين مع أصحابك.">
 <meta name="theme-color" content="#07080a">
 <meta name="color-scheme" content="dark">
-<meta name="darkreader-lock"><!-- the site is dark already: browsers' night modes leave its colours alone -->
 <title>ODDO · أودو: الأندر يكسب</title>
 <!-- The card chat apps show beside the link. They need full addresses; picture: scripts/share-image.mjs -->
 <meta property="og:type" content="website">
@@ -31,8 +38,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="أودو">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="stylesheet" href="css/style.css?v=202612140300">
-<link rel="stylesheet" href="css/worlds.css?v=202612140300">
+<link rel="stylesheet" href="css/style.css?v=202612140500">
+<link rel="stylesheet" href="css/worlds.css?v=202612140500">
 </head>
 <body data-game="hub">
 <div class="backdrop" id="backdrop" aria-hidden="true"><picture>
@@ -57,6 +64,6 @@
   </footer>
 </div>
 <script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
-<script type="module" src="js/app.js?v=202612140300"></script>
+<script type="module" src="js/app.js?v=202612140500"></script>
 </body>
 </html>
