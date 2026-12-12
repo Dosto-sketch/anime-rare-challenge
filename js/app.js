@@ -150,7 +150,7 @@ function hubScreen() {
       <div class="how-eg" role="note" aria-label="مثال على طريقة اللعب">
         <span class="q">اذكر عضو في طاقم قبعة القش</span>
         <span class="eg">لوفي <small>الكل يقولها</small><b>+10</b></span>
-        <span class="eg rare">بروك <small>قليل يتذكره</small><b>+82</b></span>
+        <span class="eg rare">فرانكي <small>قليل يتذكره</small><b>+86</b></span>
       </div>
       <button class="me-chip" id="hub-me" type="button">${avatar(me)}<span>${me.name ? `تلعب باسم <b>${esc(me.name)}</b>` : "سوّ ملفك: اسمك وصورتك"}</span>${ICONS.edit}</button>
       ${installHTML()}
