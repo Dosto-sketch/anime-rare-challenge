@@ -25,38 +25,38 @@
  },
  "لو عطشان، وش بتشرب؟": {
   "Water": 60,
-  "Juice": 14,
-  "Soft drink": 14,
-  "Milk": 5,
-  "Energy drink": 4,
-  "Tea": 3
+  "Juice": 13,
+  "Soft drink": 13,
+  "Laban": 8,
+  "Lemon mint": 6
  },
  "وش تشرب الصبح؟": {
-  "Coffee": 48,
-  "Tea": 24,
+  "Coffee": 50,
+  "Tea": 26,
   "Water": 10,
   "Milk": 8,
-  "Juice": 7,
-  "Energy drink": 3
+  "Juice": 6
  },
- "لو زهقان في البيت، وش بتسوي؟": {
-  "Check my phone": 36,
-  "Watch TV": 18,
-  "Play games": 14,
-  "Sleep": 12,
-  "Go out": 9,
-  "Eat": 6,
-  "Clean": 3,
-  "Read": 2
+ "لو انقطع النت وأنت في البيت، وش بتسوي؟": {
+  "Restart the router": 26,
+  "Sleep": 20,
+  "Use mobile data": 15,
+  "Sit with my family": 12,
+  "Go out": 10,
+  "Call the provider": 6,
+  "Eat": 4,
+  "Clean": 4,
+  "Read": 3
  },
- "وش آخر شي تسويه قبل تنام؟": {
-  "Check my phone": 40,
-  "Brush my teeth": 18,
-  "Pray": 14,
-  "Set the alarm": 10,
-  "Bathroom": 8,
-  "Wash my face": 6,
-  "Read": 4
+ "وش تتأكد إنه مقفول قبل تنام؟": {
+  "The door": 38,
+  "The lights": 22,
+  "The gas": 16,
+  "The window": 8,
+  "The TV": 6,
+  "The AC": 4,
+  "The car": 3,
+  "The tap": 3
  },
  "لو جاك صداع، وش بتسوي؟": {
   "Panadol": 50,
@@ -77,19 +77,25 @@
   "Vicks": 3
  },
  "وش أكثر شي تحطه في الشاي؟": {
-  "Sugar": 48,
+  "Sugar": 46,
   "Mint": 24,
-  "Milk": 12,
-  "Cardamom": 9,
+  "Milk": 10,
+  "Cardamom": 6,
   "Nothing": 5,
-  "Saffron": 2
+  "Ginger": 3,
+  "Basil": 2,
+  "Sage": 2,
+  "Lemon": 1,
+  "Cloves": 1
  },
  "وش تحط على البطاطس المقلية؟": {
-  "Ketchup": 50,
-  "Salt": 22,
+  "Ketchup": 46,
+  "Salt": 20,
   "Mayonnaise": 12,
   "Cheese": 8,
   "Hot sauce": 6,
+  "Ranch": 4,
+  "Barbecue sauce": 2,
   "Garlic": 2
  },
  "وش أول شي تتأكد إنه معك قبل تطلع من البيت؟": {
@@ -102,14 +108,17 @@
   "Glasses": 2,
   "Watch": 1
  },
- "وش الشي اللي تدوره في البيت كل شوي؟": {
-  "Remote": 26,
-  "Phone": 22,
-  "Keys": 20,
-  "Charger": 16,
-  "Wallet": 8,
-  "Glasses": 4,
-  "Headphones": 4
+ "وش لازم تاخذ معك لو رحت البر؟": {
+  "Firewood": 26,
+  "Coffee and tea": 22,
+  "Tent": 14,
+  "Water": 11,
+  "Ground mat": 9,
+  "Meat": 7,
+  "Warm coat": 4,
+  "Flashlight": 3,
+  "Lighter": 2,
+  "Football": 2
  },
  "وش أكثر شي يضيع منك؟": {
   "Keys": 30,
@@ -248,24 +257,24 @@
   "Time": 4,
   "Sleep": 3
  },
- "وش أول شي تسويه لما توصل البيت؟": {
-  "Eat": 26,
-  "Shower": 18,
-  "Sleep": 18,
-  "Change clothes": 14,
-  "Check my phone": 10,
-  "Pray": 8,
-  "Watch TV": 4,
-  "Drink water": 2
+ "وش أول شي تفسخه لما ترجع البيت؟": {
+  "Shoes": 42,
+  "Shmagh": 18,
+  "Abaya": 14,
+  "Thobe": 14,
+  "Socks": 6,
+  "Watch": 4,
+  "Glasses": 2
  },
- "وش أول شي تسويه لما تقوم يوم الجمعة؟": {
-  "Shower": 34,
-  "Pray": 18,
-  "Eat": 14,
-  "Sleep more": 12,
-  "Check my phone": 12,
-  "Put on perfume": 6,
-  "Make coffee": 4
+ "وش تسوي قبل تروح صلاة الجمعة؟": {
+  "Shower": 38,
+  "Put on my thobe": 18,
+  "Put on perfume": 16,
+  "Read Surah Al-Kahf": 14,
+  "Go early": 5,
+  "Use a siwak": 4,
+  "Send blessings on the Prophet": 3,
+  "Trim my nails": 2
  },
  "وش تاكل وأنت تشوف فيلم؟": {
   "Popcorn": 38,
@@ -286,15 +295,17 @@
   "Indomie": 8,
   "Energy drink": 6
  },
- "وش تسوي إذا ما جاك نوم؟": {
-  "Check my phone": 46,
-  "Watch TV": 12,
+ "وش تسوي عشان يجيك النوم؟": {
+  "Listen to Quran": 24,
+  "Turn off the lights": 18,
+  "Say my adhkar": 14,
   "Read": 10,
-  "Play games": 10,
-  "Listen to music": 8,
-  "Eat": 6,
-  "Walk": 4,
-  "Pray": 4
+  "Cool the room": 9,
+  "Shower": 7,
+  "Warm milk": 7,
+  "Tire myself out": 5,
+  "Change position": 4,
+  "Count sheep": 2
  },
  "وش تسوي لما تعصب؟": {
   "Nothing": 22,
