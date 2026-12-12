@@ -119,8 +119,8 @@ body[data-game] { --accent-ink: #111214; }
 .game-card[data-id="ucl"] { --c: #7396ff; }
 .game-card[data-id="epl"] { --c: #2cf59a; }
 .game-card[data-id="clasico"] { --c: #e8c35a; }
-.game-card[data-id="letters"] { --c: #ff9b54; }
-.game-card[data-id="sync"] { --c: #4cc9f0; }
+.game-card[data-id="letters"] { --c: #ff8f8f; }
+.game-card[data-id="sync"] { --c: #f0937f; }
 
 [data-tier="legendary"] { --tier: var(--t-legendary); }
 [data-tier="epic"] { --tier: var(--t-epic); }

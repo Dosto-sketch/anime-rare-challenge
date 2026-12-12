@@ -62,7 +62,7 @@ export const WORLDS = {
   daily:    { at: .5, doc: "poster", move: "stick", ar: "Playpen+Sans+Arabic:wght@700", hit: "على باب الثلاجة", miss: "طاحت الورقة" },
   words:    { at: .5, doc: "tile", move: "snap", ar: "Marhey:wght@700", hit: "ركبت القطعة", miss: "ما ركبت", mark: by("5", "4", "3", "2", "1") },
   letters:  { at: .32, up: 17, doc: "poster", move: "stick", ar: "Playpen+Sans+Arabic:wght@700", hit: by("ممتاز مع نجمة", "ممتاز", "جيد جدًا", "جيد", "لا بأس"), miss: "راجع دروسك" },
-  sync:     { at: .46, doc: "poster", move: "flip", ar: "Reem+Kufi:wght@700", la: "Special+Elite", hit: "CODENAME", miss: "WRONG AGENT" },
+  sync:     { at: .46, doc: "poster", move: "flip", ar: "Reem+Kufi:wght@700", la: "Special+Elite", en: "CODENAMES", hit: "CODENAME", miss: "WRONG AGENT" },
 };
 
 // The typefaces of a world, once each. Text shows in the site's own face until they arrive.
@@ -79,11 +79,11 @@ export function loadFaces(w) {
 // The cards on a section page wear their worlds' lettering: one small request with only the letters on them.
 const carded = new Set();
 export function loadCardFaces(games) {
-  const list = games.filter(g => WORLDS[g.id]?.en && !carded.has(g.id));
+  const list = games.filter(g => WORLDS[g.id] && !carded.has(g.id));
   if (!list.length) return;
   list.forEach(g => carded.add(g.id));
   const faces = [...new Set(list.flatMap(g => [WORLDS[g.id].ar, WORLDS[g.id].la]).filter(Boolean))];
-  const text = [...new Set(list.map(g => g.name + WORLDS[g.id].en).join(""))].sort().join("");
+  const text = [...new Set(list.map(g => g.name + (WORLDS[g.id].en ?? "")).join(""))].sort().join("");
   const l = document.createElement("link");
   l.rel = "stylesheet"; l.href = `https://fonts.googleapis.com/css2?${faces.map(f => "family=" + f).join("&")}&text=${encodeURIComponent(text)}&display=swap`;
   document.head.append(l);

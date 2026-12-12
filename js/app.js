@@ -206,8 +206,8 @@ function catScreen(cat) {
       <p class="lead">${cat === "general" || cat === "daily" ? "اختر اللعبة اللي تعجبك." : "اختر العمل اللي تعرفه زين."}</p>
     </section>
     <div class="games">${list.map((g, i) => `
-        <button class="game-card${g.how ? " has-how" : ""}${WORLDS[g.id]?.en ? " obj" : ""}" data-id="${g.id}"${WORLDS[g.id]?.en ? ` data-world="${g.id}"` : ""} style="--i:${i};--at:${cardAt(g.id)}%;--l:${WORLDS[g.id]?.en?.length ?? 1}">
-          <img class="gc-art" src="img/bg/${g.id}-th.jpg" srcset="img/bg/${g.id}-th.jpg 720w, img/bg/${g.id}-md.jpg 1280w, img/bg/${g.id}-sm.jpg 1920w" sizes="(min-width: 1000px) 800px, 400px" alt="" decoding="async" loading="lazy">
+        <button class="game-card${g.how ? " has-how" : ""} obj" data-id="${g.id}" data-world="${g.id}" style="--i:${i};--at:${cardAt(g.id)}%;--l:${WORLDS[g.id]?.en?.length ?? 1}">
+          <img class="gc-art" src="img/bg/${g.id}-th.jpg" srcset="img/bg/${g.id}-th.jpg 720w, img/bg/${g.id}-md.jpg 1280w, img/bg/${g.id}-sm.jpg 1920w" sizes="(min-width: 1000px) 800px, 400px" alt=""${i > 5 ? ` loading="lazy"` : ""}>
           ${WORLDS[g.id]?.en ? `<span class="gc-en" lang="en" aria-hidden="true">${WORLDS[g.id].en}</span>` : ""}
           <span class="gc-body">
             <span class="gc-name">${esc(g.name)}</span>
