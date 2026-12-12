@@ -65,7 +65,7 @@ function device() {
 let offer = null; // the browser's own install prompt, when it gives one (Chrome, Edge, Samsung)
 let dlg = null;
 
-export const installHTML = () => standalone() ? "" : `<button class="install-chip" id="install" type="button">${ICONS.download}<span>تبيه تحمّله كتطبيق؟</span></button>`;
+export const installHTML = () => standalone() ? "" : `<button class="install-chip" id="install" type="button">${ICONS.download}<span>تبي تحمله كتطبيق؟</span></button>`;
 export function bindInstall(root) { const b = root.querySelector("#install"); if (b) b.onclick = openInstall; }
 
 function build() {

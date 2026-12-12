@@ -79,7 +79,7 @@ test("install as an app: the button opens pictures of the steps for this device"
     const ctx = await browser.newContext(ua ? { userAgent: ua, viewport: { width: 390, height: 844 } } : {});
     const page = await ctx.newPage(), errors = watchErrors(page);
     await page.goto("/");
-    await page.getByRole("button", { name: "تبيه تحمّله كتطبيق؟" }).click();
+    await page.getByRole("button", { name: "تبي تحمله كتطبيق؟" }).click();
     await expect(page.locator("dialog.inst .seg[aria-pressed=true]")).toHaveText(name);
     await expect(page.locator(".inst-steps .shot")).toHaveCount(steps);
     await page.locator("dialog.inst .seg", { hasText: "آيفون" }).click();
