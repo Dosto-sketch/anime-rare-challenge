@@ -14,7 +14,7 @@ export const GAMES = {
   aot: {
     id: "aot", cat: "anime", name: "هجوم العمالقة", title: "تحدي هجوم العمالقة النادر", tagline: "اثبت إنك جندي يستاهل الأسوار",
     hero: "هل تعرف هجوم العمالقة فعلًا؟", questions: null, store: "anime-rare-best-aot", ph: ["إيرين", "ميكاسا"],
-    accent: "#d9b878", start: "اخرج خارج الأسوار",
+    accent: "#c9c389", start: "اخرج خارج الأسوار",
     ranks: [[700, "أقوى جندي في البشرية"], [550, "قائد فيلق الاستطلاع"], [400, "ضابط في الفيلق"], [250, "خريج من أفضل عشرة"], [100, "متدرب في الدفعة 104"], [0, "مدني داخل الأسوار"]],
     crown: "أقوى جندي", winner: "هو أقوى جندي في البشرية",
     poster: { kind: "file", t: "SURVEY CORPS", d: "ملف جندي", foot: "PARADIS ISLAND", pre: "", mult: 1, post: " نقطة", best: "أفضل نتيجة لك", label: "التقييم" },
@@ -38,7 +38,7 @@ export const GAMES = {
   jjk: {
     id: "jjk", cat: "anime", name: "جوجتسو كايسن", title: "تحدي جوجتسو كايسن النادر", tagline: "وسّع مجالك بإجابة ما توقعها أحد",
     hero: "هل تعرف جوجتسو كايسن فعلًا؟", questions: null, store: "rare-best-jjk", ph: ["نانامي", "تودو"],
-    accent: "#8f7bff", start: "ادخل المجال",
+    accent: "#a996ff", start: "ادخل المجال",
     ranks: [[700, "ساحر من الدرجة الخاصة"], [550, "ساحر من الدرجة الأولى"], [400, "ساحر من الدرجة الثانية"], [250, "ساحر من الدرجة الثالثة"], [100, "طالب في ثانوية الجوجتسو"], [0, "إنسان عادي يرى اللعنات"]],
     crown: "الأقوى", winner: "هو الأقوى",
     poster: { kind: "file", t: "JUJUTSU HIGH", d: "ملف ساحر", foot: "TOKYO", pre: "", mult: 1, post: " نقطة", best: "أفضل نتيجة لك", label: "التقييم" },
@@ -46,7 +46,7 @@ export const GAMES = {
   jojo: {
     id: "jojo", cat: "anime", name: "جوجو", title: "تحدي جوجو النادر", tagline: "إجابتك التالية ستكون... نادرة",
     hero: "هل تعرف جوجو فعلًا؟", questions: null, store: "rare-best-jojo", ph: ["كاكيوين", "روهان"],
-    accent: "#e45bc4", start: "ابدأ المغامرة الغريبة",
+    accent: "#ffe14a", start: "ابدأ المغامرة الغريبة",
     ranks: [[700, "صاحب ستاند ريكويم"], [550, "جوجو"], [400, "مستخدم ستاند"], [250, "مستخدم هامون"], [100, "تابع لديو"], [0, "مارّ في موريو"]],
     crown: "جوجو الحقيقي", winner: "هو جوجو الحقيقي",
     poster: { kind: "card", t: "STAND STATS", d: "POWER · SPEED · RANGE", foot: "", pre: "", mult: 1, post: " نقطة", best: "أفضل نتيجة لك", label: "قوة الستاند" },
@@ -54,7 +54,7 @@ export const GAMES = {
   fma: {
     id: "fma", cat: "anime", name: "الخيميائي المعدني الكامل", title: "تحدي الخيميائي النادر", tagline: "تبادل متكافئ: إجابة نادرة = نقاط أكثر",
     hero: "هل تعرف الخيميائي المعدني الكامل فعلًا؟", questions: null, store: "rare-best-fma", ph: ["هيوز", "ليور"],
-    accent: "#e5534a", start: "ارسم دائرة التحويل",
+    accent: "#eec163", start: "ارسم دائرة التحويل",
     ranks: [[700, "رأى الحقيقة"], [550, "خيميائي رسمي للدولة"], [400, "خيميائي ماهر"], [250, "تلميذ عند إيزومي"], [100, "قارئ كتب الخيمياء"], [0, "مواطن في أمستريس"]],
     crown: "الخيميائي الأعظم", winner: "هو الخيميائي الأعظم",
     poster: { kind: "license", t: "STATE ALCHEMIST", d: "AMESTRIS MILITARY", foot: "No.", pre: "", mult: 1000, post: " سين", best: "أعلى منحة لك", label: "المنحة البحثية" },
@@ -70,7 +70,7 @@ export const GAMES = {
   monster: {
     id: "monster", cat: "anime", name: "مونستر", title: "تحدي مونستر النادر", tagline: "الوحش الذي لا اسم له يحب الإجابة النادرة",
     hero: "هل تعرف مونستر فعلًا؟", questions: null, store: "rare-best-monster", ph: ["رونغه", "غريمر"],
-    accent: "#c9b38f", start: "افتح الملف",
+    accent: "#b9c6c6", start: "افتح الملف",
     ranks: [[700, "المفتش رونغه"], [550, "الدكتور تينما"], [400, "محقق في الشرطة الفيدرالية"], [250, "طبيب في مستشفى آيسلر"], [100, "طالب في هايدلبرغ"], [0, "طفل من كيندرهايم 511"]],
     crown: "أذكى محقق", winner: "هو أذكى محقق",
     poster: { kind: "case", t: "CASE FILE", d: "BKA · WIESBADEN", foot: "EVIDENCE · LIEBERT", pre: "", mult: 1000, post: " مارك", best: "أعلى مكافأة لك", label: "قيمة الملف" },
@@ -134,7 +134,7 @@ export const GAMES = {
   aksk: {
     id: "aksk", cat: "series", name: "فارس الممالك السبع", title: "تحدي فارس الممالك السبع النادر", tagline: "فارس متجول، وإجابة ما توقعها أحد",
     hero: "هل تعرف دنك وإيغ فعلًا؟", questions: null, store: "rare-best-aksk", ph: ["بايلور", "تانسيل"],
-    accent: "#c9a86a", start: "ادخل البطولة",
+    accent: "#8ccf9d", start: "ادخل البطولة",
     ranks: [[700, "قائد الحرس الملكي"], [550, "فارس من الحرس الملكي"], [400, "فارس متوّج"], [250, "فارس متجول"], [100, "مرافق فارس"], [0, "متفرّج في آشفورد"]],
     crown: "أعظم فارس", winner: "هو أعظم فارس في الممالك السبع",
     poster: { kind: "decree", t: "بأمر الأمير", d: "إلى فرسان آشفورد", foot: "ASHFORD MEADOW", pre: "", mult: 100, post: " أيل فضي", best: "أعلى جائزة لك", label: "الجائزة" },
@@ -150,7 +150,7 @@ export const GAMES = {
   hp: {
     id: "hp", cat: "movies", name: "هاري بوتر", title: "تحدي هاري بوتر النادر", tagline: "الإجابة النادرة تعطي بيتك نقاط أكثر",
     hero: "هل تعرف هاري بوتر فعلًا؟", questions: null, store: "rare-best-hp", ph: ["لوبين","بيلاتريكس"],
-    accent: "#f2b84b", start: "اركب قطار هوغورتس",
+    accent: "#e8c98a", start: "اركب قطار هوغورتس",
     ranks: [[700,"مدير هوغورتس"],[550,"أستاذ في هوغورتس"],[400,"أورور في الوزارة"],[250,"رئيس بيت"],[100,"طالب في السنة الأولى"],[0,"مغل ما عنده خبر"]],
     crown: "كأس البيوت", winner: "فاز بكأس البيوت",
     poster: {kind: "file", t: "HOGWARTS", d: "ملف طالب", foot: "MINISTRY OF MAGIC", pre: "", mult: 1, post: " نقطة", best: "أفضل نتيجة لك", label: "التقييم"},
@@ -158,7 +158,7 @@ export const GAMES = {
   mcu: {
     id: "mcu", cat: "movies", name: "عالم مارفل", title: "تحدي مارفل النادر", tagline: "كن البطل اللي ما توقعه أحد",
     hero: "هل تعرف عالم مارفل فعلًا؟", questions: null, store: "rare-best-mcu", ph: ["فالكون","شوري"],
-    accent: "#ff5252", start: "اجمع الأفنجرز",
+    accent: "#62cdff", start: "اجمع الأفنجرز",
     ranks: [[700,"أقوى أفنجر"],[550,"عضو أساسي في الأفنجرز"],[400,"عميل في شيلد"],[250,"بطل حي"],[100,"متدرب عند ستارك"],[0,"مدني في نيويورك"]],
     crown: "أقوى أفنجر", winner: "هو أقوى أفنجر",
     poster: {kind: "file", t: "S.H.I.E.L.D.", d: "ملف بطل", foot: "AVENGERS INITIATIVE", pre: "", mult: 1, post: " نقطة", best: "أفضل نتيجة لك", label: "التقييم"},
@@ -166,7 +166,7 @@ export const GAMES = {
   dc: {
     id: "dc", cat: "movies", name: "عالم دي سي", title: "تحدي دي سي النادر", tagline: "غوثام تحتاج إجابة ما أحد يتوقعها",
     hero: "هل تعرف عالم دي سي فعلًا؟", questions: null, store: "rare-best-dc", ph: ["ألفريد","ريدلر"],
-    accent: "#7ba2ff", start: "أضئ إشارة الوطواط",
+    accent: "#f4d21f", start: "أضئ إشارة الوطواط",
     ranks: [[700,"مؤسس رابطة العدالة"],[550,"عضو في رابطة العدالة"],[400,"حارس غوثام"],[250,"محقق مع غوردون"],[100,"مراسل في ديلي بلانيت"],[0,"مواطن في غوثام"]],
     crown: "بطل رابطة العدالة", winner: "هو بطل رابطة العدالة",
     poster: {kind: "case", t: "GOTHAM CITY POLICE", d: "ملف قضية", foot: "GCPD", pre: "", mult: 1, post: " نقطة", best: "أفضل نتيجة لك", label: "التقييم"},
@@ -174,7 +174,7 @@ export const GAMES = {
   lotr: {
     work: "الأرض الوسطى", id: "lotr", cat: "movies", name: "سيد الخواتم", title: "تحدي سيد الخواتم النادر", tagline: "خاتم واحد، وإجابة نادرة تحكمهم كلهم",
     hero: "هل تعرف الأرض الوسطى فعلًا؟", questions: null, store: "rare-best-lotr", ph: ["فارامير","إيوين"],
-    accent: "#7fb6e6", start: "انطلق من الشاير",
+    accent: "#e3b65c", start: "انطلق من الشاير",
     ranks: [[700,"ملك غوندور العائد"],[550,"عضو في رفقة الخاتم"],[400,"فارس من روهان"],[250,"حارس من الشمال"],[100,"هوبيت مغامر"],[0,"هوبيت ما طلع من الشاير"]],
     crown: "ملك غوندور", winner: "هو ملك غوندور",
     poster: {kind: "decree", t: "بأمر ملك غوندور", d: "إلى أهل الأرض الوسطى", foot: "MINAS TIRITH", pre: "", mult: 10, post: " قطعة ميثريل", best: "أعلى جائزة لك", label: "الجائزة"},
@@ -182,7 +182,7 @@ export const GAMES = {
   homealone: {
     id: "homealone", cat: "movies", name: "وحيد في المنزل", title: "تحدي وحيد في المنزل النادر", tagline: "فخ نادر = نقاط أكثر",
     hero: "هل تعرف وحيد في المنزل فعلًا؟", questions: null, store: "rare-best-homealone", ph: ["مارف","سيدة الحمام"],
-    accent: "#62cf83", start: "جهّز الفخاخ",
+    accent: "#ff7a74", start: "جهّز الفخاخ",
     ranks: [[700,"سيد الفخاخ"],[550,"حامي البيت"],[400,"مخطط بارع"],[250,"ولد شاطر"],[100,"نسيوه في البيت"],[0,"وقع في الفخ"]],
     crown: "سيد الفخاخ", winner: "هو سيد الفخاخ",
     poster: {kind: "wanted", t: "WANTED", d: "WET BANDITS", foot: "CHICAGO PD", pre: "$", mult: 100, post: "", best: "أعلى مكافأة لك", label: "المكافأة"},
@@ -256,7 +256,7 @@ export const GAMES = {
   vinland: {
     id: "vinland", cat: "anime", name: "فينلاند ساغا", title: "تحدي فينلاند ساغا النادر", tagline: "المحارب الحقيقي ما يحتاج سيف، يحتاج إجابة نادرة",
     hero: "هل تعرف فينلاند ساغا فعلًا؟", questions: null, store: "rare-best-vinland", ph: ["ثورفين", "أشيلاد"],
-    accent: "#8fb8d8", start: "ارفع الشراع",
+    accent: "#a9d2ee", start: "ارفع الشراع",
     ranks: [[700, "محارب حقيقي"], [550, "قائد السفينة"], [400, "محارب جومسفايكنغ"], [250, "فايكنغ في الغارة"], [100, "عبد في المزرعة"], [0, "قروي في آيسلندا"]],
     crown: "المحارب الحقيقي", winner: "هو المحارب الحقيقي",
     poster: { kind: "wanted", t: "SAGA", d: "VINLAND", foot: "", pre: "", mult: 1, post: " سيف", best: "أفضل نتيجة لك", label: "الأسطورة" },
@@ -296,7 +296,7 @@ export const GAMES = {
   epl: {
     id: "epl", cat: "sports", name: "الدوري الإنجليزي", title: "تحدي البريميرليغ النادر", tagline: "أقوى دوري، وأندر إجابة",
     hero: "هل تعرف الدوري الإنجليزي فعلًا؟", questions: null, store: "rare-best-epl", ph: ["آرسنال", "شيرر"],
-    accent: "#b66dff", start: "ابدأ الموسم",
+    accent: "#2cf59a", start: "ابدأ الموسم",
     ranks: [[700, "أسطورة البريميرليغ"], [550, "بطل الدوري"], [400, "لاعب في المربع الذهبي"], [250, "لاعب في وسط الجدول"], [100, "فريق يصارع الهبوط"], [0, "يتابع الملخصات بس"]],
     crown: "بطل البريميرليغ", winner: "هو بطل البريميرليغ",
     poster: { kind: "card", t: "PLAYER CARD", d: "PREMIER LEAGUE", foot: "", pre: "", mult: 1, post: " نقطة", best: "أفضل نتيجة لك", label: "التقييم" },
@@ -313,7 +313,7 @@ export const GAMES = {
     how: "يجيك سؤال زي «بلد يبدأ بحرف التاء». الجواب البديهي نقاطه قليلة، والنادر نقاطه أعلى.",
     id: "letters", cat: "general", name: "اسم حيوان جماد", title: "تحدي اسم حيوان جماد", tagline: "حرف واحد، والكلمة اللي ما يقولها أحد تكسب",
     hero: "اسم، حيوان، جماد… بالحرف!", questions: null, store: "rare-best-letters", ph: ["يمامة", "ياقوت"],
-    accent: "#ff9b54", start: "عطني الحرف",
+    accent: "#ff8f8f", start: "عطني الحرف",
     ranks: [[700, "ملك اسم حيوان جماد"], [550, "قاموس يمشي"], [400, "سريع البديهة"], [250, "لاعب عادي"], [100, "أول كلمة تجي"], [0, "وقف عند الحرف"]],
     crown: "ملك الحروف", winner: "هو ملك الحروف",
     poster: { kind: "card", t: "NAME · ANIMAL · THING", d: "بالحرف", foot: "", pre: "", mult: 1, post: " نقطة", best: "أفضل نتيجة لك", label: "التقييم" },
@@ -322,7 +322,7 @@ export const GAMES = {
     how: "عكس الباقي: تطلع كلمة للكل، وكل واحد يكتب كلمة مرتبطة فيها. تكسبون بس إذا كتبتوا كلكم نفس الكلمة.",
     id: "sync", cat: "general", mode: "sync", count: 89, name: "كود نيمز", title: "تحدي كود نيمز", tagline: "كلكم لازم تكتبون نفس الكلمة",
     hero: "تفكّرون بنفس الطريقة؟", questions: null, store: "rare-best-sync", ph: ["دكتور", "تخرج"],
-    accent: "#4cc9f0", start: "افتح غرفة",
+    accent: "#f0937f", start: "افتح غرفة",
     ranks: [[700, "عقل واحد"], [500, "توأم روح"], [300, "أصحاب من زمان"], [100, "تعرفون بعض شوي"], [0, "غرباء"]],
     crown: "عقل واحد", winner: "هم عقل واحد",
     poster: { kind: "card", t: "CODENAMES", d: "نفس الكلمة", foot: "", pre: "", mult: 1, post: " نقطة", best: "أفضل نتيجة", label: "التقييم" },

@@ -525,36 +525,71 @@ body:has(.front) .backdrop { position: absolute; inset: 0 0 auto; height: 100vh;
 /* ==========================================================================
    Section pages: each shows its games its own way
    ========================================================================== */
-/* anime: slanted manga panels */
-.cat-page[data-sec="anime"] .game-card { border-radius: 0; border: 4px solid #fff; }
-.cat-page[data-sec="anime"] .game-card:nth-child(odd) { clip-path: polygon(0 0, 100% 5%, 100% 100%, 0 95%); }
-.cat-page[data-sec="anime"] .game-card:nth-child(even) { clip-path: polygon(0 5%, 100% 0, 100% 95%, 0 100%); }
-.cat-page[data-sec="anime"] .gc-body { padding-bottom: 30px; }
-.cat-page[data-sec="anime"] h1 { transform: skewX(-8deg); text-shadow: 5px 5px 0 #000; }
-/* series: widescreen episodes with a play line */
-.cat-page[data-sec="series"] .games { grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); }
-.cat-page[data-sec="series"] .game-card { aspect-ratio: 16 / 8; border-radius: 6px; }
-.cat-page[data-sec="series"] .gc-body { padding-bottom: 26px; }
-.cat-page[data-sec="series"] .gc-body::after { content: ""; position: absolute; inset: auto 18px 12px; height: 4px; border-radius: 2px; background: linear-gradient(270deg, var(--c) 0 38%, rgba(255, 255, 255, .32) 38%); }
-/* movies: cinema tickets */
-.cat-page[data-sec="movies"] .game-card { aspect-ratio: 16 / 9; border-radius: 0; box-shadow: none; -webkit-mask: radial-gradient(circle 8px at 0 12px, transparent 96%, #000) 0 0 / 51% 24px repeat-y, radial-gradient(circle 8px at 100% 12px, transparent 96%, #000) 100% 0 / 51% 24px repeat-y; mask: radial-gradient(circle 8px at 0 12px, transparent 96%, #000) 0 0 / 51% 24px repeat-y, radial-gradient(circle 8px at 100% 12px, transparent 96%, #000) 100% 0 / 51% 24px repeat-y; }
-.cat-page[data-sec="movies"] .gc-body { padding-inline: 30px; }
-.cat-page[data-sec="movies"] .gc-body::before { content: "ADMIT ONE"; position: absolute; left: 28px; bottom: 18px; padding: 2px 10px; border: 2px dashed var(--c); color: var(--c); font-weight: 800; font-size: .8rem; letter-spacing: .1em; }
-/* video games: tall character select */
-.cat-page[data-sec="games"] .games { grid-template-columns: repeat(auto-fill, minmax(min(46%, 250px), 1fr)); }
-.cat-page[data-sec="games"] .game-card { aspect-ratio: 3 / 4; border-radius: 0; clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px)); }
-.cat-page[data-sec="games"] .gc-art { object-position: var(--at, 50%) center; }
-.cat-page[data-sec="games"] .game-card:is(:hover, :focus-visible)::before { content: ""; position: absolute; inset: 0; border: 5px solid var(--c); z-index: 2; pointer-events: none; }
-/* sports: the scoreboard */
-.cat-page[data-sec="sports"] .games { grid-template-columns: 1fr; gap: 12px; }
-.cat-page[data-sec="sports"] .game-card { aspect-ratio: auto; height: 128px; border-radius: 8px; box-shadow: none; border-inline-start: 10px solid var(--c); }
-.cat-page[data-sec="sports"] .game-card::after { background: linear-gradient(270deg, rgba(8, 10, 12, .94) 0 34%, rgba(8, 10, 12, .2) 76%); }
-.cat-page[data-sec="sports"] .gc-art { object-position: center 62%; }
-.cat-page[data-sec="sports"] .game-card { background: #08090b; }
-.cat-page[data-sec="sports"] [data-id="ucl"] .gc-art { translate: -16% 0; object-position: center 12%; }
-.cat-page[data-sec="sports"] [data-id="clasico"] .gc-art { translate: -32% 0; object-position: center 24%; }
-.cat-page[data-sec="sports"] .gc-body { inset: 0; justify-content: center; }
-.cat-page[data-sec="sports"] .gc-name { font-size: clamp(1.5rem, 4vw, 2.2rem); }
+/* Every card is an object made of its own game's material: the picture, the game's lettering,
+   and a plate with the same sheet, inks and typeface its questions are played on. */
+.obj.game-card { aspect-ratio: auto; display: flex; flex-direction: column; padding: 0; overflow: visible; border-radius: 4px; background: var(--sheet); color: var(--ink); box-shadow: 0 14px 26px rgba(0, 0, 0, .55); container-type: inline-size; }
+.obj.game-card::after { display: none; }
+.obj.game-card:is(:hover, :focus-visible) { box-shadow: 0 22px 34px rgba(0, 0, 0, .65), 0 0 0 3px var(--c); }
+.obj .gc-art { position: static; flex: 1 1 0; min-height: 0; object-position: var(--at, 50%) center; z-index: 0; }
+.obj.game-card:hover .gc-art { transform: none; filter: brightness(1.1); }
+.obj .gc-body { position: static; flex: none; padding: 10px 14px 13px; gap: 7px; color: var(--ink); background-color: var(--sheet); background-image: var(--tex, none); background-size: var(--tex-size, auto); }
+.obj .gc-name { font-family: var(--fd), var(--f-display); font-weight: var(--fw); font-size: calc(var(--fs, 1) * clamp(1.08rem, .9rem + .7vw, 1.4rem)); line-height: 1.35; color: var(--ink); text-shadow: none; }
+.obj .gc-meta { background: var(--accent); color: var(--accent-ink); border-radius: 4px; }
+.obj .gc-best { color: var(--ink); background: none; border-color: color-mix(in srgb, var(--ink) 45%, transparent); border-radius: 4px; }
+.gc-en { font-family: var(--fl), var(--f-display); direction: ltr; white-space: nowrap; line-height: 1.15; }
+
+/* anime: volumes on a shelf. Bound on the right as manga is, with the paper band round the foot. */
+.cat-page[data-sec="anime"] .games { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 16px; }
+.cat-page[data-sec="anime"] .obj { aspect-ratio: 5 / 7.4; border-radius: 9px 2px 2px 9px; padding-inline-start: 30px; background: var(--accent); box-shadow: -3px 3px 0 #f1ece0, -4px 4px 0 #a9a294, -6px 6px 0 #f1ece0, -7px 7px 0 #a9a294, 0 18px 26px rgba(0, 0, 0, .6); }
+.cat-page[data-sec="anime"] .obj:is(:hover, :focus-visible) { box-shadow: -3px 3px 0 #f1ece0, -4px 4px 0 #a9a294, -6px 6px 0 #f1ece0, -7px 7px 0 #a9a294, 0 26px 34px rgba(0, 0, 0, .7), 0 0 0 3px var(--c); }
+.cat-page[data-sec="anime"] .obj:first-child { grid-column: span 2; aspect-ratio: 10 / 7.2; }
+.cat-page[data-sec="anime"] .obj:first-child .gc-art { object-position: 60% 20%; }
+.cat-page[data-sec="anime"] .obj:first-child .gc-en { font-size: 1.15rem; }
+.cat-page[data-sec="anime"] .gc-en { position: absolute; top: 12px; right: 0; width: 30px; display: flex; align-items: center; writing-mode: vertical-rl; font-size: min(1.15rem, calc(112cqw / var(--l))); color: var(--accent-ink); }
+.cat-page[data-sec="anime"] .gc-body { margin-inline-start: -30px; border-top: 3px solid var(--accent); box-shadow: 0 -5px 10px rgba(0, 0, 0, .3); z-index: 1; border-bottom-left-radius: 9px; }
+/* series: one-sheets. The whole poster is printed on the show's own paper. */
+.cat-page[data-sec="series"] .games { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 14px; }
+.cat-page[data-sec="series"] .obj { aspect-ratio: 2 / 3; padding: 9px; background-color: var(--sheet); background-image: var(--tex, none); background-size: var(--tex-size, auto); border-radius: 2px; outline: 1px solid color-mix(in srgb, var(--accent) 70%, transparent); outline-offset: -5px; }
+.cat-page[data-sec="series"] .gc-body { order: 3; background: none; padding: 2px 6px 6px; align-items: center; text-align: center; gap: 5px; }
+.cat-page[data-sec="series"] .gc-en { order: 2; padding: 9px 4px 0; text-align: center; white-space: normal; text-wrap: balance; color: var(--accent); font-size: clamp(.9rem, calc(128cqw / var(--l)), 2.6rem); }
+.cat-page[data-sec="series"] .gc-tags { justify-content: center; }
+.cat-page[data-sec="series"] .obj:is([data-id="got"], [data-id="hotd"], [data-id="aksk"]) .gc-name { line-height: 1.75; }
+/* movies: tickets, with the film's own lettering on them */
+.cat-page[data-sec="movies"] .obj { aspect-ratio: 16 / 9; border-radius: 0; box-shadow: none; -webkit-mask: radial-gradient(circle 8px at 0 12px, transparent 96%, #000) 0 0 / 51% 24px repeat-y, radial-gradient(circle 8px at 100% 12px, transparent 96%, #000) 100% 0 / 51% 24px repeat-y; mask: radial-gradient(circle 8px at 0 12px, transparent 96%, #000) 0 0 / 51% 24px repeat-y, radial-gradient(circle 8px at 100% 12px, transparent 96%, #000) 100% 0 / 51% 24px repeat-y; }
+.cat-page[data-sec="movies"] .gc-art { object-position: center 30%; }
+.cat-page[data-sec="movies"] [data-id="hp"] .gc-art { object-position: center 0; }
+.cat-page[data-sec="movies"] [data-id="hp"] .gc-en { left: auto; right: 24px; }
+.cat-page[data-sec="movies"] .gc-body { flex-flow: row wrap; align-items: center; justify-content: space-between; padding: 10px 28px 12px; border-top: 2px dashed var(--accent); }
+.cat-page[data-sec="movies"] .gc-name { font-size: calc(var(--fs, 1) * 1.45rem); }
+.cat-page[data-sec="movies"] .gc-en { position: absolute; left: 24px; top: 14px; padding: 4px 12px; background: var(--sheet); color: var(--accent); font-size: 1rem; }
+/* video games: boxed copies on a shop shelf */
+.cat-page[data-sec="games"] .games { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 14px; }
+.cat-page[data-sec="games"] .obj { aspect-ratio: 5 / 7; padding: 0 7px 7px; background: linear-gradient(90deg, rgba(255, 255, 255, .3), transparent 3% 95%, rgba(255, 255, 255, .22) 97%, rgba(0, 0, 0, .3)), var(--case, color-mix(in srgb, var(--c) 46%, #0c0e12)); border-radius: 9px 5px 5px 9px; }
+.cat-page[data-sec="games"] .gc-en { order: -1; padding: 8px 4px 7px; text-align: center; color: #fff; font-size: min(1.5rem, calc(118cqw / var(--l))); }
+.cat-page[data-sec="games"] .gc-art { border-radius: 3px 3px 0 0; }
+.cat-page[data-sec="games"] .gc-body { border-radius: 0 0 3px 3px; border-top: 3px solid var(--accent); }
+/* sports: collector cards, cut like the one a winner gets */
+.cat-page[data-sec="sports"] .games { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 14px; }
+.cat-page[data-sec="sports"] .obj { aspect-ratio: 5 / 7; padding: 8px; border-radius: 16px 16px 44px 44px; background: linear-gradient(135deg, color-mix(in srgb, var(--c) 55%, #fff), var(--c) 40%, color-mix(in srgb, var(--c) 60%, #000) 75%, var(--c)); }
+.cat-page[data-sec="sports"] .obj:first-child { grid-column: span 2; aspect-ratio: 10 / 7.2; }
+.cat-page[data-sec="sports"] .gc-art { border-radius: 10px 10px 0 0; }
+.cat-page[data-sec="sports"] .gc-en { order: 2; position: relative; z-index: 1; height: 38px; display: grid; place-items: end center; color: var(--accent); font-size: clamp(.9rem, calc(130cqw / var(--l)), 1.5rem); }
+.cat-page[data-sec="sports"] .gc-body { order: 3; align-items: center; text-align: center; border-radius: 0 0 36px 36px; border-top: 3px solid var(--accent); margin-top: -38px; padding: 38px 10px 18px; gap: 5px; }
+.cat-page[data-sec="sports"] .gc-tags { justify-content: center; }
+@media (min-width: 700px) {
+  .cat-page[data-sec="anime"] .games { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 30px 24px; }
+  .cat-page[data-sec="series"] .games { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 22px 18px; }
+  .cat-page[data-sec="games"] .games { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; }
+  .cat-page[data-sec="sports"] .games { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; }
+  .cat-page[data-sec="movies"] .games { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 22px; }
+  .cat-page[data-sec="movies"] .obj { grid-column: span 2; aspect-ratio: 3 / 2; }
+  .cat-page[data-sec="movies"] .obj:nth-child(-n + 2) { grid-column: span 3; aspect-ratio: 16 / 9; }
+}
+@media (min-width: 700px) and (max-width: 999px) {
+  .cat-page[data-sec="series"] .obj { aspect-ratio: 1 / 1.85; }
+  .cat-page[data-sec="movies"] .obj.obj { grid-column: span 3; aspect-ratio: 16 / 9; }
+  .cat-page[data-sec="movies"] .obj.obj:first-child { grid-column: 1 / -1; aspect-ratio: 16 / 7; }
+}
 /* daily life: a photo held on the fridge */
 .cat-page[data-sec="daily"] .games { grid-template-columns: minmax(0, 460px); padding-top: 16px; }
 .cat-page[data-sec="daily"] .game-card { border-radius: 2px; border: 12px solid #ffec8f; border-bottom-width: 34px; rotate: -1.6deg; overflow: visible; box-shadow: 0 20px 34px -10px rgba(0, 0, 0, .6); }

@@ -12,7 +12,7 @@ import { loadSeen, clearSeen, markSeen, orderUnseen } from "./seen.js";
 import { shareResult } from "./share.js";
 import { teamsScreen, teamsBack, leaveTeams } from "./teams.js";
 import { PAGES } from "./pages.js";
-import { WORLDS, loadFaces, framing } from "./worlds.js";
+import { WORLDS, loadFaces, loadCardFaces, cardAt, framing } from "./worlds.js";
 import { PROTOCOL, CODE_LEN, secureOK, newCode, cleanCode, validCode, roomSecrets, newIdentity, connect, bankId } from "./net.js";
 
 let G = GAMES.op;
@@ -206,8 +206,9 @@ function catScreen(cat) {
       <p class="lead">${cat === "general" || cat === "daily" ? "اختر اللعبة اللي تعجبك." : "اختر العمل اللي تعرفه زين."}</p>
     </section>
     <div class="games">${list.map((g, i) => `
-        <button class="game-card${g.how ? " has-how" : ""}" data-id="${g.id}" style="--i:${i}">
-          <img class="gc-art" src="img/bg/${g.id}-th.jpg" srcset="img/bg/${g.id}-th.jpg 720w, img/bg/${g.id}-sm.jpg 1920w" sizes="(min-width: 1000px) ${cat === "sports" ? 1100 : 540}px, 240px" alt="" decoding="async" loading="lazy">
+        <button class="game-card${g.how ? " has-how" : ""}${WORLDS[g.id]?.en ? " obj" : ""}" data-id="${g.id}"${WORLDS[g.id]?.en ? ` data-world="${g.id}"` : ""} style="--i:${i};--at:${cardAt(g.id)}%;--l:${WORLDS[g.id]?.en?.length ?? 1}">
+          <img class="gc-art" src="img/bg/${g.id}-th.jpg" srcset="img/bg/${g.id}-th.jpg 720w, img/bg/${g.id}-md.jpg 1280w, img/bg/${g.id}-sm.jpg 1920w" sizes="(min-width: 1000px) 800px, 400px" alt="" decoding="async" loading="lazy">
+          ${WORLDS[g.id]?.en ? `<span class="gc-en" lang="en" aria-hidden="true">${WORLDS[g.id].en}</span>` : ""}
           <span class="gc-body">
             <span class="gc-name">${esc(g.name)}</span>
             ${g.how ? `<span class="gc-how">${g.how}</span>` : ""}
@@ -215,6 +216,7 @@ function catScreen(cat) {
           </span>
         </button>`).join("")}</div>
   </div>`;
+  loadCardFaces(list);
   app.querySelector("#to-cats").onclick = hubScreen;
   // A count missing from counts.js (an older saved copy of it): count the bank itself.
   list.filter(g => !g.count).forEach(async g => {
