@@ -18,7 +18,7 @@
   --accent-ink: #141008;
   --ok: #4fd07f;
   --bad: #ff6b5e;
-  --scrim: linear-gradient(180deg, rgba(7, 8, 10, .72) 0%, rgba(7, 8, 10, .42) 26%, rgba(7, 8, 10, .62) 52%, rgba(7, 8, 10, .94) 82%, #07080a 100%);
+  --scene-mask: linear-gradient(180deg, rgba(0, 0, 0, .28) 0%, rgba(0, 0, 0, .58) 26%, rgba(0, 0, 0, .38) 52%, rgba(0, 0, 0, .06) 82%, transparent 100%);
 
   --t-legendary: #ffb53b;
   --t-epic: #c08cff;
@@ -152,12 +152,13 @@ svg { width: 1.25em; height: 1.25em; flex: none; }
 .grow { flex: 1; min-width: 0; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
-/* The scene. Fixed behind everything, with a scrim that is darkest where the type sits. */
+/* The scene. Fixed behind everything, fading into the page colour where the type sits. The fade is a mask on the
+   picture, not a dark layer over it: night modes repaint layers in solid grey and would cover the picture. */
 .backdrop { position: fixed; inset: 0; z-index: -1; background: var(--page); }
-.backdrop img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .5s var(--ease); }
+.backdrop img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .5s var(--ease);
+  -webkit-mask-image: var(--scene-mask); mask-image: var(--scene-mask); }
 .backdrop.on img { opacity: 1; }
 body { isolation: isolate; } /* the scene sits above the body's own colour, whoever sets it */
-.backdrop::after { content: ""; position: absolute; inset: 0; background: var(--scrim); }
 body[data-game="bb"] .backdrop img { object-position: center 35%; }
 body[data-game="fb"] .backdrop img { object-position: center 40%; }
 body[data-game="re"] .backdrop img { object-position: 29% center; }
