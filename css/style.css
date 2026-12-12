@@ -157,21 +157,8 @@ svg { width: 1.25em; height: 1.25em; flex: none; }
 .backdrop { position: fixed; inset: 0; z-index: -1; background: var(--page); }
 .backdrop img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .5s var(--ease);
   -webkit-mask-image: var(--scene-mask); mask-image: var(--scene-mask); }
-.backdrop.on img { opacity: 1; }
+.backdrop.on img { opacity: 1; object-position: var(--at, 50%) center; }
 body { isolation: isolate; } /* the scene sits above the body's own colour, whoever sets it */
-.backdrop[data-scene="bb"] img { object-position: center 35%; }
-.backdrop[data-scene="fb"] img { object-position: center 40%; }
-.backdrop[data-scene="re"] img { object-position: 29% center; }
-.backdrop[data-scene="rdr"] img { object-position: 78% center; }
-.backdrop[data-scene="tlou"] img { object-position: 74% center; }
-.backdrop[data-scene="souls"] img { object-position: 80% center; }
-.backdrop[data-scene="sh"] img { object-position: 45% center; }
-.backdrop[data-scene="gow"] img { object-position: 68% center; }
-.backdrop[data-scene="hp"] img { object-position: 20% center; }
-.backdrop[data-scene="lotr"] img { object-position: 63% center; }
-.backdrop[data-scene="mcu"] img { object-position: 27% center; }
-.backdrop[data-scene="letters"] img { object-position: 24% center; }
-.backdrop[data-scene="sync"] img { object-position: 46% center; }
 
 .wrap { width: min(1160px, 100%); margin: 0 auto; padding: 0 clamp(14px, 3.4vw, 32px) 20px; min-height: 100dvh; display: flex; flex-direction: column; }
 main { flex: 1; display: flex; flex-direction: column; }

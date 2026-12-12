@@ -12,6 +12,7 @@ import { loadSeen, clearSeen, markSeen, orderUnseen } from "./seen.js";
 import { shareResult } from "./share.js";
 import { teamsScreen, teamsBack, leaveTeams } from "./teams.js";
 import { PAGES } from "./pages.js";
+import { WORLDS, loadFaces, framing } from "./worlds.js";
 import { PROTOCOL, CODE_LEN, secureOK, newCode, cleanCode, validCode, roomSecrets, newIdentity, connect, bankId } from "./net.js";
 
 let G = GAMES.op;
@@ -76,7 +77,8 @@ const XL = new Set(["op", "hxh", "aot", "got", "hotd", "bb", "fb", "monster", "s
 const artXL = id => XL.has(id) ? `img/bg/${id}-xl.jpg` : art(id);
 // A real picture element, not a CSS background: browsers' night modes repaint backgrounds and would wipe the scene.
 function setScene(back, id) {
-  back.dataset.scene = id; // each scene has its own framing (style.css)
+  const fr = framing(id);
+  back.dataset.scene = id; back.style.setProperty("--at", fr.pos + "%"); back.style.setProperty("--shift", fr.shift + "%"); back.style.setProperty("--up", fr.up + "vh");
   const [sm, xl] = back.querySelectorAll("source"), img = back.querySelector("img");
   if (img.getAttribute("src") === art(id)) return;
   sm.srcset = art(id, true); xl.srcset = artXL(id); img.src = art(id);
@@ -85,7 +87,7 @@ function applyTheme(id) {
   document.body.dataset.game = id;
   const g = GAMES[id];
   const back = document.getElementById("backdrop");
-  if (g) setScene(back, id);
+  if (g) { setScene(back, id); loadFaces(WORLDS[id]); document.body.dataset.side = framing(id).side; }
   back.classList.toggle("on", !!g);
   document.getElementById("emblem").innerHTML = LOGO;
   document.getElementById("brand").innerHTML = g ? esc(g.name) : "";
@@ -197,7 +199,7 @@ function catScreen(cat) {
   const label = (CATS.find(c => c[0] === cat) || [, ""])[1];
   const list = Object.values(GAMES).filter(g => g.cat === cat);
   app.innerHTML = `
-  <div class="hub">
+  <div class="hub cat-page" data-sec="${cat}">
     <section class="hub-hero cat-head pop">
       <button class="link-btn" id="to-cats" type="button">${ICONS.back}<span>كل الأقسام</span></button>
       <h1 data-cat="${cat}">${label}</h1>
@@ -205,7 +207,7 @@ function catScreen(cat) {
     </section>
     <div class="games">${list.map((g, i) => `
         <button class="game-card${g.how ? " has-how" : ""}" data-id="${g.id}" style="--i:${i}">
-          <img class="gc-art" src="img/bg/${g.id}-th.jpg" alt="" decoding="async" loading="lazy">
+          <img class="gc-art" src="img/bg/${g.id}-th.jpg" srcset="img/bg/${g.id}-th.jpg 720w, img/bg/${g.id}-sm.jpg 1920w" sizes="(min-width: 1000px) ${cat === "sports" ? 1100 : 540}px, 240px" alt="" decoding="async" loading="lazy">
           <span class="gc-body">
             <span class="gc-name">${esc(g.name)}</span>
             ${g.how ? `<span class="gc-how">${g.how}</span>` : ""}
@@ -364,9 +366,10 @@ function renderHud() {
 }
 
 // ---------- Worlds ----------
-// A game with its own world (so far One Piece) plays on that world's paper, and each answer lands as its document.
-const world = () => G.world || "";
-const paper = (html, cls = "") => world() ? `<div class="paper ${cls}" data-world="${world()}">${html}</div>` : html;
+// Every game plays on its own world's material (worlds.js), and each answer lands as a document of that world.
+const world = () => WORLDS[G.id];
+const worldAttr = () => `data-world="${G.id}"${world().dark ? " data-dark" : ""}`;
+const paper = html => `<div class="paper" ${worldAttr()}>${html}</div>`;
 const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // ---------- Screens ----------
@@ -1031,26 +1034,19 @@ function record(p, text, idx, timedOut = false) {
 // One player's result: the answer, its rarity and points (or why it scored nothing).
 function bannerHTML(a, Q, rates, name) {
   if (isSync()) return `<div class="result-banner ok"><span class="rb-icon">${ICONS.edit}</span><div class="rb-main">${name}<span class="ans">${a.text ? esc(a.text) : "ما كتب شي"}</span><span class="sub">الكلمة اللي كتبتها</span></div></div>`;
-  if (world() === "wanted") return bountyHTML(a, Q, rates, name);
-  if (a.idx >= 0) {
-    const ans = Q.a[a.idx], pct = rates[a.idx], t = tierOf(pct, rates);
-    return `<div class="result-banner ok" data-tier="${t.id}">
-      <span class="rb-icon">${ICONS.check}</span>
-      <div class="rb-main">${name}<span class="ans">${esc(ans[0])}</span><span class="sub">${tierChip(t, "إجابة " + t.name)}<span>اختارها ${pct}٪</span></span></div>
-      <div class="pts" data-count="${a.pts}">+${a.pts}</div></div>`;
-  }
-  const why = missText(a);
-  return `<div class="result-banner no"><span class="rb-icon">${ICONS.x}</span><div class="rb-main">${name}<span class="ans">${why}</span></div><div class="pts">+0</div></div>`;
+  return answerDoc(a, Q, rates, name);
 }
 const missText = a => a.timedOut && !a.text ? "انتهى الوقت" : a.text ? `«${esc(a.text)}» مو من الإجابات` : "تخطّى السؤال";
-// One Piece: the answer itself is wanted, and its points are its bounty.
-function bountyHTML(a, Q, rates, name) {
-  const hit = a.idx >= 0, pct = hit ? rates[a.idx] : 0, t = hit && tierOf(pct, rates), ans = hit ? Q.a[a.idx][0] : missText(a);
-  return `<article class="result-banner bounty ${hit ? "ok" : "no"}" ${hit ? `data-tier="${t.id}"` : ""}>
-    <span class="by-head" lang="en">${hit ? "WANTED" : "ESCAPED"}</span>
+// The answer as a document of the game's world: a WANTED poster, a license, an element, a newspaper…
+function answerDoc(a, Q, rates, name) {
+  const W = world(), hit = a.idx >= 0, pct = hit ? rates[a.idx] : 0, t = hit && tierOf(pct, rates), A = hit && Q.a[a.idx], ans = hit ? A[0] : missText(a);
+  const head = hit ? (typeof W.hit === "function" ? W.hit(t.id) : W.hit) : W.miss, mark = hit && W.mark ? W.mark(t.id, A) : null;
+  return `<article class="result-banner bounty ${hit ? "ok" : "no"}" ${worldAttr()} data-doc="${W.doc}" style="--move:m-${W.move}" ${hit ? `data-tier="${t.id}"` : ""}>
+    ${mark === null ? "" : `<span class="by-mark" aria-hidden="true">${esc(mark)}</span>`}
+    <span class="by-head" lang="${/[\u0600-\u06ff]/.test(head) ? "ar" : "en"}">${esc(head)}</span>
     ${name}
     <span class="ans${ans.length > 14 ? " long" : ""}">${hit ? esc(ans) : ans}</span>
-    ${hit ? `<span class="by-sum" dir="ltr">${money(a.pts)}</span><span class="sub">اختارها ${pct}٪</span>` : ""}
+    ${hit ? `${G.poster.mult > 1 ? `<span class="by-sum" dir="auto">${money(a.pts)}</span>` : ""}<span class="sub">اختارها ${pct}٪</span>` : ""}
     <span class="by-stamp">${hit ? `<small>${t.name}</small>` : ""}<b class="pts" ${hit ? `data-count="${a.pts}"` : ""}>+${a.pts}</b></span>
   </article>`;
 }
@@ -1071,15 +1067,14 @@ function reveal() {
 
   const last = S.qi === TOTAL_Q - 1;
 
-  // In a world the answers turn over one by one, the commonest first, and yours lands last.
-  const step = Math.min(110, 900 / sorted.length), land = world() && !still() ? Math.round(sorted.length * step + 150) : 0;
+  // The answers turn over one by one, the commonest first, and yours lands last.
+  const step = Math.min(110, 900 / sorted.length), land = !still() ? Math.round(sorted.length * step + 150) : 0;
   const head = `<div class="qnum"><span class="eyebrow">السؤال ${S.qi + 1} من ${TOTAL_Q}</span>${dots()}</div>
     <p class="q-mini">${Q.q}</p>`;
   app.innerHTML = `
-  <section class="sheet narrow pop${world() ? " in-world" : ""}" style="--step:${step}ms;--land:${land}ms">
-    ${world() ? "" : head}
+  <section class="sheet narrow pop in-world" style="--step:${step}ms;--land:${land}ms">
     <div class="answers-now">${banners}</div>
-    ${paper(`${world() ? head : ""}
+    ${paper(`${head}
     <div>
       <p class="real-total" id="real-total" aria-live="polite" hidden></p>
       <div class="board-head"><h3>كل الإجابات الصحيحة</h3><span>النسبة · النقاط</span></div>
@@ -1094,7 +1089,7 @@ function reveal() {
           </li>`).join("")}
       </ul>
     </div>`)}
-    <div class="actions next-bar"><span></span><button class="btn lg" id="next">${last ? "شوف النتيجة النهائية" : "السؤال التالي"}${ICONS.forward}</button></div>
+    <div class="actions next-bar"${worldAttr()}><span></span><button class="btn lg" id="next">${last ? "شوف النتيجة النهائية" : "السؤال التالي"}${ICONS.forward}</button></div>
   </section>`;
   countUp(app.querySelectorAll(".pts[data-count]"), land);
   showRealPicks(Q);
@@ -1131,13 +1126,13 @@ function syncReveal() {
     : best > 1 ? `قربتوا! ${best} من ${here.length} كتبوا نفس الكلمة، بس لازم الكل.` : pickOne(["ولا واحد فيكم يفكّر مثل الثاني!", "كل واحد في وادي.", "تفرّقت الأفكار هالمرة."]);
   const last = S.qi === TOTAL_Q - 1;
   app.innerHTML = `
-  <section class="sheet narrow pop">
-    <div class="qnum"><span class="eyebrow">الكلمة ${S.qi + 1} من ${TOTAL_Q}</span>${dots()}</div>
+  <section class="sheet narrow pop in-world">
+    ${paper(`    <div class="qnum"><span class="eyebrow">الكلمة ${S.qi + 1} من ${TOTAL_Q}</span>${dots()}</div>
     <p class="sync-word sm">${esc(Q.word)}</p>
     <div class="sync-verdict ${all ? "hit" : "miss"}"><b>${all ? `+${SYNC_PTS}` : "+0"}</b><span>${line}</span></div>
     <ul class="sync-groups">${list.map(g => `
       <li class="${g.who.length === best && best > 1 ? "lead" : ""}"><span class="w">${g.text ? esc(g.text) : `<span class="muted">ما كتب شي</span>`}</span><span class="who">${g.who.map(n => `<span class="tag">${esc(n)}</span>`).join("")}</span></li>`).join("")}
-    </ul>
+    </ul>`)}
     <div class="actions"><span></span><button class="btn lg" id="next">${last ? "شوف النتيجة النهائية" : "الكلمة الجاية"}${ICONS.forward}</button></div>
   </section>`;
   sfx(all ? "rare" : "wrong");
@@ -1197,7 +1192,7 @@ function docHTML(p, pi, win = false) {
     file: `<span class="d-stamp" aria-hidden="true">APPROVED</span>`,
     card: `<div class="d-rating"><b>${rating}</b><small>OVR</small></div>`,
   }[P.kind] || "";
-  return `<article class="doc result-card${win ? " win" : ""}" data-kind="${P.kind}" data-pid="${pi}">
+  return `<article class="doc result-card${win ? " win" : ""}" data-kind="${P.kind}" ${worldAttr()} data-pid="${pi}">
       ${win ? `<span class="crown">${ICONS.crown}${esc(G.crown)}</span>` : ""}
       <div class="d-paper">
         <p class="d-t">${esc(P.t)}</p>

@@ -1,12 +1,13 @@
 /* ==========================================================================
    The front door and the worlds.
    1. The hub opens on one clear picture with one thing to do: play.
-   2. A game with a world (body of the screen in .paper) plays on that world's
-      own material. So far: One Piece, on the paper of its WANTED posters.
+   2. Every game plays on its own material: [data-world="<id>"] sets the tokens and the
+      shape of the panel (.paper), of the answer's document (.bounty) and of the winner's
+      document (.doc). What each world says and how it lands is in js/worlds.js.
+   3. Every section page has its own way of showing its games.
    ========================================================================== */
 
 /* ---------- Clear scenes: the face shows, the fade starts where the type sits ---------- */
-.backdrop[data-scene="op"] img { object-position: 78% center; }
 body:has(.front, .paper) { --scene-mask: linear-gradient(180deg, rgba(0, 0, 0, .5) 0%, rgba(0, 0, 0, .95) 12%, rgba(0, 0, 0, .95) 40%, rgba(0, 0, 0, .3) 62%, rgba(0, 0, 0, .08) 86%, transparent 100%); }
 /* On the hub the picture leaves with the page, so the categories sit on plain dark. */
 body:has(.front) .backdrop { position: absolute; inset: 0 0 auto; height: 100vh; height: 100svh; }
@@ -48,100 +49,533 @@ body:has(.front) .backdrop { position: absolute; inset: 0 0 auto; height: 100vh;
     -webkit-mask-image: var(--side), var(--foot); mask-image: var(--side), var(--foot);
     -webkit-mask-composite: source-in; mask-composite: intersect;
   }
+  /* the subject steps aside for the panel */
+  body:has(.paper) .backdrop img { translate: var(--shift, 0) 0; --side: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, .4) 40%, #000 56%); }
+  body[data-side="right"]:has(.paper) .backdrop img { --side: linear-gradient(270deg, transparent 0%, rgba(0, 0, 0, .4) 40%, #000 56%); }
 }
 
-/* ---------- One Piece: the paper ---------- */
-.paper[data-world="wanted"], .bounty {
-  --ink: #2a1d12; --muted: #6a4f30; --accent: #a8281b; --accent-ink: #fff3d9; --bad: #a8281b;
-  --block: rgba(255, 249, 230, .62); --line: rgba(42, 29, 18, .3);
-  color: var(--ink); background-color: #efdfba;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .32 0 0 0 0 .16 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+/* ---------- The materials ---------- */
+:root {
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .32 0 0 0 0 .16 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grit: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .95 0 0 0 0 .9 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
-.paper[data-world="wanted"] {
-  display: flex; flex-direction: column; gap: 16px; padding: 30px clamp(18px, 4vw, 34px) 28px;
-  box-shadow: inset 0 0 34px rgba(140, 95, 40, .38), inset 0 0 7px rgba(110, 70, 25, .5);
-  clip-path: polygon(0 5px, 9% 0, 22% 4px, 37% 0, 52% 6px, 68% 0, 83% 4px, 100% 1px, calc(100% - 4px) 17%, 100% 34%, calc(100% - 3px) 58%, 100% 80%, calc(100% - 2px) 100%, 86% calc(100% - 5px), 70% 100%, 54% calc(100% - 6px), 38% 100%, 21% calc(100% - 4px), 6% 100%, 0 calc(100% - 4px), 4px 78%, 0 60%, 3px 38%, 0 20%);
+[data-world="op"] { --sheet: #efdfba; --ink: #2a1d12; --muted: #6a4f30; --accent: #a8281b; --accent-ink: #fff3d9; --fd: "Changa"; --fw: 800; --fl: "Abril Fatface"; --tex: var(--grain); }
+[data-world="aot"] { --sheet: #d8d2b0; --ink: #22281a; --muted: #4d5334; --accent: #3f5a2c; --accent-ink: #f5f2dd; --fd: "El Messiri"; --fw: 700; --fl: "Black Ops One"; --fs: 1.05; --tex: var(--grain); }
+[data-world="hxh"] { --sheet: #10181a; --ink: #f1f4ec; --muted: #a9b8ae; --accent: #4fd685; --accent-ink: #07130c; --fd: "Alexandria"; --fw: 800; --fl: "Cinzel"; --tex: repeating-linear-gradient(135deg, rgba(79, 214, 133, .05) 0 2px, transparent 2px 14px); }
+[data-world="naruto"] { --sheet: #f6ead0; --ink: #2b1a0c; --muted: #70522f; --accent: #b34005; --accent-ink: #fff5e4; --fd: "Lalezar"; --fw: 400; --fl: "Shojumaru"; --fs: 1.1; --tex: var(--grain); }
+[data-world="jjk"] { --sheet: #141019; --ink: #f5f0fb; --muted: #b9aecb; --accent: #a996ff; --accent-ink: #120c22; --fd: "Kufam"; --fw: 800; --fl: "Anton"; --tex: radial-gradient(90% 60% at 100% 0, rgba(190, 20, 50, .28), transparent 70%); }
+[data-world="jojo"] { --sheet: #ffe14a; --ink: #241037; --muted: #5d3570; --accent: #95107e; --accent-ink: #fff6fd; --fd: "Lalezar"; --fw: 400; --fl: "Bangers"; --fs: 1.1; --tex: radial-gradient(circle, rgba(163, 18, 138, .2) 1.6px, transparent 2.1px); --tex-size: 12px 12px; }
+[data-world="fma"] { --sheet: #421512; --ink: #fbeccb; --muted: #dcb793; --accent: #eec163; --accent-ink: #2a0d08; --fd: "El Messiri"; --fw: 700; --fl: "Cinzel"; --fs: 1.05; --tex: radial-gradient(circle at 50% 50%, transparent 148px, rgba(238, 193, 99, .2) 149px 151px, transparent 152px 188px, rgba(238, 193, 99, .2) 189px 192px, transparent 193px); }
+[data-world="berserk"] { --sheet: #17100f; --ink: #f4e7df; --muted: #bda69c; --accent: #f0584c; --accent-ink: #1a0505; --fd: "Rakkas"; --fw: 400; --fl: "Pirata One"; --fs: 1.24; --tex: var(--grit); }
+[data-world="monster"] { --sheet: #c9d0cf; --ink: #1b2326; --muted: #3f4b50; --accent: #7c1f1f; --accent-ink: #fbf3ec; --fd: "IBM Plex Sans Arabic"; --fw: 700; --fl: "Special Elite"; --tex: var(--grain); }
+[data-world="bleach"] { --sheet: #f7f7f4; --ink: #0c0c0e; --muted: #55565c; --accent: #b83d05; --accent-ink: #fff8f2; --fd: "Alexandria"; --fw: 800; --fl: "Anton"; --tex: none; }
+[data-world="vinland"] { --sheet: #4a321d; --ink: #f8ecd6; --muted: #dcc4a0; --accent: #a9d2ee; --accent-ink: #12222e; --fd: "Rakkas"; --fw: 400; --fl: "Metamorphous"; --fs: 1.24; --tex: repeating-linear-gradient(91deg, rgba(0, 0, 0, .2) 0 1px, transparent 1px 9px, rgba(255, 220, 160, .05) 9px 11px, transparent 11px 23px); }
+[data-world="got"] { --sheet: #dfe3e2; --ink: #1a2630; --muted: #4a5a66; --accent: #2d526f; --accent-ink: #f3f8fb; --fd: "Aref Ruqaa"; --fw: 700; --fl: "Cinzel"; --fs: 1.2; --tex: var(--grain); }
+[data-world="hotd"] { --sheet: #190d0c; --ink: #f7e6da; --muted: #cba898; --accent: #ff7a66; --accent-ink: #230604; --fd: "Aref Ruqaa"; --fw: 700; --fl: "Cinzel"; --fs: 1.2; --tex: radial-gradient(120% 70% at 50% 108%, rgba(226, 72, 28, .42), transparent 70%); }
+[data-world="bb"] { --sheet: #0f3a22; --ink: #f2f8e6; --muted: #b3d1b4; --accent: #f4d03a; --accent-ink: #16220a; --fd: "Cairo"; --fw: 900; --fl: "Anton"; --tex: linear-gradient(rgba(255, 255, 255, .06) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .06) 1px, transparent 1px); --tex-size: 26px 26px; }
+[data-world="office"] { --sheet: #fbfbf8; --ink: #1c2430; --muted: #566070; --accent: #1f5796; --accent-ink: #ffffff; --fd: "Cairo"; --fw: 900; --fl: "Playfair Display"; --tex: repeating-linear-gradient(transparent 0 33px, rgba(31, 87, 150, .13) 33px 34px); }
+[data-world="dark"] { --sheet: #1b1d1c; --ink: #eceae0; --muted: #aeb0a6; --accent: #ecc53c; --accent-ink: #1c1705; --fd: "Zain"; --fw: 800; --fl: "Courier Prime"; --fs: 1.1; --tex: var(--grit); }
+[data-world="dexter"] { --sheet: #f4f8fa; --ink: #17262e; --muted: #4f626c; --accent: #b3121d; --accent-ink: #fff5f5; --fd: "IBM Plex Sans Arabic"; --fw: 700; --fl: "Courier Prime"; --tex: linear-gradient(120deg, transparent 40%, rgba(120, 170, 190, .16) 41% 52%, transparent 53%); }
+[data-world="sopranos"] { --sheet: #1a1413; --ink: #f3e8d8; --muted: #c0ab97; --accent: #dcae55; --accent-ink: #1d1303; --fd: "Amiri"; --fw: 700; --fl: "Special Elite"; --fs: 1.12; --tex: repeating-linear-gradient(90deg, rgba(255, 255, 255, .035) 0 1px, transparent 1px 16px); }
+[data-world="aksk"] { --sheet: #eadfc4; --ink: #2c2416; --muted: #695734; --accent: #2c6440; --accent-ink: #f6f5e4; --fd: "Aref Ruqaa"; --fw: 700; --fl: "Cinzel"; --fs: 1.2; --tex: linear-gradient(rgba(90, 70, 30, .09) 1px, transparent 1px), linear-gradient(90deg, rgba(90, 70, 30, .09) 1px, transparent 1px); --tex-size: 5px 5px; }
+[data-world="bcs"] { --sheet: #fbf08c; --ink: #22210f; --muted: #5f5a24; --accent: #b3202c; --accent-ink: #fff8f3; --fd: "Cairo"; --fw: 900; --fl: "Permanent Marker"; --tex: linear-gradient(90deg, transparent calc(100% - 46px), rgba(179, 32, 44, .55) calc(100% - 46px) calc(100% - 44px), transparent calc(100% - 44px)), repeating-linear-gradient(transparent 0 33px, rgba(40, 80, 150, .22) 33px 34px); }
+[data-world="st"] { --sheet: #0b0a12; --ink: #f7eeee; --muted: #b9a9b4; --accent: #ff5a62; --accent-ink: #1c0305; --fd: "Amiri"; --fw: 700; --fl: "Libre Baskerville"; --fs: 1.12; --tex: repeating-linear-gradient(rgba(255, 255, 255, .035) 0 1px, transparent 1px 4px); }
+[data-world="hp"] { --sheet: #f3e6c6; --ink: #16341f; --muted: #4c5c3a; --accent: #7a1420; --accent-ink: #fdf3da; --fd: "Amiri"; --fw: 700; --fl: "Pirata One"; --fs: 1.12; --tex: var(--grain); }
+[data-world="mcu"] { --sheet: #07192c; --ink: #e6f6ff; --muted: #93bcd6; --accent: #62cdff; --accent-ink: #03192a; --fd: "Alexandria"; --fw: 800; --fl: "Orbitron"; --tex: linear-gradient(rgba(98, 205, 255, .08) 1px, transparent 1px), linear-gradient(90deg, rgba(98, 205, 255, .08) 1px, transparent 1px); --tex-size: 22px 22px; }
+[data-world="dc"] { --sheet: #dcdad3; --ink: #141414; --muted: #4c4b47; --accent: #1d1d1d; --accent-ink: #ffe14d; --fd: "Noto Kufi Arabic"; --fw: 800; --fl: "Playfair Display"; --tex: radial-gradient(circle, rgba(0, 0, 0, .1) .8px, transparent 1.2px); --tex-size: 5px 5px; }
+[data-world="lotr"] { --sheet: #ead9ac; --ink: #33200f; --muted: #6d5027; --accent: #7c4a0c; --accent-ink: #fff4d6; --fd: "Aref Ruqaa"; --fw: 700; --fl: "Metamorphous"; --fs: 1.2; --tex: var(--grain); }
+[data-world="homealone"] { --sheet: #fdfdfb; --ink: #16324f; --muted: #4c6179; --accent: #c11f2b; --accent-ink: #fff6f4; --fd: "Playpen Sans Arabic"; --fw: 700; --fl: "Permanent Marker"; --tex: linear-gradient(rgba(60, 140, 200, .17) 1px, transparent 1px), linear-gradient(90deg, rgba(60, 140, 200, .17) 1px, transparent 1px); --tex-size: 20px 20px; }
+[data-world="re"] { --sheet: #0a100c; --ink: #d9f7d9; --muted: #8fb592; --accent: #9bdb5a; --accent-ink: #0b1504; --fd: "IBM Plex Sans Arabic"; --fw: 700; --fl: "VT323"; --tex: repeating-linear-gradient(rgba(155, 219, 90, .06) 0 1px, transparent 1px 3px); }
+[data-world="rdr"] { --sheet: #9c0d0e; --ink: #fff3df; --muted: #ffcdb4; --accent: #ffc94a; --accent-ink: #2a0903; --fd: "Rakkas"; --fw: 400; --fl: "Rye"; --fs: 1.24; --tex: var(--grit); }
+[data-world="tlou"] { --sheet: #2c342a; --ink: #eef0df; --muted: #b6c0a2; --accent: #c8dc7c; --accent-ink: #171d0b; --fd: "Zain"; --fw: 800; --fl: "Special Elite"; --fs: 1.1; --tex: var(--grit); }
+[data-world="souls"] { --sheet: #0a0806; --ink: #f1e5cb; --muted: #b8a47c; --accent: #e8bf66; --accent-ink: #1b1204; --fd: "Amiri"; --fw: 700; --fl: "Cormorant SC"; --fs: 1.12; --tex: none; }
+[data-world="sh"] { --sheet: #2a2523; --ink: #ece4dc; --muted: #baaba0; --accent: #e39a76; --accent-ink: #210d05; --fd: "Mirza"; --fw: 700; --fl: "Special Elite"; --fs: 1.22; --tex: var(--grit), radial-gradient(60% 40% at 10% 90%, rgba(150, 60, 24, .45), transparent), radial-gradient(50% 40% at 95% 5%, rgba(150, 60, 24, .4), transparent); }
+[data-world="gow"] { --sheet: #3a4249; --ink: #f3f6f8; --muted: #bccad3; --accent: #8fdcff; --accent-ink: #06202d; --fd: "Rakkas"; --fw: 400; --fl: "Metamorphous"; --fs: 1.24; --tex: var(--grit); }
+[data-world="fb"] { --sheet: #11502d; --ink: #f5fbee; --muted: #b9dcbd; --accent: #ddf75a; --accent-ink: #142004; --fd: "Tajawal"; --fw: 900; --fl: "Anton"; --tex: repeating-linear-gradient(90deg, rgba(255, 255, 255, .045) 0 46px, transparent 46px 92px); }
+[data-world="spl"] { --sheet: #f5f8f3; --ink: #0b2a1a; --muted: #4a6656; --accent: #08703e; --accent-ink: #f2fff7; --fd: "Beiruti"; --fw: 800; --fl: "Oswald"; --fs: 1.1; --tex: repeating-linear-gradient(45deg, rgba(8, 112, 62, .05) 0 12px, transparent 12px 24px); }
+[data-world="ucl"] { --sheet: #0b1247; --ink: #f1f4ff; --muted: #aab5e6; --accent: #a9c0ff; --accent-ink: #080e3a; --fd: "Alexandria"; --fw: 800; --fl: "Oswald"; --tex: radial-gradient(90% 70% at 80% 0, rgba(88, 110, 255, .5), transparent), radial-gradient(70% 60% at 0 100%, rgba(150, 60, 220, .32), transparent); }
+[data-world="epl"] { --sheet: #38003c; --ink: #fdf3ff; --muted: #d4b1da; --accent: #2cf59a; --accent-ink: #04291a; --fd: "Cairo"; --fw: 900; --fl: "Anton"; --tex: linear-gradient(115deg, transparent 62%, rgba(233, 0, 82, .5) 62% 70%, transparent 70%); }
+[data-world="clasico"] { --sheet: #1b1540; --ink: #fff6e2; --muted: #cfc4dd; --accent: #f1cd62; --accent-ink: #241a02; --fd: "Kufam"; --fw: 800; --fl: "Anton"; --tex: linear-gradient(90deg, #7b1233 0 50%, #11357c 50% 100%); }
+[data-world="daily"] { --sheet: #ffec8f; --ink: #33290a; --muted: #695719; --accent: #8c4a00; --accent-ink: #fff8e0; --fd: "Playpen Sans Arabic"; --fw: 700; --fl: "Playpen Sans Arabic"; --tex: linear-gradient(170deg, rgba(255, 255, 255, .4), transparent 40%); }
+[data-world="words"] { --sheet: #f4f1ff; --ink: #23203f; --muted: #5c5880; --accent: #4a3bc4; --accent-ink: #ffffff; --fd: "Marhey"; --fw: 700; --fl: "Marhey"; --tex: none; }
+[data-world="letters"] { --sheet: #fdfdfd; --ink: #1b2a5c; --muted: #52608c; --accent: #c4202f; --accent-ink: #ffffff; --fd: "Playpen Sans Arabic"; --fw: 700; --fl: "Playpen Sans Arabic"; --tex: linear-gradient(90deg, transparent calc(100% - 42px), rgba(214, 50, 60, .6) calc(100% - 42px) calc(100% - 40px), transparent calc(100% - 40px)), repeating-linear-gradient(transparent 0 31px, rgba(60, 110, 200, .25) 31px 32px); }
+[data-world="sync"] { --sheet: #e9dcc0; --ink: #2a2118; --muted: #68573f; --accent: #a3271f; --accent-ink: #fff4e2; --fd: "Reem Kufi"; --fw: 700; --fl: "Special Elite"; --tex: var(--grain); }
+
+/* ---------- What every panel and document shares ---------- */
+.paper, .bounty {
+  --bad: #a8281b; --block: rgba(255, 255, 255, .55); --line: color-mix(in srgb, var(--ink) 30%, transparent); --field: #fffef8;
+  color: var(--ink); background-color: var(--sheet); background-image: var(--tex, none); background-size: var(--tex-size, auto); background-position: center;
 }
+:is(.paper, .bounty)[data-dark] { --bad: #ff8d80; --block: rgba(255, 255, 255, .09); --field: rgba(0, 0, 0, .5); }
+.paper { position: relative; display: flex; flex-direction: column; gap: 16px; padding: 30px clamp(18px, 4vw, 34px) 28px; }
 .paper :is(h1, .qtext, .q-mini, .hint, .link-btn, .msg, .eyebrow, .lead, h3), .paper .timer .sec { text-shadow: none; }
+.paper :is(h1, .qtext, .q-mini, .sync-word), .bounty .ans, .by-head[lang="ar"] { font-family: var(--fd), var(--f-display); font-weight: var(--fw); }
 .paper :is(.hint, .link-btn, .lead) { color: var(--ink); }
-.paper .link-btn { text-decoration-color: rgba(42, 29, 18, .4); }
+.paper .link-btn { text-decoration-color: var(--line); }
 .paper .link-btn:hover { color: var(--accent); }
-.paper input[type="text"] { background: #fff9e6; color: var(--ink); }
-.paper input[type="text"]::placeholder { color: #7a6344; }
-.paper .dots i { background: rgba(42, 29, 18, .2); }
-.paper .dots i.done { background: rgba(42, 29, 18, .62); }
+.paper input[type="text"] { background: var(--field); color: var(--ink); }
+.paper input[type="text"]::placeholder { color: var(--muted); }
+.paper .dots i { background: color-mix(in srgb, var(--ink) 22%, transparent); }
+.paper .dots i.done { background: color-mix(in srgb, var(--ink) 64%, transparent); }
 .paper .dots i.on { background: var(--accent); box-shadow: none; }
-.paper .switch .track { background: rgba(42, 29, 18, .32); }
-.paper .switch .track::after { background: #fff9e6; }
+.paper .switch .track { background: color-mix(in srgb, var(--ink) 34%, transparent); }
+.paper .switch .track::after { background: var(--sheet); }
 .paper :is(.mode, .me-chip, .who) { color: var(--ink); }
 .paper .mode[aria-pressed="true"] { color: var(--accent-ink); }
-.paper .btn { --edge: #6a150d; }
-.paper .qtext { font-size: clamp(1.85rem, 4.4vw, 2.9rem); line-height: 1.25; }
+.paper .btn { --edge: color-mix(in srgb, var(--accent) 55%, #000); }
+.paper .qtext { font-size: calc(var(--fs, 1) * clamp(1.85rem, 4.4vw, 2.9rem)); line-height: 1.35; }
+.paper .q-mini { font-size: calc(var(--fs, 1) * 1.3rem); line-height: 1.45; }
 
 /* the title screen */
-.home h1 .work { white-space: nowrap; }
-.home .paper .home-head h1 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.25; }
+.home h1 .work { display: inline-block; }
+.home .paper .home-head h1 { font-size: calc(var(--fs, 1) * clamp(1.9rem, 5vw, 3.2rem)); line-height: 1.35; }
 .home:has(.paper) { width: min(760px, 100%); }
 .paper .modes { grid-template-columns: 1fr 1fr; }
 
 /* the answers, one after the other */
-.in-world .board li { animation: turn .3s var(--ease) both; animation-delay: calc(var(--i) * var(--step)); background: rgba(255, 249, 230, .5); }
+.in-world .board li { animation: turn .3s var(--ease) both; animation-delay: calc(var(--i) * var(--step)); background: var(--block); }
 .in-world .board li .bar { background: color-mix(in srgb, var(--tier) 34%, transparent); }
 .in-world .board li.picked { box-shadow: inset 0 0 0 3px var(--ink); }
-.in-world .board .tag { background: var(--ink); color: #fff3d9; }
+.in-world .board .tag { background: var(--ink); color: var(--sheet); }
 @keyframes turn { from { opacity: 0; transform: perspective(600px) rotateX(-70deg); } }
 /* Next stays in reach however long the list is. */
 .in-world .next-bar { position: sticky; bottom: max(10px, env(safe-area-inset-bottom)); z-index: 4; }
 .in-world .next-bar > span { display: none; }
 .in-world .next-bar .btn { flex: 1; }
+.next-bar[data-world="dc"] { --accent: #f4d21f; --accent-ink: #141414; }
+.next-bar[data-world] .btn { --edge: color-mix(in srgb, var(--accent) 55%, #000); }
+.wrap:has(.bounty) { overflow-x: clip; } /* a document drops in from closer than the screen */
 
-.wrap:has(.bounty) { overflow-x: clip; } /* the poster drops in from closer than the screen */
-
-/* the poster an answer lands on */
+/* ---------- The document an answer lands on ---------- */
 .bounty.result-banner {
-  position: relative; display: flex; flex-direction: column; align-items: center; gap: 0; text-align: center; border-radius: 3px;
-  padding: 16px 20px 18px; rotate: -1.4deg; border: 0;
-  box-shadow: inset 0 0 0 6px #efdfba, inset 0 0 0 9px #2a1d12, inset 0 0 40px rgba(140, 95, 40, .45), 0 14px 30px rgba(0, 0, 0, .5);
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 0; text-align: center; padding: 18px 20px; border-radius: 3px;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, .5);
 }
-.bounty.ok { animation: slam .36s var(--land, 0ms) cubic-bezier(.23, 1, .32, 1) both !important; }
-.bounty.no { filter: saturate(.55); animation: pop .3s var(--land, 0ms) var(--ease) both; }
-@keyframes slam { from { opacity: 0; transform: scale(1.55) rotate(-7deg); } }
-.by-head { font-family: var(--f-print); font-size: clamp(3rem, 15vw, 4.6rem); line-height: 1; letter-spacing: .04em; }
-.bounty.no { padding-left: 106px; }
-.bounty.no .by-head { font-size: clamp(2.2rem, 10vw, 3.2rem); opacity: .75; }
+.bounty.ok { animation: var(--move, m-slam) .4s var(--land, 0ms) cubic-bezier(.23, 1, .32, 1) both !important; }
+.bounty.no { filter: saturate(.5); animation: pop .3s var(--land, 0ms) var(--ease) both; }
+.by-head { font-family: var(--fl), var(--f-display); font-size: clamp(1.7rem, 8vw, 2.7rem); line-height: 1.15; max-width: 100%; }
+.by-head[lang="en"] { direction: ltr; }
+.by-head[lang="ar"] { font-size: clamp(1.5rem, 6.6vw, 2.2rem); line-height: 1.4; color: var(--accent); }
+.bounty.no .by-head { font-size: clamp(1.5rem, 6.6vw, 2.2rem); }
 .bounty .who-name { color: var(--muted); font-size: 1rem; }
-.bounty .ans { font-family: var(--f-display); font-weight: 800; font-size: clamp(2rem, 9vw, 3.1rem); line-height: 1.2; overflow-wrap: anywhere; }
-.bounty .ans.long, .bounty.no .ans { font-size: clamp(1.35rem, 5.6vw, 1.9rem); line-height: 1.35; }
-.by-sum { font-family: var(--f-print); font-size: clamp(1.5rem, 7.4vw, 2.3rem); line-height: 1.2; font-variant-numeric: lining-nums; }
-.bounty.ok :is(.by-sum, .sub) { margin-left: 92px; align-self: stretch; } /* the stamp's corner */
+.bounty .ans { font-size: calc(var(--fs, 1) * clamp(2rem, 9vw, 3.1rem)); line-height: 1.3; overflow-wrap: anywhere; }
+.bounty .ans.long, .bounty.no .ans { font-size: calc(var(--fs, 1) * clamp(1.35rem, 5.6vw, 1.9rem)); line-height: 1.4; }
+.by-sum { font-weight: 800; font-size: clamp(1.15rem, 5.4vw, 1.6rem); line-height: 1.3; font-variant-numeric: lining-nums; }
 .bounty .sub { justify-content: center; color: var(--muted); font-size: 1rem; font-weight: 600; }
+.by-mark { font-family: var(--fl), var(--f-display); line-height: 1; color: var(--accent); }
 .by-stamp {
-  position: absolute; inset-block-end: 14px; inset-inline-end: 18px; rotate: -11deg; display: flex; flex-direction: column; align-items: center;
-  min-width: 76px; padding: 4px 10px 6px; border: 3px solid var(--accent); border-radius: 8px; color: var(--accent); background: rgba(239, 223, 186, .82);
+  position: absolute; bottom: 14px; left: 18px; rotate: -11deg; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  min-width: 76px; padding: 4px 10px 6px; border: 3px solid var(--accent); border-radius: 8px; color: var(--accent); background: color-mix(in srgb, var(--sheet) 85%, transparent);
 }
 .by-stamp small { font-size: .92rem; font-weight: 800; line-height: 1.3; }
 .bounty.result-banner .by-stamp .pts { color: inherit; font-size: 1.9rem; animation: none; }
 .bounty.ok .by-stamp { animation: stamp .24s calc(var(--land, 0ms) + 420ms) cubic-bezier(.23, 1, .32, 1) both; }
-@keyframes stamp { from { opacity: 0; transform: scale(1.9); } }
-/* a room: everyone's poster on one wall */
-.answers-now:has(.bounty + .bounty) { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; }
-.answers-now:has(.bounty + .bounty) .bounty { padding: 14px 14px 16px; justify-content: flex-start; min-width: 0; }
-.answers-now:has(.bounty + .bounty) .bounty:last-child:nth-child(odd) { grid-column: 1 / -1; }
-.answers-now:has(.bounty + .bounty) .by-head { font-size: 1.9rem; }
-.answers-now:has(.bounty + .bounty) .ans { font-size: 1.4rem; }
-.answers-now:has(.bounty + .bounty) :is(.ans.long, .no .ans) { font-size: 1.1rem; }
-.answers-now:has(.bounty + .bounty) .by-sum { display: none; }
-.answers-now:has(.bounty + .bounty) .sub { margin: 0; font-size: .92rem; }
-.answers-now:has(.bounty + .bounty) .by-stamp { position: static; margin-top: auto; rotate: -4deg; flex-direction: row; gap: 8px; padding: 1px 10px; border-width: 2px; }
-.answers-now:has(.bounty + .bounty) .bounty .by-stamp .pts { font-size: 1.4rem; }
-.bounty + .bounty:nth-child(even) { rotate: 1.2deg; }
 
+/* poster: centred, the stamp in its corner */
+.bounty[data-doc="poster"].ok :is(.by-sum, .sub) { margin-left: 92px; align-self: stretch; }
+.bounty[data-doc="poster"].no { padding-left: 106px; }
+.bounty[data-doc="poster"] .by-mark { position: absolute; top: 14px; right: 16px; font-size: 2.4rem; }
+
+/* the stamp gets the rows under the answer to itself */
+.bounty[data-doc="poster"].ok .sub { min-height: calc(var(--z, 66px) - 4px); align-items: center; }
+.bounty[data-doc="poster"].ok .by-sum + .sub { min-height: calc(var(--z, 66px) - 34px); }
+
+/* id: a card that reads from the right, the sign on its left */
+.bounty[data-doc="id"] { align-items: flex-start; text-align: start; border-radius: 16px; padding: 18px 22px 18px 122px; }
+.bounty:is([data-doc="id"], [data-doc="tile"]) .by-head { text-align: right; }
+.bounty[data-doc="id"] .by-head { font-size: clamp(1.15rem, 5vw, 1.6rem); color: var(--accent); }
+.bounty[data-doc="id"] .sub { justify-content: flex-start; }
+.bounty[data-doc="id"].ok { min-height: 168px; justify-content: center; }
+.bounty[data-doc="id"] .by-mark { position: absolute; left: 18px; top: 18px; width: 86px; text-align: center; font-size: 2.3rem; }
+.bounty[data-doc="id"] .by-stamp { left: 18px; width: 86px; rotate: none; }
+.bounty[data-doc="id"].no .by-stamp { top: 50%; bottom: auto; translate: 0 -50%; }
+
+/* tile: one square thing, with the words beside it */
+.bounty[data-doc="tile"] { align-items: flex-start; text-align: start; justify-content: center; min-height: 168px; padding: 16px 20px 16px 168px; }
+.bounty[data-doc="tile"] .by-head { font-size: clamp(1rem, 4.4vw, 1.4rem); }
+.bounty[data-doc="tile"] .sub { justify-content: flex-start; }
+.bounty[data-doc="tile"] .by-mark { position: absolute; left: 18px; top: 18px; width: 132px; height: 132px; display: grid; place-items: center; font-size: 4.2rem; padding-bottom: 14px; background: var(--accent); color: var(--accent-ink); }
+.bounty[data-doc="tile"] .by-stamp { left: 24px; bottom: auto; top: 120px; width: 120px; min-width: 0; padding: 0 6px; rotate: none; border: 0; background: none; color: var(--accent-ink); flex-direction: row; justify-content: space-between; align-items: baseline; gap: 6px; }
+.bounty[data-doc="tile"] .by-stamp .pts { font-size: 1.15rem !important; }
+.bounty[data-doc="tile"] .by-stamp small { font-size: .78rem; }
+.bounty[data-doc="tile"].no { min-height: 0; padding-left: 96px; }
+.bounty[data-doc="tile"].no .by-stamp { color: var(--ink); width: auto; top: 50%; translate: 0 -50%; }
+.bounty[data-doc="tile"].no .by-stamp .pts { font-size: 1.9rem !important; }
+
+/* title: words across the screen, like the game's own */
+.bounty[data-doc="title"] { padding: 24px 16px 20px; border-radius: 0; }
+.bounty[data-doc="title"] .by-stamp { position: static; rotate: none; flex-direction: row; gap: 10px; align-items: baseline; border: 0; background: none; padding: 2px 0 0; }
+.bounty[data-doc="title"] .by-head { font-size: clamp(2rem, 9.4vw, 3.4rem); color: var(--accent); }
+
+/* how it lands */
+@keyframes stamp { from { opacity: 0; transform: scale(1.9); } }
+@keyframes m-slam { from { opacity: 0; transform: scale(1.55) rotate(-7deg); } }
+@keyframes m-drop { from { opacity: 0; transform: translateY(-70px) rotate(5deg); } }
+@keyframes m-flip { from { opacity: 0; transform: perspective(900px) rotateY(88deg); } }
+@keyframes m-spin { from { opacity: 0; transform: scale(.35) rotate(-420deg); } }
+@keyframes m-slide { from { opacity: 0; transform: translateX(-60%); } }
+@keyframes m-joust { from { opacity: 0; transform: translateX(80%) rotate(6deg); } }
+@keyframes m-fly { from { opacity: 0; transform: translate(40%, -90px) rotate(16deg) scale(.6); } }
+@keyframes m-rise { from { opacity: 0; transform: translateY(60px) scale(.94); } }
+@keyframes m-punch { 0% { opacity: 0; transform: scale(.6) skewX(-14deg); } 60% { opacity: 1; transform: scale(1.06) skewX(4deg); } }
+@keyframes m-snap { 0% { opacity: 0; transform: translateX(-46px); } 70% { opacity: 1; transform: translateX(7px); } }
+@keyframes m-stick { 0% { opacity: 0; transform: scale(1.2) rotate(9deg); } 70% { opacity: 1; transform: scale(.98) rotate(-2deg); } }
+@keyframes m-shot { 0% { opacity: 0; transform: scale(1.25); filter: brightness(2.4); } 40% { opacity: 1; filter: brightness(1.8); } }
+@keyframes m-unroll { from { opacity: 0; transform: scaleY(.12); } }
+@keyframes m-slash { from { opacity: 0; transform: translateX(34%) skewX(-24deg); } }
+@keyframes m-scan { from { opacity: 0; transform: scaleY(.04); filter: brightness(2.6); } }
+@keyframes m-fog { from { opacity: 0; filter: blur(14px); transform: scale(1.04); } }
+@keyframes m-ember { from { opacity: 0; filter: brightness(3) sepia(1) saturate(4); } }
+@keyframes m-flicker { 0%, 22%, 46% { opacity: 0; } 12%, 34% { opacity: .8; } 60%, 100% { opacity: 1; } }
+
+/* ==========================================================================
+   World by world: the shape of the panel and of the document
+   ========================================================================== */
+/* One Piece: torn poster paper */
+.paper[data-world="op"] {
+  box-shadow: inset 0 0 34px rgba(140, 95, 40, .38), inset 0 0 7px rgba(110, 70, 25, .5);
+  clip-path: polygon(0 5px, 9% 0, 22% 4px, 37% 0, 52% 6px, 68% 0, 83% 4px, 100% 1px, calc(100% - 4px) 17%, 100% 34%, calc(100% - 3px) 58%, 100% 80%, calc(100% - 2px) 100%, 86% calc(100% - 5px), 70% 100%, 54% calc(100% - 6px), 38% 100%, 21% calc(100% - 4px), 6% 100%, 0 calc(100% - 4px), 4px 78%, 0 60%, 3px 38%, 0 20%);
+}
+.bounty[data-world="op"] { rotate: -1.4deg; box-shadow: inset 0 0 0 6px #efdfba, inset 0 0 0 9px #2a1d12, inset 0 0 40px rgba(140, 95, 40, .45), 0 14px 30px rgba(0, 0, 0, .5) !important; }
+.bounty[data-world="op"] .by-head { font-size: clamp(3rem, 15vw, 4.6rem); line-height: 1; letter-spacing: .04em; }
+.bounty[data-world="op"].no .by-head { font-size: clamp(2.2rem, 10vw, 3.2rem); opacity: .75; }
+.bounty[data-world="op"] .by-sum { font-family: var(--f-print); font-weight: 400; font-size: clamp(1.5rem, 7.4vw, 2.3rem); line-height: 1.2; }
+
+/* Attack on Titan: a field report on a clipboard */
+.paper[data-world="aot"] { border-radius: 4px; border-top: 14px solid #3d3527; box-shadow: inset 0 0 0 1px rgba(34, 40, 26, .35), inset 0 0 40px rgba(90, 80, 40, .3); margin-top: 18px; }
+.paper[data-world="aot"]::before { content: ""; position: absolute; top: -30px; left: 50%; translate: -50% 0; width: 120px; height: 28px; border-radius: 8px 8px 3px 3px; background: linear-gradient(#b9bcb4, #75796f); box-shadow: 0 3px 6px rgba(0, 0, 0, .4); }
+.bounty[data-world="aot"] { border-radius: 4px; border-right: 12px solid #3f5a2c; }
+.bounty[data-world="aot"] .by-mark { color: #22281a; border: 3px double currentColor; border-radius: 50%; width: 62px; height: 62px; left: 30px; top: 16px; display: grid; place-items: center; }
+
+/* Hunter × Hunter: the licence */
+.paper[data-world="hxh"] { border-radius: 22px; box-shadow: inset 0 0 0 2px #35584a, inset 0 5px 0 #c8102e; }
+.bounty[data-world="hxh"] { border-radius: 18px; box-shadow: inset 0 0 0 2px #4fd685, inset 0 -8px 0 #c8102e, 0 14px 30px rgba(0, 0, 0, .55) !important; padding-bottom: 26px; }
+.bounty[data-world="hxh"] .by-mark { color: #ffcf4a; font-size: 1.5rem; top: 30px; }
+.bounty[data-world="hxh"] .by-stamp { bottom: 26px; }
+
+/* Naruto: a mission scroll between its rods */
+.paper[data-world="naruto"] { margin-block: 12px; padding-block: 36px; box-shadow: inset 0 0 30px rgba(170, 110, 40, .3); }
+.bounty[data-world="naruto"] { margin-block: 10px; padding-block: 26px; }
+:is(.paper, .bounty)[data-world="naruto"]::before, :is(.paper, .bounty)[data-world="naruto"]::after { content: ""; position: absolute; left: -8px; right: -8px; top: -11px; height: 22px; border-radius: 11px; background: linear-gradient(90deg, #2a1509 0 18px, transparent 18px calc(100% - 18px), #2a1509 calc(100% - 18px)), linear-gradient(#ef7a22, #b9430a); box-shadow: 0 4px 8px rgba(0, 0, 0, .35); }
+:is(.paper, .bounty)[data-world="naruto"]::after { top: auto; bottom: -11px; }
+.bounty[data-world="naruto"] .by-head { font-size: clamp(1.1rem, 5.2vw, 1.8rem); color: #b34005; padding-right: 44px; }
+.bounty[data-world="naruto"] .by-mark { top: 26px; right: 16px; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; background: #bd4506; color: #fff5e4; font-size: 1.6rem; }
+.bounty[data-world="naruto"].no .by-head { padding-right: 0; }
+
+/* Jujutsu Kaisen: a sealing tag */
+.paper[data-world="jjk"] { box-shadow: inset 0 0 0 1px #4a3b74; border-right: 8px solid #b3122f; }
+.bounty[data-world="jjk"] { --sheet: #f3ead6; --ink: #17101c; --muted: #5d4f5f; --accent: #b3122f; --tex: var(--grain); border-radius: 0; border-block: 8px solid #b3122f; }
+.bounty[data-world="jjk"] .by-mark { font-family: serif; font-size: 3.6rem; font-weight: 900; }
+
+/* JoJo: a manga panel */
+.paper[data-world="jojo"] { border: 5px solid #241037; box-shadow: -9px 9px 0 #a3128a; margin-inline-end: 9px; }
+.bounty[data-world="jojo"] { --sheet: #a3128a; --ink: #fff6fd; --muted: #ffd3f5; --accent: #ffe14a; --tex: radial-gradient(circle, rgba(255, 225, 74, .28) 1.6px, transparent 2.1px); clip-path: polygon(0 0, 100% 9%, 97% 100%, 3% 93%); padding-block: 26px 30px; }
+.bounty[data-world="jojo"] .by-head { font-size: clamp(2.1rem, 10vw, 3.2rem); color: #ffe14a; letter-spacing: .04em; }
+.bounty[data-world="jojo"] .by-mark { font-size: 3.4rem; top: 36px; right: 26px; }
+.bounty[data-world="jojo"] .by-stamp { left: 28px; bottom: 30px; }
+
+/* Fullmetal Alchemist: the transmutation circle and the silver watch */
+.paper[data-world="fma"] { border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(238, 193, 99, .5), inset 0 0 0 6px #421512, inset 0 0 0 7px rgba(238, 193, 99, .5); }
+.bounty[data-world="fma"] { --sheet: #c9ced4; --ink: #1c2126; --muted: #414950; --accent: #7d1a14; --tex: radial-gradient(circle at 50% 50%, transparent 78px, rgba(28, 33, 38, .22) 79px 81px, transparent 82px 102px, rgba(28, 33, 38, .22) 103px 106px, transparent 107px), linear-gradient(135deg, #e9edf0, #b3bac1 55%, #dfe3e7); border-radius: 26px; box-shadow: inset 0 0 0 4px #8a929a, inset 0 0 0 7px #eef1f3, 0 14px 30px rgba(0, 0, 0, .5) !important; }
+.bounty[data-world="fma"] .by-head { font-size: clamp(1.3rem, 6vw, 2.1rem); }
+.bounty[data-world="fma"] .by-stamp { border-radius: 50%; min-width: 84px; height: 84px; }
+
+/* Berserk: black iron and the sword's edge */
+.paper[data-world="berserk"] { clip-path: polygon(0 14px, 14px 0, 64% 0, 66% 7px, 100% 4px, 100% calc(100% - 22px), 96% 100%, 42% calc(100% - 4px), 39% 100%, 10px 100%, 0 calc(100% - 12px)); box-shadow: inset 0 0 0 3px #4a3a36, inset 0 -60px 80px -40px rgba(170, 14, 14, .5); }
+.bounty[data-world="berserk"] { --sheet: #8f1310; --ink: #fff0e6; --muted: #ffc4b4; --accent: #ffe3d2; clip-path: polygon(2% 0, 100% 6%, 98% 92%, 60% 100%, 0 94%); padding-block: 22px 28px; }
+.bounty[data-world="berserk"] .by-head { font-size: clamp(2.6rem, 12vw, 3.8rem); line-height: 1; }
+.bounty[data-world="berserk"] .by-stamp { bottom: 24px; left: 24px; }
+
+/* Monster: a police folder */
+.paper[data-world="monster"] { border-radius: 4px 0 4px 4px; margin-top: 26px; box-shadow: inset 0 0 30px rgba(40, 60, 66, .28); }
+.paper[data-world="monster"]::before { content: "BKA · WIESBADEN"; position: absolute; right: 0; top: -26px; height: 27px; padding: 5px 18px 0; border-radius: 10px 10px 0 0; background: #c9d0cf; font: 400 .95rem/1.3 "Special Elite", monospace; color: #48555a; direction: ltr; }
+.bounty[data-world="monster"] { --sheet: #f3efe4; border-radius: 2px; rotate: .8deg; }
+.bounty[data-world="monster"] .by-mark { top: 16px; height: 66px; display: grid; place-items: center; background: #20282b; color: #7f8c90; font-size: 2.6rem; }
+.bounty[data-world="monster"] .by-stamp { border-width: 2px; background: #f3efe4; padding: 2px 6px; }
+
+/* Bleach: white page, one black stroke */
+.paper[data-world="bleach"] { box-shadow: inset -14px 0 0 #0c0c0e; padding-inline-start: 40px; clip-path: polygon(0 0, 100% 0, 100% 100%, 3% 100%, 0 96%); }
+.bounty[data-world="bleach"] { --tex: linear-gradient(174deg, transparent 80%, #0c0c0e 80.4% 100%); padding-bottom: 46px; border-radius: 0; }
+.bounty[data-world="bleach"] .by-head { font-size: clamp(2.8rem, 14vw, 4.4rem); line-height: 1.1; letter-spacing: .02em; }
+.bounty[data-world="bleach"] .by-stamp { background: #f7f7f4; bottom: 34px; }
+.bounty[data-world="bleach"].no { --tex: none; padding-bottom: 18px; }
+.bounty[data-world="bleach"].no .by-stamp { bottom: 18px; }
+
+/* Vinland Saga: a ship's plank, a striped sail */
+.paper[data-world="vinland"] { border-radius: 3px; border-block: 10px solid #2b1b0e; box-shadow: inset 0 0 40px rgba(0, 0, 0, .45); }
+.paper[data-world="vinland"]::before, .paper[data-world="vinland"]::after { content: ""; position: absolute; top: 10px; right: 10px; width: 11px; height: 11px; border-radius: 50%; background: #b9c2c8; box-shadow: inset -2px -2px 3px rgba(0, 0, 0, .5); }
+.paper[data-world="vinland"]::after { right: auto; left: 10px; }
+.bounty[data-world="vinland"] { --sheet: #16344b; --ink: #f3f8fb; --muted: #b5cfdf; --accent: #ffdf8e; --tex: repeating-linear-gradient(90deg, rgba(255, 255, 255, .08) 0 34px, transparent 34px 68px); clip-path: polygon(0 0, 100% 0, 97% 50%, 100% 100%, 0 100%, 3% 50%); }
+.bounty[data-world="vinland"] .by-head { font-size: clamp(2.2rem, 10vw, 3.2rem); letter-spacing: .12em; color: #ffdf8e; }
+.bounty[data-world="vinland"].no .by-head { font-size: clamp(1.3rem, 6vw, 2rem); letter-spacing: 0; }
+.bounty[data-world="vinland"] .by-stamp { left: 26px; }
+
+/* Game of Thrones: a frozen decree with its wax seal */
+.paper[data-world="got"] { box-shadow: inset 0 0 0 8px #dfe3e2, inset 0 0 0 10px #7c93a3, inset 0 0 60px rgba(110, 150, 178, .55); padding: 36px clamp(24px, 4vw, 38px) 34px; }
+.bounty[data-world="got"] { box-shadow: inset 0 0 50px rgba(110, 150, 178, .5), 0 14px 30px rgba(0, 0, 0, .5) !important; }
+.bounty:is([data-world="office"], [data-world="dc"], [data-world="jojo"], [data-world="homealone"], [data-world="tlou"], [data-world="sh"]) { --z: 82px; }
+.bounty:is([data-world="fma"], [data-world="got"], [data-world="hotd"], [data-world="hp"], [data-world="lotr"]) { --z: 86px; }
+.bounty:is([data-world="got"], [data-world="hotd"], [data-world="hp"]) .by-stamp { --wax: #8f1d17; border: 0; border-radius: 47% 53% 50% 50% / 52% 48% 54% 46%; min-width: 84px; height: 84px; color: #fff1ea; background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--wax) 84%, #fff), var(--wax) 55%, color-mix(in srgb, var(--wax) 70%, #000)); box-shadow: inset 0 0 0 5px rgba(0, 0, 0, .16), 0 4px 8px rgba(0, 0, 0, .35); }
+.bounty[data-world="got"] .by-stamp { --wax: #2d526f; }
+
+/* House of the Dragon: the edge is burning */
+.paper[data-world="hotd"] { border-top: 3px solid #8f1d17; border-bottom: 5px solid #ff7a3c; box-shadow: 0 10px 40px -6px rgba(255, 98, 30, .6); }
+.bounty[data-world="hotd"] { --sheet: #6b120d; --muted: #ffc3b0; --accent: #ffcfa1; --tex: linear-gradient(90deg, #143b28 0 10px, transparent 10px calc(100% - 10px), #0e0707 calc(100% - 10px)); box-shadow: 0 0 34px rgba(255, 98, 30, .5) !important; }
+.bounty[data-world="hotd"] .by-stamp { --wax: #16100f; }
+
+/* Breaking Bad: the lab notebook and the periodic table */
+.paper[data-world="bb"] { border-radius: 2px; border: 3px solid #f4d03a; }
+.bounty[data-world="bb"] { --sheet: #f4d03a; --ink: #18210a; --muted: #4d4a12; --accent: #0f5a30; --accent-ink: #f2f8e6; --tex: none; }
+.bounty[data-world="bb"] .by-mark { box-shadow: inset 0 0 0 3px #0f5a30, inset 0 0 0 5px #f2f8e6; }
+
+/* The Office: memo paper and a Dundie */
+.paper[data-world="office"] { border-radius: 2px; border-top: 34px solid #1f5796; }
+.paper[data-world="office"]::before { content: "DUNDER MIFFLIN · SCRANTON"; position: absolute; top: -30px; left: 16px; font: 700 .95rem/1.6 "Playfair Display", serif; color: #fff; direction: ltr; }
+.bounty[data-world="office"] { --sheet: #3a2412; --ink: #fff4d8; --muted: #e3c79a; --accent: #f3c95c; --tex: linear-gradient(160deg, rgba(255, 255, 255, .12), transparent 45%); border-radius: 12px; box-shadow: inset 0 0 0 4px #c9992f, inset 0 0 0 8px #3a2412, inset 0 0 0 9px #c9992f, 0 14px 30px rgba(0, 0, 0, .5) !important; padding-block: 26px; }
+.bounty[data-world="office"] .by-head { font-size: clamp(1.1rem, 5vw, 1.6rem); color: #f3c95c; }
+.bounty[data-world="office"] .by-stamp { left: 24px; bottom: 22px; }
+
+/* Dark: a missing-person notice */
+.paper[data-world="dark"] { box-shadow: inset 0 0 0 1px #565a52, inset 0 10px 0 #ecc53c; padding-top: 40px; }
+.bounty[data-world="dark"] { --sheet: #ecc53c; --ink: #17170f; --muted: #51460f; --accent: #17170f; --tex: var(--grain); border-radius: 0; }
+.bounty[data-world="dark"] .by-head { font-size: clamp(2.2rem, 11vw, 3.4rem); letter-spacing: .06em; line-height: 1.1; }
+.bounty[data-world="dark"] .by-stamp { border-radius: 0; rotate: 0deg; }
+.bounty[data-world="dark"].no .by-head { font-size: clamp(1rem, 4.6vw, 1.4rem); letter-spacing: 0; }
+
+/* Dexter: glass */
+.paper[data-world="dexter"] { border-radius: 4px; box-shadow: inset 0 0 0 1px #9db6c1, inset 0 0 0 7px rgba(255, 255, 255, .8), inset 0 0 0 8px #c9d9e0, 0 18px 40px rgba(0, 0, 0, .4); }
+.bounty[data-world="dexter"] { border-radius: 4px; box-shadow: inset 0 0 0 1px #fff, inset 0 0 0 2px #9db6c1, 0 14px 30px rgba(0, 0, 0, .45) !important; }
+.bounty[data-world="dexter"] .by-mark { top: 18px; width: 64px; height: 60px; left: 29px; border-radius: 54% 46% 60% 40% / 48% 58% 42% 52%; background: radial-gradient(circle at 35% 30%, #e2434d, #9b0b15 60%, #6a050c); }
+.bounty[data-world="dexter"] .by-stamp { border-width: 2px; background: #fff; padding: 2px 6px; }
+
+/* The Sopranos: the dark room and a photo from across the street */
+.paper[data-world="sopranos"] { box-shadow: inset 0 0 0 1px #dcae55, inset 0 0 0 7px #1a1413, inset 0 0 0 8px rgba(220, 174, 85, .5); padding: 36px clamp(24px, 4vw, 38px) 32px; }
+.bounty[data-world="sopranos"] { --sheet: #d9d6cf; --ink: #191817; --muted: #53504b; --accent: #7a1717; --tex: var(--grain); border-radius: 0; border: 10px solid #f6f4ee; rotate: -1deg; padding: 12px 16px 12px 112px; }
+.bounty[data-world="sopranos"] .by-mark { left: 10px; top: 12px; height: 58px; display: grid; place-items: center; background: #191817; color: #c9b27a; }
+.bounty[data-world="sopranos"] .by-stamp { left: 10px; bottom: 10px; border-width: 2px; padding: 1px 6px; }
+.bounty[data-world="sopranos"].no .by-head { font-size: clamp(1rem, 4.2vw, 1.3rem); }
+
+/* A Knight of the Seven Kingdoms: a tourney banner */
+.paper[data-world="aksk"] { border-top: 12px solid #2c6440; clip-path: polygon(0 0, 100% 0, 100% 100%, 88% calc(100% - 14px), 76% 100%, 63% calc(100% - 14px), 50% 100%, 37% calc(100% - 14px), 24% 100%, 12% calc(100% - 14px), 0 100%); padding-bottom: 40px; }
+.bounty[data-world="aksk"] { --sheet: #2c6440; --ink: #fbf6e2; --muted: #cfe0c8; --accent: #ffd98a; --tex: linear-gradient(105deg, transparent 47%, rgba(234, 223, 196, .16) 47% 60%, transparent 60%); clip-path: polygon(0 0, 100% 0, 100% 82%, 50% 100%, 0 82%); padding-bottom: 46px; }
+.bounty[data-world="aksk"] .by-stamp { bottom: 44px; }
+
+/* Better Call Saul: the legal pad and the business card */
+.paper[data-world="bcs"] { border-top: 20px solid #7b2416; padding-inline-start: 58px; }
+.bounty[data-world="bcs"] { --sheet: #fffdf6; --ink: #1a2233; --muted: #566071; --tex: linear-gradient(#b3202c 0 10px, transparent 10px), linear-gradient(0deg, #f2b51d 0 10px, transparent 10px); border-radius: 6px; padding-block: 26px; }
+.bounty[data-world="bcs"] .by-mark { top: 28px; font-family: "Segoe UI Symbol", serif; color: #1a2233; font-size: 2.6rem; }
+.bounty[data-world="bcs"] .by-stamp { bottom: 24px; }
+.bounty[data-world="bcs"] .by-head { color: #b3202c; }
+
+/* Stranger Things: red neon on tape */
+.paper[data-world="st"] { border-radius: 4px; box-shadow: inset 0 0 0 2px #ff3b45, inset 0 0 26px rgba(255, 50, 60, .4), 0 0 30px rgba(255, 50, 60, .35); }
+.bounty[data-world="st"] { border-block: 3px solid #ff3b45; box-shadow: 0 0 40px rgba(255, 50, 60, .4) !important; }
+.bounty[data-world="st"] .by-head { font-size: clamp(1.5rem, 7.4vw, 2.7rem); text-shadow: 0 0 14px rgba(255, 50, 60, .9); }
+.bounty[data-world="st"].no .by-head { rotate: 180deg; font-size: clamp(1.2rem, 5.8vw, 2rem); }
+
+/* Harry Potter: the letter */
+.paper[data-world="hp"] { box-shadow: inset 0 0 40px rgba(150, 110, 40, .35); outline: 2px solid #c9a24a; outline-offset: -10px; padding: 36px clamp(24px, 4vw, 38px) 34px; }
+.bounty[data-world="hp"] { --tex: linear-gradient(to bottom right, transparent 49.6%, rgba(80, 60, 20, .24) 50%, transparent 50.4%), linear-gradient(to bottom left, transparent 49.6%, rgba(80, 60, 20, .24) 50%, transparent 50.4%); }
+.bounty[data-world="hp"] .by-head { font-size: clamp(2.3rem, 11vw, 3.6rem); color: #7a1420; line-height: 1; }
+.bounty[data-world="hp"] .by-stamp { --wax: #7a1420; }
+
+/* Marvel: the heads-up display */
+.paper[data-world="mcu"] { clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 26px, 100% 100%, 26px 100%, 0 calc(100% - 26px)); box-shadow: inset 0 0 0 2px #2b7dab, inset 0 5px 0 #ff4a4a; }
+.bounty[data-world="mcu"] { --sheet: #7d1018; --ink: #fff; --muted: #ffd0cc; --accent: #ffd257; --tex: linear-gradient(115deg, rgba(255, 210, 87, .2) 0 30%, transparent 30%); border-radius: 0; clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px)); }
+.bounty[data-world="mcu"] .by-mark { font-size: 2.4rem; border: 4px solid currentColor; border-radius: 50%; width: 60px; height: 60px; left: 31px; top: 16px; display: grid; place-items: center; }
+.bounty[data-world="mcu"] .by-stamp { left: 22px; bottom: 22px; }
+.bounty[data-world="mcu"].no { -webkit-mask-image: radial-gradient(circle, #000 1.6px, transparent 2px), linear-gradient(100deg, transparent 4%, #000 30%); mask-image: radial-gradient(circle, #000 1.6px, transparent 2px), linear-gradient(100deg, transparent 4%, #000 30%); -webkit-mask-size: 6px 6px, auto; mask-size: 6px 6px, auto; }
+
+/* DC: the morning paper */
+.paper[data-world="dc"] { border-top: 6px double #141414; box-shadow: 8px 8px 0 #f4d21f; margin-inline-start: 8px; }
+.bounty[data-world="dc"] { padding: 14px 20px 18px; }
+.bounty[data-world="dc"] .by-head { font-size: clamp(1.8rem, 8.2vw, 2.9rem); align-self: stretch; border-block: 3px double #141414; line-height: 1.25; margin-bottom: 4px; }
+.bounty[data-world="dc"] .by-stamp { background: #f4d21f; border-color: #141414; border-radius: 50%; min-width: 92px; padding: 8px 10px; }
+
+/* The Lord of the Rings: the Red Book and the ring */
+.paper[data-world="lotr"] { border-radius: 4px; box-shadow: inset 0 0 0 10px #6f1d14, inset 0 0 0 12px #d9ac48, inset 0 0 46px rgba(120, 80, 20, .5); padding: 40px clamp(28px, 4.4vw, 42px) 36px; }
+.bounty[data-world="lotr"] { box-shadow: inset 0 0 40px rgba(120, 80, 20, .5), 0 14px 30px rgba(0, 0, 0, .5) !important; }
+.bounty[data-world="lotr"] .by-head { font-size: clamp(1.4rem, 6.4vw, 2.2rem); color: #7a1c10; }
+.bounty[data-world="lotr"].no .by-head { font-size: clamp(1.1rem, 5vw, 1.7rem); }
+.bounty[data-world="lotr"] .by-stamp { border: 9px solid; border-color: #f0c75a #c48a1e #a36a10 #e3b23f; border-radius: 50%; min-width: 92px; height: 92px; padding: 0; color: #6a3a06; box-shadow: 0 3px 8px rgba(80, 40, 0, .5), inset 0 0 8px rgba(80, 40, 0, .5); background: #f4e6bf; }
+.bounty[data-world="lotr"] .by-stamp .pts { font-size: 1.6rem !important; }
+
+/* Home Alone: Kevin's plan */
+.paper[data-world="homealone"] { border-radius: 2px; rotate: -.5deg; box-shadow: inset 0 0 0 4px #1f7a45, inset 0 0 0 8px #fdfdfb, inset 0 0 0 11px #c11f2b; padding: 38px clamp(24px, 4vw, 38px) 34px; }
+.bounty[data-world="homealone"] { --sheet: #b91d29; --ink: #fff; --muted: #ffe1dc; --accent: #fff; --tex: radial-gradient(circle, rgba(255, 255, 255, .3) 1.6px, transparent 2.2px); --tex-size: 22px 22px; outline: 4px dashed #fff; outline-offset: -10px; padding-block: 26px; rotate: 1.2deg; }
+.bounty[data-world="homealone"] .by-stamp { left: 24px; bottom: 24px; }
+
+/* Resident Evil: the item screen */
+.paper[data-world="re"] { box-shadow: inset 0 0 0 2px #35502f, inset 0 0 40px rgba(90, 170, 60, .16); }
+.bounty[data-world="re"] { border-radius: 0; box-shadow: inset 0 0 0 2px #9bdb5a, 0 0 26px rgba(155, 219, 90, .28) !important; }
+.bounty[data-world="re"] .by-head { font-size: clamp(1.5rem, 7vw, 2.1rem); }
+.bounty[data-world="re"] .by-mark { top: 18px; height: 60px; display: grid; place-items: center; background: #14301a; box-shadow: inset 0 0 0 1px #9bdb5a; }
+.bounty[data-world="re"].no { --accent: #ff6b5d; box-shadow: inset 0 0 0 2px #ff5b4d, inset 0 0 60px rgba(200, 10, 10, .5) !important; filter: none; }
+
+/* Red Dead Redemption: wood type, and two holes in it */
+.paper[data-world="rdr"] { box-shadow: inset 0 0 0 5px #a70f10, inset 0 0 0 8px #1a0503; padding: 34px clamp(22px, 4vw, 36px) 32px; }
+.bounty[data-world="rdr"] { --sheet: #f0b323; --ink: #1d0705; --muted: #5c2c08; --accent: #8e0d0e; --tex: radial-gradient(circle at 90% 20%, #140302 0 8px, rgba(60, 20, 0, .55) 9px 12px, transparent 14px), radial-gradient(circle at 9% 26%, #140302 0 6px, rgba(60, 20, 0, .55) 7px 10px, transparent 12px), var(--grain); box-shadow: inset 0 0 0 5px #1d0705, 0 14px 30px rgba(0, 0, 0, .5) !important; padding-block: 22px; }
+.bounty[data-world="rdr"] .by-head { font-size: clamp(2rem, 9.6vw, 3.1rem); line-height: 1.1; }
+.bounty[data-world="rdr"] .by-sum { font-family: "Rye", serif; font-size: clamp(1.5rem, 7vw, 2.1rem); font-weight: 400; }
+
+/* The Last of Us: a page taped to a wall */
+.paper[data-world="tlou"] { box-shadow: inset 0 0 50px rgba(0, 0, 0, .5), inset 0 0 0 1px #5a6a4c; border-inline-start: 7px solid #7c9350; }
+.bounty[data-world="tlou"] { --sheet: #ddd6bd; --ink: #262a1e; --muted: #565b43; --accent: #4d5f1f; --tex: var(--grain); border-radius: 1px; rotate: -1deg; margin-top: 10px; padding-top: 24px; }
+.bounty[data-world="tlou"]::before { content: ""; position: absolute; top: -13px; left: 50%; translate: -50% 0; width: 110px; height: 26px; rotate: -3deg; background: rgba(222, 205, 130, .82); box-shadow: 0 2px 4px rgba(0, 0, 0, .25); }
+
+/* Souls: gold thread on black, and nothing else */
+.paper[data-world="souls"] { border-block: 1px solid #e8bf66; box-shadow: inset 0 0 0 6px #0a0806, inset 0 0 0 7px rgba(232, 191, 102, .35); padding-block: 36px; }
+.bounty[data-world="souls"] { background: linear-gradient(90deg, transparent, #0a0806 16% 84%, transparent); box-shadow: none !important; }
+.bounty[data-world="souls"] .by-head { font-size: clamp(1.8rem, 8.4vw, 3rem); letter-spacing: .03em; text-shadow: 0 0 22px rgba(232, 191, 102, .6); }
+.bounty[data-world="souls"].no { filter: none; }
+.bounty[data-world="souls"].no .by-head { color: #f0423b; font-size: clamp(2.8rem, 14vw, 4.6rem); line-height: 1.1; text-shadow: none; text-transform: uppercase; }
+
+/* Silent Hill: rust and fog */
+.paper[data-world="sh"] { box-shadow: inset 0 0 60px rgba(0, 0, 0, .6); clip-path: polygon(1% 0, 34% 5px, 60% 0, 99% 6px, 100% 40%, calc(100% - 6px) 70%, 99% 100%, 70% calc(100% - 6px), 30% 100%, 0 calc(100% - 5px), 6px 55%, 0 22%); }
+.bounty[data-world="sh"] { --sheet: #cfcac4; --ink: #241d1a; --muted: #594d46; --accent: #7c2a12; --tex: radial-gradient(60% 70% at 100% 100%, rgba(140, 50, 18, .4), transparent), var(--grain); box-shadow: 0 0 60px rgba(220, 215, 210, .35) !important; }
+.bounty[data-world="sh"] .by-head { font-size: clamp(1.4rem, 6.6vw, 2.3rem); }
+
+/* God of War: carved stone */
+.paper[data-world="gow"] { border-radius: 4px; clip-path: polygon(12px 0, 46% 0, 48% 6px, 52% 0, 100% 0, 100% calc(100% - 16px), calc(100% - 20px) 100%, 30% 100%, 28% calc(100% - 7px), 24% 100%, 0 100%, 0 12px); box-shadow: inset 0 3px 0 rgba(255, 255, 255, .3), inset 0 -6px 0 rgba(0, 0, 0, .45), inset 0 0 50px rgba(0, 0, 0, .45); }
+.bounty[data-world="gow"] { --sheet: #7a1512; --ink: #fff5ec; --muted: #ffcdbd; --accent: #bfeaff; box-shadow: inset 0 0 50px rgba(0, 0, 0, .45) !important; clip-path: polygon(0 0, 100% 0, 97% 100%, 3% 100%); }
+.bounty[data-world="gow"] .by-head { font-size: clamp(2rem, 9.4vw, 3rem); letter-spacing: .06em; }
+.bounty[data-world="gow"] .by-stamp { left: 28px; }
+.bounty[data-world="gow"].no .by-head { font-size: clamp(1.1rem, 5vw, 1.7rem); letter-spacing: 0; }
+
+/* Football: the tactics board and the gold card */
+.paper[data-world="fb"] { border-radius: 6px; border: 8px solid #7a5530; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .55); }
+.bounty[data-world="fb"] { --sheet: #dcb956; --ink: #241a05; --muted: #4f3c10; --accent: #241a05; --tex: linear-gradient(135deg, rgba(255, 255, 255, .5), transparent 42%); box-shadow: inset 0 0 0 4px #a97f26, inset 0 0 0 7px #f1dc97, 0 14px 30px rgba(0, 0, 0, .5) !important; border-radius: 18px 18px 34px 34px; }
+.bounty[data-world="fb"] .by-mark { font-size: 1rem; letter-spacing: -.05em; top: 34px; }
+.bounty[data-world="fb"] .by-stamp { border: 0; background: none; bottom: 30px; }
+.bounty[data-world="fb"].ok .by-stamp .pts { font-size: 2.5rem !important; }
+.bounty[data-world="fb"].no { --sheet: #c3141d; --tex: none; --ink: #fff; --muted: #ffe3e0; --accent: #fff; filter: none; box-shadow: 0 14px 30px rgba(0, 0, 0, .5) !important; border-radius: 12px; }
+
+/* Saudi league: the ticket */
+.paper[data-world="spl"] { border-radius: 12px; border-top: 12px solid #08703e; box-shadow: inset 0 -4px 0 #08703e; }
+.bounty[data-world="spl"] { --sheet: #08703e; --ink: #fff; --muted: #d4f4e2; --accent: #ffe9a3; --tex: linear-gradient(90deg, transparent 111px, rgba(255, 255, 255, .6) 111px 113px, transparent 113px); border-radius: 10px; padding-left: 130px; -webkit-mask: radial-gradient(circle 13px at 112px 0, transparent 97%, #000) top / 100% 51% no-repeat, radial-gradient(circle 13px at 112px 100%, transparent 97%, #000) bottom / 100% 51% no-repeat; mask: radial-gradient(circle 13px at 112px 0, transparent 97%, #000) top / 100% 51% no-repeat, radial-gradient(circle 13px at 112px 100%, transparent 97%, #000) bottom / 100% 51% no-repeat; }
+.bounty[data-world="spl"] :is(.by-mark, .by-stamp) { left: 12px; }
+.bounty[data-world="spl"] .by-mark { top: 30px; }
+.bounty[data-world="spl"] .by-stamp { border: 0; background: none; }
+
+/* Champions League: the night sky and the silver */
+.paper[data-world="ucl"] { border-radius: 24px; box-shadow: inset 0 0 0 1px rgba(169, 192, 255, .6), 0 0 50px rgba(80, 100, 255, .35); }
+.bounty[data-world="ucl"] { --sheet: #e8ecf6; --ink: #0b1247; --muted: #414b82; --accent: #2a3bb0; --tex: linear-gradient(120deg, #fff, #c9d0e4 45%, #f5f7fc 60%, #c3cbe0); border-radius: 24px; padding-top: 22px; }
+.bounty[data-world="ucl"] .by-mark { position: static; font-size: 1.5rem; letter-spacing: .1em; }
+.bounty[data-world="ucl"] .by-head { letter-spacing: .12em; }
+.bounty[data-world="ucl"].no .by-head { letter-spacing: .04em; }
+
+/* Premier League: the broadcast graphic */
+.paper[data-world="epl"] { border-radius: 0 26px 0 26px; border-bottom: 6px solid #2cf59a; }
+.bounty[data-world="epl"] { --sheet: #2cf59a; --ink: #2a0030; --muted: #2a4a38; --accent: #38003c; --tex: none; clip-path: polygon(4% 0, 100% 0, 96% 100%, 0 100%); }
+.bounty[data-world="epl"] .by-head { font-size: clamp(3.2rem, 16vw, 5rem); line-height: 1.15; }
+.bounty[data-world="epl"].no { --sheet: #d1004a; --ink: #fff; --muted: #ffe0ea; --accent: #fff; filter: none; }
+.bounty[data-world="epl"].no .by-head { font-size: clamp(1.8rem, 8.4vw, 2.8rem); }
+
+/* El Clásico: two shirts */
+.paper[data-world="clasico"] { --block: rgba(0, 0, 0, .36); --field: rgba(0, 0, 0, .55); --muted: #ece2f2; border-radius: 4px; border-block: 5px solid #f1cd62; }
+.bounty[data-world="clasico"] { --sheet: #fffdf7; --ink: #1b1540; --muted: #59547a; --accent: #7a5c0a; --tex: linear-gradient(90deg, #7b1233 0 4%, #11357c 4% 8%, transparent 8% 92%, #11357c 92% 96%, #7b1233 96%); box-shadow: inset 0 5px 0 #d8ac33, inset 0 -5px 0 #d8ac33, 0 14px 30px rgba(0, 0, 0, .5) !important; padding-inline: 11%; }
+.bounty[data-world="clasico"] .by-head { font-size: clamp(2.4rem, 12vw, 3.8rem); line-height: 1.15; }
+.bounty[data-world="clasico"] .by-stamp { left: 11%; }
+.bounty[data-world="gow"].ok .sub { padding-bottom: 6px; }
+.bounty[data-world="clasico"].no { padding-left: 34%; }
+
+/* Daily life: notes on the fridge */
+.paper[data-world="daily"] { border-radius: 2px 2px 34px 2px; rotate: -.6deg; box-shadow: 0 18px 30px -8px rgba(0, 0, 0, .55); margin-top: 12px; }
+:is(.paper, .bounty)[data-world="daily"]::before { content: ""; position: absolute; top: -13px; left: 50%; translate: -50% 0; width: 30px; height: 30px; border-radius: 50%; background: radial-gradient(circle at 34% 30%, #ff9d8f, #d3321f 60%, #951a0c); box-shadow: 0 5px 8px rgba(0, 0, 0, .4); }
+.bounty[data-world="daily"] { --sheet: #ffc4d6; --ink: #3c1222; --muted: #7a3a52; --accent: #a11d4c; --tex: linear-gradient(170deg, rgba(255, 255, 255, .5), transparent 40%); rotate: 1.4deg; margin-top: 12px; padding-top: 24px; border-radius: 2px 2px 2px 26px; }
+
+/* Linked words: jigsaw pieces */
+.paper[data-world="words"] { border-radius: 16px; border: 6px solid #4a3bc4; }
+.bounty[data-world="words"] { --sheet: #ffd23f; --ink: #2a2100; --muted: #5c4a06; --accent: #4a3bc4; border-radius: 16px; }
+.bounty[data-world="words"] .by-mark { border-radius: 12px; width: 112px; }
+.bounty[data-world="words"] .by-mark::after { content: ""; position: absolute; left: calc(100% - 8px); top: 46px; width: 30px; height: 36px; border-radius: 50%; background: #4a3bc4; }
+.bounty[data-world="words"].ok .by-stamp { width: 100px; }
+
+/* Name, animal, thing: the school notebook */
+.paper[data-world="letters"] { border-radius: 4px 14px 14px 4px; padding-inline-start: 56px; box-shadow: inset 10px 0 0 #2b51b8; }
+.bounty[data-world="letters"] { --tex: repeating-linear-gradient(transparent 0 31px, rgba(60, 110, 200, .2) 31px 32px); border-radius: 4px; rotate: -.8deg; }
+.bounty[data-world="letters"] .by-stamp { border-radius: 50%; min-width: 92px; padding: 8px; }
+
+/* Codenames: the agent cards */
+.paper[data-world="sync"] { border-radius: 14px; box-shadow: inset 0 0 0 8px #e9dcc0, inset 0 0 0 10px #a3271f; padding: 36px clamp(24px, 4vw, 38px) 32px; }
+
+/* ---------- A room: everyone's document on one wall, in short ---------- */
+.answers-now:has(.bounty + .bounty) { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 12px; }
+.answers-now:has(.bounty + .bounty) .bounty.bounty { align-items: center; justify-content: flex-start; text-align: center; padding: 16px 14px 18px; margin: 0; min-width: 0; min-height: 0; clip-path: none; -webkit-mask: none; mask: none; }
+.answers-now:has(.bounty + .bounty) .bounty:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.answers-now:has(.bounty + .bounty) .bounty.bounty .by-head { font-size: 1.12rem; line-height: 1.3; letter-spacing: 0; }
+.answers-now:has(.bounty + .bounty) .bounty .ans { font-size: 1.35rem; }
+.answers-now:has(.bounty + .bounty) .bounty:is(.no, .ok) .ans.long, .answers-now:has(.bounty + .bounty) .bounty.no .ans { font-size: 1.08rem; }
+.answers-now:has(.bounty + .bounty) .bounty :is(.by-sum, .by-mark) { display: none !important; }
+.answers-now:has(.bounty + .bounty) .bounty.bounty.bounty .sub { margin: 0 !important; align-self: center; justify-content: center; font-size: .92rem; }
+.answers-now:has(.bounty + .bounty) .bounty.bounty.bounty .by-stamp { position: static; translate: none; width: auto; min-width: 0; height: auto; margin-top: auto; rotate: -4deg; flex-direction: row; gap: 8px; align-items: baseline; padding: 1px 10px; border: 2px solid var(--accent); border-radius: 8px; color: var(--accent); background: var(--sheet); box-shadow: none; }
+.answers-now:has(.bounty + .bounty) .bounty.bounty .by-stamp .pts { font-size: 1.4rem !important; }
+
+/* ---------- The winner's document takes its world's colours too ----------
+   op, hxh, aot, got, hotd, bb and fb have documents drawn for them in style.css. */
+.doc[data-world]:not([data-world="op"], [data-world="hxh"], [data-world="aot"], [data-world="got"], [data-world="hotd"], [data-world="bb"], [data-world="fb"]) { color: var(--ink); }
+.doc[data-world]:not([data-world="op"], [data-world="hxh"], [data-world="aot"], [data-world="got"], [data-world="hotd"], [data-world="bb"], [data-world="fb"]) .d-paper { background-color: var(--sheet); background-image: var(--tex, none); background-size: var(--tex-size, auto); border-color: var(--accent); box-shadow: inset 0 0 0 .8cqw var(--accent), 0 14px 30px rgba(0, 0, 0, .45); }
+.doc[data-world]:not([data-world="op"], [data-world="hxh"], [data-world="aot"], [data-world="got"], [data-world="hotd"], [data-world="bb"], [data-world="fb"]) :is(.d-name, .d-val b, .d-photo span, .d-rank, .d-stars, .d-foot, .d-d, .d-rating) { color: inherit; }
+.doc[data-world]:not([data-world="op"], [data-world="hxh"], [data-world="aot"], [data-world="got"], [data-world="hotd"], [data-world="bb"], [data-world="fb"]) .d-t { font-family: var(--fl), var(--fd), var(--f-print); color: var(--accent); max-width: 100%; }
+.doc[data-world]:not([data-world="op"], [data-world="hxh"], [data-world="aot"], [data-world="got"], [data-world="hotd"], [data-world="bb"], [data-world="fb"]) .d-name { font-family: var(--fd), var(--f-display); font-weight: var(--fw); }
+.doc[data-world]:not([data-world="op"], [data-world="hxh"], [data-world="aot"], [data-world="got"], [data-world="hotd"], [data-world="bb"], [data-world="fb"]) .d-photo { background: color-mix(in srgb, var(--ink) 14%, var(--sheet)); border-color: var(--ink); }
+.doc[data-world]:not([data-world="op"], [data-world="hxh"], [data-world="aot"], [data-world="got"], [data-world="hotd"], [data-world="bb"], [data-world="fb"]) .d-stamp { color: var(--accent); border-color: var(--accent); mix-blend-mode: normal; }
+.doc[data-world]:not([data-world="op"], [data-world="hxh"], [data-world="aot"], [data-world="got"], [data-world="hotd"], [data-world="bb"], [data-world="fb"]) .d-seal { background: var(--accent); color: var(--accent-ink); box-shadow: none; }
+
+/* ==========================================================================
+   Section pages: each shows its games its own way
+   ========================================================================== */
+/* anime: slanted manga panels */
+.cat-page[data-sec="anime"] .game-card { border-radius: 0; border: 4px solid #fff; }
+.cat-page[data-sec="anime"] .game-card:nth-child(odd) { clip-path: polygon(0 0, 100% 5%, 100% 100%, 0 95%); }
+.cat-page[data-sec="anime"] .game-card:nth-child(even) { clip-path: polygon(0 5%, 100% 0, 100% 95%, 0 100%); }
+.cat-page[data-sec="anime"] .gc-body { padding-bottom: 30px; }
+.cat-page[data-sec="anime"] h1 { transform: skewX(-8deg); text-shadow: 5px 5px 0 #000; }
+/* series: widescreen episodes with a play line */
+.cat-page[data-sec="series"] .games { grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); }
+.cat-page[data-sec="series"] .game-card { aspect-ratio: 16 / 8; border-radius: 6px; }
+.cat-page[data-sec="series"] .gc-body { padding-bottom: 26px; }
+.cat-page[data-sec="series"] .gc-body::after { content: ""; position: absolute; inset: auto 18px 12px; height: 4px; border-radius: 2px; background: linear-gradient(270deg, var(--c) 0 38%, rgba(255, 255, 255, .32) 38%); }
+/* movies: cinema tickets */
+.cat-page[data-sec="movies"] .game-card { aspect-ratio: 16 / 9; border-radius: 0; box-shadow: none; -webkit-mask: radial-gradient(circle 8px at 0 12px, transparent 96%, #000) 0 0 / 51% 24px repeat-y, radial-gradient(circle 8px at 100% 12px, transparent 96%, #000) 100% 0 / 51% 24px repeat-y; mask: radial-gradient(circle 8px at 0 12px, transparent 96%, #000) 0 0 / 51% 24px repeat-y, radial-gradient(circle 8px at 100% 12px, transparent 96%, #000) 100% 0 / 51% 24px repeat-y; }
+.cat-page[data-sec="movies"] .gc-body { padding-inline: 30px; }
+.cat-page[data-sec="movies"] .gc-body::before { content: "ADMIT ONE"; position: absolute; left: 28px; bottom: 18px; padding: 2px 10px; border: 2px dashed var(--c); color: var(--c); font-weight: 800; font-size: .8rem; letter-spacing: .1em; }
+/* video games: tall character select */
+.cat-page[data-sec="games"] .games { grid-template-columns: repeat(auto-fill, minmax(min(46%, 250px), 1fr)); }
+.cat-page[data-sec="games"] .game-card { aspect-ratio: 3 / 4; border-radius: 0; clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px)); }
+.cat-page[data-sec="games"] .gc-art { object-position: var(--at, 50%) center; }
+.cat-page[data-sec="games"] .game-card:is(:hover, :focus-visible)::before { content: ""; position: absolute; inset: 0; border: 5px solid var(--c); z-index: 2; pointer-events: none; }
+/* sports: the scoreboard */
+.cat-page[data-sec="sports"] .games { grid-template-columns: 1fr; gap: 12px; }
+.cat-page[data-sec="sports"] .game-card { aspect-ratio: auto; height: 128px; border-radius: 8px; box-shadow: none; border-inline-start: 10px solid var(--c); }
+.cat-page[data-sec="sports"] .game-card::after { background: linear-gradient(270deg, rgba(8, 10, 12, .94) 0 34%, rgba(8, 10, 12, .2) 76%); }
+.cat-page[data-sec="sports"] .gc-art { object-position: center 62%; }
+.cat-page[data-sec="sports"] .game-card { background: #08090b; }
+.cat-page[data-sec="sports"] [data-id="ucl"] .gc-art { translate: -16% 0; object-position: center 12%; }
+.cat-page[data-sec="sports"] [data-id="clasico"] .gc-art { translate: -32% 0; object-position: center 24%; }
+.cat-page[data-sec="sports"] .gc-body { inset: 0; justify-content: center; }
+.cat-page[data-sec="sports"] .gc-name { font-size: clamp(1.5rem, 4vw, 2.2rem); }
+/* daily life: a photo held on the fridge */
+.cat-page[data-sec="daily"] .games { grid-template-columns: minmax(0, 460px); padding-top: 16px; }
+.cat-page[data-sec="daily"] .game-card { border-radius: 2px; border: 12px solid #ffec8f; border-bottom-width: 34px; rotate: -1.6deg; overflow: visible; box-shadow: 0 20px 34px -10px rgba(0, 0, 0, .6); }
+.cat-page[data-sec="daily"] .game-card::before { content: ""; position: absolute; z-index: 2; top: -26px; left: 50%; translate: -50% 0; width: 32px; height: 32px; border-radius: 50%; background: radial-gradient(circle at 34% 30%, #ff9d8f, #d3321f 60%, #951a0c); box-shadow: 0 5px 8px rgba(0, 0, 0, .4); }
+/* general: cards from a table game */
+.cat-page[data-sec="general"] .game-card { border: 9px solid #f3ead6; border-radius: 18px; box-shadow: 0 12px 26px rgba(0, 0, 0, .5); }
+.cat-page[data-sec="general"] .game-card:nth-child(1) { rotate: 1.2deg; }
+.cat-page[data-sec="general"] .game-card:nth-child(3) { rotate: -1.2deg; }
+
+/* Tall screens: the title and the reveal stand tall, so the scene rises until the face clears them. */
+@media (max-width: 999px) {
+  .backdrop img { transition: opacity .5s ease, translate .45s cubic-bezier(.23, 1, .32, 1); }
+  body:has(.home .paper, .bounty) .backdrop img { translate: 0 var(--up, 0); }
+}
 @media (min-width: 1000px) {
   .sheet:has(.paper) { width: min(600px, 54%); margin-inline: auto 0; }
+  body[data-side="right"] .sheet:has(.paper) { margin-inline: 0 auto; }
 }
 @media (max-width: 560px) {
   .sheet:has(.paper) { padding-bottom: 4px; }
-  .paper[data-world="wanted"] { gap: 13px; padding: 24px 16px 22px; margin-inline: -6px; }
+  .paper { gap: 13px; padding: 24px 16px 22px; }
   .paper .mode { flex-direction: column; align-items: flex-start; gap: 4px; padding: 12px 14px; }
   .paper .mode > svg { width: 26px; height: 26px; }
   .paper .mode span span { font-size: .88rem; }
@@ -157,3 +591,5 @@ body:has(.front) .backdrop { position: absolute; inset: 0 0 auto; height: 100vh;
   body:not([data-game="hub"]) .logo { height: 22px; }
   .brand { padding-inline-start: 10px; font-size: 1.1rem; }
 }
+.answers-now:has(.bounty + .bounty) .bounty[data-world="spl"] { background-image: none; }
+.answers-now:has(.bounty[data-world="naruto"] + .bounty) { row-gap: 32px; }
