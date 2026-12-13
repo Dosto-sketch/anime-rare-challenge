@@ -1,8 +1,8 @@
 // ---------- Play counter: how many people came in, and what they played ----------
 // Anonymous counts only (no names, no ids, nothing about the player), kept by a free public counter service.
 // Every call fails silently: the game never waits on it.
-const API = "https://abacus.jasoncameron.dev";
-const NS = "oddo-quiz-dosto";
+export const API = "https://abacus.jasoncameron.dev";
+export const NS = "oddo-quiz-dosto";
 
 const hit = key => fetch(`${API}/hit/${NS}/${key}`, { mode: "cors", keepalive: true }).catch(() => {});
 const get = key => fetch(`${API}/get/${NS}/${key}`, { mode: "cors" }).then(r => r.ok ? r.json() : { value: 0 }).then(j => +j.value || 0).catch(() => 0);
@@ -35,12 +35,12 @@ export async function readStats(ids) {
 // ---------- Per-question picks: how many players on the site gave each answer ----------
 // Keys are short hashes of the game, the question and the answer (no player data at all).
 const DEV = (() => { try { return localStorage.getItem("oddo-stats-dev") === "1"; } catch { return false; } })();
-const live = () => DEV || (/^https:/.test(location.protocol) && !/^(localhost|127\.)/.test(location.hostname));
-const h = s => { let x = 0x811c9dc5; for (const ch of String(s)) { x ^= ch.codePointAt(0); x = Math.imul(x, 0x01000193) >>> 0; } return x.toString(36); };
+export const live = () => DEV || (/^https:/.test(location.protocol) && !/^(localhost|127\.)/.test(location.hostname));
+export const h = s => { let x = 0x811c9dc5; for (const ch of String(s)) { x ^= ch.codePointAt(0); x = Math.imul(x, 0x01000193) >>> 0; } return x.toString(36); };
 const qKey = (gameId, q) => `q-${gameId}-${h(q)}`;
 const aKey = (gameId, q, ans) => `a-${gameId}-${h(q)}-${h(ans)}`;
 let pending = Promise.resolve(); // the last answer being counted: read after it lands, so it shows
-const ANS_NS = DEV ? "oddo-quiz-dev" : NS; // testing from a dev machine never touches the real counts
+export const ANS_NS = DEV ? "oddo-quiz-dev" : NS; // testing from a dev machine never touches the real counts
 const info = key => fetch(`${API}/info/${ANS_NS}/${key}`, { mode: "cors" }).then(r => r.ok ? r.json() : null).then(j => Math.max(0, +(j && j.value) || 0)).catch(() => null);
 
 // One player answered a question: count the answer they gave (or only the question, for a miss or a skip).
@@ -71,12 +71,4 @@ export async function readCounts(gameId, q, answers) {
     if (i + 4 < keys.length) await new Promise(r => setTimeout(r, 200));
   }
   return vals.some(v => v === null) ? null : vals;
-}
-
-// A player says their answer was right but isn't on our list. Only a count under a short hash is kept (the
-// service can't store text): it tells us which question has a gap, and a name can be checked against the hash.
-export function countMissing(gameId, q, texts) {
-  if (!live()) return;
-  for (const key of [`m-${gameId}-${h(q)}`, ...texts.slice(0, 3).map(t => `m-${gameId}-${h(q)}-${h(t)}`)])
-    fetch(`${API}/hit/${ANS_NS}/${key}`, { mode: "cors", keepalive: true }).catch(() => {});
 }

@@ -6,10 +6,11 @@ import { sfx, isSoundOn, setSoundOn } from "./sound.js";
 import { installHTML, bindInstall } from "./install.js";
 import { profile, setName, setPic, picFromFile, cleanName, cleanPic, initial, NAME_MAX } from "./profile.js";
 import { smoothScroll, toTop, rollNumbers, tilt, splitFlap } from "./fx.js";
-import { countVisit, countPlay, readStats, countAnswer, readAnswers, readCounts, countMissing } from "./stats.js";
+import { countVisit, countPlay, readStats, countAnswer, readAnswers, readCounts } from "./stats.js";
+import { report, sendReports } from "./report.js";
 import { blend, cleanRates } from "./rarity.js";
 import { loadSeen, clearSeen, markSeen, orderUnseen } from "./seen.js";
-import { shareResult, shareText } from "./share.js";
+import { shareResult } from "./share.js";
 import { teamsScreen, teamsBack, leaveTeams } from "./teams.js";
 import { PAGES } from "./pages.js";
 import { AVATARS } from "./avatars.js";
@@ -1119,18 +1120,16 @@ function reveal() {
   };
 }
 
-// Typed something we didn't accept? Let the player say it was right, and send it to whoever runs the game.
+// Typed something we didn't accept? One tap keeps the question and the answer for review (report.js).
 const missed = () => [...new Set(S.misses?.[S.qi] || [])];
-const missHTML = () => missed().length ? `<p class="report"><button class="link-btn" id="report" type="button">إجابتك صحيحة ومو موجودة؟ بلّغنا</button><span id="report-msg" role="status" aria-live="polite"></span></p>` : "";
+const missHTML = () => missed().length ? `<p class="report"><button class="link-btn" id="report" type="button">إجابتك صحيحة ومو موجودة؟ أرسلها لنا</button><span id="report-msg" role="status" aria-live="polite"></span></p>` : "";
 function wireMiss(Q) {
-  const btn = app.querySelector("#report");
+  const btn = app.querySelector("#report"), msg = app.querySelector("#report-msg");
   if (!btn) return;
-  const texts = missed(); let sent = false;
+  const texts = missed();
   btn.onclick = async () => {
-    if (!sent) { sent = true; countMissing(G.id, Q.q, texts.map(norm)); }
-    const r = await shareText(`إجابة ناقصة في ODDO\nاللعبة: ${G.name}\nالسؤال: ${Q.q}\nإجابتي: ${texts.join("، ")}`);
-    const msg = app.querySelector("#report-msg");
-    if (msg) msg.textContent = { shared: "شكرًا لك.", copied: "نسخنا البلاغ، الصقه لصاحب اللعبة.", cancel: "", failed: "ما قدرنا ننسخ البلاغ." }[r];
+    btn.hidden = true; msg.textContent = "نرسلها…";
+    msg.textContent = await report(G.id, Q.q, texts) ? "وصلت، شكرًا! نراجعها ونضيفها لو صحيحة." : "حفظناها بجهازك، ونرسلها لما تفتح الموقع مرة ثانية.";
   };
 }
 
@@ -1434,6 +1433,7 @@ soundBtn.onclick = () => { setSoundOn(!isSoundOn()); showSound(); sfx("click"); 
 showSound();
 smoothScroll();
 countVisit();
+sendReports(); // any report that could not be sent last time
 if (location.hash === "#stats") statsScreen(); else if (location.hash === "#teams") openTeams(); else if (location.hash.startsWith("#tj=")) openTeams({ join: location.hash.slice(4) }); else if (PAGES[location.hash.slice(1)]) pageScreen(location.hash.slice(1)); else hubScreen();
 // A link to #about, #privacy or #teams from inside the site (no reload).
 addEventListener("hashchange", () => { const h = location.hash.slice(1); if (PAGES[h]) pageScreen(h); else if (h === "teams") openTeams(); else if (h.startsWith("tj=")) openTeams({ join: h.slice(3) }); });

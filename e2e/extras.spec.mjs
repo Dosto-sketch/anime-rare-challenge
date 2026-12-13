@@ -1,5 +1,7 @@
 import { test, expect } from "@playwright/test";
-import { openGame, watchErrors } from "./helpers.mjs";
+import { decode } from "../js/report.js";
+import { h } from "../js/stats.js";
+import { openGame, watchErrors, question } from "./helpers.mjs";
 
 async function skipRound(page) {
   const asked = [];
@@ -92,4 +94,32 @@ test("install as an app: the button opens pictures of the steps for this device"
     expect(errors).toEqual([]);
     await ctx.close();
   }
+});
+
+test("report a missing answer: kept on the device while offline, sent later, readable again", async ({ page }) => {
+  const store = new Map(); let down = true;
+  await page.addInitScript(() => localStorage.setItem("oddo-stats-dev", "1"));
+  await page.route("https://abacus.jasoncameron.dev/**", async route => {
+    const url = new URL(route.request().url()), [, op, ns, key] = url.pathname.split("/");
+    const headers = { "access-control-allow-origin": "*" };
+    if (down && key.startsWith("rep")) return route.abort();
+    if (op === "hit") store.set(key, (store.get(key) || 0) + 1);
+    if (op === "create") store.set(key, +url.searchParams.get("initializer"));
+    expect(ns).toBe(key.startsWith("rep") ? "oddo-quiz-dev" : ns); // tests never touch the real reports
+    return store.has(key) ? route.fulfill({ status: op === "create" ? 201 : 200, headers, json: { value: store.get(key) } }) : route.fulfill({ status: 404, headers, json: {} });
+  });
+  await page.goto("/");
+  await openGame(page, "letters");
+  await page.locator("#tmr").uncheck();
+  await page.locator("#go").click();
+  const q = await page.locator(".qtext").textContent();
+  for (const w of ["ززز", "ققق", "ككك"]) { await page.fill("#ans", w); await page.click("#f button[type=submit]"); }
+  await page.click("#report");
+  await expect(page.locator("#report-msg")).toContainText("حفظناها بجهازك");
+  down = false;
+  await page.reload();
+  await expect.poll(() => page.evaluate(() => localStorage.getItem("oddo-reports"))).toBe("[]");
+  expect(store.get("rep")).toBe(1);
+  const nums = []; while (store.has(`rep-1-${nums.length}`)) nums.push(store.get(`rep-1-${nums.length}`));
+  expect(decode(nums)).toEqual({ game: "letters", q: h(question(q).q), texts: ["ززز", "ققق", "ككك"] });
 });
