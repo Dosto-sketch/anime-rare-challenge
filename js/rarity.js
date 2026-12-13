@@ -1,7 +1,9 @@
 // How rare an answer is: our own estimate at first, then more and more what players really pick.
 // Our estimate counts as PRIOR_WEIGHT players, so a question nobody has played uses it as is,
 // and after ~10× that many real picks the players' choices make up ~90% of the number.
-export const PRIOR_WEIGHT = 30;
+// (It was 30: with a few dozen players on the site, two or three friends picking the same answer turned a
+// question's order around.)
+export const PRIOR_WEIGHT = 150;
 
 // prior: whole percents (one per answer, ~100 in all); counts: real picks per answer, or null.
 // Returns whole percents from 1 to 99 (an answer is never "free" or worth nothing).

@@ -1,0 +1,639 @@
+{
+ "keep": [
+  "اذكر قائدًا من قادة الفرق الثلاث عشرة (الأصليين)",
+  "اذكر نائب قائد في الغوتي 13",
+  "اذكر عضوًا في الإسبادا",
+  "اذكر صديقًا لإيتشيغو في عالم البشر",
+  "اذكر فردًا من عائلة كوروساكي",
+  "اذكر شخصًا في متجر أوراهارا",
+  "اذكر اسم زانباكتو",
+  "اذكر اسم بانكاي",
+  "اذكر مكانًا في عالم بليتش",
+  "اذكر نوعًا من الكائنات في بليتش",
+  "اذكر تقنية أو قدرة في بليتش",
+  "اذكر شخصًا قاتل إيتشيغو",
+  "اذكر شخصًا درّب إيتشيغو أو علّمه",
+  "اذكر فتاة في بليتش",
+  "اذكر شخصًا من الكوينسي",
+  "اذكر عضوًا في الحرس الملكي (الفرقة صفر)",
+  "اذكر شخصًا من جماعة إكسكيوشن (الفولبرينغرز)",
+  "اذكر قوسًا من أقواس بليتش",
+  "اذكر شخصًا مات في بليتش",
+  "اذكر شخصية من عائلة شيبا",
+  "اذكر شخصًا كان مع إيتشيغو في رحلة إنقاذ روكيا",
+  "اذكر شخصًا كان مع إيتشيغو في هويكو موندو لإنقاذ أوريهيمي",
+  "اذكر تابعًا (فراسيون) لأحد الإسبادا",
+  "اذكر شخصًا استخدم قناع الهولو",
+  "اذكر شخصًا كان في الفرقة 12 أو معهد الأبحاث"
+ ],
+ "q": {
+  "اذكر نائب قائد في الغوتي 13": {
+   "add": [
+    [
+     "ليزا",
+     "Lisa Yadomaru",
+     [
+      "ليزا",
+      "lisa yadomaru",
+      "lisa"
+     ],
+     1
+    ],
+    [
+     "ماشيرو",
+     "Mashiro Kuna",
+     [
+      "ماشيرو",
+      "mashiro kuna",
+      "mashiro"
+     ],
+     1
+    ]
+   ],
+   "del": []
+  },
+  "اذكر عضوًا في الإسبادا": {
+   "add": [
+    [
+     "نيل",
+     "Nelliel Tu Odelschwanck",
+     [
+      "نيل",
+      "nelliel tu odelschwanck",
+      "nel",
+      "nelliel",
+      "نيليل"
+     ],
+     5
+    ],
+    [
+     "لوبي",
+     "Luppi Antenor",
+     [],
+     1
+    ]
+   ],
+   "del": []
+  },
+  "اذكر اسم زانباكتو": {
+   "add": [
+    [
+     "نوزاراشي",
+     "Nozarashi",
+     [],
+     3
+    ],
+    [
+     "مينازوكي",
+     "Minazuki",
+     [],
+     3
+    ],
+    [
+     "ساكانادي",
+     "Sakanade",
+     [],
+     2
+    ],
+    [
+     "سوغيو نو كوتوواري",
+     "Sogyo no Kotowari",
+     [],
+     1
+    ],
+    [
+     "تينكين",
+     "Tenken",
+     [],
+     1
+    ],
+    [
+     "غونريومارو",
+     "Gonryomaru",
+     [],
+     1
+    ],
+    [
+     "فوجي كوجاكو",
+     "Fuji Kujaku",
+     [],
+     1
+    ],
+    [
+     "سوزوموشي",
+     "Suzumushi",
+     [],
+     2
+    ]
+   ],
+   "del": []
+  },
+  "اذكر شخصًا قاتل إيتشيغو": {
+   "add": [
+    [
+     "نويترا",
+     "Nnoitra Gilga",
+     [
+      "نويترا",
+      "nnoitra gilga",
+      "nnoitra",
+      "noitora",
+      "نويتورا"
+     ],
+     4
+    ],
+    [
+     "كيلغي",
+     "Quilge Opie",
+     [
+      "كيلغي",
+      "quilge opie",
+      "quilge"
+     ],
+     2
+    ],
+    [
+     "يامي",
+     "Yammy Llargo",
+     [
+      "يامي",
+      "yammy llargo",
+      "yammy"
+     ],
+     2
+    ],
+    [
+     "زانغيتسو",
+     "Zangetsu (sword)",
+     [
+      "زانغيتسو",
+      "zangetsu (sword)",
+      "zangetsu",
+      "زانجيتسو"
+     ],
+     2
+    ],
+    [
+     "أوريو",
+     "Uryu Ishida",
+     [
+      "أوريو",
+      "uryu ishida",
+      "uryu",
+      "ishida",
+      "اوريو",
+      "ايشيدا",
+      "يوريو"
+     ],
+     2
+    ],
+    [
+     "جيدانبو",
+     "Jidanbo",
+     [],
+     1
+    ],
+    [
+     "دوردوني",
+     "Dordoni",
+     [],
+     1
+    ],
+    [
+     "غانجو",
+     "Ganju Shiba",
+     [
+      "غانجو",
+      "ganju shiba",
+      "ganju",
+      "جانجو"
+     ],
+     1
+    ],
+    [
+     "شينجي",
+     "Shinji Hirako",
+     [
+      "شينجي",
+      "shinji hirako",
+      "shinji",
+      "hirako",
+      "هيراكو"
+     ],
+     1
+    ],
+    [
+     "تشاد",
+     "Yasutora Sado",
+     [
+      "تشاد",
+      "yasutora sado",
+      "chad",
+      "sado",
+      "سادو",
+      "شاد",
+      "تشاد سادو"
+     ],
+     1
+    ],
+    [
+     "آسكين",
+     "Askin Nakk Le Vaar",
+     [
+      "آسكين",
+      "askin nakk le vaar",
+      "askin"
+     ],
+     1
+    ],
+    [
+     "غيريكو",
+     "Giriko Kutsuzawa",
+     [
+      "غيريكو",
+      "giriko kutsuzawa",
+      "giriko"
+     ],
+     1
+    ],
+    [
+     "جاكي",
+     "Jackie Tristan",
+     [
+      "جاكي",
+      "jackie tristan",
+      "jackie"
+     ],
+     1
+    ],
+    [
+     "ساساكيبي",
+     "Chojiro Sasakibe",
+     [
+      "ساساكيبي",
+      "chojiro sasakibe",
+      "sasakibe"
+     ],
+     1
+    ]
+   ],
+   "del": []
+  },
+  "اذكر شخصًا درّب إيتشيغو أو علّمه": {
+   "add": [
+    [
+     "نيمايا",
+     "Oetsu Nimaiya",
+     [
+      "نيمايا",
+      "oetsu nimaiya",
+      "nimaiya"
+     ],
+     2
+    ],
+    [
+     "كيرينجي",
+     "Tenjiro Kirinji",
+     [
+      "كيرينجي",
+      "tenjiro kirinji",
+      "kirinji"
+     ],
+     1
+    ],
+    [
+     "غينجو",
+     "Kugo Ginjo",
+     [
+      "غينجو",
+      "kugo ginjo",
+      "ginjo",
+      "kugo",
+      "جينجو"
+     ],
+     2
+    ]
+   ],
+   "del": []
+  },
+  "اذكر فتاة في بليتش": {
+   "add": [
+    [
+     "ناناو",
+     "Nanao Ise",
+     [
+      "ناناو",
+      "nanao ise",
+      "nanao",
+      "ise"
+     ],
+     2
+    ],
+    [
+     "ماساكي",
+     "Masaki Kurosaki",
+     [
+      "ماساكي",
+      "masaki kurosaki",
+      "masaki",
+      "ام ايتشيغو"
+     ],
+     2
+    ],
+    [
+     "إيساني",
+     "Isane Kotetsu",
+     [
+      "إيساني",
+      "isane kotetsu",
+      "isane"
+     ],
+     1
+    ],
+    [
+     "ليزا",
+     "Lisa Yadomaru",
+     [
+      "ليزا",
+      "lisa yadomaru",
+      "lisa"
+     ],
+     1
+    ],
+    [
+     "ماشيرو",
+     "Mashiro Kuna",
+     [
+      "ماشيرو",
+      "mashiro kuna",
+      "mashiro"
+     ],
+     1
+    ],
+    [
+     "ريروكا",
+     "Riruka Dokugamine",
+     [
+      "ريروكا",
+      "riruka dokugamine",
+      "riruka"
+     ],
+     1
+    ],
+    [
+     "بامبييتا",
+     "Bambietta Basterbine",
+     [
+      "بامبييتا",
+      "bambietta basterbine",
+      "bambietta"
+     ],
+     1
+    ],
+    [
+     "كوكاكو",
+     "Kukaku Shiba",
+     [
+      "كوكاكو",
+      "kukaku shiba",
+      "kukaku"
+     ],
+     1
+    ],
+    [
+     "سينجومارو",
+     "Senjumaru Shutara",
+     [
+      "سينجومارو",
+      "senjumaru shutara",
+      "senjumaru"
+     ],
+     1
+    ],
+    [
+     "أورورو",
+     "Ururu Tsumugiya",
+     [
+      "أورورو",
+      "ururu tsumugiya",
+      "ururu"
+     ],
+     1
+    ],
+    [
+     "جاكي",
+     "Jackie Tristan",
+     [
+      "جاكي",
+      "jackie tristan",
+      "jackie"
+     ],
+     1
+    ],
+    [
+     "ليلينيت",
+     "Lilynette Gingerbuck",
+     [
+      "ليلينيت",
+      "lilynette gingerbuck",
+      "lilynette"
+     ],
+     1
+    ]
+   ],
+   "del": []
+  },
+  "اذكر شخصًا من الكوينسي": {
+   "add": [
+    [
+     "إيتشيغو",
+     "Ichigo Kurosaki",
+     [
+      "إيتشيغو",
+      "ichigo kurosaki",
+      "ichigo",
+      "ايتشيغو",
+      "اتشيغو",
+      "ايشيغو",
+      "كوروساكي",
+      "ايتشيجو",
+      "اتشيجو"
+     ],
+     8
+    ],
+    [
+     "غريمي",
+     "Gremmy Thoumeaux",
+     [],
+     2
+    ],
+    [
+     "جيزيل",
+     "Giselle Gewelle",
+     [],
+     1
+    ],
+    [
+     "كانديس",
+     "Candice Catnipp",
+     [],
+     1
+    ],
+    [
+     "ليلتوتو",
+     "Liltotto Lamperd",
+     [],
+     1
+    ],
+    [
+     "بيرنيدا",
+     "Pernida Parnkgjas",
+     [],
+     1
+    ],
+    [
+     "كاناي",
+     "Kanae Katagiri",
+     [],
+     1
+    ]
+   ],
+   "del": []
+  },
+  "اذكر شخصًا مات في بليتش": {
+   "add": [
+    [
+     "غينجو",
+     "Kugo Ginjo",
+     [
+      "غينجو",
+      "kugo ginjo",
+      "ginjo",
+      "kugo",
+      "جينجو"
+     ],
+     2
+    ],
+    [
+     "هاشفالت",
+     "Jugram Haschwalth",
+     [
+      "هاشفالت",
+      "jugram haschwalth",
+      "haschwalth",
+      "هاشوالث"
+     ],
+     1
+    ],
+    [
+     "بامبييتا",
+     "Bambietta Basterbine",
+     [
+      "بامبييتا",
+      "bambietta basterbine",
+      "bambietta"
+     ],
+     1
+    ],
+    [
+     "آسكين",
+     "Askin Nakk Le Vaar",
+     [
+      "آسكين",
+      "askin nakk le vaar",
+      "askin"
+     ],
+     1
+    ],
+    [
+     "جيرارد",
+     "Gerard Valkyrie",
+     [
+      "جيرارد",
+      "gerard valkyrie",
+      "gerard"
+     ],
+     1
+    ],
+    [
+     "باز بي",
+     "Bazz-B",
+     [
+      "باز بي",
+      "bazz-b",
+      "bazz b",
+      "bazzb"
+     ],
+     1
+    ],
+    [
+     "ليلينيت",
+     "Lilynette Gingerbuck",
+     [
+      "ليلينيت",
+      "lilynette gingerbuck",
+      "lilynette"
+     ],
+     1
+    ],
+    [
+     "هيسانا",
+     "Hisana Kuchiki",
+     [
+      "هيسانا",
+      "hisana kuchiki",
+      "hisana"
+     ],
+     1
+    ]
+   ],
+   "del": []
+  },
+  "اذكر تابعًا (فراسيون) لأحد الإسبادا": {
+   "add": [
+    [
+     "تيسلا",
+     "Tesla Lindocruz",
+     [],
+     1
+    ],
+    [
+     "إيلفورتي",
+     "Yylfordt Granz",
+     [],
+     1
+    ],
+    [
+     "إدراد",
+     "Edrad Liones",
+     [],
+     1
+    ],
+    [
+     "دي روي",
+     "Di Roy Rinker",
+     [],
+     1
+    ]
+   ],
+   "del": []
+  },
+  "اذكر شخصًا استخدم قناع الهولو": {
+   "add": [
+    [
+     "توسين",
+     "Kaname Tosen",
+     [
+      "توسين",
+      "kaname tosen",
+      "tosen",
+      "kaname",
+      "كانامي"
+     ],
+     2
+    ]
+   ],
+   "del": []
+  }
+ }
+}

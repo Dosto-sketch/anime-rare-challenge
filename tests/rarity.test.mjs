@@ -13,9 +13,13 @@ test("a few picks barely move it", () => {
   assert.ok(r[3] <= 5 && r[3] > 1, String(r));
 });
 test("many picks: players decide", () => {
-  const r = blend(prior, [10, 10, 10, 270]); // the "rare" one is what everyone says
+  const r = blend(prior, [50, 50, 50, 1350]); // the "rare" one is what everyone says
   assert.ok(r[3] >= 80, String(r));
   assert.ok(r[0] < 10, String(r));
+});
+test("a handful of picks does not turn the order around", () => {
+  const r = blend([40, 30, 20, 10], [0, 0, 0, 5]);
+  assert.deepEqual([...r].sort((a, b) => b - a), r);
 });
 test("always 1 to 99", () => {
   const r = blend([99, 1], [100000, 0]);

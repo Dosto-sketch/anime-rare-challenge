@@ -47,7 +47,7 @@ function closerElsewhere(Q, ans, x, lx) {
 // `al` is the name we found inside the input, if the match was of that kind.
 function otherName(Q, input, x, ans, al) {
   const tokens = String(input).split(/[\s،,؛;/&+._-]+/).map(norm).filter(Boolean);
-  const grams = new Set([...tokens, ...tokens.slice(1).map((t, i) => tokens[i] + t)]);
+  const grams = new Set([...tokens, ...tokens.slice(1).map((t, i) => tokens[i] + t), ...tokens.slice(2).map((t, i) => tokens[i] + tokens[i + 1] + t)]); // up to three, for "U.S.S"
   // words that are part of one of this answer's own names ("بيغ" in "بيغ مام") don't count
   const mine = g => ans.aliases.some(n => n.includes(g));
   for (const o of Q.names || []) if (o.ans.ent !== ans.ent && o.n.length >= 2 && grams.has(o.n) && !mine(o.n)) return "word";

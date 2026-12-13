@@ -72,3 +72,11 @@ export async function readCounts(gameId, q, answers) {
   }
   return vals.some(v => v === null) ? null : vals;
 }
+
+// A player says their answer was right but isn't on our list. Only a count under a short hash is kept (the
+// service can't store text): it tells us which question has a gap, and a name can be checked against the hash.
+export function countMissing(gameId, q, texts) {
+  if (!live()) return;
+  for (const key of [`m-${gameId}-${h(q)}`, ...texts.slice(0, 3).map(t => `m-${gameId}-${h(q)}-${h(t)}`)])
+    fetch(`${API}/hit/${ANS_NS}/${key}`, { mode: "cors", keepalive: true }).catch(() => {});
+}

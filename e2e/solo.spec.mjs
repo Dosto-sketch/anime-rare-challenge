@@ -41,7 +41,14 @@ test("a whole solo game: several names, a skip, rare answers, final score", asyn
       await expect(page.locator(".strikes i.x")).toHaveCount(2);
       await page.fill("#ans", "ككك"); await page.click("#f button[type=submit]");
       await expect(page.locator(".result-banner.no")).toBeVisible();
+      // "my answer is right": the report carries the question and everything that was typed
+      await page.evaluate(() => { navigator.share = async d => { window.sharedText = d.text; }; });
+      await page.click("#report");
+      await expect(page.locator("#report-msg")).toContainText("شكرًا");
+      const sent = await page.evaluate(() => window.sharedText);
+      for (const part of [Q.q, "ززز", "ققق", "ككك"]) expect(sent).toContain(part);
     } else if (i === 1) {
+      await expect(page.locator("#report")).toHaveCount(0);
       await page.click("#skip");
       await expect(page.locator(".result-banner.no")).toContainText("تخطّى");
     } else {

@@ -65,3 +65,12 @@ export async function shareResult(d) {
   }
   try { await navigator.clipboard.writeText(`${text}\n${d.url}`); return "copied"; } catch { return "downloaded"; }
 }
+
+// Opens the phone's share sheet with plain text (or copies it): "shared" | "cancel" | "copied" | "failed".
+export async function shareText(text) {
+  if (navigator.share) {
+    try { await navigator.share({ text }); return "shared"; }
+    catch (e) { if (e && e.name === "AbortError") return "cancel"; }
+  }
+  try { await navigator.clipboard.writeText(text); return "copied"; } catch { return "failed"; }
+}

@@ -55,7 +55,7 @@ test("two right answers of the same question typed together are rejected everywh
 
 test("a different person's full name does not count as a name it contains", () => {
   check("fb", "", "رونالدو البرازيلي", "Ronaldo Nazario");          // not Cristiano
-  check("bb", "شخصية رئيسية", "والتر جونيور", "WRONG");            // Walter Jr. is not Walter White
+  check("bb", "شخصية ماتت", "والتر جونيور", "WRONG");              // Walter Jr. is not Walter White
   check("bb", "طفلًا في بريكنغ باد", "والتر جونيور", "Walter Jr.");
   check("op", "قوس وانو", "kurozmi orochi", "Orochi");             // a typo in one long name is not two names…
   check("op", "عضوًا في طاقم", "مونكي دي لوفيي", "Luffy");         // …and a typo in the answer still counts

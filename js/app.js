@@ -6,10 +6,10 @@ import { sfx, isSoundOn, setSoundOn } from "./sound.js";
 import { installHTML, bindInstall } from "./install.js";
 import { profile, setName, setPic, picFromFile, cleanName, cleanPic, initial, NAME_MAX } from "./profile.js";
 import { smoothScroll, toTop, rollNumbers, tilt, splitFlap } from "./fx.js";
-import { countVisit, countPlay, readStats, countAnswer, readAnswers, readCounts } from "./stats.js";
+import { countVisit, countPlay, readStats, countAnswer, readAnswers, readCounts, countMissing } from "./stats.js";
 import { blend, cleanRates } from "./rarity.js";
 import { loadSeen, clearSeen, markSeen, orderUnseen } from "./seen.js";
-import { shareResult } from "./share.js";
+import { shareResult, shareText } from "./share.js";
 import { teamsScreen, teamsBack, leaveTeams } from "./teams.js";
 import { PAGES } from "./pages.js";
 import { AVATARS } from "./avatars.js";
@@ -995,6 +995,7 @@ function askScreen(p) {
     const key = v.replace(/\s+/g, " ");
     if (tried.has(key)) { msg.textContent = "جرّبت هذي قبل. اكتب غيرها."; return; }
     tried.add(key); strikes++;
+    ((S.misses ||= [])[S.qi] ||= []).push(key); // for "my answer is right" on the result
     if (strikes >= MAX_STRIKES) return record(p, v, -1);
     sfx("wrong"); markStrikes(strikes);
     msg.textContent = `«${v}» مو من الإجابات. باقي لك ${MAX_STRIKES - strikes === 1 ? "محاولة وحدة" : "محاولتين"}.`;
@@ -1081,6 +1082,7 @@ function reveal() {
   app.innerHTML = `
   <section class="sheet narrow pop in-world" style="--step:${step}ms;--land:${land}ms">
     <div class="answers-now">${banners}</div>
+    ${missHTML()}
     ${paper(`${head}
     <div>
       <p class="real-total" id="real-total" aria-live="polite" hidden></p>
@@ -1099,6 +1101,7 @@ function reveal() {
     <div class="actions next-bar"${worldAttr()}><span></span><button class="btn lg" id="next">${last ? "شوف النتيجة النهائية" : "السؤال التالي"}${ICONS.forward}</button></div>
   </section>`;
   countUp(app.querySelectorAll(".pts[data-count]"), land);
+  wireMiss(Q);
   showRealPicks(Q);
   if (land && !S.online) { // the total waits for the poster too
     const mineNow = S.answers.find(a => a.p === 0), total = hud.querySelector(".pill b");
@@ -1113,6 +1116,21 @@ function reveal() {
     if (S.online) onlineNext();
     else if (last) finish();
     else { S.qi++; beginQuestion(); }
+  };
+}
+
+// Typed something we didn't accept? Let the player say it was right, and send it to whoever runs the game.
+const missed = () => [...new Set(S.misses?.[S.qi] || [])];
+const missHTML = () => missed().length ? `<p class="report"><button class="link-btn" id="report" type="button">إجابتك صحيحة ومو موجودة؟ بلّغنا</button><span id="report-msg" role="status" aria-live="polite"></span></p>` : "";
+function wireMiss(Q) {
+  const btn = app.querySelector("#report");
+  if (!btn) return;
+  const texts = missed(); let sent = false;
+  btn.onclick = async () => {
+    if (!sent) { sent = true; countMissing(G.id, Q.q, texts.map(norm)); }
+    const r = await shareText(`إجابة ناقصة في ODDO\nاللعبة: ${G.name}\nالسؤال: ${Q.q}\nإجابتي: ${texts.join("، ")}`);
+    const msg = app.querySelector("#report-msg");
+    if (msg) msg.textContent = { shared: "شكرًا لك.", copied: "نسخنا البلاغ، الصقه لصاحب اللعبة.", cancel: "", failed: "ما قدرنا ننسخ البلاغ." }[r];
   };
 }
 
