@@ -152,3 +152,21 @@ export function severalNames(Q, input) {
   }
   return ents.size >= 2;
 }
+
+// ---------- The same-word game: two words count as the same when they match after norm(), or are listed together ----------
+export const SYNC_PTS = 100;
+export function syncKey(Q, text) {
+  let k = norm(text);
+  if (k.length >= 5) k = k.replace(/^ال/, "");
+  for (const group of Q.same || []) {
+    const keys = group.map(w => { const n = norm(w); return n.length >= 5 ? n.replace(/^ال/, "") : n; });
+    if (keys.includes(k)) return keys[0];
+  }
+  return k;
+}
+// Everyone's answers to one question -> each player's points (all or nothing).
+export function syncScore(Q, texts) {
+  const keys = texts.map(t => t ? syncKey(Q, t) : "");
+  const all = keys.length > 1 && keys[0] && keys.every(k => k === keys[0]);
+  return { all, pts: all ? SYNC_PTS : 0, keys };
+}

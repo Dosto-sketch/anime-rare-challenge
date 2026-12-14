@@ -77,3 +77,45 @@ test("jam room: a screen and two team phones; only the team on turn can act; a t
   await expect(a.locator(".tm-rank li.first .nm")).toHaveText(await tv.locator(".tm-rank li.first .nm").innerText());
   for (const e of errors) expect(e).toEqual([]);
 });
+
+test("jam room: the code comes first, guests watch the works being picked, and two phones of one team write the same word", async ({ browser }) => {
+  test.setTimeout(180_000);
+  const [host, a, b] = await Promise.all([0, 1, 2].map(async () => (await browser.newContext()).newPage()));
+  const errors = [host, a, b].map(watchErrors);
+  await host.goto("/");
+  await host.locator("#hub-teams").click();
+  await host.locator(".tm-mode .seg[data-mode='room']").click();
+  await expect(host.locator(".tm-work")).toHaveCount(0); // works are chosen inside the room
+  await host.locator("#tm-go").click();
+  const code = (await host.locator(".code").textContent({ timeout: 30_000 })).trim();
+  for (const p of [a, b]) { await p.goto(`/#tj=${code}`); await p.locator("[data-team='1']").click({ timeout: 30_000 }); }
+  await host.locator("[data-team='0']").click();
+  const on = host.locator(".tm-work[aria-pressed=true]");
+  while (await on.count() > 2) await on.first().click();
+  await expect(host.locator("#tm-start")).toBeDisabled();
+  await expect(a.locator(".tm-picked .tm-work")).toHaveCount(2, { timeout: 20_000 });
+  await host.locator(".tm-work[data-id=sync]").click();
+  await expect(a.locator(".tm-picked")).toContainText("كود نيمز", { timeout: 20_000 });
+  await expect(host.locator(".tm-teams .dev")).toHaveCount(3, { timeout: 20_000 });
+  await host.locator("#tm-start").click();
+  for (const p of [host, a, b]) await expect(p.locator(".tm-board")).toBeVisible({ timeout: 20_000 });
+
+  const cell = p => p.locator(".tm-col").nth(2).locator("button.tm-cell:not([disabled])").first();
+  if (await host.locator("#hud .lb-row.on").getAttribute("data-id") === "t0") { // the host's team first: skip it
+    await cell(host).click(); await host.locator("#skip").click(); await host.locator("#tm-next").click();
+  }
+  await cell(a).click({ timeout: 20_000 });
+  await expect(a.locator("#ans")).not.toHaveClass(/veil/, { timeout: 20_000 }); // own phone: nothing to hide
+  await expect(host.locator("#ans")).toHaveCount(0);
+  await b.locator("#ans").fill("قلم", { timeout: 20_000 }); // half typed while the teammate sends
+  await a.locator("#ans").fill("كتاب"); await a.locator("#ans").press("Enter");
+  await expect(a.locator(".tm-wait")).toContainText("ننتظر زميلك", { timeout: 20_000 });
+  await expect(b.locator(".pair-steps i.in")).toHaveCount(1, { timeout: 20_000 });
+  await expect(b.locator("#ans")).toHaveValue("قلم");
+  for (const p of [host, b]) await expect(p.locator("#app")).not.toContainText("كتاب");
+  await b.locator("#ans").fill("كتاب"); await b.locator("#ans").press("Enter");
+  for (const p of [host, a, b]) await expect(p.locator(".sync-verdict.hit")).toContainText("+100", { timeout: 20_000 });
+  await a.locator("#tm-next").click();
+  await expect(host.locator("#hud .lb-row[data-id=t1] b")).toHaveText("100", { timeout: 20_000 });
+  for (const e of errors) expect(e).toEqual([]);
+});

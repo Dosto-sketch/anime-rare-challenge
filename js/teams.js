@@ -5,7 +5,7 @@
 // new state to every device. Only the team whose turn it is can act; the others watch it live.
 // The rules live in teamlogic.js; this file runs the turns and draws the screens.
 import { GAMES, CATS, loadGame } from "./games.js";
-import { findAnswer, prepGame, severalNames } from "./match.js";
+import { findAnswer, prepGame, severalNames, syncScore, SYNC_PTS } from "./match.js";
 import { sfx } from "./sound.js";
 import { countAnswer } from "./stats.js";
 import { loadSeen, clearSeen, markSeen, orderUnseen } from "./seen.js";
@@ -28,11 +28,19 @@ let R = null;            // the room, when every team has its own device
 let draft = null;        // the setup form while it is being filled
 let shown = "", lastSnd = -1, localEnds = 0, sentTimeout = false, dTick = null, aTick = null;
 
-// Games with their own rules (the same-word game) are not on the team board.
+// The same-word game ("كود نيمز"): two members of the team each write one word, hidden from the other, and
+// score only if the words match. No answer list, so no steal (the words are out), no hint and no lock on it.
+const isPair = id => GAMES[id]?.mode === "sync";
+const pairAsk = () => !!P?.cur && isPair(T.board[P.cur.c].id);
+// How many devices play for a team; with two or more, each member writes on their own.
+const teamDevices = i => R ? R.devices().filter(d => d.team === i).length : 0;
+const myId = () => R ? R.ident.id : "";
+
+// A random board leaves the same-word game out: it needs two people in every team.
 const teamIds = () => Object.keys(GAMES).filter(id => !GAMES[id].mode);
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const authority = () => !R || R.host;
-const save = () => { if (authority() && T) try { localStorage.setItem(KEY, JSON.stringify(T)); } catch {} };
+const save = () => { if (authority() && T?.board.length) try { localStorage.setItem(KEY, JSON.stringify(T)); } catch {} };
 const drop = () => { try { localStorage.removeItem(KEY); } catch {} };
 const qCount = id => GAMES[id]?.questions?.length ?? Infinity;
 function saved() { try { return cleanGame(JSON.parse(localStorage.getItem(KEY) || "null"), Object.keys(GAMES)); } catch { return null; } }
@@ -78,12 +86,6 @@ export function teamsScreen(ctx, opts = {}) {
   const resume = saved();
   C.setScreen("teams-setup"); C.toTop(); C.hud.innerHTML = "";
   const online = secureOK && !!globalThis.mqtt;
-  const works = CATS.map(([cat, label]) => {
-    const list = Object.values(GAMES).filter(g => g.cat === cat && !g.mode);
-    return `<div class="tm-cat"><h3>${label}</h3><div class="tm-works">${list.map(g => `
-      <button type="button" class="tm-work" data-id="${g.id}" aria-pressed="${draft.ids.includes(g.id)}" style="--accent:${g.accent}">
-        <img src="img/bg/${g.id}-th.jpg" alt="" decoding="async"><span>${C.esc(g.name)}</span></button>`).join("")}</div></div>`;
-  }).join("");
   const room = draft.mode === "room";
   C.app.innerHTML = `
   <section class="sheet tm-setup pop">
@@ -101,7 +103,7 @@ export function teamsScreen(ctx, opts = {}) {
         <div class="row"><input type="text" id="tm-code" class="code-input" maxlength="${CODE_LEN + 2}" placeholder="${"ABC234".slice(0, CODE_LEN)}" value="${C.esc(opts.join || "")}" autocapitalize="characters" spellcheck="false" aria-label="رمز الجَمعة">
         <button class="btn" type="submit">ادخل${C.ICONS.forward}</button></div>
         <span class="msg" id="tm-jmsg" aria-live="polite"></span>
-        <p class="muted-line">أو جهّزوا جَمعة جديدة تحت، ويدخل الباقي برمزها.</p>
+        <p class="muted-line">أو جهّزوا جَمعة جديدة تحت، ويطلع لكم رمزها على طول. الأعمال تختارونها داخل الغرفة والباقي يشوفون.</p>
       </form>` : ""}
     </div>
     <div class="tm-block">
@@ -111,12 +113,7 @@ export function teamsScreen(ctx, opts = {}) {
         <label class="tm-name" style="--team:${TEAM_COLORS[i]}"><span class="sr">اسم الفريق ${i + 1}</span>
           <input type="text" maxlength="18" data-i="${i}" value="${C.esc(draft.names[i] || "")}" placeholder="${TEAM_NAMES[i]}"></label>`).join("")}</div>
     </div>
-    <div class="tm-block">
-      <h2 class="cat-title">الأعمال <span class="tm-sel" id="tm-sel"></span></h2>
-      <p class="muted-line">اختاروا من ${MIN_CATS} إلى ${MAX_CATS}. كل عمل فيه ${PER_CAT} أسئلة على اللوحة.</p>
-      <div class="tm-quick"><button class="link-btn sm" id="tm-rand" type="button">اختيار عشوائي</button></div>
-      ${works}
-    </div>
+    ${room ? "" : worksHTML()}
     <div class="tm-block tm-opts">
       <label class="switch">${C.ICONS.clock}<span class="grow">مؤقت ${TIME} ثانية لكل سؤال</span><input type="checkbox" id="tm-timer" ${draft.timer ? "checked" : ""}><span class="track"></span></label>
       ${"speechSynthesis" in window ? `<label class="switch">${C.ICONS.mic}<span class="grow">المقدّم يقرأ الأسئلة بصوت${voice ? "" : " (إذا جهازك فيه صوت عربي)"}</span><input type="checkbox" id="tm-voice" ${draft.voice ? "checked" : ""}><span class="track"></span></label>` : ""}
@@ -125,18 +122,10 @@ export function teamsScreen(ctx, opts = {}) {
   </section>`;
   const readNames = () => C.app.querySelectorAll(".tm-name input").forEach(inp => { draft.names[+inp.dataset.i] = inp.value; });
   const redraw = () => { readNames(); teamsScreen(C); };
-  const showSel = () => { $("#tm-sel").textContent = `${draft.ids.length} من ${MAX_CATS}`; };
-  showSel();
+  if (!room) wireWorks(() => {}, redraw);
   C.app.querySelectorAll(".tm-mode .seg").forEach(b => b.onclick = () => { draft.mode = b.dataset.mode; sfx("click"); redraw(); });
   C.app.querySelectorAll(".tm-count:not(.tm-mode) .seg").forEach(b => b.onclick = () => { draft.n = +b.dataset.n; sfx("click"); redraw(); });
   C.app.querySelectorAll(".tm-name input").forEach(inp => inp.oninput = readNames);
-  C.app.querySelectorAll(".tm-work").forEach(b => b.onclick = () => {
-    const id = b.dataset.id, on = draft.ids.includes(id);
-    if (!on && draft.ids.length >= MAX_CATS) { $("#tm-msg").textContent = `الحد ${MAX_CATS} أعمال. شيلوا واحد أول.`; return; }
-    draft.ids = on ? draft.ids.filter(x => x !== id) : [...draft.ids, id];
-    b.setAttribute("aria-pressed", String(!on)); $("#tm-msg").textContent = ""; showSel(); sfx("click");
-  });
-  $("#tm-rand").onclick = () => { draft.ids = shuffle(teamIds()).slice(0, 4); redraw(); };
   $("#tm-timer").onchange = e => { draft.timer = e.target.checked; };
   if ($("#tm-voice")) $("#tm-voice").onchange = e => { draft.voice = e.target.checked; };
   if ($("#tm-join")) $("#tm-join").onsubmit = e => {
@@ -156,27 +145,59 @@ export function teamsScreen(ctx, opts = {}) {
   }
   $("#tm-go").onclick = async () => {
     readNames();
-    if (draft.ids.length < MIN_CATS) { $("#tm-msg").textContent = `اختاروا ${MIN_CATS} أعمال على الأقل.`; return; }
-    $("#tm-go").disabled = true; $("#tm-msg").textContent = "نجهّز اللوحة…";
+    if (!room && draft.ids.length < MIN_CATS) { $("#tm-msg").textContent = `اختاروا ${MIN_CATS} أعمال على الأقل.`; return; }
+    $("#tm-go").disabled = true; $("#tm-msg").textContent = room ? "نفتح الغرفة…" : "نجهّز اللوحة…";
     try { await start(); } catch { $("#tm-go").disabled = false; $("#tm-msg").textContent = "ما قدرنا نحمّل الأسئلة. تأكد من النت وجرّب مرة ثانية."; }
   };
   if (opts.join && validCode(cleanCode(opts.join))) joinRoom(cleanCode(opts.join));
 }
 
-async function loadBoard() { for (const c of T.board) if (!GAMES[c.id].questions) { await loadGame(c.id); prepGame(GAMES[c.id]); } }
+// Choosing the works: on the setup page (one screen), or in the room's lobby where everyone watches the host pick.
+function worksHTML() {
+  return `<div class="tm-block">
+      <h2 class="cat-title">الأعمال <span class="tm-sel" id="tm-sel">${draft.ids.length} من ${MAX_CATS}</span></h2>
+      <p class="muted-line">اختاروا من ${MIN_CATS} إلى ${MAX_CATS}. كل عمل فيه ${PER_CAT} أسئلة على اللوحة.</p>
+      <div class="tm-quick"><button class="link-btn sm" id="tm-rand" type="button">اختيار عشوائي</button></div>
+      ${CATS.map(([cat, label]) => `<div class="tm-cat"><h3>${label}</h3><div class="tm-works">${Object.values(GAMES).filter(g => g.cat === cat).map(g => `
+      <button type="button" class="tm-work" data-id="${g.id}" aria-pressed="${draft.ids.includes(g.id)}" style="--accent:${g.accent}">
+        <img src="img/bg/${g.id}-th.jpg" alt="" decoding="async"><span>${C.esc(g.name)}</span></button>`).join("")}</div></div>`).join("")}
+    </div>`;
+}
+function wireWorks(changed, redraw) {
+  C.app.querySelectorAll(".tm-work").forEach(b => b.onclick = () => {
+    const id = b.dataset.id, on = draft.ids.includes(id);
+    if (!on && draft.ids.length >= MAX_CATS) { $("#tm-msg").textContent = `الحد ${MAX_CATS} أعمال. شيلوا واحد أول.`; return; }
+    draft.ids = on ? draft.ids.filter(x => x !== id) : [...draft.ids, id];
+    b.setAttribute("aria-pressed", String(!on)); $("#tm-sel").textContent = `${draft.ids.length} من ${MAX_CATS}`; sfx("click");
+    changed();
+    $("#tm-msg").textContent = !on && isPair(id) ? "كود نيمز: عضوين من كل فريق، كل واحد يكتب كلمته بالسر." : "";
+  });
+  $("#tm-rand").onclick = () => { draft.ids = shuffle(teamIds()).slice(0, 4); redraw(); };
+}
 
-async function start() {
-  for (const id of draft.ids) { await loadGame(id); prepGame(GAMES[id]); }
-  const picks = id => {
+// A work's questions, loaded and ready to match answers; asked for twice at once, it still loads once.
+const banks = new Map();
+function ready(id) {
+  if (!banks.has(id)) banks.set(id, loadGame(id).then(() => prepGame(GAMES[id])).catch(e => { banks.delete(id); throw e; }));
+  return banks.get(id);
+}
+const loadBoard = (board = T.board) => Promise.all(board.map(c => ready(c.id)));
+
+async function makeBoard(ids) {
+  await Promise.all(ids.map(ready));
+  return newBoard(ids, id => {
     const Qs = GAMES[id].questions;
-    const open = shuffle(Qs.map((_, i) => i)).filter(i => Qs[i].a.length >= MIN_ANSWERS);
+    const open = shuffle(Qs.map((_, i) => i)).filter(i => isPair(id) || Qs[i].a.length >= MIN_ANSWERS);
     const { order, reset } = orderUnseen(open, i => Qs[i].q, loadSeen(id), PER_CAT);
     if (reset) clearSeen(id);
     return order.map(i => [i, Qs[i].a.length]);
-  };
-  const teams = newTeams(draft.n, draft.names);
-  T = { v: 1, mode: draft.mode, code: "", teams, board: newBoard(draft.ids, picks), turn: Math.floor(Math.random() * teams.length), timer: draft.timer, voice: draft.voice };
-  if (T.mode === "room") return openRoom(newCode(), null, false);
+  });
+}
+async function start() {
+  const teams = newTeams(draft.n, draft.names), room = draft.mode === "room";
+  const board = room ? [] : await makeBoard(draft.ids); // a room opens first; its works are chosen in the lobby
+  T = { v: 1, mode: draft.mode, code: "", teams, board, turn: Math.floor(Math.random() * teams.length), timer: draft.timer, voice: draft.voice };
+  if (room) return openRoom(newCode(), null, false);
   const t = T.teams[T.turn];
   set({ part: "board", line: L("أهلًا بالجَمعة! القرعة اختارت ", T.turn, " يبدأون. اختاروا سؤال من اللوحة."), say: `أهلًا بالجمعة! القرعة اختارت ${t.name} يبدأون` });
 }
@@ -189,7 +210,7 @@ function set(next) {
 }
 // Every button calls act(). On one screen and on the host it plays at once; a guest sends it to the host.
 function act(a) {
-  if (authority()) apply(a, { host: true, team: myTeam() });
+  if (authority()) apply(a, { host: true, team: myTeam(), id: myId(), name: R ? profile().name : "" });
   else R.conn.send("up", { t: "act", a });
 }
 function apply(a, who) {
@@ -199,8 +220,15 @@ function apply(a, who) {
   switch (a.type) {
     case "start": {
       if (!who.host || P.part !== "lobby") return;
-      const t = T.teams[T.turn];
-      return set({ part: "board", line: L("يلّا نبدأ! القرعة اختارت ", T.turn, " يبدأون. اختاروا سؤال."), say: `يلا نبدأ! القرعة اختارت ${t.name} يبدأون` });
+      if (draft.ids.length < MIN_CATS || R.starting) return;
+      const t = T.teams[T.turn], mine = R, ids = draft.ids.slice();
+      R.starting = true;
+      makeBoard(ids).then(board => {
+        if (R !== mine || P.part !== "lobby") return;
+        T.board = board; R.banks = bankIds();
+        set({ part: "board", line: L("يلّا نبدأ! القرعة اختارت ", T.turn, " يبدأون. اختاروا سؤال."), say: `يلا نبدأ! القرعة اختارت ${t.name} يبدأون` });
+      }, () => { if (R === mine && $("#tm-msg")) $("#tm-msg").textContent = "ما قدرنا نحمّل الأسئلة. تأكد من النت وجرّب مرة ثانية."; }).finally(() => { mine.starting = false; });
+      return;
     }
     case "pick": {
       if (P.part !== "board" || !may(T.turn)) return;
@@ -211,7 +239,7 @@ function apply(a, who) {
     case "double": case "hint": case "lock": {
       if (P.part !== "ask" || P.cur.steal || !may(P.cur.team)) return;
       const t = T.teams[P.cur.team];
-      if (!t.helpers[a.type]) return;
+      if (!t.helpers[a.type] || (pairAsk() && (a.type === "hint" || P.cur.words.length))) return;
       const cur = { ...P.cur };
       if (a.type === "double") { cur.double = true; t.helpers.double = false; return set({ ...P, cur, line: L("", P.cur.team, " دبّلوا! يا كلها يا بلاش."), say: `${t.name} دبّلوا! يا كلها يا بلاش`, snd: "rare" }); }
       if (a.type === "hint") { const Q = curQ(); cur.hint = hintPicks(Q.a, Q.a.map(x => x[2]), { taken: cur.taken }); t.helpers.hint = false; return set({ ...P, cur, snd: "click" }); }
@@ -222,7 +250,19 @@ function apply(a, who) {
     }
     case "answer": {
       if (P.part !== "ask" || !(may(P.cur.team) || (who.host && a.forced))) return;
+      if (pairAsk()) return resolvePair(a.timeout === true); // skipped, or time is up: judged on what was written
       return resolve(typeof a.text === "string" ? a.text.trim().slice(0, 60) : "", a.timeout === true);
+    }
+    case "word": {
+      if (P.part !== "ask" || !pairAsk() || !may(P.cur.team)) return;
+      const multi = teamDevices(P.cur.team) > 1, text = typeof a.text === "string" ? a.text.trim().slice(0, 40) : "";
+      if (multi && P.cur.by.includes(who.id)) return; // one word per member
+      if (!text && !a.timeout) return;
+      const cur = { ...P.cur, words: [...P.cur.words, { text, who: multi ? String(who.name || "") : "" }], by: [...P.cur.by, who.id] };
+      P = { ...P, cur };
+      if (cur.words.length >= 2 || (a.timeout && !multi)) return resolvePair(a.timeout === true);
+      if (T.timer && !multi) cur.endsAt = Date.now() + TIME * 1000; // the device changes hands: the second member gets full time
+      return set({ ...P, cur, line: L(multi ? "وصلت كلمة! ننتظر العضو الثاني من " : "وصلت الكلمة الأولى! دور العضو الثاني من ", cur.team, "."), say: multi ? "وصلت كلمة" : "وصلت الكلمة الأولى. دور العضو الثاني", snd: "click" });
     }
     case "steal": {
       if (P.part !== "steal" || !(may(P.res.next) || who.host)) return;
@@ -240,11 +280,26 @@ function apply(a, who) {
 function newAsk(c, k, steal, first, taken) {
   const team = steal ? (first + 1) % T.teams.length : T.turn, t = T.teams[team];
   const Q = GAMES[T.board[c].id].questions[T.board[c].cells[k].qi];
-  const cur = { c, k, team, steal, first, double: false, hint: null, lockOn: -1, taken: taken.slice(), locked: !steal && t.locked,
+  const cur = { c, k, team, steal, first, double: false, hint: null, lockOn: -1, taken: taken.slice(), locked: !steal && t.locked && !isPair(T.board[c].id), words: [], by: [],
     x: 0, wrong: [], endsAt: T.timer ? Date.now() + (steal ? STEAL_TIME : TIME) * 1000 : 0 };
   set({ part: "ask", cur,
     line: steal ? L("فرصة سرقة لـ ", team, "! نص النقاط.") : L("", team, `، سؤالكم من ${GAMES[T.board[c].id].name}:`),
-    say: (steal ? `فرصة سرقة لـ ${t.name}! ` : `${t.name}، `) + Q.q });
+    say: isPair(T.board[c].id) ? `${t.name}، الكلمة: ${Q.word}. عضوين منكم، كل واحد يكتب كلمة بالسر` : (steal ? `فرصة سرقة لـ ${t.name}! ` : `${t.name}، `) + Q.q });
+}
+
+// Both words are in (or time is up): the same word scores, anything else is 0, and the turn moves on.
+function resolvePair(timedOut) {
+  const cur = { ...P.cur }, Q = curQ(), cat = T.board[cur.c], cell = cat.cells[cur.k], t = T.teams[cur.team];
+  const words = [0, 1].map(i => cur.words[i] || { text: "", who: "" });
+  const { all } = syncScore(Q, words.map(w => w.text)), pts = all ? SYNC_PTS * (cur.double ? 2 : 1) : 0;
+  const missing = words.some(w => !w.text);
+  cell.done = true; cell.by = all ? cur.team : -1; cell.pts = pts; cell.text = all ? words[0].text : "";
+  t.score += pts;
+  T.turn = (T.turn + 1) % T.teams.length;
+  markSeen(cat.id, Q.q);
+  const say = all ? pick(["نفس الكلمة! عقل واحد.", "تخاطر رسمي! نفس الكلمة."]) : missing ? (timedOut ? "خلص الوقت!" : "تخطّيتوا.") : pick(["لا! كل واحد في وادي.", "مو نفس الكلمة."]);
+  const res = { text: cell.text, idx: -1, why: all ? "ok" : "miss", pts, timedOut, next: -1, words };
+  set({ part: "result", cur, res, line: L(say), say: all ? `${say} ${pts} نقطة لـ ${t.name}` : say, snd: all ? "rare" : "wrong" });
 }
 
 function resolve(text, timedOut) {
@@ -335,21 +390,25 @@ function render() {
   const same = key === shown; shown = key;
   clearInterval(dTick); dTick = null;
   if (!same) C.toTop();
-  ({ lobby: drawLobby, board: drawBoard, ask: drawAsk, steal: drawResult, result: drawResult, final: drawFinal })[P.part]?.(same);
+  const pair = pairAsk();
+  ({ lobby: drawLobby, board: drawBoard, ask: pair ? drawPairAsk : drawAsk, steal: drawResult, result: pair ? drawPairResult : drawResult, final: drawFinal })[P.part]?.(same);
   hudTeams();
 }
 
 const waitLine = team => `<p class="tm-wait">${C.ICONS.clock}<span>ننتظر ${teamTag(team)}…</span></p>`;
 
-function drawLobby() {
+let lobbyHTML = "";
+function drawLobby(same) {
   C.applyTheme("teams");
   const devs = R.devices(), host = R.host;
   const has = i => devs.some(d => d.team === i);
   const missing = T.teams.map((_, i) => i).filter(i => !has(i));
   const link = `${location.origin}${location.pathname}#tj=${R.code}`;
-  C.app.innerHTML = `
-  <section class="sheet narrow pop tm-lobby">
-    ${lineHTML(P.line || L(host ? "الغرفة جاهزة. خلّوا كل فريق يدخل من جهازه بالرمز، ويختار فريقه." : "دخلتوا! اختاروا فريقكم."))}
+  const ids = host ? draft.ids : P.ids, few = ids.length < MIN_CATS;
+  const wait = () => few ? `اختاروا ${MIN_CATS} أعمال على الأقل.` : missing.length ? `ننتظر: ${missing.map(i => C.esc(T.teams[i].name)).join("، ")}` : "";
+  const html = `
+  <section class="sheet narrow tm-lobby">
+    ${lineHTML(P.line || L(host ? "الغرفة جاهزة! أرسلوا الرمز للكل، واختاروا الأعمال وهم يشوفون." : "دخلتوا! اختاروا فريقكم."))}
     <div class="code-wrap"><div class="code" aria-label="رمز الجَمعة" dir="ltr">${C.esc(R.code)}</div><button class="icon-btn copy" id="tm-copy" type="button" aria-label="انسخ رابط الدخول" title="انسخ رابط الدخول">${C.ICONS.copy}</button></div>
     <p class="muted-line tm-center">من «جَمعة» ← «كل فريق بجهازه» ← اكتبوا الرمز. أو افتحوا الرابط المنسوخ.</p>
     <h2 class="cat-title">الفرق</h2>
@@ -358,14 +417,26 @@ function drawLobby() {
         <span class="devs">${devs.filter(d => d.team === i).map(d => `<span class="dev">${C.esc(d.name)}</span>`).join("") || `<span class="none">ما دخل أحد</span>`}</span>
         ${R.team === i ? `<span class="tag-me">جهازكم</span>` : `<button type="button" class="btn ghost sm" data-team="${i}">نحن ${C.esc(t.name)}</button>`}</li>`).join("")}</ul>
     <p class="muted-line tm-me">${R.team >= 0 ? `هالجهاز يلعب لـ ${teamTag(R.team)}. <button class="link-btn sm" id="tm-screen" type="button">${host ? "خلّه شاشة عرض بس" : "أتفرّج بس"}</button>` : host ? "هالجهاز شاشة عرض الحين (تلفزيون مثلًا). لو بتلعبون منه، اختاروا فريقه." : "اختاروا فريقكم من فوق، أو تفرّجوا بس."}</p>
-    <div class="actions"><span class="muted-line" aria-live="polite">${host ? (missing.length ? `ننتظر: ${missing.map(i => C.esc(T.teams[i].name)).join("، ")}` : "") : (R.team >= 0 ? "ننتظر صاحب الغرفة يبدأ…" : "")}</span>
-      ${host ? `<button class="btn lg" id="tm-start" type="button" ${missing.length ? "disabled" : ""}>ابدأوا${C.ICONS.forward}</button>` : ""}</div>
+    ${host ? worksHTML() : `<h2 class="cat-title">الأعمال</h2>
+    ${ids.length ? `<div class="tm-works tm-picked">${ids.map(id => `<div class="tm-work" style="--accent:${GAMES[id].accent}"><img src="img/bg/${id}-th.jpg" alt="" decoding="async"><span>${C.esc(GAMES[id].name)}</span></div>`).join("")}</div>` : ""}
+    <p class="muted-line">صاحب الغرفة يختار الحين، وأي تغيير يطلع لكم هنا.</p>`}
+    ${host ? `<p class="msg" id="tm-msg" aria-live="polite"></p>` : ""}
+    <div class="actions"><span class="muted-line" aria-live="polite">${host ? wait() : (R.team >= 0 ? "ننتظر صاحب الغرفة يبدأ…" : "")}</span>
+      ${host ? `<button class="btn lg" id="tm-start" type="button" ${missing.length || few ? "disabled" : ""}>ابدأوا${C.ICONS.forward}</button>` : ""}</div>
   </section>`;
+  if (same && html === lobbyHTML) return; // the host repeats its state every few seconds: nothing new, nothing redrawn
+  const focus = document.activeElement?.dataset?.id;
+  lobbyHTML = C.app.innerHTML = html;
+  if (!same) $(".tm-lobby").classList.add("pop");
   splitFlap($(".code"), R.code, { animate: !R.flapped }); R.flapped = true;
   $("#tm-copy").onclick = async () => { try { await navigator.clipboard.writeText(link); $("#tm-copy").classList.add("done"); } catch {} };
   C.app.querySelectorAll("[data-team]").forEach(b => b.onclick = () => chooseTeam(+b.dataset.team));
   if ($("#tm-screen")) $("#tm-screen").onclick = () => chooseTeam(-1);
   if ($("#tm-start")) $("#tm-start").onclick = () => act({ type: "start" });
+  if (!host) return;
+  const changed = () => { P = { ...P, ids: draft.ids, seq: P.seq + 1 }; publish(); render(); };
+  wireWorks(changed, changed);
+  if (focus) C.app.querySelector(`.tm-work[data-id="${focus}"]`)?.focus({ preventScroll: true });
 }
 
 function drawBoard() {
@@ -382,7 +453,7 @@ function drawBoard() {
         <div class="tm-head"><img src="img/bg/${c.id}-th.jpg" alt="" decoding="async"><span>${C.esc(GAMES[c.id].name)}</span></div>
         ${c.cells.map((x, k) => x.done
           ? `<div class="tm-cell done" style="--team:${x.by >= 0 ? TEAM_COLORS[x.by] : "transparent"}"><span>${x.by >= 0 ? `${C.esc(T.teams[x.by].name)}<b>+${x.pts}</b>` : "ما أحد جابها"}</span></div>`
-          : `<button type="button" class="tm-cell" data-c="${ci}" data-k="${k}" ${mine ? "" : "disabled"} aria-label="${C.esc(GAMES[c.id].name)}: سؤال فيه ${x.n} إجابة"><b>${x.n}</b><span>إجابة</span></button>`).join("")}
+          : `<button type="button" class="tm-cell" data-c="${ci}" data-k="${k}" ${mine ? "" : "disabled"} aria-label="${C.esc(GAMES[c.id].name)}: ${isPair(c.id) ? `كلمة بـ${SYNC_PTS} نقطة` : `سؤال فيه ${x.n} إجابة`}">${isPair(c.id) ? `<b>${SYNC_PTS}</b><span>نقطة</span>` : `<b>${x.n}</b><span>إجابة</span>`}</button>`).join("")}
       </div>`).join("")}
     </div>
     <div class="actions">${authority() ? `<button class="link-btn" id="tm-end" type="button">إنهاء الجَمعة</button>` : "<span></span>"}<span class="muted-line">الرقم = كم إجابة صحيحة في السؤال. أكثر = فرصة أكبر للنادرة.</span></div>
@@ -399,6 +470,79 @@ function hintHTML(Q, cur) {
     return `<li><span class="clue-word" role="img" aria-label="${n} حروف: ${C.esc(words.map(w => w.map(x => x || "فراغ").join(" ")).join("، "))}">${words.map(w => `<span class="cw">${w.map(x => `<i${x ? "" : ' class="gap"'}>${x ? C.esc(x) : ""}</i>`).join("")}</span>`).join("")}</span><b>+${pointsOf(rates[i], rates) * (cur.double ? 2 : 1)}</b></li>`;
   }).join("")}</ul></div>`;
 }
+const timerHTML = () => T.timer ? `<div class="timer" id="tbar"><div class="track"><div class="fill"></div></div><span class="sec">${C.ICONS.clock}<b id="tsec"></b></span></div>` : "";
+function runTimer(total, onEnd) {
+  if (!T.timer) return;
+  const bar = $("#tbar"), fill = bar.querySelector(".fill"), sec = $("#tsec");
+  const show = () => {
+    const left = Math.max(0, localEnds - Date.now());
+    fill.style.width = (left / total * 100) + "%"; sec.textContent = Math.ceil(left / 1000); bar.classList.toggle("low", left <= 8000);
+    if (left <= 0) onEnd();
+  };
+  show(); dTick = setInterval(show, 250);
+}
+
+// The same-word question. On a shared device the word is typed as dots, so the second member can't read it.
+function drawPairAsk(same) {
+  const cur = P.cur, cat = T.board[cur.c], Q = curQ(), t = T.teams[cur.team], multi = teamDevices(cur.team) > 1, got = cur.by.length;
+  const wrote = multi && cur.by.includes(myId()), mine = canAct() && !wrote;
+  C.applyTheme(cat.id);
+  const fresh = !same || drawPairAsk.got !== got && !multi; drawPairAsk.got = got;
+  if (fresh) sentTimeout = false;
+  const typed = fresh ? "" : $("#ans")?.value ?? "", hadFocus = document.activeElement?.id === "ans";
+  const who = multi ? "كلمتك" : got ? "كلمة العضو الثاني" : "كلمة العضو الأول";
+  const how = multi ? "عضوين من الفريق، كل واحد يكتب كلمة من جهازه. لا تتفقون!" : got ? "العضو الأول خلّص. عطوا الجهاز للثاني بدون ما يعرف الكلمة." : "اختاروا عضوين. الأول يكتب كلمته بالسر، وبعدها يعطي الجهاز للثاني.";
+  const help = (id, label, icon) => mine && !got && t.helpers[id] ? `<button type="button" class="tm-help" id="h-${id}">${icon}<span>${label}</span></button>` : "";
+  const double = help("double", "دبّل نقاطك", `<b class="x2" dir="ltr">×2</b>`);
+  C.app.innerHTML = `
+  <section class="sheet narrow ${same ? "" : "pop"}">
+    ${lineHTML(P.line)}
+    <div class="pair-card"><p class="sync-word">${C.esc(Q.word)}</p>
+    <p class="hint">${how} نفس الكلمة = <b>${SYNC_PTS * (cur.double ? 2 : 1)}</b> نقطة، غيرها صفر.</p></div>
+    ${cur.double ? `<p class="tm-hint"><b class="x2" dir="ltr">×2</b><span>${C.esc(t.name)} دبّلوا نقاط هالكلمة.</span></p>` : ""}
+    ${double ? `<div class="tm-helpers" role="group" aria-label="وسائل المساعدة">${double}</div>` : ""}
+    <p class="pair-steps" role="img" aria-label="وصلت ${got} من كلمتين">${[0, 1].map(i => `<i class="${i < got ? "in" : ""}">${i < got ? C.ICONS.check : i + 1}</i>`).join("")}</p>
+    ${timerHTML()}
+    ${mine ? `<form id="f" class="answer-form" autocomplete="off">
+      <input type="text" id="ans" class="${multi ? "" : "veil"}" aria-label="${who}" placeholder="${who}" maxlength="40" autocorrect="off" spellcheck="false" enterkeyhint="send">
+      <button class="btn" type="submit" aria-label="أرسل"><span>أرسل</span>${C.ICONS.send}</button>
+    </form>
+    <div class="ask-foot">${multi ? "<span></span>" : `<button class="link-btn" id="pair-show" type="button" aria-pressed="false">أظهر اللي أكتبه</button>`}<button class="link-btn" id="skip" type="button">تخطي الكلمة</button></div>
+    <div class="msg" id="msg" aria-live="polite"></div>`
+    : wrote && canAct() ? `<p class="tm-wait">${C.ICONS.check}<span>وصلت كلمتك. ننتظر زميلك…</span></p>` : waitLine(cur.team)}
+  </section>`;
+  runTimer(TIME * 1000, () => { if (mine && !sentTimeout) { sentTimeout = true; act({ type: "word", text: $("#ans")?.value || "", timeout: true }); } });
+  if (!mine) return;
+  const input = $("#ans"), msg = $("#msg");
+  input.value = typed;
+  if (fresh || hadFocus) input.focus();
+  $("#f").onsubmit = e => {
+    e.preventDefault();
+    const v = input.value.trim();
+    if (!v) { msg.textContent = "اكتب كلمة أولًا."; return; }
+    if (v.split(/\s+/).length > 2) { msg.textContent = "كلمة وحدة بس."; return; }
+    input.value = ""; act({ type: "word", text: v });
+  };
+  input.oninput = () => { msg.textContent = ""; };
+  if ($("#pair-show")) $("#pair-show").onclick = e => { const veiled = input.classList.toggle("veil"); e.target.setAttribute("aria-pressed", String(!veiled)); e.target.textContent = veiled ? "أظهر اللي أكتبه" : "أخفِ اللي أكتبه"; input.focus(); };
+  $("#skip").onclick = () => act({ type: "answer", text: "" });
+  if ($("#h-double")) $("#h-double").onclick = () => act({ type: "double" });
+}
+
+function drawPairResult() {
+  const cur = P.cur, res = P.res, Q = curQ(), t = T.teams[cur.team], hit = res.why === "ok";
+  C.applyTheme(T.board[cur.c].id);
+  C.app.innerHTML = `
+  <section class="sheet narrow pop">
+    ${lineHTML(P.line)}
+    <p class="sync-word sm">${C.esc(Q.word)}</p>
+    <div class="sync-verdict ${hit ? "hit" : "miss"}"><b>+${res.pts}</b><span>${C.esc(t.name)}${cur.double ? " · مدبّلة" : ""}: ${hit ? "نفس الكلمة!" : "ما تطابقت الكلمتين."}</span></div>
+    <ul class="sync-groups">${res.words.map((w, i) => `<li class="${hit ? "lead" : ""}"><span class="w">${w.text ? C.esc(w.text) : `<span class="muted">ما كتب شي</span>`}</span><span class="who"><span class="tag">${C.esc(w.who || (i ? "العضو الثاني" : "العضو الأول"))}</span></span></li>`).join("")}</ul>
+    <div class="actions"><span></span>${canAct() || authority() ? `<button class="btn lg" id="tm-next" type="button">${cellsLeft(T.board) ? "رجوع للوحة" : "النتيجة النهائية"}${C.ICONS.forward}</button>` : waitLine(cur.team)}</div>
+  </section>`;
+  if ($("#tm-next")) { $("#tm-next").focus({ preventScroll: true }); $("#tm-next").onclick = () => act({ type: "next" }); }
+}
+
 function drawAsk(same) {
   const cur = P.cur, cat = T.board[cur.c], Q = curQ(), t = T.teams[cur.team], own = !cur.steal, mine = canAct();
   C.applyTheme(cat.id);
@@ -420,7 +564,7 @@ function drawAsk(same) {
       ${helper("hint", "تلميح", C.ICONS.bulb)}
       ${helper("lock", "قفّل الشائعة على فريق", C.ICONS.lock)}
     </div><div class="tm-targets" id="tm-targets" hidden></div>` : ""}
-    ${T.timer ? `<div class="timer" id="tbar"><div class="track"><div class="fill"></div></div><span class="sec">${C.ICONS.clock}<b id="tsec"></b></span></div>` : ""}
+    ${timerHTML()}
     ${mine ? `<form id="f" class="answer-form" autocomplete="off">
       <input type="text" id="ans" aria-label="إجابة الفريق" placeholder="إجابة ${C.esc(t.name)}" enterkeyhint="send">
       <button class="btn" type="submit" aria-label="أرسل"><span>أرسل</span>${C.ICONS.send}</button>
@@ -430,15 +574,7 @@ function drawAsk(same) {
     : `<div class="ask-foot">${strikesHTML(cur)}<span></span></div>${waitLine(cur.team)}`}
     ${cur.wrong.length ? `<p class="tm-tried">جرّبوا: ${cur.wrong.map(w => `<s>${C.esc(w.text)}</s>`).join(" · ")}</p>` : ""}
   </section>`;
-  if (T.timer) {
-    const total = (cur.steal ? STEAL_TIME : TIME) * 1000, bar = $("#tbar"), fill = bar.querySelector(".fill"), sec = $("#tsec");
-    const show = () => {
-      const left = Math.max(0, localEnds - Date.now());
-      fill.style.width = (left / total * 100) + "%"; sec.textContent = Math.ceil(left / 1000); bar.classList.toggle("low", left <= 8000);
-      if (left <= 0 && mine && !sentTimeout) { sentTimeout = true; act({ type: "answer", text: $("#ans")?.value || "", timeout: true }); }
-    };
-    show(); dTick = setInterval(show, 250);
-  }
+  runTimer((cur.steal ? STEAL_TIME : TIME) * 1000, () => { if (mine && !sentTimeout) { sentTimeout = true; act({ type: "answer", text: $("#ans")?.value || "", timeout: true }); } });
   if (!mine) return;
   const input = $("#ans"), msg = $("#msg");
   input.value = same && cur.x === (drawAsk.lastX ?? cur.x) ? typed : ""; drawAsk.lastX = cur.x;
@@ -550,11 +686,13 @@ function lastStat(i) {
 // Topics of a jam room are separate from online rooms: a jam code typed into «أونلاين» finds nothing.
 const secretsFor = code => roomSecrets("jam/" + code);
 
+const bankIds = () => Object.fromEntries(T.board.map(c => [c.id, bankId(GAMES[c.id].questions)]));
+
 async function openRoom(code, line, resumed) {
   T.code = code; save();
   const [secrets, ident] = await Promise.all([secretsFor(code), newIdentity()]);
   const devs = new Map(); // device id → { name, team, seen }
-  R = { host: true, code, team: -1, ident, flapped: false, banks: Object.fromEntries(T.board.map(c => [c.id, bankId(GAMES[c.id].questions)])),
+  R = { host: true, code, team: -1, ident, flapped: false, banks: bankIds(),
     devices: () => [...(R.team >= 0 ? [{ name: profile().name || "المضيف", team: R.team }] : []), ...devs.values()] };
   R.conn = connect({ ...secrets, ident, listen: "up", onReady: () => {}, onMsg: (from, m) => {
     if (!R?.host || !m || typeof m !== "object") return;
@@ -567,7 +705,7 @@ async function openRoom(code, line, resumed) {
     } else if (m.t === "act") {
       const d = devs.get(from); if (!d) return;
       d.seen = Date.now();
-      apply(m.a, { host: false, team: d.team });
+      apply(m.a, { host: false, team: d.team, id: from, name: d.name });
     } else if (m.t === "bye") { devs.delete(from); publish(); if (P.part === "lobby") render(); }
   } });
   // heartbeat: late devices get the state, quiet devices drop off, and a stuck question times out
@@ -578,13 +716,14 @@ async function openRoom(code, line, resumed) {
     publish();
   }, 3000);
   if (resumed) set({ part: "board", line: line || L("رجعنا! دور ", T.turn, "."), say: `رجعنا! دور ${T.teams[T.turn].name}` });
-  else set({ part: "lobby" });
+  else set({ part: "lobby", ids: draft.ids });
 }
 
 function publish() {
   if (!R?.host || !P) return;
   const left = P.part === "ask" && P.cur.endsAt ? Math.max(0, P.cur.endsAt - Date.now()) : 0;
-  R.conn.send("down", { t: "state", tv: TV, T, P: { ...P, left }, banks: R.banks, devs: R.devices().map(d => ({ name: d.name, team: d.team })) });
+  const cur = P.cur && { ...P.cur, words: undefined }; // the words stay here until the result shows them
+  R.conn.send("down", { t: "state", tv: TV, T, P: { ...P, cur, left }, banks: R.banks, devs: R.devices().map(d => ({ name: d.name, team: d.team })) });
   if (P.part === "ask" && P.cur.endsAt) localEnds = P.cur.endsAt;
 }
 
@@ -607,14 +746,16 @@ async function joinRoom(code) {
     if (R.hostId && from !== R.hostId && Date.now() - R.seen < 10000) return; // a new host only once the old one is gone
     if (m.t === "bye") { if (from === R.hostId) return ended("صاحب الغرفة طلع من الجَمعة."); return; }
     if (m.t !== "state" || m.tv !== TV) return;
-    const g = cleanGame(m.T, Object.keys(GAMES));
+    const g = cleanGame(m.T, Object.keys(GAMES), undefined, m.P?.part === "lobby");
     if (!g) return;
-    try { for (const c of g.board) if (!GAMES[c.id].questions) { await loadGame(c.id); prepGame(GAMES[c.id]); } } catch { return; }
+    try { await loadBoard(g.board); } catch { return; }
     if (R !== mine) return;
     if (g.board.some(c => m.banks?.[c.id] !== bankId(GAMES[c.id].questions))) return ended("نسخة الأسئلة عندكم غير عن صاحب الغرفة. خلّوا الكل يحدّث الصفحة.");
     const p = cleanPlay(m.P, g);
     if (!p) return;
+    if (from === R.hostId && P && p.seq < P.seq) return; // loading made an older state arrive last
     R.hostId = from; R.seen = Date.now();
+    if (p.ids) p.ids.forEach(id => ready(id).catch(() => {})); // the chosen works load while waiting
     devs = Array.isArray(m.devs) ? m.devs.slice(0, 40).map(d => ({ name: cleanName(d?.name) || "جهاز", team: Number.isInteger(d?.team) ? d.team : -1 })) : [];
     T = g;
     if (p.part === "ask" && T.timer) localEnds = Date.now() + p.left;
@@ -640,6 +781,7 @@ function cleanPlay(p, g) {
     const str = (x, m) => typeof x === "string" ? x.slice(0, m) : "";
     const line = Array.isArray(p.line) ? [str(p.line[0], 200), int(p.line[1], 0, n - 1) ? p.line[1] : -1, str(p.line[2], 200)] : null;
     const out = { seq: p.seq, part: p.part, line, say: "", snd: ["click", "rare", "correct", "wrong", "win"].includes(p.snd) ? p.snd : null, cur: null, res: null, left: 0 };
+    if (p.part === "lobby") out.ids = (Array.isArray(p.ids) ? p.ids : []).filter((id, i, all) => Object.hasOwn(GAMES, id) && all.indexOf(id) === i).slice(0, MAX_CATS);
     if (["ask", "steal", "result"].includes(p.part)) {
       const c = p.cur || {};
       if (!int(c.c, 0, g.board.length - 1) || !int(c.k, 0, g.board[c.c].cells.length - 1) || !int(c.team, 0, n - 1)) return null;
@@ -647,11 +789,13 @@ function cleanPlay(p, g) {
       out.cur = { c: c.c, k: c.k, team: c.team, steal: c.steal === true, first: int(c.first, -1, n - 1) ? c.first : -1, double: c.double === true, locked: c.locked === true,
         hint: Array.isArray(c.hint) ? c.hint.filter(x => int(x, 0, Q.a.length - 1)).slice(0, 2) : null, lockOn: int(c.lockOn, -1, n - 1) ? c.lockOn : -1,
         taken: Array.isArray(c.taken) ? c.taken.filter(x => int(x, 0, Q.a.length - 1)).slice(0, 20) : [], endsAt: 0,
+        words: [], by: Array.isArray(c.by) ? c.by.slice(0, 2).map(x => str(x, 80)) : [],
         x: int(c.x, 0, 3) ? c.x : 0, wrong: Array.isArray(c.wrong) ? c.wrong.slice(0, 3).map(w => ({ text: str(w?.text, 60), why: ["miss", "taken", "locked"].includes(w?.why) ? w.why : "miss" })) : [] };
       if (p.part !== "ask") {
         const r = p.res || {};
         if (!int(r.idx, -1, Q.a.length - 1) || !["ok", "miss", "locked", "taken"].includes(r.why)) return null;
-        out.res = { text: str(r.text, 60), idx: r.idx, why: r.why, pts: int(r.pts, 0, 400) ? r.pts : 0, timedOut: r.timedOut === true, next: int(r.next, -1, n - 1) ? r.next : -1 };
+        out.res = { text: str(r.text, 60), idx: r.idx, why: r.why, pts: int(r.pts, 0, 400) ? r.pts : 0, timedOut: r.timedOut === true, next: int(r.next, -1, n - 1) ? r.next : -1,
+          words: [0, 1].map(i => ({ text: str(r.words?.[i]?.text, 40), who: cleanName(str(r.words?.[i]?.who, 40)) })) };
         if (p.part === "steal" && out.res.next < 0) return null;
       }
       out.left = int(p.left, 0, TIME * 1000) ? p.left : 0;

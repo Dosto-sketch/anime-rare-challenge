@@ -68,3 +68,38 @@ test("a team game: double, lock, steal, resume after a reload, final standings",
   await expect(page.locator(".roast")).toHaveCSS("opacity", "1");
   expect(errors).toEqual([]);
 });
+
+// The same-word game on the board: two members write in turn on one device, the first word hidden.
+test("a team game with the same-word game: a match scores 100, a doubled one 200, a mismatch 0 and no steal", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/");
+  await page.locator("#hub-teams").click();
+  while (await page.locator(".tm-work[aria-pressed=true]").count() > 2) await page.locator(".tm-work[aria-pressed=true]").first().click();
+  await page.locator(".tm-work[data-id=sync]").click();
+  await expect(page.locator("#tm-msg")).toContainText("عضوين");
+  await page.locator("#tm-go").click();
+  const cell = () => page.locator(".tm-col").nth(2).locator("button.tm-cell").first();
+  await expect(cell()).toContainText("100");
+  const on = () => page.locator("#hud .lb-row.on").evaluate(el => el.dataset.id), score = id => page.locator(`#hud .lb-row[data-id=${id}] b`);
+  const first = await on();
+  await cell().click();
+  await page.locator("#h-double").click();
+  await expect(page.locator("#ans")).toHaveClass(/veil/);
+  await page.fill("#ans", "كتاب"); await page.press("#ans", "Enter");
+  await expect(page.locator(".pair-steps i.in")).toHaveCount(1);
+  await expect(page.locator("#ans")).toHaveValue("");
+  await expect(page.locator("#app")).not.toContainText("كتاب"); // the second member can't read it
+  await page.fill("#ans", "الكتاب"); await page.press("#ans", "Enter");
+  await expect(page.locator(".sync-verdict.hit")).toContainText("+200");
+  await expect(score(first)).toHaveText("200");
+  await page.click("#tm-next");
+  const second = await on(); expect(second).not.toBe(first);
+  await cell().click();
+  for (const w of ["قلم", "سيارة"]) { await page.fill("#ans", w); await page.press("#ans", "Enter"); }
+  await expect(page.locator(".sync-verdict.miss")).toContainText("+0");
+  await expect(page.locator("#tm-steal")).toHaveCount(0);
+  await expect(page.locator(".sync-groups")).toContainText("سيارة");
+  await page.click("#tm-next");
+  expect(await on()).toBe(first);
+  expect(errors).toEqual([]);
+});

@@ -7,6 +7,8 @@ import { pointsOf } from "./rarity.js";
 //     double  this question counts ×2 (a miss still scores 0)
 //     lock    pick a team: on its next own question, the three most common answers score 0
 //     hint    shows two answers worth more than the obvious ones, with about half their letters
+// - The same-word game on the board has its own rule: two members each write a word; a match is 100, else 0,
+//   and nobody steals it. A lock waits for the team's next question with an answer list.
 // The turn always moves on to the next team after a question, whoever scored.
 
 export const TEAM_NAMES = ["الصقور", "النمور", "الذئاب", "النسور"];
@@ -74,11 +76,11 @@ export function standings(teams) {
 }
 
 // A saved game (from localStorage) checked before it is trusted. Returns the game or null.
-export function cleanSaved(g, knownIds) {
+export function cleanSaved(g, knownIds, lobby = false) { // lobby: a room still choosing its works has no board yet
   try {
     if (!g || g.v !== 1 || !Array.isArray(g.teams) || !Array.isArray(g.board)) return null;
     if (g.teams.length < MIN_TEAMS || g.teams.length > MAX_TEAMS) return null;
-    if (!g.board.length || g.board.length > MAX_CATS || !g.board.every(c => knownIds.includes(c.id) && Array.isArray(c.cells))) return null;
+    if ((!g.board.length && !lobby) || g.board.length > MAX_CATS || !g.board.every(c => knownIds.includes(c.id) && Array.isArray(c.cells))) return null;
     if (!Number.isInteger(g.turn) || g.turn < 0 || g.turn >= g.teams.length) return null;
     if (!g.teams.every(t => typeof t.name === "string" && Number.isFinite(t.score) && t.helpers && typeof t.helpers === "object")) return null;
     if (!g.board.every(c => c.cells.every(x => Number.isInteger(x.qi) && x.qi >= 0 && typeof x.done === "boolean"))) return null;
@@ -88,8 +90,8 @@ export function cleanSaved(g, knownIds) {
 
 // A game from somewhere we don't trust (this device's storage, or a room host): rebuilt field by field,
 // so only plain numbers, short names and known works get through, and colours always come from us.
-export function cleanGame(g, knownIds, qCount = () => Infinity) {
-  if (!cleanSaved(g, knownIds)) return null;
+export function cleanGame(g, knownIds, qCount = () => Infinity, lobby = false) {
+  if (!cleanSaved(g, knownIds, lobby)) return null;
   try {
     const n = g.teams.length, int = (x, lo, hi) => Number.isInteger(x) && x >= lo && x <= hi;
     const teams = g.teams.map((t, i) => ({

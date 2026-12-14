@@ -1,7 +1,7 @@
 import { GAMES, CATS, loadGame } from "./games.js";
 import { tierOf, ICONS, LOGO, esc } from "./ui.js";
 import { drawLeaderboard } from "./board.js";
-import { findAnswer, pointsFor, prepGame, severalNames, norm } from "./match.js";
+import { findAnswer, pointsFor, prepGame, severalNames, norm, syncScore, SYNC_PTS } from "./match.js";
 import { sfx, isSoundOn, setSoundOn } from "./sound.js";
 import { installHTML, bindInstall } from "./install.js";
 import { profile, setName, setPic, picFromFile, cleanName, cleanPic, initial, NAME_MAX } from "./profile.js";
@@ -46,22 +46,6 @@ const TIME_LIMIT = 30;
 // ---------- The same-word game ("كود نيمز", G.mode "sync") ----------
 // A word on screen; every player in the room writes one word; the room scores only when ALL wrote the same one.
 const isSync = () => G.mode === "sync";
-const SYNC_PTS = 100;
-function syncKey(Q, text) {
-  let k = norm(text);
-  if (k.length >= 5) k = k.replace(/^ال/, "");
-  for (const group of Q.same || []) {
-    const keys = group.map(w => { const n = norm(w); return n.length >= 5 ? n.replace(/^ال/, "") : n; });
-    if (keys.includes(k)) return keys[0];
-  }
-  return k;
-}
-// Everyone's answers to one question -> each player's points (all or nothing).
-function syncScore(Q, texts) {
-  const keys = texts.map(t => t ? syncKey(Q, t) : "");
-  const all = keys.length > 1 && keys[0] && keys.every(k => k === keys[0]);
-  return { all, pts: all ? SYNC_PTS : 0, keys };
-}
 
 
 // ---------- Switching games ----------
