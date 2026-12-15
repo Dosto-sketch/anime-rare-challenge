@@ -13,7 +13,7 @@ import { profile, cleanName } from "./profile.js";
 import { CODE_LEN, secureOK, newCode, cleanCode, validCode, roomSecrets, newIdentity, connect, bankId } from "./net.js";
 import { splitFlap } from "./fx.js";
 import { drawLeaderboard } from "./board.js";
-import { pointsOf } from "./rarity.js";
+import { pointsOf, pctText } from "./rarity.js";
 import {
   newTeams, newBoard, cellsLeft, scoreAnswer, hintPicks, maskAnswer, standings, cleanGame, commonIdx,
   MIN_TEAMS, MAX_TEAMS, MIN_CATS, MAX_CATS, PER_CAT, LOCKED_TOP, TEAM_NAMES, TEAM_COLORS,
@@ -688,7 +688,7 @@ function drawResult() {
           <li class="${i === idx ? "picked" : ""}${lockedSet.has(i) ? " locked" : ""}" data-tier="${C.tierOf(pct, rates).id}" style="--i:${Math.min(n, 20)}">
             <span class="dot"></span>
             <span class="name">${C.esc(a[0])}<small>${C.esc(a[1])}</small>${i === idx ? `<span class="tag">${C.esc(t.name)}</span>` : ""}${lockedSet.has(i) ? `<span class="tag">مقفولة</span>` : ""}${takenEnts.has(a.ent) && a.ent !== myEnt && i !== idx ? `<span class="tag">مأخوذة</span>` : ""}</span>
-            <span class="pct">${pct}٪</span><span class="p">${pointsOf(pct, rates)}</span>
+            <span class="pct" dir="ltr">${pctText(pct).replace("أقل من ", "&lt;")}</span><span class="p">${pointsOf(pct, rates)}</span>
             <span class="bar" style="width:calc((100% - 28px) * ${(pct / maxPct).toFixed(3)})"></span>
           </li>`).join("")}
       </ul>

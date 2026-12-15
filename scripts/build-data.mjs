@@ -40,17 +40,30 @@ const review = id => { const u = new URL(`fix/${id}.json`, SRC); return existsSy
 //   al: English name -> more ways to write it.   q: question (its final wording) -> { add: [...], del: [...] } as above.
 const extra = id => { const u = new URL(`more/${id}.json`, SRC); return existsSync(u) ? JSON.parse(readFileSync(u, "utf8")) : { al: {}, q: {} }; };
 
-// Shares that add up to exactly 100, each 1..99 (largest remainder).
+// Shares of about 100, to a hundredth of a percent, each 0.05..99. (They were whole percents: in a question with fifty
+// answers two thirds of them came out as 1%, so a well-known answer was worth as much as a forgotten one.)
 export function shares(weights) {
   const sum = weights.reduce((s, w) => s + w, 0);
-  const raw = weights.map(w => w / sum * 100);
-  const out = raw.map(r => Math.max(1, Math.floor(r)));
-  let left = 100 - out.reduce((s, v) => s + v, 0);
-  const order = raw.map((r, i) => [r - Math.floor(r), i]).sort((a, b) => b[0] - a[0]).map(x => x[1]);
-  for (let k = 0; left > 0; k++) { out[order[k % order.length]]++; left--; }
-  const big = raw.map((r, i) => [r, i]).sort((a, b) => b[0] - a[0]).map(x => x[1]);
-  for (let k = 0; left < 0; k++) { const i = big[k % big.length]; if (out[i] > 1) { out[i]--; left++; } }
-  return out.map(v => Math.min(99, v));
+  return weights.map(w => Math.min(99, Math.max(.05, +(w / sum * 100).toFixed(3))));
+}
+
+// Answers our estimate gave the same number are put in order by fame (then by their order in the source), each a little
+// under the one before it and never below the next number down: without it a tail of twenty equals had no rarest answer.
+// said: what a simulated player answered by themselves (data-src/said/<id>.json), first thought first. Such an answer
+// is never among the rarest: it counts at least as much as the one that stands 60% of the way down.
+export function spread(rows, fameOf, said = []) {
+  const at = i => { const k = said.indexOf(i); return k < 0 ? 99 : k; };
+  const sorted = rows.map(x => x[1]).sort((a, b) => b - a), floor = rows.length >= 10 ? sorted[Math.floor(rows.length * .6)] * 1.05 : 0;
+  const s = rows.map(([i, v], k) => ({ i, v: at(i) < 99 ? Math.max(v, floor) : v, k }))
+    .sort((a, b) => b.v - a.v || at(a.i) - at(b.i) || fameOf(b.i) - fameOf(a.i) || a.k - b.k);
+  for (let x = 0; x < s.length;) {
+    let y = x; while (y < s.length && s[y].v === s[x].v) y++;
+    const v = s[x].v, low = Math.max(.8 * v, v - .8 * (v - (s[y]?.v ?? 0))), n = y - x;
+    for (let k = x; k < y; k++) s[k].v = Math.max(.05, +(v - (v - low) * (k - x) / n).toFixed(3));
+    x = y;
+  }
+  const sum = s.reduce((t, o) => t + o.v, 0);
+  return s.map(o => [o.i, Math.min(99, Math.max(.05, +(o.v / sum * 100).toFixed(3)))]);
 }
 
 const MEASURES = [["w", n => Math.pow(n, 1.5)], ["p", n => Math.pow(n, 0.75)]];
@@ -135,7 +148,9 @@ async function build(id) {
     const s = shares(rows.map(x => x[1]));
     return rows.map((x, k) => [x[0], s[k]]).sort((a, b) => b[1] - a[1]);
   };
-  const finish = (q, rows) => { const m = more.q[q]; if (!m) return [q, rows]; usedMore.add(q); return [q, addTo(rows, m, q)]; };
+  const saidPath = new URL(`said/${id}.json`, SRC), saidOf = existsSync(saidPath) ? JSON.parse(readFileSync(saidPath, "utf8")) : {};
+  const settle = (q, rows) => spread(rows, i => ents[i][2] || 1, (saidOf[q] || []).map(en => ents.findIndex(e => e[1] === en)));
+  const finish = (q, rows) => { const m = more.q[q]; if (!m) return [q, settle(q, rows)]; usedMore.add(q); return [q, settle(q, addTo(rows, m, q))]; };
   const fix = review(id), keep = fix.keep && new Set(fix.keep), used = new Set();
   const keyByEn = new Map(Object.keys(E).map(k => [E[k][1], k]));
   const dropped = src.Q.filter(([q]) => badQuestion(q, id));

@@ -1,0 +1,22 @@
+{
+ "لو كنت جيعان، وش بتاكل؟": [ "Burger", "Shawarma", "Kabsa", "Pizza", "Meat", "pasta", "Sandwich", "Indomie", "dates", "Broast", "Shakshuka", "فول", "marqooq", "jareesh", "fish", "kebab", "samosa", "pastries"
+ ],
+ "لو قمت من النوم، وش أول شي بتسويه؟": [ "Wash my face", "Drink water", "Pray", "Coffee", "Check my phone", "Turn off the alarm", "Bathroom", "Brush my teeth", "Eat", "Stretch", "Shower", "Make the bed", "أقول الحمد لله", "Sleep more"
+ ],
+ "لو جاك زكام، وش بتسوي؟": [ "Tea", "Lemon", "anise", "Panadol", "Sleep", "Ginger", "Hospital", "Honey", "Soup", "فيتامين سي", "أدول", "كمامة", "Rest", "Vicks", "Milk"
+ ],
+ "وش أكثر شي تحطه في الشاي؟": [ "Sugar", "Mint", "Milk", "Cardamom", "Ginger", "Lemon", "Honey", "Basil", "Sage", "زعفران", "قرفة", "cloves", "sweetener", "anise", "chamomile"
+ ],
+ "وش تحط على البطاطس المقلية؟": [ "Ketchup", "Salt", "Mayonnaise", "Hot sauce", "Garlic", "خل", "Cheese", "بهارات", "فلفل", "pickles", "مستردة", "Barbecue sauce", "زعتر"
+ ],
+ "وش أكثر شي يضيع منك؟": [ "Phone", "Keys", "Charger", "Time", "Pen", "Glasses", "Headphones", "Wallet", "Money", "Remote", "الكمامة", "Lighter", "my temper", "Shmagh"
+ ],
+ "وين تروح في الإجازة؟": [ "Travel", "مكة", "Eastern Province", "دبي", "Riyadh", "جدة", "الطايف", "أبها", "تركيا", "Desert trip", "the north", "the south", "الديرة", "Egypt", "Maldives", "لندن", "Bahrain", "AlUla", "Yanbu", "Jazan", "Grandma's house", "Home", "Al Baha", "Malaysia", "Georgia"
+ ],
+ "وش أكثر كلمة تقولها في يومك؟": [ "الحمد لله", "Yalla", "أيوه", "لا", "Okay", "Wallah", "Inshallah", "استغفر الله", "لا حول ولا قوة إلا بالله", "سبحان الله", "يا رب", "Hi", "fine", "oh God", "ugh", "وش", "بسم الله", "God help", "no god but God", "I mean", "man"
+ ],
+ "وش أكثر شي تحتاجه في حياتك؟": [ "Money", "Health", "Eat", "Water", "air", "Sleep", "Peace of mind", "الله", "دعاء", "Family", "patience", "جوال", "أصدقاء", "Love", "stability", "Happiness", "إيمان", "Slow internet", "دعم", "attention", "Work"
+ ],
+ "وش أكثر شي تشتريه من البقالة؟": [ "خبز", "Milk", "Water", "Soft drink", "chips", "دخان", "Juice", "Shakshuka", "rice", "Sugar", "Tea", "Laban", "مناديل", "Cheese", "حلاوة", "بسكوت", "Coffee", "زبادي", "chocolate", "كيك", "Energy drink", "dates"
+ ]
+}

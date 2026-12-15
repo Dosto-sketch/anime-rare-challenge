@@ -8,7 +8,7 @@ import { profile, setName, setPic, picFromFile, cleanName, cleanPic, initial, NA
 import { smoothScroll, toTop, rollNumbers, tilt, splitFlap } from "./fx.js";
 import { countVisit, countPlay, readStats, countAnswer, readAnswers, readCounts } from "./stats.js";
 import { report, sendReports } from "./report.js";
-import { blend, cleanRates } from "./rarity.js";
+import { blend, cleanRates, pctText } from "./rarity.js";
 import { loadSeen, clearSeen, markSeen, orderUnseen } from "./seen.js";
 import { shareResult } from "./share.js";
 import { teamsScreen, teamsBack, leaveTeams } from "./teams.js";
@@ -1045,7 +1045,7 @@ function answerDoc(a, Q, rates, name) {
     <span class="by-head" lang="${/[\u0600-\u06ff]/.test(head) ? "ar" : "en"}">${esc(head)}</span>
     ${name}
     <span class="ans${ans.length > 14 ? " long" : ""}">${hit ? esc(ans) : ans}</span>
-    ${hit ? `${G.poster.mult > 1 ? `<span class="by-sum" dir="auto">${money(a.pts)}</span>` : ""}<span class="sub">اختارها ${pct}٪</span>` : ""}
+    ${hit ? `${G.poster.mult > 1 ? `<span class="by-sum" dir="auto">${money(a.pts)}</span>` : ""}<span class="sub">اختارها ${pctText(pct)}</span>` : ""}
     <span class="by-stamp">${hit ? `<small>${t.name}</small>` : ""}<b class="pts" ${hit ? `data-count="${a.pts}"` : ""}>+${a.pts}</b></span>
   </article>`;
 }
@@ -1083,7 +1083,7 @@ function reveal() {
           <li class="${pickedBy[i] ? "picked" : ""}" data-tier="${tierOf(pct, rates).id}" style="--i:${Math.min(n, 20)}">
             <span class="dot" title="${tierOf(pct, rates).name}"></span>
             <span class="name">${esc(a[0])}<small>${esc(a[1])}</small><span class="real" data-a="${esc(a[1])}"></span>${pickedBy[i] ? pickedBy[i].map(n => `<span class="tag">${S.vs ? esc(n) : "اخترتها"}</span>`).join("") : ""}</span>
-            <span class="pct">${pct}٪</span>
+            <span class="pct" dir="ltr">${pctText(pct).replace("أقل من ", "&lt;")}</span>
             <span class="p">${pointsFor(pct, rates)}</span>
             <span class="bar" style="width:calc((100% - 28px) * ${(pct / maxPct).toFixed(3)})"></span>
           </li>`).join("")}

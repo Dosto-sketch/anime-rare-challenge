@@ -1,0 +1,28 @@
+{
+ "اذكر ملكًا من آل تارغاريان": [ "Aegon the Conqueror", "Aegon V the Unlikely", "Aegon III", "Aegon II", "Jaehaerys I", "Maegor the Cruel", "Aerys II", "Viserys I", "Daeron I the Young Dragon", "Aerys I"
+ ],
+ "اذكر تنينًا شهيرًا من تاريخ آل تارغاريان": [ "Balerion", "Meraxes", "Vhagar", "Viserion", "Caraxes", "Syrax", "Sunfyre", "Vermithor", "Silverwing", "Dreamfyre", "Drogon", "Meleys"
+ ],
+ "اذكر شعارًا لبيت عظيم": [ "Direwolf", "Lion", "Three-headed dragon", "Rose", "Sun and spear", "Trout", "Kraken", "Falcon and moon"
+ ],
+ "اذكر قلعة رئيسية لأحد البيوت العظيمة": [ "Winterfell", "Casterly Rock", "Highgarden", "The Eyrie", "Riverrun", "Sunspear", "Storm's End", "Pyke", "Dragonstone"
+ ],
+ "اذكر لقبًا يُمنح للأبناء غير الشرعيين في وستروس": [ "Snow", "Storm", "Rivers", "Hill", "Sand", "Stone", "Flowers", "Waters", "Pyke"
+ ],
+ "اذكر كتابًا لمارتن يدور في عالم وستروس": [ "The Mystery Knight", "Fire & Blood", "The Sworn Sword", "A Dance with Dragons", "A Storm of Swords", "A Clash of Kings", "A Game of Thrones", "A Feast for Crows", "The World of Ice & Fire", "The Princess and the Queen", "The Hedge Knight"
+ ],
+ "اذكر تنينًا من زمن رقصة التنانين": [ "Vhagar", "Syrax", "Caraxes", "Meleys", "Sunfyre", "Dreamfyre", "Vermax", "Arrax", "Silverwing", "Vermithor", "Seasmoke", "Stormcloud", "Tessarion", "Morning", "Moondancer"
+ ],
+ "اذكر امرأة من آل تارغاريان": [ "Rhaenyra Targaryen", "Rhaenys Targaryen", "Helaena Targaryen", "Baela Targaryen", "Rhaena Targaryen", "Daenerys Targaryen", "Alysanne Targaryen", "Visenya Targaryen", "Naerys Targaryen", "Rhaelle Targaryen", "Rhaella Targaryen"
+ ],
+ "اذكر شخصًا جلس على العرش الحديدي": [ "Aegon V the Unlikely", "Aegon II", "Aegon III", "Aegon the Conqueror", "Maegor the Cruel", "Viserys I", "Robert Baratheon", "Joffrey Baratheon", "Tommen Baratheon", "Cersei Lannister"
+ ],
+ "اذكر مكانًا يقع في إيسوس": [ "Braavos", "Pentos", "Meereen", "Yunkai", "Astapor", "Lys", "Tyrosh", "Valyria", "Volantis"
+ ],
+ "اذكر مكانًا يقع في وستروس": [ "King's Landing", "Winterfell", "The Wall", "Dragonstone", "Casterly Rock", "Riverrun", "Highgarden", "Sunspear", "Ashford Meadow", "Storm's End", "The Eyrie"
+ ],
+ "اذكر شيئًا يرتبط بعقيدة السبعة": [ "The Mother", "The Father", "The Maiden", "The Crone", "The Smith", "The Warrior", "The Stranger", "Sept", "Seven-pointed star"
+ ],
+ "اذكر شخصية من رواية «فارس السياج»": [ "Ser Duncan the Tall", "Egg", "Lyonel Baratheon", "Raymun Fossoway", "Steffon Fossoway", "Aerion Brightflame", "Maekar Targaryen", "Daeron the Drunken", "Tanselle Too-Tall", "Baelor Breakspear"
+ ]
+}

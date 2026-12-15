@@ -1,0 +1,44 @@
+{
+ "اذكر فردًا من عائلة ستارك": [ "Jon Snow", "Arya", "Sansa", "Ned Stark", "Bran", "Robb", "Catelyn", "Rickon", "Rickard Stark", "Lyanna Stark"
+ ],
+ "اذكر فردًا من عائلة لانستر": [ "Cersei", "Jaime", "Tyrion", "Tywin", "Kevan", "Lancel", "Joffrey", "Tommen", "Myrcella"
+ ],
+ "اذكر بيتًا نبيلًا (عائلة كبيرة) في ويستروس": [ "Stark", "Lannister", "Targaryen", "Baratheon", "Tyrell", "Martell", "Greyjoy", "Tully", "Arryn", "Bolton", "House Frey", "House Tarly", "House Mormont", "House Clegane", "Hightower", "Manderly", "Umber", "Karstark"
+ ],
+ "اذكر ملكًا أو ملكة جلس على العرش الحديدي": [ "Joffrey", "Tommen", "Robert Baratheon", "Aegon the Conqueror", "Maegor", "Jaehaerys I", "Viserys I", "Cersei"
+ ],
+ "اذكر مكانًا في ويستروس أو إيسوس": [ "Winterfell", "King's Landing", "The Wall", "Meereen", "Dragonstone", "Castle Black", "Riverrun", "Highgarden", "The Eyrie", "Braavos", "Casterly Rock", "Pentos", "Valyria", "Qarth", "Sunspear", "Storm's End", "Hardhome"
+ ],
+ "اذكر عضوًا في الحرس الليلي": [ "Jon Snow", "Samwell", "Alliser Thorne", "Maester Aemon", "Dolorous Edd", "Jeor Mormont", "Pyp", "Grenn", "Olly", "Janos Slynt"
+ ],
+ "اذكر مستشارًا أو عضوًا في المجلس الصغير": [ "Tyrion", "Littlefinger", "Varys", "Pycelle", "Cersei", "Tywin", "Stannis", "Renly", "Qyburn"
+ ],
+ "اذكر فردًا من عائلة براثيون": [ "Robert", "Stannis", "Renly", "Joffrey", "Tommen", "Myrcella", "Shireen"
+ ],
+ "اذكر مكانًا في الشمال": [ "Winterfell", "The Wall", "Castle Black", "Bear Island", "Hardhome", "Dreadfort", "White Harbor", "Karhold", "Eastwatch", "Shadow Tower"
+ ],
+ "اذكر مكانًا في إيسوس": [ "Meereen", "Braavos", "Pentos", "Lys", "Valyria", "Yunkai", "Astapor", "Qarth", "Volantis", "Tyrosh", "Dothraki Sea"
+ ],
+ "اذكر مقرًا لإحدى العائلات الكبرى": [ "Winterfell", "Casterly Rock", "Highgarden", "Dragonstone", "Riverrun", "The Eyrie", "Storm's End", "Sunspear", "Pyke", "Dreadfort"
+ ],
+ "اذكر فردًا من آل ستارك مات": [ "Robb", "Ned Stark", "Catelyn", "Rickon", "Rickard Stark", "Lyanna Stark", "Brandon Stark"
+ ],
+ "اذكر فردًا من آل لانستر مات": [ "Joffrey", "Tywin", "Tommen", "Cersei", "Myrcella", "Kevan", "Lancel", "Jaime"
+ ],
+ "اذكر رمزًا (سِجلًا) لعائلة نبيلة": [ "Direwolf", "Lion", "Three-headed dragon", "Stag (Baratheon)", "Rose", "Trout", "Kraken", "Falcon and moon"
+ ],
+ "اذكر شخصية قاتلت في معركة الليلة الطويلة ونجت": [ "Jon Snow", "Daenerys", "Arya", "Bran", "Samwell", "Brienne", "Jaime", "Podrick Payne", "Tyrion", "Tormund", "Gendry", "Davos"
+ ],
+ "اذكر دولة صُوّر فيها صراع العروش": [ "Iceland", "Northern Ireland", "Spain", "Croatia", "Malta", "Morocco", "Scotland", "Canada"
+ ],
+ "اذكر شخصية من الشمال": [ "Jon Snow", "Ned Stark", "Sansa", "Arya", "Bran", "Robb", "Ramsay Bolton", "Roose Bolton", "Lyanna Mormont", "Theon", "Hodor", "Wyman Manderly", "Smalljon Umber", "Rickard Karstark"
+ ],
+ "اذكر شخصية من إيسوس": [ "Daenerys", "Khal Drogo", "Missandei", "Jaqen H'ghar", "Syrio Forel", "Illyrio Mopatis", "Grey Worm", "Hizdahr zo Loraq", "Thoros of Myr"
+ ],
+ "اذكر شخصية ذهبت في البعثة خلف الجدار لأسر ميت حي": [ "Jon Snow", "Tormund", "Thoros of Myr", "Beric Dondarrion", "The Hound", "Gendry", "Jorah"
+ ],
+ "اذكر شخصية قاتلت في معركة بلاكووتر": [ "Tyrion", "Bronn", "Stannis", "Davos", "Podrick Payne", "The Hound", "Joffrey", "Lancel", "Tywin", "Loras"
+ ],
+ "اذكر شخصية قاتلت في معركة القلعة السوداء": [ "Jon Snow", "Samwell", "Tormund", "Grenn", "Dolorous Edd", "Ygritte", "Alliser Thorne", "Pyp", "Styr", "Olly", "Janos Slynt"
+ ]
+}

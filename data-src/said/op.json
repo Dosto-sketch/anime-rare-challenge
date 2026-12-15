@@ -1,0 +1,96 @@
+{
+ "اذكر عضوًا في طاقم قبعة القش": [ "Luffy", "Zoro", "Sanji", "Nami", "Usopp", "Chopper", "Robin", "Franky", "Brook", "Jinbe"
+ ],
+ "اذكر جزيرة أو مكانًا زاره طاقم قبعة القش": [ "Alabasta", "Skypiea", "Water 7", "Dressrosa", "Wano", "Thriller Bark", "Egghead", "Loguetown", "Little Garden", "Drum Island", "Sabaody", "Punk Hazard", "Zou", "Whole Cake Island", "Whisky Peak", "Orange Town", "Shells Town"
+ ],
+ "اذكر فاكهة شيطان (باسمها)": [ "Gomu Gomu", "Mera Mera", "Hito Hito", "Love-Love (Mero Mero)", "Yami Yami", "Gura Gura", "Magu Magu", "Hana Hana", "Suna Suna", "Paw-Paw (Nikyu Nikyu)", "Barrier-Barrier (Bari Bari)", "Hie Hie", "Smoke-Smoke (Moku Moku)", "Yomi Yomi", "Goro Goro"
+ ],
+ "اذكر عضوًا في طاقم اللحية البيضاء": [ "Marco", "Portgas D. Ace", "Jozu", "Thatch", "Vista", "Izo"
+ ],
+ "اذكر أحد أفراد الجيل الأسوأ (السوبرنوفا)": [ "Luffy", "Zoro", "Trafalgar Law", "Eustass Kid", "Killer", "Capone Bege", "Basil Hawkins", "Urouge", "X Drake", "Jewelry Bonney"
+ ],
+ "اذكر أحد أبناء بيغ مام (عائلة شارلوت)": [ "Katakuri", "Perospero", "Smoothie", "Cracker", "Pudding", "Brûlée", "Daifuku", "Oven", "Snack"
+ ],
+ "اذكر عضوًا في طاقم كايدو (وحوش القراصنة)": [ "King", "Queen", "Jack", "Page One", "Ulti", "Black Maria", "Sasaki"
+ ],
+ "اذكر اسم سفينة قراصنة": [ "Thousand Sunny", "Going Merry", "Moby Dick", "Red Force", "Polar Tang", "Oro Jackson", "Queen Mama Chanter"
+ ],
+ "اذكر عضوًا في طاقم شانكس": [ "Benn Beckman", "Lucky Roux", "Yasopp", "Building Snake", "Howling Gab", "Hongo", "Rockstar", "Bonk Punch", "Limejuice"
+ ],
+ "اذكر عضوًا في عائلة دونكيخوتي": [ "Doflamingo", "Corazon", "Diamante", "Trebol", "Pica", "Señor Pink", "Buffalo", "Trafalgar Law", "Lao G"
+ ],
+ "اذكر شخصية من الرجال السمك أو حوريات البحر": [ "Jinbe", "Hody Jones", "Arlong", "Camie", "Shirahoshi", "Neptune", "Fukaboshi"
+ ],
+ "اذكر عضوًا في طاقم أرلونغ": [ "Arlong", "Kuroobi", "Chew", "Hatchan"
+ ],
+ "اذكر شخصية من قوس ألاباستا (غير طاقم قبعة القش)": [ "Cobra", "Vivi", "Crocodile", "Bon Clay", "Daz Bonez", "Chaka", "Karoo"
+ ],
+ "اذكر شخصية من قوس وانو": [ "Kaido", "Kozuki Oden", "Orochi", "Ulti", "Yamato", "Momonosuke", "Kikunojo", "Kawamatsu", "Kin'emon", "Denjiro"
+ ],
+ "اذكر شخصية ظهرت في سجن إمبل داون": [ "Magellan", "Hannyabal", "Ivankov", "Buggy", "Crocodile", "Jinbe", "Bon Clay", "Galdino", "Shiryu", "Sadi", "Domino", "Daz Bonez"
+ ],
+ "اذكر شخصية من ماضي لوفي (عائلته أو من رباه)": [ "Garp", "Dragon", "Ace", "Sabo", "Dadan", "Makino", "Woop Slap", "Shanks"
+ ],
+ "اذكر عضوًا في قراصنة القلب (طاقم لو)": [ "Bepo", "Shachi", "Penguin", "Jean Bart", "Ikkaku", "Trafalgar Law"
+ ],
+ "اذكر عضوًا في طاقم اللحية السوداء": [ "Blackbeard", "Van Augur", "Jesus Burgess", "Shiryu", "Laffitte", "Avalo Pizarro", "Doc Q", "Catarina Devon", "Vasco Shot", "San Juan Wolf"
+ ],
+ "اذكر ضابطًا في البحرية (ليس أدميرال)": [ "Koby", "Smoker", "Tashigi", "Hina", "Vergo"
+ ],
+ "اذكر عرقًا أو جنسًا من أجناس عالم ون بيس": [ "Humans", "Fish-Men", "Merfolk", "Minks", "Giants", "Tontatta", "Three-Eye Tribe", "Long-Arm Tribe", "Long-Leg Tribe", "Skypieans", "Lunarians"
+ ],
+ "اذكر شخصية من قوس إيغ هيد": [ "Vegapunk", "Lilith", "Edison", "Shaka", "Pythagoras", "York", "Atlas", "Stussy", "Rob Lucci", "Kaku", "Saint Saturn", "Kizaru", "Jewelry Bonney", "Kuma"
+ ],
+ "اذكر بحرًا أو منطقة في عالم ون بيس": [ "East Blue", "West Blue", "South Blue", "North Blue", "Grand Line", "New World", "Red Line", "Calm Belt"
+ ],
+ "اذكر شخصية من قوس ثريلر بارك": [ "Gecko Moria", "Absalom", "Hogback", "Perona", "Oars", "Ryuma", "Cindry", "Kuma"
+ ],
+ "اذكر عضوًا في طاقم باغي": [ "Buggy", "Mohji", "Richie", "Alvida", "Galdino"
+ ],
+ "اذكر شخصية من قوس دريسروزا (غير عائلة دونكيخوتي)": [ "Rebecca", "Kyros", "Sai", "Cavendish", "Leo", "Bartolomeo", "Riku Dold III", "Ideo", "Elizabello"
+ ],
+ "اذكر شخصية من بحر الشرق (أول قصة الأنمي) غير الطاقم": [ "Buggy", "Koby", "Alvida", "Arlong", "Don Krieg", "Kuro", "Morgan", "Helmeppo", "Kaya", "Gin", "Zeff", "Nojiko", "Genzo", "Bell-mère"
+ ],
+ "اذكر قبطان طاقم قراصنة": [ "Luffy", "Shanks", "Gol D. Roger", "Whitebeard", "Kaido", "Big Mom", "Buggy", "Crocodile", "Trafalgar Law", "Eustass Kid", "Basil Hawkins", "Blackbeard", "Don Krieg", "Arlong", "Bellamy", "Doflamingo", "Kuro", "Jewelry Bonney"
+ ],
+ "اذكر شخصية أكلت فاكهة زوان (تتحول لحيوان)": [ "Chopper", "Rob Lucci", "Kaku", "Jabra", "Kaido", "Marco", "King", "Queen", "Jack", "Dalton", "Luffy"
+ ],
+ "اذكر شخصية تملك هاكي الملوك (الهاكي الملكي)": [ "Luffy", "Shanks", "Gol D. Roger", "Whitebeard", "Kaido", "Big Mom", "Boa Hancock", "Rayleigh", "Zoro", "Eustass Kid", "Kozuki Oden"
+ ],
+ "اذكر شخصية أكلت فاكهة لوجيا (تتحول لعنصر طبيعي)": [ "Ace", "Sabo", "Aokiji", "Akainu", "Kizaru", "Smoker", "Crocodile", "Enel", "Blackbeard", "Caesar Clown"
+ ],
+ "اذكر سيفًا مشهورًا في ون بيس": [ "Yoru", "Enma", "Shusui", "Wado Ichimonji", "Sandai Kitetsu", "Yubashiri", "Nidai Kitetsu"
+ ],
+ "اذكر شخصية من قوس زو (قبيلة المينك)": [ "Carrot", "Nekomamushi", "Inuarashi", "Wanda", "Pedro", "Pekoms", "Jack", "Bepo"
+ ],
+ "اذكر شخصية من قوس بانك هازارد": [ "Caesar Clown", "Monet", "Vergo", "Tashigi", "Smoker", "Trafalgar Law", "Kin'emon", "Momonosuke", "Doflamingo"
+ ],
+ "اذكر شخصية من قوس أرخبيل سابادي": [ "Eustass Kid", "Basil Hawkins", "X Drake", "Jewelry Bonney", "Urouge", "Killer", "Trafalgar Law", "Scratchmen Apoo", "Capone Bege", "Kuma", "Rayleigh", "Shakky", "Hatchan", "Camie", "Pappag", "Duval", "Sentomaru", "Kizaru", "Saint Charloss"
+ ],
+ "اذكر شخصية تشتغل طبيبًا": [ "Chopper", "Law", "Kureha", "Hiluluk", "Hogback", "Doc Q"
+ ],
+ "اذكر أسلوبًا من أساليب الروكوشيكي": [ "Soru", "Tekkai", "Rankyaku", "Kami-e", "Shigan", "Rokuogan"
+ ],
+ "اذكر شخصية شاركت في حرب مارينفورد": [ "Luffy", "Portgas D. Ace", "Whitebeard", "Marco", "Jinbe", "Sengoku", "Garp", "Akainu", "Kizaru", "Aokiji", "Crocodile", "Doflamingo", "Buggy", "Jozu", "Ivankov", "Mihawk", "Blackbeard", "Boa Hancock", "Vista"
+ ],
+ "اذكر شخصية أكلت فاكهة باراميسيا": [ "Luffy", "Trafalgar Law", "Eustass Kid", "Jewelry Bonney", "Big Mom", "Katakuri", "Doflamingo", "Robin", "Brook", "Bartolomeo", "Galdino", "Buggy", "Basil Hawkins", "Absalom", "Perona", "Kuma"
+ ],
+ "اذكر شخصية تملك فاكهة أسطورية (زوان ميثيكال)": [ "Luffy", "Marco", "Kaido", "Yamato", "Sengoku"
+ ],
+ "اذكر عضوًا في الطاقم من بحر الشرق": [ "Luffy", "Zoro", "Nami", "Usopp", "Sanji"
+ ],
+ "اذكر عضوًا في الطاقم لا يأكل فاكهة شيطان": [ "Zoro", "Sanji", "Nami", "Usopp", "Franky", "Jinbe"
+ ],
+ "اذكر شخصية من قوس جزيرة درام": [ "Wapol", "Kureha", "Dalton", "Chopper", "Hiluluk"
+ ],
+ "اذكر شخصية من أغماد كوزوكي التسعة الحمراء": [ "Kin'emon", "Kanjuro", "Denjiro", "Ashura Doji", "Kawamatsu", "Kikunojo", "Inuarashi", "Nekomamushi", "Raizo"
+ ],
+ "اذكر نسخة من فيغابانك (ساتلايت)": [ "Lilith", "Edison", "Pythagoras", "Shaka", "Atlas", "York"
+ ],
+ "اذكر قائد فرقة في طاقم اللحية البيضاء": [ "Marco", "Portgas D. Ace", "Jozu", "Thatch", "Vista", "Izo", "Blamenco", "Rakuyo", "Haruta", "Curiel", "Kingdew", "Fossa", "Speed Jiru", "Namur", "Atmos", "Blenheim"
+ ],
+ "اذكر أميرة أو ملكة في ون بيس": [ "Vivi", "Rebecca", "Shirahoshi", "Boa Hancock", "Viola", "Otohime"
+ ],
+ "اذكر ملكًا ظهر في ون بيس": [ "Cobra", "Neptune", "Riku Dold III", "Wapol", "Elizabello"
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "اذكر شخصًا من بيت غريفندور": [ "Harry Potter", "Hermione Granger", "Ron Weasley", "Neville Longbottom", "Ginny Weasley", "Albus Dumbledore", "Sirius Black", "Rubeus Hagrid", "Minerva McGonagall", "Remus Lupin", "Fred Weasley", "George Weasley", "James Potter"
+ ],
+ "اذكر شخصًا من بيت سليذرين": [ "Draco Malfoy", "Lord Voldemort", "Severus Snape", "Bellatrix Lestrange", "Lucius Malfoy", "Vincent Crabbe", "Gregory Goyle", "Pansy Parkinson", "Horace Slughorn", "Salazar Slytherin", "Theodore Nott"
+ ],
+ "اذكر أحد آكلي الموت": [ "Bellatrix Lestrange", "Lucius Malfoy", "Severus Snape", "Peter Pettigrew", "Lord Voldemort", "Draco Malfoy", "Fenrir Greyback", "Alecto Carrow", "Amycus Carrow", "Walden Macnair", "Antonin Dolohov", "Vincent Crabbe", "Gregory Goyle", "Barty Crouch Jr.", "Rodolphus Lestrange"
+ ],
+ "اذكر عضوًا في جماعة العنقاء": [ "Sirius Black", "Remus Lupin", "Alastor Moody", "Nymphadora Tonks", "Kingsley Shacklebolt", "Molly Weasley", "Arthur Weasley", "Albus Dumbledore", "Rubeus Hagrid", "Severus Snape", "Mundungus Fletcher", "Dedalus Diggle", "Hestia Jones", "Elphias Doge"
+ ],
+ "اذكر فردًا من عائلة ويزلي": [ "Ron Weasley", "Ginny Weasley", "Fred Weasley", "George Weasley", "Percy Weasley", "Bill Weasley", "Charlie Weasley", "Molly Weasley", "Arthur Weasley"
+ ],
+ "اذكر تعويذة من هاري بوتر": [ "Avada Kedavra", "Crucio", "Imperio", "Expelliarmus", "Wingardium Leviosa", "Lumos", "Nox", "Expecto Patronum", "Stupefy", "Accio", "Reducto", "Alohomora", "Riddikulus", "Obliviate", "Sectumsempra"
+ ],
+ "اذكر معلمًا في هوغورتس": [ "Severus Snape", "Albus Dumbledore", "Minerva McGonagall", "Rubeus Hagrid", "Remus Lupin", "Horace Slughorn", "Filius Flitwick", "Pomona Sprout", "Dolores Umbridge", "Gilderoy Lockhart", "Alastor Moody", "Quirinus Quirrell", "Madam Hooch", "Sybill Trelawney", "Aurora Sinistra", "Cuthbert Binns"
+ ],
+ "اذكر معلمًا درّس مادة الدفاع ضد فنون الظلام": [ "Remus Lupin", "Severus Snape", "Dolores Umbridge", "Gilderoy Lockhart", "Alastor Moody", "Quirinus Quirrell", "Amycus Carrow", "Barty Crouch Jr."
+ ],
+ "اذكر مخلوقًا سحريًا": [ "Dragon", "Hippogriff", "Phoenix", "Basilisk", "Dementor", "Troll", "Centaur", "House-elf", "Werewolf", "Boggart", "Niffler", "Thestral", "Giant", "Griffin"
+ ],
+ "اذكر حيوانًا يملكه أحد شخصيات هاري بوتر": [ "Hedwig", "Scabbers", "Crookshanks", "Trevor", "Pigwidgeon", "Buckbeak", "Norbert", "Fang", "Nagini", "Fawkes", "Errol", "Mrs Norris"
+ ],
+ "اذكر مكانًا في عالم هاري بوتر": [ "Hogwarts", "Hogsmeade", "Diagon Alley", "Gringotts", "Azkaban", "Forbidden Forest", "The Burrow", "Ministry of Magic", "Privet Drive", "King's Cross", "Malfoy Manor", "Godric's Hollow", "Shrieking Shack", "Three Broomsticks", "Hog's Head"
+ ],
+ "اذكر شخصًا مات في سلسلة هاري بوتر": [ "Sirius Black", "Albus Dumbledore", "Severus Snape", "Fred Weasley", "Dobby", "Hedwig", "Alastor Moody", "Nymphadora Tonks", "Remus Lupin", "Cedric Diggory", "Lord Voldemort", "Colin Creevey", "James Potter", "Lily Potter", "Bellatrix Lestrange", "Lavender Brown"
+ ],
+ "اذكر شيئًا في لعبة الكويدتش": [ "Quaffle", "Golden Snitch", "Bludger", "Broom", "Goal hoops", "Seeker", "Chaser", "Keeper", "Beater"
+ ],
+ "اذكر أداة أو قطعة سحرية": [ "Wand", "Invisibility Cloak", "Time-Turner", "Philosopher's Stone", "Goblet of Fire", "Marauder's Map", "Mirror of Erised", "Sorting Hat", "Resurrection Stone", "Broom", "Pensieve", "Floo Powder", "Remembrall"
+ ],
+ "اذكر طالبًا شارك في جيش دمبلدور": [ "Harry Potter", "Hermione Granger", "Ron Weasley", "Neville Longbottom", "Ginny Weasley", "Luna Lovegood", "Dean Thomas", "Fred Weasley", "George Weasley", "Colin Creevey", "Dennis Creevey", "Cho Chang", "Lavender Brown", "Parvati Patil", "Padma Patil", "Katie Bell", "Lee Jordan", "Angelina Johnson", "Ernie Macmillan", "Hannah Abbott", "Michael Corner"
+ ],
+ "اذكر مكانًا داخل هوغورتس": [ "Room of Requirement", "Great Hall", "Chamber of Secrets", "Library", "Gryffindor Tower", "Astronomy Tower", "Forbidden Forest", "Quidditch Pitch", "Dumbledore's Office", "Potions Dungeon", "Myrtle's Bathroom", "Hospital Wing", "Hagrid's hut", "Grand Staircase"
+ ]
+}

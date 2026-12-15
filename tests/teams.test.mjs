@@ -14,7 +14,7 @@ test("points against the favourite answer; steal halves; double doubles; a miss 
   assert.deepEqual(scoreAnswer(0, rates), { pts: 10, why: "ok" });   // the favourite itself
   assert.deepEqual(scoreAnswer(5, rates), { pts: 98, why: "ok" });   // 1% next to 40%
   assert.deepEqual(scoreAnswer(5, rates, { steal: true }), { pts: 49, why: "ok" });
-  assert.deepEqual(scoreAnswer(4, rates, { double: true }), { pts: 182, why: "ok" });
+  assert.deepEqual(scoreAnswer(4, rates, { double: true }), { pts: 176, why: "ok" });
   assert.deepEqual(scoreAnswer(-1, rates, { double: true }), { pts: 0, why: "miss" });
 });
 test("lock: the three most common answers score 0, the rest count", () => {

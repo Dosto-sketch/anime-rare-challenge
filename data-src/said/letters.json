@@ -1,0 +1,40 @@
+{
+ "حيوان يبدأ بحرف الألف": [ "Lion", "Rabbit", "Viper", "Octopus", "إبل", "Jackal", "Deer", "Goose", "Anaconda", "أسد البحر", "Gecko", "jenny", "Alpaca", "ibis", "weasel", "cattle egret"
+ ],
+ "حيوان يبدأ بحرف الباء": [ "Cow", "Duck", "Camel", "Parrot", "Owl", "Swan", "Penguin", "Mule", "Mosquito", "بلبل", "باز", "tiger babr", "بقر وحشي", "بلشون", "بيسون", "بابون", "Flea", "بزاق"
+ ],
+ "بلد يبدأ بحرف الألف (من غير «ال»)": [ "Indonesia", "Italy", "Spain", "USA", "Germany", "Iran", "Australia", "Afghanistan", "England", "أوكرانيا", "أرمينيا", "أذربيجان", "Ethiopia", "أندورا", "أنغولا", "ألبانيا", "أوغندا", "أيرلندا", "آيسلندا", "إريتريا", "أوزبكستان", "أوروغواي", "إكوادور", "إستونيا"
+ ],
+ "بلد يبدأ بحرف الباء": [ "Britain", "Bahrain", "Belgium", "Pakistan", "Brazil", "Bangladesh", "Poland", "بلغاريا", "Peru", "بوليفيا", "بروناي", "بنما", "بنين", "بوتان", "بوركينا فاسو", "بوتسوانا", "بوروندي", "بيلاروسيا", "Portugal", "البوسنة", "بربادوس", "باراغواي", "بابوا غينيا الجديدة", "باهاماس", "Palau", "بورما"
+ ],
+ "بلد يبدأ بحرف الميم": [ "Egypt", "Morocco", "Malaysia", "Mauritania", "Mexico", "مالطا", "Mali", "Madagascar", "ميانمار", "Mongolia", "مولدوفا", "موناكو", "موزمبيق", "مقدونيا", "ملاوي", "Maldives", "مونتينيغرو", "Micronesia", "موريشيوس", "المجر"
+ ],
+ "جماد يبدأ بحرف الباء": [ "Door", "House", "Battery", "بساط", "بنطلون", "Tower", "Balloon", "gate", "بلوك", "بنك", "Blanket", "بسكليت", "بندقية", "Tiles", "Compass", "horn", "Barrel", "crystal", "بيانو", "well", "بخور", "باص", "براد", "stove", "projector", "برواز"
+ ],
+ "جماد يبدأ بحرف الكاف": [ "Chair", "Book", "Cup", "Computer", "كاس", "Sofa", "كيس", "Camera", "Ball", "كيبورد", "كشاف", "كرتون", "handcuffs", "كمامة", "cable", "Tire", "كتلة", "kiosk", "planet", "capsule", "كوفية", "kohl", "cap", "garage", "كمان", "cassette", "كبريت"
+ ],
+ "جماد يبدأ بحرف الميم": [ "Key", "Desk", "Fan", "مكيف", "Ruler", "Scissors", "Spoon", "mirror", "Nail", "umbrella", "مطرقة", "مصباح", "Pillow", "mattress", "seat", "Broom", "ميكرويف", "scale", "مسجد", "heater", "منبه", "مغسلة", "small table", "magazine", "comb", "مايك", "coat", "مقلمة", "prayer beads", "magnet", "microscope", "eraser", "vase", "elevator", "مبخرة", "محفظة"
+ ],
+ "جماد يبدأ بحرف السين": [ "Car", "Bed", "Saif", "Clock", "Carpet", "Knife", "ستارة", "Stairs", "سقف", "سلة", "headphones", "Board", "rosary", "سلسلة", "سراج", "weapon", "water heater", "سطل", "ingot", "سور", "سفينة", "سلك", "roof", "jacket", "سروال", "سنارة", "bracelet"
+ ],
+ "جماد يبدأ بحرف الشين": [ "Window", "Shemagh", "Screen", "Bag", "Candle", "Fork", "Charger", "شاحنة", "شبشب", "bidet", "blade", "شريط", "شاليه", "bedsheet", "شراب", "شارع", "suction fan", "شقة", "شبكة", "candlestick", "grill", "chess", "parasol", "شال"
+ ],
+ "جماد يبدأ بحرف القاف": [ "Pen", "Pot", "Lock", "قميص", "Bottle", "Necklace", "oil lamp", "Hat", "قصر", "قارب", "قماش", "dictionary", "disc", "قنبلة", "Train", "قوس", "قلعة", "earring", "قناع", "قفازات", "mold", "locomotive", "mug", "Flask", "dome", "cotton"
+ ],
+ "جماد يبدأ بحرف الحاء": [ "Shoe", "Briefcase", "Rope", "Stone", "حديد", "Laptop", "Wall", "cooking pot", "حنفية", "Belt", "حاجز", "حلق", "حصير", "Pigeon", "حافلة", "ink", "container", "حوض", "ring", "pebbles", "silk", "حصالة", "حطب", "hanger"
+ ],
+ "نبات يبدأ بحرف الباء": [ "Onion", "Potato", "Watermelon", "Orange", "Parsley", "بنفسج", "Okra", "Eggplant", "بلح", "برسيم", "purslane baqla", "بازلاء", "بابونج", "برقوق", "Broccoli", "بندق", "بن", "elderberry", "بلوط", "bamboo", "tomato banadora", "بابايا", "legumes", "بنجر"
+ ],
+ "اسم ولد يبدأ بحرف الألف": [ "Ahmed", "Ibrahim", "إحسان", "Iyad", "Anas", "Ayman", "Osama", "أكرم", "أمين", "أدهم", "إيهاب", "أسعد", "Ismail", "إلياس", "Aysar", "أشرف", "أسيد", "أوس", "Ishaq", "أيوب", "Idris", "إسلام", "Awwab", "Arkan", "Adeeb", "أمجد", "آدم", "أمير", "Lion"
+ ],
+ "اسم ولد يبدأ بحرف الميم": [ "Mohammed", "مشاري", "Majid", "Mazin", "مصطفى", "مبارك", "Muhannad", "محسن", "Mansour", "مروان", "Malik", "Muath", "Mishal", "ممدوح", "مساعد", "مطلق", "Mishan", "مهدي", "Mujahid", "مراد", "Muhib", "Mukhtar", "Murtada", "منير", "Maysara", "مرزوق", "Muqbil", "معتز", "مقرن", "ماهر", "Marei", "Mushabbab", "Muflih", "Manahi", "Majdi", "Munif", "Masoud", "معن", "Misfer"
+ ],
+ "اسم ولد يبدأ بحرف العين": [ "Abdullah", "Abdulrahman", "Omar", "Ali", "عبدالعزيز", "Othman", "Adel", "عماد", "عصام", "عيسى", "عبدالملك", "عبدالإله", "عبدالمجيد", "عبدالرحيم", "عبدالكريم", "عبدالمحسن", "عبدالهادي", "Abdulbasit", "عاصم", "عامر", "Azzam", "عدنان", "عبيد", "Aqeel", "عوض", "عايض", "عبدالسلام", "عمار", "عزيز", "Uday", "عارف", "Antar", "علاء", "عباس", "Eid", "Attiya", "عبدالوهاب", "Abduljabbar", "عساف"
+ ],
+ "اسم ولد يبدأ بحرف السين": [ "Saud", "Salman", "Sultan", "Saad", "سالم", "Sami", "سعيد", "Saif", "سمير", "سامر", "ساري", "سطام", "سراج", "Suhail", "Sahm", "سلامة", "Sinan", "Saed", "سفيان", "Sayyar", "Sarhan", "سند", "Sajid", "Samih", "سعدون", "سياف", "سيد"
+ ],
+ "اسم بنت يبدأ بحرف النون": [ "Noura", "Nouf", "Najla", "Nuha", "Nawal", "Nujood", "Nadia", "ندى", "Nesreen", "نور", "نجوى", "نبيلة", "Nayfa", "Najat", "نعيمة", "Nour Alhuda", "نسيم", "نغم", "Nermin", "نسمة", "نهلة", "ناهد", "Nihal", "Narjis", "نجد", "نهاد", "نيفين"
+ ],
+ "اسم بنت يبدأ بحرف السين": [ "Sara", "سمر", "Salma", "سهى", "Salwa", "سعاد", "سمية", "سناء", "سوسن", "Sadeem", "ساجدة", "سحر", "Sultana", "سجى", "سيرين", "سما", "Samira", "سهام", "سلافة", "سندس", "سوزان", "Saba", "سلامة", "Sadia", "سيلين", "Sally"
+ ]
+}

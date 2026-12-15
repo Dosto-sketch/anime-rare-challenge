@@ -1,0 +1,22 @@
+{
+ "اذكر عضوًا في رفقة الخاتم": [ "Frodo Baggins", "Samwise Gamgee", "Gandalf", "Aragorn", "Legolas", "Gimli", "Boromir", "Merry Brandybuck", "Pippin Took"
+ ],
+ "اذكر شريرًا في سيد الخواتم أو الهوبيت": [ "Sauron", "Saruman", "Gollum", "Witch-king of Angmar", "Azog", "Bolg", "Smaug", "Gothmog", "Grima Wormtongue", "Balrog", "Shelob", "Nazgul", "Morgoth"
+ ],
+ "اذكر مكانًا في الأرض الوسطى": [ "The Shire", "Rivendell", "Minas Tirith", "Mordor", "Rohan", "Gondor", "Isengard", "Moria", "Lothlorien", "Helm's Deep", "Erebor", "Bree", "Mirkwood", "Mount Doom", "Hobbiton", "Minas Morgul", "Grey Havens", "Fangorn Forest", "Barad-dûr"
+ ],
+ "اذكر شخصية من الإلف": [ "Legolas", "Elrond", "Galadriel", "Arwen", "Celeborn", "Haldir", "Thranduil", "Tauriel", "Gil-galad", "Fingolfin"
+ ],
+ "اذكر قزمًا من رفاق ثورين": [ "Thorin Oakenshield", "Gloin", "Balin", "Dwalin", "Kili", "Fili", "Ori", "Nori", "Dori", "Oin", "Bifur", "Bombur", "Bofur"
+ ],
+ "اذكر شخصية من البشر (غوندور أو روهان أو غيرهم)": [ "Aragorn", "Boromir", "Faramir", "Theoden", "Eowyn", "Eomer", "Denethor", "Isildur", "Grima Wormtongue", "Háma", "Helm Hammerhand", "Bergil", "Bard"
+ ],
+ "اذكر شخصًا حمل الخاتم الواحد": [ "Frodo Baggins", "Bilbo Baggins", "Gollum", "Sauron", "Isildur", "Samwise Gamgee"
+ ],
+ "اذكر شخصًا مات في سيد الخواتم أو الهوبيت": [ "Gandalf", "Boromir", "Theoden", "Háma", "Thorin Oakenshield", "Fili", "Kili", "Smaug", "Gollum", "Saruman", "Witch-king of Angmar", "Denethor", "Grima Wormtongue", "Bolg", "Haldir", "Balin", "Azog"
+ ],
+ "اذكر سلاحًا أو أداة مشهورة في الأرض الوسطى": [ "Anduril", "Sting", "Glamdring", "The One Ring", "Orcrist", "Gandalf's staff", "Legolas's bow", "Gimli's axe", "Mithril shirt", "Palantir", "Horn of Gondor", "Three Elven Rings"
+ ],
+ "اذكر معركة في سيد الخواتم أو الهوبيت": [ "Battle of Helm's Deep", "Battle of the Pelennor Fields", "Battle of the Five Armies", "Battle of the Black Gate", "Weathertop", "Siege of Minas Tirith", "Ents attack Isengard", "Battle of Bywater", "Battle of Amon Hen", "Dol Guldur"
+ ]
+}

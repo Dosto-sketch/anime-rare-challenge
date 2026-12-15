@@ -1,6 +1,6 @@
 // ---------- Matching: turns what the player typed into one of the question's answers (or -1) ----------
 export function norm(s) {
-  return String(s).toLowerCase()
+  return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").normalize("NFC") // «Raúl» is «raul»
     .replace(/[ً-ٰٟـ]/g, "")
     .replace(/[أإآٱ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").replace(/ؤ/g, "و").replace(/ئ/g, "ي")
     .replace(/[غق]/g, "ج")
@@ -50,7 +50,7 @@ function otherName(Q, input, x, ans, al) {
   const grams = new Set([...tokens, ...tokens.slice(1).map((t, i) => tokens[i] + t), ...tokens.slice(2).map((t, i) => tokens[i] + tokens[i + 1] + t)]); // up to three, for "U.S.S"
   // words that are part of one of this answer's own names ("بيغ" in "بيغ مام") don't count
   const mine = g => ans.aliases.some(n => n.includes(g));
-  for (const o of Q.names || []) if (o.ans.ent !== ans.ent && o.n.length >= 2 && grams.has(o.n) && !mine(o.n)) return "word";
+  for (const o of Q.names || []) if (o.ans.ent !== ans.ent && (o.n.length >= 2 || Q.a.includes(o.ans)) && grams.has(o.n) && !mine(o.n)) return "word";
   if (!al) return null;
   const rest = x.split(al).join(" ");
   for (const o of Q.names || []) if (o.ans.ent !== ans.ent && o.n.length >= 4 && rest.includes(o.n)) return "inside";

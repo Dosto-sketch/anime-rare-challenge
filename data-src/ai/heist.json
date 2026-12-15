@@ -29,8 +29,8 @@
   "Stockholm": 7.53,
   "Arturo Román": 6.81,
   "Alicia Sierra": 6.21,
-  "Palermo": 5.71,
-  "Oslo": 5.28,
+  "Oslo": 5.71,
+  "Palermo": 5.28,
   "Bogota": 4.9,
   "Marseille": 4.58,
   "Gandía": 4.29,
@@ -61,8 +61,8 @@
   "Moscow": 19.12,
   "Oslo": 15.33,
   "René": 12.76,
-  "Gandía": 10.9,
-  "Professor's father": 9.5
+  "Professor's father": 10.9,
+  "Gandía": 9.5
  },
  "اذكر فردًا من عصابة سرقة دار سك العملة (الأولى)": {
   "The Professor": 64.02,
@@ -127,9 +127,9 @@
   "Tatiana": 9.5,
   "Mariví": 8.4,
   "Paula": 7.53,
-  "Ariadna": 6.81,
-  "Mercedes": 6.21,
-  "Amanda": 5.71
+  "Amanda": 6.81,
+  "Ariadna": 6.21,
+  "Mercedes": 5.71
  },
  "اذكر زوجين أو حبيبين في لا كاسا دي بابيل (اكتب واحد منهم)": {
   "The Professor": 64.02,
@@ -144,9 +144,9 @@
   "Helsinki": 7.53,
   "Bogota": 6.81,
   "Tatiana": 6.21,
-  "René": 5.71,
-  "Rafael": 5.28,
-  "Arturo Román": 4.9
+  "Arturo Román": 5.71,
+  "René": 5.28,
+  "Rafael": 4.9
  },
  "اذكر شخصية من مسلسل «برلين»": {
   "Berlin": 64.02,
@@ -157,8 +157,8 @@
   "Bruce": 12.76,
   "Camille": 10.9,
   "Lisbon": 9.5,
-  "Alicia Sierra": 8.4,
-  "François Polignac": 7.53
+  "François Polignac": 8.4,
+  "Alicia Sierra": 7.53
  },
  "اذكر شيئًا تربطه بـ لا كاسا دي بابيل": {
   "Dalí mask": 64.02,
@@ -173,12 +173,12 @@
   "Origami": 7.53,
   "Police": 6.81,
   "The plan": 6.21,
-  "Spain": 5.71,
-  "Glasses": 5.28,
-  "Bank of Spain": 4.9,
-  "Cities": 4.58,
-  "Tunnel": 4.29,
-  "Resistance": 4.04
+  "Bank of Spain": 5.71,
+  "Spain": 5.28,
+  "Resistance": 4.9,
+  "Glasses": 4.58,
+  "Cities": 4.29,
+  "Tunnel": 4.04
  },
  "اذكر مكانًا في لا كاسا دي بابيل": {
   "Bank of Spain": 64.02,
@@ -189,12 +189,12 @@
   "Toledo house": 12.76,
   "Vault": 10.9,
   "Tunnel": 9.5,
-  "Island": 8.4,
-  "Madrid": 7.53,
+  "Madrid": 8.4,
+  "Island": 7.53,
   "Prison": 6.81,
   "Café": 6.21,
-  "Thailand": 5.71,
-  "Philippines": 5.28,
-  "Italy": 4.9
+  "Italy": 5.71,
+  "Thailand": 5.28,
+  "Philippines": 4.9
  }
 }
