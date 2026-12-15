@@ -24,10 +24,10 @@ export const WORLDS = {
   jjk:      { en: "JUJUTSU KAISEN", at: .475, dark: 1, doc: "id", move: "slash", ar: "Kufam:wght@800", la: "Anton", hit: by("SPECIAL GRADE", "GRADE 1", "GRADE 2", "GRADE 3", "GRADE 4"), miss: "CURSED", mark: () => "呪" },
   jojo:     { en: "JOJO", at: .72, up: 9, doc: "poster", move: "punch", ar: "Lalezar", la: "Bangers", hit: "STAND POWER", miss: "RETIRED", mark: by("A", "B", "C", "D", "E") },
   fma:      { en: "FULLMETAL ALCHEMIST", at: .58, up: 17, dark: 1, doc: "poster", move: "spin", ar: "El+Messiri:wght@700", la: "Cinzel:wght@800", hit: "STATE ALCHEMIST", miss: "REBOUND" },
-  berserk:  { en: "Berserk", at: .72, dark: 1, doc: "poster", move: "slam", ar: "Rakkas", la: "Pirata+One", hit: "Struggler", miss: "Sacrificed" },
+  berserk:  { en: "Berserk", at: .72, dark: 1, doc: "poster", move: "slam", ar: "Scheherazade+New:wght@700", la: "Pirata+One", hit: "Struggler", miss: "Sacrificed" },
   monster:  { en: "MONSTER", at: .7, up: 8, doc: "id", move: "slide", ar: "IBM+Plex+Sans+Arabic:wght@700", la: "Special+Elite", hit: "AKTE 086 / BKA", miss: "NAMENLOS", mark: () => "?" },
   bleach:   { en: "BLEACH", at: .5, up: 9, doc: "poster", move: "slash", ar: "Alexandria:wght@800", la: "Anton", hit: "BANKAI", miss: "HOLLOW" },
-  vinland:  { en: "VINLAND SAGA", at: .35, dark: 1, doc: "poster", move: "slide", ar: "Rakkas", la: "Metamorphous", hit: "SAGA", miss: "LOST AT SEA" },
+  vinland:  { en: "VINLAND SAGA", at: .35, dark: 1, doc: "poster", move: "slide", ar: "Scheherazade+New:wght@700", la: "Metamorphous", hit: "SAGA", miss: "LOST AT SEA" },
   // series
   got:      { en: "GAME OF THRONES", at: .62, up: 8, doc: "poster", move: "unroll", ar: "Aref+Ruqaa:wght@700", la: "Cinzel:wght@800", hit: "بأمر الملك", miss: "منفي إلى الجدار" },
   hotd:     { en: "HOUSE OF THE DRAGON", at: .48, dark: 1, doc: "poster", move: "ember", ar: "Aref+Ruqaa:wght@700", la: "Cinzel:wght@800", hit: "النار والدم", miss: "احترقت" },
@@ -47,11 +47,11 @@ export const WORLDS = {
   homealone:{ en: "HOME ALONE", at: .81, doc: "poster", move: "drop", ar: "Playpen+Sans+Arabic:wght@700", la: "Permanent+Marker", hit: "BATTLE PLAN", miss: "TRAPPED!" },
   // video games
   re:       { en: "RESIDENT EVIL", at: .35, up: 6, dark: 1, doc: "id", move: "scan", ar: "IBM+Plex+Sans+Arabic:wght@700", la: "VT323", hit: "ITEM ACQUIRED", miss: "YOU ARE DEAD", mark: () => "✚" },
-  rdr:      { en: "Red Dead Redemption", at: .72, up: 4, dark: 1, doc: "poster", move: "shot", ar: "Rakkas", la: "Rye", hit: "REWARD", miss: "DEAD" },
+  rdr:      { en: "Red Dead Redemption", at: .72, up: 4, dark: 1, doc: "poster", move: "shot", ar: "Scheherazade+New:wght@700", la: "Rye", hit: "REWARD", miss: "DEAD" },
   tlou:     { en: "THE LAST OF US", at: .685, up: 5, dark: 1, doc: "poster", move: "drop", ar: "Zain:wght@800", la: "Special+Elite", hit: "FIREFLIES", miss: "INFECTED" },
   souls:    { en: "Souls", at: .685, up: 8, dark: 1, doc: "title", move: "fog", ar: "Amiri:wght@700", la: "Cormorant+SC:wght@700", hit: "Great Enemy Felled", miss: "You Died" },
   sh:       { en: "SILENT HILL", at: .45, dark: 1, doc: "poster", move: "fog", ar: "Mirza:wght@700", la: "Special+Elite", hit: "STILL IN TOWN", miss: "LOST IN THE FOG" },
-  gow:      { en: "GOD OF WAR", at: .51, up: 6, dark: 1, doc: "poster", move: "slam", ar: "Rakkas", la: "Metamorphous", hit: "WORTHY", miss: "NOT READY, BOY" },
+  gow:      { en: "GOD OF WAR", at: .51, up: 6, dark: 1, doc: "poster", move: "slam", ar: "Scheherazade+New:wght@700", la: "Metamorphous", hit: "WORTHY", miss: "NOT READY, BOY" },
   // sports
   fb:       { en: "FOOTBALL", at: .5, dark: 1, doc: "id", move: "flip", ar: "Tajawal:wght@900", la: "Anton", hit: "MAN OF THE MATCH", miss: "RED CARD", mark: stars },
   spl:      { en: "SAUDI LEAGUE", at: .5, doc: "id", move: "slide", ar: "Beiruti:wght@800", la: "Oswald:wght@700", hit: "MATCH TICKET", miss: "OFFSIDE", mark: by("VIP", "A", "B", "C", "D") },
@@ -66,7 +66,7 @@ export const WORLDS = {
   // December 2026: seventeen more
   db:       { en: "DRAGON BALL", at: .64, up: 4, doc: "poster", move: "rise", ar: "Baloo+Bhaijaan+2:wght@800", la: "Bungee", hit: "IT'S OVER 9000!", miss: "POWER LEVEL 5" },
   dn:       { en: "DEATH NOTE", at: .5, up: 2, dark: 1, doc: "title", move: "drop", ar: "Amiri:wght@700", la: "Pirata+One", hit: "Written in the Note", miss: "40 seconds are up" },
-  ds:       { en: "DEMON SLAYER", at: .62, up: 4, dark: 1, doc: "poster", move: "slash", ar: "Rakkas", la: "Shojumaru", hit: "DEMON SLAIN", miss: "IT GOT AWAY" },
+  ds:       { en: "DEMON SLAYER", at: .62, up: 4, dark: 1, doc: "poster", move: "slash", ar: "Scheherazade+New:wght@700", la: "Shojumaru", hit: "DEMON SLAIN", miss: "IT GOT AWAY" },
   conan:    { en: "DETECTIVE CONAN", at: .5, up: 2, doc: "id", move: "scan", ar: "Baloo+Bhaijaan+2:wght@800", la: "Luckiest+Guy", hit: "CASE CLOSED", miss: "WRONG SUSPECT", mark: () => "1" },
   pb:       { en: "PEAKY BLINDERS", at: .53, up: 4, dark: 1, doc: "poster", move: "slide", ar: "Aref+Ruqaa:wght@700", la: "Playfair+Display:wght@900", hit: "BY ORDER", miss: "NO DEAL" },
   heist:    { en: "LA CASA DE PAPEL", at: .47, up: 6, dark: 1, doc: "poster", move: "slam", ar: "Cairo:wght@900", la: "Oswald:wght@700", hit: "BELLA CIAO", miss: "POLICÍA" },
@@ -81,6 +81,10 @@ export const WORLDS = {
   brands:   { en: "BRANDS", at: .62, doc: "poster", move: "drop", ar: "Cairo:wght@900", la: "Space+Mono:wght@700", hit: "PAID", miss: "OUT OF STOCK" },
   animals:  { en: "WILDLIFE", at: .62, up: 3, doc: "poster", move: "slide", ar: "Lemonada:wght@700", la: "Special+Elite", hit: "SPOTTED!", miss: "IT RAN AWAY" },
   science:  { en: "SCIENCE & SPACE", at: .38, up: 3, dark: 1, doc: "id", move: "scan", ar: "Readex+Pro:wght@700", la: "Space+Mono:wght@700", hit: "EUREKA!", miss: "HYPOTHESIS REJECTED", mark: by("\u200eA+\u200e", "A", "B", "C", "D") },
+  tech:     { en: "TECH", at: .45, up: 3, dark: 1, doc: "id", move: "scan", ar: "Alexandria:wght@800", la: "JetBrains+Mono:wght@700", hit: "200 OK", miss: "404 NOT FOUND" },
+  web:      { en: "ONLINE", at: .55, up: 2, doc: "poster", move: "slide", ar: "Rubik:wght@800", la: "Poppins:wght@700", hit: "GONE VIRAL", miss: "NO SIGNAL" },
+  hist:     { en: "WORLD HISTORY", at: .4, up: 3, dark: 1, doc: "poster", move: "unroll", ar: "Amiri:wght@700", la: "Cinzel:wght@700", hit: "VICTORIA", miss: "LOST TO TIME" },
+  arab:     { en: "ARAB HISTORY", at: .62, up: 3, doc: "poster", move: "unroll", ar: "Scheherazade+New:wght@700", la: "IM+Fell+English+SC", hit: "أحسنت", miss: "ضاع الأثر" },
 };
 
 // The typefaces of a world, once each. Text shows in the site's own face until they arrive.

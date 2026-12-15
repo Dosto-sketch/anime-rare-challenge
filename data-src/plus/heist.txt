@@ -1,0 +1,59 @@
+? شيئًا تعرفه عن البروفيسور
+النظارات=His glasses/النظارة;مخطط السرقة=The mastermind/الخطة/المخطط;يرفع نظارته بإصبعه=Pushes up his glasses/يعدل النظارة;اسمه سيرجيو=Sergio Marquina/سيرجيو;تزوج المحققة راكيل=His love for Raquel/راكيل;ذكي=A genius/الذكاء;يلعب شطرنج=Chess/الشطرنج;الأوريغامي=Origami/الورق;أخوه برلين=His brother Berlin/برلين;أبوه مات في سرقة بنك=His father died robbing a bank/أبوه;كان مريض وهو صغير=Sick as a child/المرض;خجول مع النساء=Awkward/خجول;البدلة=His suit
+? شيئًا تعرفه عن برلين
+أخو البروفيسور=The Professor's brother/البروفيسور;مريض ومرضه قاتل=Terminally ill/المرض;قائد السرقة الأولى=Led the first heist/القائد;ضحى بنفسه=He sacrificed himself/التضحية/مات;غنى بيلا تشاو=He sang Bella Ciao/بيلا تشاو;أنيق=Elegant/الأناقة;نرجسي=A narcissist/مغرور;خطط لسرقة بنك إسبانيا=Planned the Bank of Spain heist/البنك;تزوج خمس مرات=Married five times/الزواج;زوجته تاتيانا=His wife Tatiana/تاتيانا;ولده رافاييل=His son Rafael/رافاييل;يحب الفن والمجوهرات=Loves art and jewels/المجوهرات
+? شيئًا تعرفه عن طوكيو
+الراوية=The narrator/الراوي;شعرها القصير=Her short hair/شعرها;متهورة=Impulsive/التهور;حبيبة ريو=Rio's girlfriend/ريو;ماتت بتفجير نفسها=She blew herself up/ماتت/القنابل;دخلت الدراجة النارية الدار=Rode back into the Mint/الدراجة;اسمها سيلين=Silene Oliveira/سيلين;طردوها من الدار=Thrown out of the Mint/طردوها;حبيبها الأول مات=Her first love died/حبيبها;كانت تسرق محلات=She robbed shops/السرقة
+? شيئًا تعرفه عن نيروبي
+خبيرة التزوير=Counterfeiting expert/التزوير/الطباعة;ولدها أكسل=Her son Axel/ولدها;قتلها غانديا=Gandía killed her/غانديا/ماتت;حب هلسنكي=Helsinki's friend/هلسنكي;جملتها «يبدأ حكم النساء»=The matriarchy begins/حكم النساء;انطلق عليها من الشباك=Shot through the window/الشباك/القناص;اسمها أغاتا=Ágata Jiménez/أغاتا;مرحة=Cheerful/فرفوشة;صهر الذهب=Ran the gold melting/الذهب
+? شيئًا تعرفه عن دنفر
+ضحكته=His laugh/الضحكة;ولد موسكو=Moscow's son/موسكو;يحب مونيكا=He loves Mónica/ستوكهولم/مونيكا;عصبي=Hot-headed/عصبي;طيب القلب=Kind-hearted/طيب;ما قتل مونيكا=He spared Mónica/انقذ مونيكا;اسمه دانييل=Daniel Ramos/دانييل;ملاكم=A fighter/هوشات/الملاكمة;تهاوش مع أرتورو=Fought with Arturo/أرتورو;صديقته القديمة مانيلا=Manila/مانيلا
+? شخصًا من الشرطة له دور في السرقة الثانية
+أليسيا سييرا=Alicia Sierra;تامايو=Colonel Tamayo;أنخيل=Ángel Rubio;أنطونيانسا=Antoñanzas;سواريز=Suárez;ساغاستا=Sagasta;غانديا=César Gandía
+? شيئًا مميزًا في لبس أو أدوات العصابة
+قناع دالي=The Dalí mask/القناع;البدلة الحمرا=The red jumpsuit/الأفرول الأحمر/البدلة;الرشاش=Assault rifles/الأسلحة;الجوالات القديمة=Analog phones/التلفون;الخريطة والسبورة=The plans and blackboard/السبورة;السماعة=Earpieces/السماعات;القنابل=Explosives/المتفجرات;الحقائب=Bags/الشنط;ساعة العد=The timer/الوقت
+? جزءًا من خطة سرقة دار السك
+طباعة الفلوس بدل سرقتها=Printing money/الطباعة;إطالة الوقت=Buying time/الوقت;حفر نفق للهروب=Digging a tunnel/النفق;تلبيس الرهائن نفس اللبس=Dressing hostages alike/الرهائن/نفس الملابس;ممنوع العلاقات الشخصية=No personal relationships/العلاقات;أسماء المدن=City names/الاسماء;ممنوع القتل=No bloodshed/بدون دم;كسب الناس معهم=Winning public opinion/الناس/الرأي العام;خداع الشرطة=Fooling the police/الشرطة;الاتصال كل ست ساعات=Calling every six hours/الاتصال;التنصت=Bugging the tent/التنصت
+? جزءًا من خطة سرقة بنك إسبانيا
+صهر الذهب=Melting the gold/الذهب;تحويله حبيبات=Turning it into grains/الحبيبات;ضخ الذهب برا بالأنابيب=Pumping gold out/الأنابيب;دخول الخزنة المغمورة بالموية=The flooding vault/الخزنة/الموية;رمي فلوس من المنطاد=Money from blimps/المنطاد/الفلوس من السماء;إنقاذ ريو=Rescuing Rio/ريو;الأسرار في الصناديق الحمرا=The red boxes of secrets/الصناديق;التنكر بلبس الجيش=Disguised as soldiers/الجيش;خطف المحافظ=Taking the governor/المحافظ;عملية جراحية عن بعد=Remote surgery/العملية;تبديل الذهب بالنحاس=Swapping gold for brass/النحاس;محطة المعالجة=The stormwater tank/الخزان
+? مشهدًا أو لحظة ما تنسى في لا كاسا دي بابيل
+موت نيروبي=Nairobi's death/نيروبي;أغنية بيلا تشاو=Singing Bella Ciao/بيلا تشاو;تضحية برلين=Berlin's sacrifice/برلين;موت طوكيو=Tokyo's death/طوكيو;موت موسكو=Moscow's death/موسكو;لقاء البروفيسور وراكيل في بالاوان=Reunion in Palawan/الفلبين/الجزيرة;طوكيو ترجع بالدراجة=Tokyo's motorcycle return/الدراجة;المنطاد يرمي فلوس=Blimps dropping money/المنطاد;إعدام لشبونة المزيف=Lisbon's fake execution/لشبونة;وصول لشبونة بالهليكوبتر=Lisbon's helicopter arrival/الهليكوبتر;نهايتهم بجوازات جديدة=New passports/الجوازات
+? شيئًا تعرفه عن أرتورو
+مدير دار السك=Director of the Mint/المدير;أناني=Selfish/الأنانية;خان زوجته مع مونيكا=Affair with Mónica/الخيانة;رفض ولده=Rejected his baby/الطفل/ولده;يحاول يهرب دايم=Always plotting escape/الهروب;جبان=A coward/جبان;صار مشهور ويلقي محاضرات=Became a motivational speaker/المحاضرات;رجع للبنك بنفسه=Entered the bank himself/البنك;انطلق عليه بالغلط=Shot by police/الرصاصة;أكثر شخصية مكروهة=The most hated character/مكروه
+? شيئًا تعرفه عن أليسيا سييرا
+حامل=Pregnant/الحمل;شعرها الأحمر=Her red hair/شعرها;تاكل حلاوة=Always eating sweets/الحلاوة/المصاص;عذبت ريو=She tortured Rio/ريو/التعذيب;لقت البروفيسور=She found the Professor/البروفيسور;ولدت عندهم=Gave birth in the hideout/الولادة;زوجها مات=Her husband died/زوجها;انضمت للعصابة=She joined them/العصابة;قلم بشعرها=A pencil in her hair/القلم
+? شيئًا تعرفه عن راكيل (لشبونة)
+كانت محققة=She was an inspector/الشرطة/محققة;بنتها باولا=Her daughter Paula/بنتها;أمها عندها زهايمر=Her mother has Alzheimer's/أمها;قلم يربط شعرها=A pencil to tie her hair/القلم;حبت البروفيسور=Loved the Professor/البروفيسور;طليقها كان يضربها=Her abusive ex/طليقها;انضمت للعصابة;تظاهروا بإعدامها=Her fake execution/الإعدام;اسمها لشبونة=Codename Lisbon/لشبونة
+? مكانًا هربوا له أو عاشوا فيه بعد السرقة الأولى
+بالاوان (الفلبين)=Palawan, Philippines/الفلبين;بنما=Panama/جزيرة;إندونيسيا (جاوة)=Java, Indonesia/اندونيسيا;الأرجنتين=Argentina/البامبا;تايلاند=Thailand;إيطاليا (الدير)=The monastery in Italy/الدير
+? علاقة أب وابنه أو أخوة في المسلسل (اكتب واحد)
+موسكو=Moscow;دنفر=Denver;البروفيسور=The Professor;برلين=Berlin;رافاييل=Rafael;نيروبي=Nairobi;مونيكا=Mónica Gaztambide (Stockholm);راكيل=Raquel Murillo (Lisbon);سينسيناتي=Cincinnati;مانيلا=Manila;بنجامين=Benjamín
+? دورًا أو مهارة لأحد أفراد العصابة
+مهندس كمبيوتر وهاكر=Hacker/هكر;خبيرة تزوير=Counterfeiter/التزوير;حفر وصهر المعادن=Drilling and metalwork/الحفر;جنود وحراسة=Soldiers/حراس;قائد=Leader;مهندس متفجرات=Explosives expert/المتفجرات;سرقة مجوهرات=Jewel thief/حرامي;مخطط=Planner/البروفيسور;مفاوض=Negotiator/التفاوض;مهندس صهر الذهب=Gold smelting engineer/الذهب
+? شخصًا من فريق باليرمو أو انضم في السرقة الثانية
+باليرمو=Palermo;بوغوتا=Bogotá;مرسيليا=Marseille;ستوكهولم=Stockholm;لشبونة=Lisbon;مانيلا;بنجامين;ماتياس=Matías Caño
+? شخصًا كان يحب أحد وما كملت القصة
+نيروبي;باليرمو;برلين;طوكيو=Tokyo;ريو=Rio;هلسنكي=Helsinki;مانيلا;بوغوتا;أنخيل;أرتورو=Arturo Román;مونيكا;دنفر;رافاييل
+? سببًا يخلي الناس يتعاطفون مع العصابة
+ما يسرقون فلوس الناس=They don't steal people's money/ما سرقوا أحد;ضد النظام=They resist the system/المقاومة/الحكومة;ما يقتلون=They avoid killing/بدون قتل;قصصهم الحزينة=Their sad stories/قصصهم/الماضي;البروفيسور ذكي=The clever Professor/البروفيسور;الشرطة تعذب ريو=The torture of Rio/ريو;يعتبرون بعض عائلة=They are a family/العائلة;رموا فلوس للناس=They gave money to the crowd/الفلوس
+? خطأ أو مشكلة خرّبت الخطة
+طوكيو أطلقت على الشرطة=Tokyo shooting at police/طوكيو;العلاقات بينهم=Relationships/الحب;أرتورو يثور=Arturo's rebellion/أرتورو;غانديا تحرر=Gandía got free/غانديا;الشرطة لقت البيت=Police found the house/البيت;ريو وطوكيو استخدموا تلفون القمر=The satellite phones/الجوال;الطالبة أليسون=Alison Parker/أليسون;القبض على لشبونة=Lisbon's capture/لشبونة;رافاييل سرق الذهب=Rafael stole the gold/رافاييل/سرقة الذهب;خيانة برلين وعصيان طوكيو=The mutiny/التمرد
+? شيئًا أو مكانًا داخل دار السك أو البنك
+الخزنة=The vault/خزنة;المطبعة=Printing presses/الطابعات;النفق=The tunnel;المكاتب=Offices/المكتب;الحمامات=Restrooms/الحمام;السطح=The roof;المكتبة=The library;المطبخ=The kitchen;غرفة الحكام=Governor's office/مكتب المحافظ;الفرن=The furnace/فرن الذهب;الدرج=The stairs;الباب الرئيسي=The main door/البوابة
+? شخصية من عصابة مسلسل برلين
+برلين;كيلا=Keila;كاميرون=Cameron;داميان=Damián;روي=Roi;بروس=Bruce;كاميل=Camille
+? شيئًا مشهورًا من المسلسل صار ترند
+قناع دالي;أغنية بيلا تشاو=Bella Ciao/بيلا تشاو;البدلة الحمرا;أسماء المدن;ضحكة دنفر=Denver's laugh/الضحكة;البروفيسور يعدل نظارته=The Professor's glasses/النظارة;أنا المقاومة=We are the resistance/المقاومة;تنكر الهالوين=Halloween costumes/الهالوين
+? رهينة أو شخصًا من خارج العصابة صار له دور كبير
+مونيكا;أرتورو;أليسون باركر=Alison Parker;ميرسيدس=Mercedes Colmenar;باولا=Paula;ماريفي=Marivi Fuentes;المحافظ=Governor of the Bank of Spain;غانديا;ماتياس;أليسيا سييرا
+? أشياء لها معنى عند البروفيسور
+الأوريغامي=Origami birds/الورق;الشطرنج=Chess;القهوة=Coffee;بيلا تشاو=Bella Ciao;اللوحة (البورتريه)=Painting/لوحة;السبورة=Blackboard;النظارة=Glasses;المزرعة في طليطلة=The Toledo house/بيت طليطلة;قصة أبوه=His father's story/أبوه;عصير التفاح في الهانغار=His cider hangar/عصير التفاح/المستودع
+? شخصية لها ماضي عسكري أو قتال
+هلسنكي;أوسلو=Oslo;غانديا;مرسيليا;ساغاستا;تامايو;برلين
+
+? شيئًا تعرفه عن باليرمو
+هو مخطط خطة البنك مع برلين=Planned the bank heist with Berlin/الخطة/البنك;يحب برلين=He loved Berlin/برلين;اسمه مارتين=Martín Berrote/مارتين;أرجنتيني=From Argentina/الأرجنتين;مهندس=An engineer/الهندسة;انصابت عينه=His eye injury/عينه/الزجاج;مغرور ومتحكم=Arrogant/مغرور;حرر غانديا=He freed Gandía/غانديا;علاقته مع هلسنكي=Helsinki/هلسنكي
+? شيئًا تعرفه عن ريو
+هاكر=A hacker/هكر/كمبيوتر;حبيب طوكيو=Tokyo's boyfriend/طوكيو;انقبض عليه وتعذب=Captured and tortured/التعذيب;بسببه سووا السرقة الثانية=The reason for the second heist/السرقة الثانية;أصغرهم=One of the youngest/صغير;اسمه أنيبال=Aníbal Cortés/أنيبال;تلفون الأقمار الصناعية=The satellite phone/الجوال;خاف من التعذيب بعدين=Trauma after torture/الخوف;أهله طلعوا بالتلفزيون=His parents on TV/أهله
+? شيئًا تعرفه عن هلسنكي وأوسلو
+عيال عم=They are cousins/اقارب;من صربيا=They are from Serbia/صربيا;جنود=They are soldiers/عسكر;ضخام=They are huge/ضخم;أوسلو ما يتكلم=Oslo rarely speaks/ساكت;أوسلو ضربوه على راسه=Oslo was hit on the head/ضربة الراس;هلسنكي أنهى معاناة أوسلو=Helsinki ended Oslo's suffering/المخدة;اللحية والوشوم=Beards and tattoos/اللحية;هلسنكي صديق نيروبي=Helsinki and Nairobi/نيروبي

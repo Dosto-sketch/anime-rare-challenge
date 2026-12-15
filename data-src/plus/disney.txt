@@ -1,0 +1,50 @@
+? شخصية من فيلم «البحث عن نيمو»
+نيمو=Nemo;دوري=Dory;مارلن=Marlin/أبو نيمو;بروس القرش=Bruce/القرش;كراش السلحفاة=Crush/السلحفاة;سكويرت=Squirt;غيل=Gill;دارلا=Darla;النوارس=Seagulls/النورس;نايجل البجع=Nigel/البجعة;بلوت=Bloat;بيتش=Peach;المعلم راي=Mr. Ray/راي;كورال=Coral
+? شخصية من فيلم «السيارات»
+لايتنينغ مكوين=Lightning McQueen/مكوين/ماكوين;ماتر=Mater/شاحنة القطر;سالي=Sally;دوك هدسون=Doc Hudson/دوك;ماك=Mack/الشاحنة;لويجي=Luigi;غويدو=Guido;راموني=Ramone;الملك=The King/ستريب ويذرز;تشيك هيكس=Chick Hicks;فيلمور=Fillmore;الشريف=Sheriff;جاكسون ستورم=Jackson Storm;كروز راميريز=Cruz Ramirez
+? شخصية من فيلم «راتاتوي» (خلطبيطة بالصلصة)
+ريمي=Remy/الفأر;لينغويني=Linguini;غوستو=Gusteau;كوليت=Colette;سكينر=Chef Skinner;أنطون إيغو=Anton Ego/الناقد;إيميل=Emile;جانغو=Django/أبو ريمي
+? شخصية من فيلم «أب» (فوق)
+كارل=Carl Fredricksen/الشايب;راسل=Russell/الطفل;دوغ=Dug/الكلب;كيفن=Kevin/الطائر;تشارلز مونتز=Charles Muntz;إيلي=Ellie;ألفا=Alpha
+? شخصية من فيلم «موانا»
+موانا=Moana;ماوي=Maui;جدتها تالا=Gramma Tala/الجدة;هيهي الديك=Heihei/الديك;بوا=Pua;تا كا=Te Kā/الوحش الناري;تاماتوا السرطان=Tamatoa/الكابوريا;الأب توي=Chief Tui/أبوها;تي فيتي=Te Fiti;المحيط=The Ocean;الكاكامورا=Kakamora
+? شخصية من فيلم «كوكو»
+ميغيل=Miguel;هيكتور=Héctor;إرنستو دي لا كروز=Ernesto de la Cruz;ماما كوكو=Mamá Coco/كوكو;ماما إيميلدا=Mamá Imelda;دانتي الكلب=Dante/الكلب;الجدة=Abuelita;بيبيتا=Pepita
+? شخصية من فيلم «إنكانتو»
+ميرابيل=Mirabel;برونو=Bruno;إيزابيلا=Isabela;لويزا=Luisa;الجدة ألما=Abuela Alma/الجدة;دولوريس=Dolores;كاميلو=Camilo;أنطونيو=Antonio;بيبا=Pepa;جولييتا=Julieta;البيت السحري=Casita/البيت
+? قدرة أو موهبة عند عائلة مادريغال
+القوة=Super strength/قوة;تغيير الشكل=Shapeshifting/التحول;الكلام مع الحيوانات=Talking to animals/الحيوانات;السمع القوي=Super hearing/السمع;تطلع زهور=Making flowers grow/الزهور/الورد;الشفاء بالأكل=Healing with food/العلاج/الأكل;التحكم بالطقس=Controlling the weather/الطقس/المطر;رؤية المستقبل=Seeing the future/المستقبل
+? شخصية من فيلم «زوتوبيا» (زوتروبوليس)
+جودي=Judy Hopps/الأرنبة;نيك=Nick Wilde/الثعلب;بوغو=Chief Bogo/الثور;فلاش الكسلان=Flash/الكسلان;كلوهاوزر=Clawhauser/الفهد;بيلويذر=Bellwether/النعجة;العمدة لاينهارت=Mayor Lionheart/الأسد;غازيل=Gazelle;مستر بيغ=Mr. Big;فينيك=Finnick;ياكس=Yax;غاري الأفعى=Gary De'Snake/الثعبان
+? شخصية من فيلم «الجميلة والوحش»
+بيل=Belle;الوحش=Beast;غاستون=Gaston;لوميير=Lumière/الشمعدان;كوغزوورث=Cogsworth/الساعة;مسز بوتس=Mrs. Potts/الابريق;تشيب=Chip/الكوب;لوفو=LeFou;موريس=Maurice/أبو بيل;فيليب الحصان=Philippe
+? شخصية من فيلم «حورية البحر الصغيرة»
+أرييل=Ariel;سيباستيان=Sebastian/السلطعون;أورسولا=Ursula;إريك=Prince Eric;الملك ترايتون=King Triton/ترايتون;فلاوندر=Flounder/السمكة;سكاتل=Scuttle/النورس;فلوتسام=Flotsam;جيتسام=Jetsam
+? شخصية من فيلم «سنو وايت»
+سنو وايت=Snow White/بياض الثلج;الملكة الشريرة=Evil Queen;المرآة السحرية=Magic Mirror/المرايا;الأمير=The Prince;الصياد=The Huntsman;دوبي=Dopey/الأبله;غرامبي=Grumpy/غضبان;سليبي=Sleepy/نعسان;هابي=Happy/سعيد;سنيزي=Sneezy/عطسان;دوك=Doc/حكيم;باشفول=Bashful/خجول
+? شخصية من فيلم «سندريلا»
+سندريلا=Cinderella;زوجة الأب=Lady Tremaine;الجنية العرابة=Fairy Godmother/الجنية/الساحرة الطيبة;الأمير تشارمينغ=Prince Charming/الأمير;غاس الفأر=Gus;جاك الفأر=Jaq;أناستازيا=Anastasia Tremaine;دريزيلا=Drizella;لوسيفر القط=Lucifer/القط;الدوق=The Grand Duke;الملك (سندريلا)=The King (Cinderella)
+? شخصية من فيلم «رابونزل» (تانغلد)
+رابونزل=Rapunzel;فلين رايدر=Flynn Rider/يوجين;الأم غوثيل=Mother Gothel/غوثيل;باسكال=Pascal/الحرباء;ماكسيموس=Maximus/الحصان;الأخوين ستابينغتون=Stabbington Brothers;أم رابونزل=The Queen/الملكة;أبو رابونزل=The King/الملك
+? شخصية من «ليلو وستيتش»
+ستيتش=Stitch;ليلو=Lilo;ناني=Nani;جامبا=Jumba;بليكلي=Pleakley;كوبرا بابلز=Cobra Bubbles;ديفيد=David;القائد غانتو=Captain Gantu;أنجل=Angel;سكرامب=Scrump
+? شخصية من فيلم «بيتر بان»
+بيتر بان=Peter Pan;تينكر بيل=Tinker Bell;كابتن هوك=Captain Hook;ويندي=Wendy;سمي=Mr. Smee;التمساح=Tick-Tock the Crocodile;جون=John Darling;مايكل=Michael Darling;تايغر ليلي=Tiger Lily;الأولاد الضائعون=Lost Boys
+? شخصية من فيلم «مولان»
+مولان=Mulan;موشو=Mushu/التنين;الكابتن شانغ=Li Shang/شانغ;شان يو=Shan Yu;الصرصور كريكي=Cri-Kee/الصرصور;الإمبراطور=The Emperor;ياو=Yao;لينغ=Ling;تشيان بو=Chien-Po;الجدة فا=Grandmother Fa;خان الحصان=Khan
+? شخصية من فيلم «كتاب الأدغال» أو «طرزان»
+ماوكلي=Mowgli;بالو=Baloo/الدب;باغيرا=Bagheera/الفهد;شيرخان=Shere Khan/النمر;كا=Kaa/الثعبان;الملك لوي=King Louie/القرد;طرزان=Tarzan;جين=Jane;تيرك=Terk;كالا=Kala;كلايتون=Clayton;كيرتشاك=Kerchak
+? شخصية من فيلم «وول-إي» أو «بيغ هيرو 6»
+وول-إي=WALL-E;إيف=EVE;القبطان=The Captain;الصرصور هال=Hal/الصرصور;أوتو=AUTO;مو=M-O;بايماكس=Baymax;هيرو=Hiro;تاداشي=Tadashi;هوني ليمون=Honey Lemon;غوغو=GoGo;فريد=Fred;وسابي=Wasabi
+? كلبًا أو قطًا من أفلام ديزني
+بلوتو=Pluto;غوفي=Goofy;دوغ;بونغو=Pongo;بيرديتا=Perdita;ليدي=Lady;ترامب=Tramp;بولت=Bolt;كوبر=Copper;لوسيفر القط;ماري القطة=Marie;أوليفر=Oliver;دانتي الكلب;القط شيشاير=Cheshire Cat;سلينكي=Slinky Dog;فيغارو=Figaro
+? شخصية من «أليس في بلاد العجائب»
+أليس=Alice;القط شيشاير;صانع القبعات=Mad Hatter/المجنون;ملكة القلوب=Queen of Hearts/الملكة;الأرنب الأبيض=White Rabbit/الأرنب;تويدلدي وتويدلدم=Tweedledee and Tweedledum/التوأم;اليرقة=The Caterpillar/الدودة;أرنب مارس=March Hare
+? شيئًا يتكرر في أفلام ديزني الكرتونية
+نهاية سعيدة=A happy ending/النهاية السعيدة;موت أحد الوالدين=A parent dies/موت الأم/الأب;أغاني=Songs/الأغاني;أمير وأميرة=A prince and princess/الأمير;حيوان يتكلم=Talking animals/حيوانات تتكلم;ساحرة شريرة=An evil witch/الساحرة;قبلة الحب=True love's kiss/القبلة;قلعة=A castle/القصر;سحر=Magic/السحر;زواج=A wedding/العرس;الشرير يطيح=The villain falls/سقوط الشرير
+? شخصية من ويني ذا بوه
+ويني ذا بوه=Winnie the Pooh/ويني الدبدوب/بوه;تيغر=Tigger/نمور;إيور=Eeyore/الحمار;رابيت=Rabbit/الأرنب;كريستوفر روبن=Christopher Robin;كانغا=Kanga/الكنغر;رو=Roo;البومة=Owl
+? ساحرة أو كائنًا سحريًا أو جنيًا في ديزني
+الجني=Genie/جني علاء الدين;مالفيسنت=Maleficent;أورسولا;الجنية العرابة;تينكر بيل;الملكة الشريرة;الأم غوثيل;جعفر=Jafar;إلسا=Elsa;ماوي;ميرلين=Merlin;مدام ميم=Madam Mim;دكتور فاسيليه=Dr. Facilier;الجنية الزرقاء=Blue Fairy;فلورا=Flora;فونا=Fauna;ميريويذر=Merryweather
+? شخصية من فيلم بيكسار «حياة حشرة» أو «لوكا» أو «إليمنتال»
+فليك=Flik;هوبر=Hopper;الأميرة أتا=Princess Atta;دوت=Dot;لوكا=Luca;ألبرتو=Alberto;جوليا=Giulia;إمبر=Ember;ويد=Wade;إيركولي=Ercole;هايمليخ=Heimlich

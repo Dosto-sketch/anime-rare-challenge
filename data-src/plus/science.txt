@@ -1,0 +1,66 @@
+? معلومة تعرفها عن الشمس
+نجم=It is a star/النجم;حارة=It is hot/حرارة;تعطينا ضوء=Gives light/الضوء/النور;الأرض تدور حولها=Earth orbits it/تدور حولها الأرض;لونها أصفر=Looks yellow/صفراء;أكبر من الأرض=Bigger than Earth/كبيرة;مركز المجموعة الشمسية=Center of the solar system/المركز;مكونة من هيدروجين=Made of hydrogen/هيدروجين/هيليوم;تعطي فيتامين د=Vitamin D/فيتامين د;تسبب الكسوف=Eclipses/الكسوف;بعيدة 150 مليون كيلو=150 million km away/بعيدة;ضوؤها يوصل بثمان دقايق=Light takes 8 minutes/8 دقائق;طاقة شمسية=Solar energy/الطاقة
+? معلومة تعرفها عن القمر
+يدور حول الأرض=Orbits the Earth/حول الأرض;أرمسترونغ وصله=Armstrong landed on it/ارمسترونق/وصله الإنسان;يعكس ضوء الشمس=Reflects sunlight/ما له ضوء;يسبب المد والجزر=Causes tides/المد;فيه حفر=It has craters/الحفر/الفوهات;أصغر من الأرض=Smaller than Earth/صغير;ما فيه هواء=No air/بدون هواء;جاذبيته ضعيفة=Low gravity/الجاذبية;له أطوار=It has phases/هلال وبدر/البدر;الخسوف=Lunar eclipse/خسوف;نشوف وجه واحد=We see one side/وجه واحد
+? حالة من حالات المادة أو تغيراتها
+صلب=Solid/صلبة;سائل=Liquid/سائلة;غاز=Gas/غازية;بلازما=Plasma;تبخر=Evaporation/التبخر;تجمد=Freezing/التجمد;انصهار=Melting/ذوبان;تكثف=Condensation/تكاثف;تسامي=Sublimation
+? حاسة أو شيئًا يحسه الجسم
+النظر=Sight/البصر;السمع=Hearing;الشم=Smell;اللمس=Touch;التذوق=Taste/الذوق;الألم=Pain;الحرارة=Temperature;التوازن=Balance;الجوع=Hunger;العطش=Thirst
+? غازًا تعرفه
+أكسجين=Oxygen/اوكسجين;ثاني أكسيد الكربون=Carbon dioxide/CO2;هيدروجين=Hydrogen;هيليوم=Helium;نيتروجين=Nitrogen;أوزون=Ozone;ميثان=Methane;أول أكسيد الكربون=Carbon monoxide;نيون=Neon;أرغون=Argon;كلور=Chlorine;غاز الضحك=Nitrous oxide;أمونيا=Ammonia/نشادر;بروبان=Propane;بخار الماء=Water vapor;زينون=Xenon
+? معدنًا أو فلزًا
+ذهب=Gold;حديد=Iron;فضة=Silver;نحاس=Copper;ألمنيوم=Aluminum;رصاص=Lead;زئبق=Mercury;بلاتين=Platinum;نيكل=Nickel;زنك=Zinc/خارصين;ليثيوم=Lithium;يورانيوم=Uranium;تيتانيوم=Titanium;قصدير=Tin;صوديوم=Sodium;مغنيسيوم=Magnesium;كالسيوم=Calcium;كروم=Chromium
+? حجرًا كريمًا أو صخرًا
+ألماس=Diamond;ياقوت=Ruby;زمرد=Emerald;لؤلؤ=Pearl;عقيق=Agate;فيروز=Turquoise;رخام=Marble;غرانيت=Granite;جمشت=Amethyst;بازلت=Basalt;زفير=Sapphire;حجر جيري=Limestone;كوارتز=Quartz;أوبال=Opal;رملي=Sandstone;مرجان=Coral;يشم=Jade;توباز=Topaz
+? فيتامينًا أو عنصرًا يحتاجه جسمك
+فيتامين سي=Vitamin C/سي;فيتامين د=Vitamin D/دي;حديد;كالسيوم;فيتامين ب12=Vitamin B12/بي 12;زنك;مغنيسيوم;أوميغا 3=Omega-3;بروتين=Protein;فيتامين أ=Vitamin A/اي;بوتاسيوم=Potassium;فيتامين ه=Vitamin E;يود=Iodine;حمض الفوليك=Folic acid;فيتامين ك=Vitamin K;ألياف=Fiber
+? تخصصًا طبيًا أو نوع دكتور
+أسنان=Dentist/دكتور أسنان;عيون=Ophthalmologist;جراح=Surgeon/جراحة;قلب=Cardiologist;أطفال=Pediatrician;جلدية=Dermatologist;باطنية=Internist;عظام=Orthopedist;نفسي=Psychiatrist/طب نفسي;نساء وولادة=Obstetrician;أنف وأذن وحنجرة=ENT;مخ وأعصاب=Neurologist/أعصاب;أسرة=Family doctor;تجميل=Plastic surgeon;طوارئ=Emergency doctor;تخدير=Anesthesiologist;مسالك=Urologist;أورام=Oncologist;أشعة=Radiologist;بيطري=Veterinarian
+? شيئًا تلقاه في المختبر
+مجهر=Microscope/ميكروسكوب;أنبوب اختبار=Test tube;دورق=Beaker/الدورق;قفازات=Gloves;معطف أبيض=Lab coat/روب;نظارات حماية=Safety goggles;موقد بنزن=Bunsen burner;ميزان=Scale;قطارة=Dropper/ماصة;مغناطيس=Magnet;أحماض=Acids/حمض;مواد كيميائية=Chemicals;ترمومتر=Thermometer/ميزان حرارة;طبق بتري=Petri dish;قمع=Funnel
+? قانونًا أو نظرية علمية مشهورة
+الجاذبية=Gravity/قانون الجاذبية;النسبية=Relativity;فيثاغورس=Pythagorean theorem;التطور=Evolution;الانفجار العظيم=Big Bang;قوانين نيوتن=Newton's laws/نيوتن;قانون أوم=Ohm's law;أرخميدس (الطفو)=Archimedes' principle/الطفو;الكم=Quantum theory;حفظ الطاقة=Conservation of energy;مورفي=Murphy's law;الفوضى=Chaos theory/تأثير الفراشة;الأوتار=String theory;دوران الأرض حول الشمس=Heliocentrism
+? شكلًا هندسيًا أو مجسمًا
+مربع=Square;دائرة=Circle;مثلث=Triangle;مستطيل=Rectangle;مكعب=Cube;كرة=Sphere;خماسي=Pentagon;سداسي=Hexagon;هرم=Pyramid;أسطوانة=Cylinder;معين=Rhombus;مخروط=Cone;شبه منحرف=Trapezoid;متوازي أضلاع=Parallelogram;بيضاوي=Ellipse/بيضوي;نجمة=Star;ثماني=Octagon
+? شيئًا من الرياضيات تتعلمه في المدرسة
+الجمع=Addition;الطرح=Subtraction;الضرب=Multiplication/جدول الضرب;القسمة=Division;الكسور=Fractions;المعادلات=Equations;النسبة المئوية=Percentage;الجذر التربيعي=Square root/الجذور;الهندسة=Geometry;المساحة=Area;المحيط=Perimeter;التفاضل=Calculus/التكامل;حساب المثلثات=Trigonometry/جا وجتا;الأس=Exponents;باي=Pi;الاحتمالات=Probability;المصفوفات=Matrices;الأعداد الأولية=Prime numbers
+? جهازًا طبيًا أو شيئًا تشوفه في المستشفى
+سماعة الطبيب=Stethoscope/السماعة;إبرة=Syringe/حقنة;سرير=Hospital bed;جهاز الضغط=Blood pressure monitor/الضغط;أشعة=X-ray;مغذي=IV drip/المغذي;كرسي متحرك=Wheelchair;ترمومتر;رنين=MRI;كمامة=Mask;نقالة=Stretcher;جهاز التنفس=Ventilator/اكسجين;ضماد=Bandage/شاش;إسعاف=Ambulance;قفازات;مشرط=Scalpel;جهاز السكر=Glucose meter;منظار=Endoscope;تخطيط قلب=ECG
+? جزءًا من النبات أو شيئًا يحتاجه
+جذور=Roots/جذر;أوراق=Leaves/ورقة;ساق=Stem;زهرة=Flower/وردة;ثمرة=Fruit;بذور=Seeds/بذرة;ماء=Water/موية;شمس=Sunlight;تربة=Soil;هواء=Air/ثاني أكسيد الكربون;سماد=Fertilizer;شوك=Thorns;كلوروفيل=Chlorophyll;غصن=Branch;لحاء=Bark;لقاح=Pollen
+? جزءًا من الوجه أو الراس
+عين=Eye;أنف=Nose/خشم;فم=Mouth;أذن=Ear;شعر=Hair;حاجب=Eyebrow;رمش=Eyelash;خد=Cheek;جبهة=Forehead;ذقن=Chin;لسان=Tongue;أسنان;شفايف=Lips/شفة;لحية=Beard;جفن=Eyelid;فك=Jaw;شارب=Mustache;غمازة=Dimple
+? كوكبًا أو جرمًا تقدر تشوفه بالعين بدون تلسكوب
+القمر=Moon;الشمس=Sun;الزهرة=Venus;المريخ=Mars;المشتري=Jupiter;زحل=Saturn;عطارد=Mercury (planet);سهيل=Canopus;الثريا=Pleiades;الشعرى=Sirius;النجم القطبي=Polaris/نجم الشمال;درب التبانة=Milky Way;شهب=Meteors/شهاب;محطة الفضاء=International Space Station
+? اختراعًا أو جهازًا كان في كل بيت قبل ثلاثين سنة
+تلفون ثابت=Landline phone/الهاتف الثابت;تلفزيون أبو ظهر=CRT TV/تلفزيون;راديو=Radio;فيديو=VCR/الفيديو;مسجل أشرطة=Cassette player/المسجل/كاسيت;كاميرا الفيلم=Film camera;آلة كاتبة=Typewriter;بيجر=Pager;فاكس=Fax;مكيف صحراوي=Desert cooler;آلة خياطة=Sewing machine/مكينة خياطة;ستلايت=Satellite dish/الدش;قرص مرن=Floppy disk;ساعة منبه=Alarm clock/المنبه;اتاري=Atari/العائلة;دليل الهاتف=Phone book
+? نوع سحاب أو شيئًا ينزل من السماء أو جوًا
+مطر=Rain;ثلج=Snow;برد=Hail;ضباب=Fog;غبار=Dust/غبرة;رعد=Thunder;برق=Lightning;ندى=Dew;غيوم=Clouds/سحاب;قوس قزح=Rainbow;عاصفة=Storm;رطوبة=Humidity;رياح=Wind/هواء;حر=Heat;صقيع=Frost
+? شيئًا ينجذب للمغناطيس أو فيه مغناطيس
+حديد;مسمار=Nail;دبوس=Pin;بوصلة=Compass;نيكل;ثلاجة=Fridge;سماعة=Speaker/السماعات;برادة حديد=Iron filings;مقص=Scissors;مفاتيح=Keys;ستيل=Steel/فولاذ;كوبالت=Cobalt;مشبك ورق=Paper clip;موتور=Electric motor;قرص صلب=Hard disk;جوال=Phone
+? شيئًا يطفو على الماء
+خشب=Wood;قارب=Boat/سفينة;فلين=Cork;كرة;زيت=Oil;بلاستيك=Plastic/علبة فاضية;ثلج;إسفنج=Sponge;ورقة شجر=Leaf;بطة=Duck;تفاح=Apple;عوامة=Float/سترة نجاة;ريشة=Feather;جبل جليدي=Iceberg;بالون=Balloon;شمع=Wax
+? عالمًا أو مخترعًا واشتهر باختراع أو اكتشاف
+إديسون=Thomas Edison/اديسون;نيوتن=Isaac Newton;أينشتاين=Albert Einstein;غراهام بيل=Alexander Graham Bell/جراهام بيل;تسلا=Nikola Tesla;فليمنغ=Alexander Fleming;الأخوان رايت=Wright brothers;ماري كوري=Marie Curie;جيمس واط=James Watt;غاليليو=Galileo Galilei;باستور=Louis Pasteur;داروين=Charles Darwin;ماركوني=Guglielmo Marconi;نوبل=Alfred Nobel;تيم بيرنرز لي=Tim Berners-Lee;غوتنبرغ=Johannes Gutenberg;أرخميدس=Archimedes;فاراداي=Michael Faraday;الجزري=Al-Jazari;ابن الهيثم=Ibn al-Haytham
+? شيئًا يلوث البيئة
+عوادم السيارات=Car exhaust/السيارات;بلاستيك;مصانع=Factories/دخان المصانع;نفايات=Garbage/الزبالة;دخان=Smoke;تسرب النفط=Oil spills/النفط;مبيدات=Pesticides;حرق الفحم=Burning coal/الفحم;مياه الصرف=Sewage/المجاري;نفايات نووية=Nuclear waste;البطاريات=Batteries;الضجيج=Noise;قطع الأشجار=Deforestation
+? شيئًا يحمي جسمك من المرض
+غسل اليدين=Washing hands;لقاح=Vaccine/تطعيم;رياضة=Exercise;نوم=Sleep;أكل صحي=Healthy food;شرب الماء=Drinking water/موية;كمامة;مناعة=Immune system/خلايا الدم البيضاء;فيتامين سي;تعقيم=Sanitizing/المعقم;ابتعاد عن التدخين=Not smoking/ترك التدخين;فحص دوري=Regular checkups/الفحص;شمس;جلد=Skin
+? شيئًا سريعًا جدًا
+ضوء=Light;صوت=Sound;صاروخ=Rocket;طيارة=Airplane;فهد=Cheetah;برق;سيارة سباق=Race car/فورمولا;رصاصة=Bullet;قطار مغناطيسي=Maglev train/القطار السريع;شاهين=Peregrine falcon;شهاب=Meteor;إنترنت=Internet;طائرة نفاثة=Jet
+
+? جزءًا من العين أو الأذن أو القلب
+بؤبؤ=Pupil;قرنية=Cornea;شبكية=Retina;قزحية=Iris;طبلة الأذن=Eardrum/الطبلة;قوقعة=Cochlea;صيوان=Outer ear;مطرقة=Malleus;أذين=Atrium;بطين=Ventricle;صمام=Valve;عدسة=Lens;جفن;رمش;شريان=Artery;وريد=Vein;عصب بصري=Optic nerve;شمع=Earwax
+? شيئًا تستخدم فيه الكهرباء ولو انقطعت تتضايق
+مكيف=Air conditioner;إنترنت;إضاءة=Lights/لمبات/النور;ثلاجة;جوال;تلفزيون=TV;غسالة=Washing machine;كمبيوتر=Computer;مصعد=Elevator/الاصنصير;مايكرويف=Microwave;سخان=Water heater;مكنسة=Vacuum;غلاية=Kettle;بلايستيشن=PlayStation
+? ظاهرة أو شيئًا يصير بسبب دوران الأرض أو حركتها
+الليل والنهار=Day and night/الليل/النهار;الفصول الأربعة=The four seasons/الفصول;الشروق=Sunrise;الغروب=Sunset;السنة=The year/365 يوم;الكسوف=Solar eclipse;الخسوف=Lunar eclipse;اختلاف التوقيت=Time zones/التوقيت;حركة النجوم=Star trails/النجوم;المد والجزر=Tides
+
+// too wide to play (no closed set of answers): the narrower questions replace them
+~ اختراعًا غيّر العالم
+~ وحدة قياس
+~ مرضًا
+? وحدة تقيس فيها الطول أو الوزن
+كيلوغرام=Kilogram/كيلو;متر=Meter;سنتيمتر=Centimeter/سم;كيلومتر=Kilometer;غرام=Gram/جرام;طن=Ton;مليمتر=Millimeter/ملي;ميل=Mile;قدم=Foot;بوصة=Inch/انش;رطل=Pound/باوند;ملليغرام=Milligram;سنة ضوئية=Light year;ياردة=Yard;أونصة=Ounce;ذراع=Cubit;شبر=Handspan;عقدة بحرية=Nautical mile/ميل بحري;نانومتر=Nanometer
+? مرضًا يعدي من شخص لشخص
+زكام=Cold/رشح;إنفلونزا=Influenza/فلونزا;كورونا=COVID-19;جدري=Smallpox/الجدري المائي/العنقز;حصبة=Measles;سل=Tuberculosis/الدرن;إيدز=AIDS;الكبد الوبائي=Hepatitis;إيبولا=Ebola;كوليرا=Cholera;التهاب العين=Pink eye/الرمد;نكاف=Mumps/ابو كعب;طاعون=Plague;التهاب الحلق=Strep throat/اللوز;سعال ديكي=Whooping cough;جرب=Scabies;جدري القردة=Mpox

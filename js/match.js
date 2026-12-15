@@ -1,12 +1,13 @@
 // ---------- Matching: turns what the player typed into one of the question's answers (or -1) ----------
 export function norm(s) {
-  return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").normalize("NFC") // «Raúl» is «raul»
+  // Digits first: ٠-٩ sit inside the range of marks removed below. «فاكهة» is a filler word, unless it is the whole answer.
+  const x = String(s).toLowerCase().replace(/[٠-٩]/g, d => String(d.charCodeAt(0) - 0x660)).replace(/c\+\+/g, "cpp").replace(/c#/g, "csharp")
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "").normalize("NFC") // «Raúl» is «raul»
     .replace(/[ً-ٰٟـ]/g, "")
     .replace(/[أإآٱ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").replace(/ؤ/g, "و").replace(/ئ/g, "ي")
-    .replace(/[غق]/g, "ج")
-    .replace(/[٠-٩]/g, d => String(d.charCodeAt(0) - 0x660))
-    .replace(/فاكهه|no ?mi|devil ?fruit/g, "")
-    .replace(/[^a-z0-9ء-ي]/g, "");
+    .replace(/[غق]/g, "ج");
+  const plain = t => t.replace(/[^a-z0-9ء-ي]/g, "");
+  return plain(x.replace(/فاكهه|no ?mi|devil ?fruit/g, "")) || plain(x);
 }
 // A rougher "sounds like" form: merges letters people mix up, drops vowels after the first letter, collapses doubles.
 export function loose(s) {

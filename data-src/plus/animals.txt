@@ -1,0 +1,58 @@
+? حيوانًا من فصيلة القطط
+أسد=Lion;نمر=Tiger;فهد=Cheetah;قط=Cat/قطة;نمر أسود=Black panther/بانثر;وشق=Lynx;جاغوار=Jaguar;نمر مرقط=Leopard/نمر عربي;كوغر=Cougar/بوما;نمر الثلوج=Snow leopard;كراكال=Caracal/عناق الأرض;أوسيلوت=Ocelot;قط الرمال=Sand cat
+? حيوانًا يعيش في القطب أو المناطق الثلجية
+بطريق=Penguin;دب قطبي=Polar bear;فقمة=Seal;حيوان الرنة=Reindeer/رنة;ثعلب قطبي=Arctic fox;فظ=Walrus;بومة ثلجية=Snowy owl;هاسكي=Husky;ذئب قطبي=Arctic wolf;حوت=Whale;نمر الثلوج;أرنب قطبي=Arctic hare;كركدن البحر=Narwhal/نروال;موظ=Moose;ثور المسك=Musk ox
+? حيوانًا يعيش في الغابات الاستوائية أو الأمازون
+قرد=Monkey;ببغاء=Parrot;أناكوندا=Anaconda;كسلان=Sloth;جاغوار;طوقان=Toucan;ضفدع سام=Poison dart frog/ضفدع السهم;تمساح=Crocodile;بيرانا=Piranha;غوريلا=Gorilla;كابيبارا=Capybara;نمر;حرباء=Chameleon;تابير=Tapir;آكل النمل=Anteater;إغوانا=Iguana;أورانغوتان=Orangutan;رتيلاء=Tarantula
+? حيوانًا أسود وأبيض
+حمار وحشي=Zebra/زيبرا;باندا=Panda;بطريق;بقرة=Cow;ظربان=Skunk;كلب دلماسي=Dalmatian/دلميشن;أوركا=Orca/الحوت القاتل;عقعق=Magpie;ليمور=Lemur;غرير=Badger/غرير العسل;تابير;نعامة=Ostrich;قط
+? حيوانًا له قرون
+غزال=Deer/أيل;ثور=Bull/بقرة;ماعز=Goat/تيس;وحيد القرن=Rhinoceros;خروف=Sheep/كبش;وعل=Ibex;مها=Oryx/المها العربي;جاموس=Buffalo;زرافة=Giraffe;حيوان الرنة;موظ;نو=Wildebeest/قنو;حرباء;بيسون=Bison;كودو=Kudu
+? حيوانًا يعيش في جماعات أو قطيع
+ذئب=Wolf;أسد;نمل=Ant;نحل=Bee;فيل=Elephant;خروف;غزال;دلفين=Dolphin;حمار وحشي;قرد;ضبع=Hyena;بطريق;سمك السردين=Sardine/سردين;سوريكات=Meerkat;جاموس;طيور الفلامنجو=Flamingo/فلامنجو;حصان=Horse;خفاش=Bat;حمام=Pigeon
+? حيوانًا ينشط في الليل
+بومة=Owl;خفاش;قط;ذئب;ضبع;قنفذ=Hedgehog;عقرب=Scorpion;راكون=Raccoon;ثعلب=Fox;وزغ=Gecko/برص;فأر=Mouse/جرذ;يراعة=Firefly;غرير;كسلان;صرصور=Cockroach;بعوض=Mosquito/ناموس;عنكبوت=Spider
+? حيوانًا يبيض
+دجاجة=Chicken/دجاج;سلحفاة=Turtle;ثعبان=Snake;تمساح;بطة=Duck;نعامة;سمكة=Fish;ضفدع=Frog;حمامة=Pigeon/حمام;بطريق;نملة=Ant/نمل;صقر=Falcon;منقار البط=Platypus/خلد الماء;سحلية=Lizard;نسر=Eagle;إوزة=Goose/وز;ببغاء;فراشة=Butterfly
+? طائرًا ما يطير أو ما يطير زين
+دجاجة;بطريق;نعامة;إيمو=Emu;كيوي=Kiwi;ديك رومي=Turkey;طاووس=Peacock;كاسواري=Cassowary;ريا=Rhea;دودو=Dodo
+? طائرًا جارحًا أو من طيور الصيد
+صقر;نسر;شاهين=Peregrine falcon;بومة;حدأة=Kite;عقاب=Golden eagle;حر=Saker falcon;باز=Hawk/الباز;جير=Gyrfalcon;رخمة=Egyptian vulture;كندور=Condor
+? سمكة أو نوع سمك
+سلمون=Salmon;تونة=Tuna;هامور=Grouper;قرش=Shark;سردين;بلطي=Tilapia;شعري=Emperor fish;ناجل=Coral grouper;كنعد=Kingfish;بيرانا;سمكة المهرج=Clownfish/نيمو;زبيدي=Pomfret;سمكة ذهبية=Goldfish;صافي=Rabbitfish;ثعبان البحر=Eel/انقليس;باس=Sea bass;حريد=Parrotfish;سمكة منتفخة=Pufferfish;ماكريل=Mackerel;سمكة السيف=Swordfish
+? سلالة كلاب أو قطط
+جيرمن شيبرد=German Shepherd/جيرمن;هاسكي;شيرازي=Persian cat;بيتبول=Pit bull;بلدوغ=Bulldog;قولدن=Golden Retriever;سيامي=Siamese;تشيواوا=Chihuahua;سلوقي=Saluki;روت وايلر=Rottweiler;لابرادور=Labrador;سكوتش فولد=Scottish Fold;بودل=Poodle;دوبرمان=Doberman;ماين كون=Maine Coon;بوميرينيان=Pomeranian;بريتش=British Shorthair;بينغال=Bengal;بيغل=Beagle
+? حيوانًا من القرود أو الرئيسيات
+غوريلا;شمبانزي=Chimpanzee;بابون=Baboon/سعدان/قرد الجنوب;أورانغوتان;ليمور;جيبون=Gibbon;مكاك=Macaque;ماندريل=Mandrill;مارموسيت=Marmoset;كابوتشين=Capuchin
+? حيوانًا يغيّر شكله أو يتخفى
+حرباء;أخطبوط=Octopus;ثعلب قطبي;حشرة العصا=Stick insect;فراشة;حبار=Cuttlefish/سبيط;سمكة الحجر=Stonefish;فرس النبي=Praying mantis;وزغ;بومة;ضفدع;نمر;أرنب قطبي
+? حيوانًا كبيرًا وضخمًا
+فيل;حوت;فرس النهر=Hippopotamus;وحيد القرن;زرافة;دب=Bear;جمل=Camel;جاموس;قرش;بيسون;أناكوندا;تمساح;غوريلا;موظ;فظ;أوركا;نعامة
+? حيوانًا صغير الحجم
+نملة;فأر;أرنب=Rabbit;هامستر=Hamster;عصفور=Sparrow;نحلة=Bee;قط;سنجاب=Squirrel;قنفذ;ذبابة=Fly;سحلية;ضفدع;حلزون=Snail;خنفساء=Beetle;كتكوت=Chick;طائر الطنان=Hummingbird
+? صغير حيوان (اسمه بالعربي)
+شبل=Lion cub;جرو=Puppy;مهر=Foal;كتكوت;حمل=Lamb/طلي;حوار=Camel calf;عجل=Calf;دغفل=Elephant calf;ديسم=Bear cub;خشف=Fawn;جدي=Kid (goat);هريرة=Kitten/قطوة صغيرة;خرنق=Leveret;شرغوف=Tadpole
+? بيت حيوان (وين يعيش)
+عش=Nest;جحر=Burrow;إسطبل=Stable/اسطبل;خلية=Hive/خلية نحل;عرين=Den;كهف=Cave;حظيرة=Barn/زريبة;قفص=Cage;حوض سمك=Aquarium;بيت العنكبوت=Spider web/شبكة;قن=Chicken coop/قن الدجاج;بحر=Sea;وكر=Eyrie;قرية نمل=Anthill/جحر النمل
+? حيوانًا يستخدمه الإنسان في الشغل أو التنقل
+حصان;جمل;حمار=Donkey;كلب=Dog;ثور;فيل;بغل=Mule;صقر;حمام زاجل=Carrier pigeon/حمام;نحل;حيوان الرنة;هاسكي;لاما=Llama;دودة القز=Silkworm
+? شيئًا ناخذه من الحيوانات
+حليب=Milk;لحم=Meat;بيض=Eggs;صوف=Wool;جلد=Leather;عسل=Honey;ريش=Feathers;حرير=Silk;سمن وزبدة=Butter and ghee/زبدة;سماد=Manure;لؤلؤ=Pearl;فرو=Fur;جبن=Cheese;وبر=Camel hair;عاج=Ivory;شمع=Beeswax;مسك=Musk
+? حيوانًا مشهورًا من الكرتون أو الأفلام
+سيمبا=Simba;توم=Tom;جيري=Jerry;نيمو=Nemo;سكوبي دو=Scooby-Doo;ميكي ماوس=Mickey Mouse;باغز باني=Bugs Bunny;كينغ كونغ=King Kong;كونغ فو باندا=Kung Fu Panda/بو;غارفيلد=Garfield;بيكاتشو=Pikachu;دونالد داك=Donald Duck;سنوبي=Snoopy;هاتشي=Hachiko;دامبو=Dumbo;بوه=Winnie the Pooh/ويني الدبدوب;سونيك=Sonic;النمر الوردي=Pink Panther;بامبي=Bambi
+? حيوانًا انذكر في القرآن
+نملة;جمل;بقرة;حمار;ذئب;كلب;حوت;فيل;غراب=Crow;هدهد=Hoopoe;عنكبوت;نحلة;ثعبان;خيل=Horses;أسد;بعوضة=Mosquito;ذبابة;ضفادع=Frogs;جراد=Locusts;بغل;ناقة=She-camel;سلوى=Quail;فراش=Moths
+? حيوانًا مهددًا بالانقراض أو نادرًا
+باندا;وحيد القرن;نمر;نمر عربي=Arabian leopard;مها;غوريلا;أورانغوتان;نمر الثلوج;فيل;سلحفاة بحرية=Sea turtle;دب قطبي;فاكيتا=Vaquita;حبارى=Houbara bustard;كندور;وعل;آكل النمل الحرشفي=Pangolin/بنغولين;حوت أزرق=Blue whale
+? حيوانًا بحريًا مو سمكة
+دلفين;حوت;أخطبوط;سلحفاة;قنديل البحر=Jellyfish;سرطان=Crab/كابوريا;روبيان=Shrimp/جمبري;نجم البحر=Starfish;فقمة;حبار=Squid;أوركا;محار=Oyster;لوبستر=Lobster/استاكوزا;قنفذ البحر=Sea urchin;فظ;أطوم=Dugong;مرجان=Coral;إسفنج=Sponge
+
+? حشرة أو كائنًا صغيرًا يزعجك في البيت
+صرصور;بعوض=Mosquito;ذبابة;نمل=Ants;عنكبوت;فأر;وزغ;عثة=Moth;بق الفراش=Bed bugs/بق;برغوث=Flea;نمل أبيض=Termites/ارضة;دبور=Wasp;سمك فضي=Silverfish
+? صفة أو شيئًا يميز الجمل
+سنام=Hump/السنام;يتحمل العطش=Survives without water/العطش;سفينة الصحراء=Ship of the desert/الصحراء;رموشه طويلة=Long eyelashes/الرموش;خفه=Padded feet/الخف;حليبه=Its milk/الحليب;يمشي في الرمل=Walks on sand/الرمل;سباق الهجن=Camel racing/السباق;رقبته طويلة=Long neck/الرقبة;وبره=Its hair/الوبر;يحقد=Holds grudges/الحقد;طويل=Tall;ياكل الشوك=Eats thorns/الشوك
+? حيوانًا يضرب فيه المثل بصفة (مثل: ذكي، وفي، ماكر)
+كلب;ثعلب;أسد;حمار;نملة;سلحفاة;جمل;ذئب;طاووس;فيل;نعامة;قرد;دلفين;غزال;خروف;حرباء;حمامة;أرنب;بومة
+
+// too wide to play (no closed set of answers): the narrower questions replace them
+~ طائرًا

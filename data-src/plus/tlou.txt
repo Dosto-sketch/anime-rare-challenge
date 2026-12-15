@@ -1,0 +1,56 @@
+? حيوانًا ظهر في ذا لاست أوف أس
+الزرافة=Giraffe/زرافات;الحصان=Horse/خيل/كالوس/شيمر;الكلاب=Dogs/كلب/أليس;القرود=Monkeys/قرد;الغزال=Deer;الأرنب=Rabbit;الجرذان=Rats/فأر;السمك=Fish;الديناصور (المتحف)=Dinosaur (museum)/ديناصور;الأغنام=Sheep/خروف;الطيور=Birds;الفقمة=Seal
+? شخصًا من جماعة الفايرفلايز (اليراعات)
+مارلين=Marlene;آبي=Abby;تومي=Tommy;رايلي=Riley;جيري (أبو آبي)=Jerry Anderson/ابو ابي/الجراح;أوين=Owen;ميل=Mel;نورا=Nora;ماني=Manny;إيثان=Ethan
+? شخصًا قتلته إيلي
+نورا;ديفيد=David;أوين;ميل;جوردان=Jordan;ويتني=Whitney;الكلبة أليس=Alice (the dog)/اليس
+? مكانًا مرّ فيه جويل وإيلي في الجزء الأول
+بوسطن=Boston;بيتسبرغ=Pittsburgh;جاكسون=Jackson;بلدة بيل (لينكولن)=Bill's Town (Lincoln)/بيت بيل/لينكولن;الجامعة=University of Eastern Colorado/جامعة كولورادو;سولت ليك سيتي=Salt Lake City;مستشفى الفايرفلايز=St. Mary's Hospital/المستشفى;منتجع البحيرة=Lakeside Resort/سيلفر ليك/البحيرة;السد=The hydroelectric dam/سد تومي;المتحف=The museum (Boston);المجاري=The sewers;أوستن=Austin/تكساس
+? مكانًا في سياتل من الجزء الثاني
+المسرح=The theater/مسرح باينكريست;الأكواريوم=The aquarium/حوض الأسماك;المستشفى=Lakehill Seattle Hospital;الاستاد=The stadium (WLF base)/الملعب;جزيرة السيرافايت=The Seraphite island/الجزيرة;قناة التلفزيون=The TV station/محطة التلفزيون;المكتبة=The bookstore;المحكمة=The courthouse;وسط المدينة=Downtown Seattle/الداون تاون;هيلكرست=Hillcrest;الأنفاق=The subway tunnels/المترو;ناطحة السحاب والجسر=The sky bridge/الجسر
+? شيئًا تحبه إيلي أو تهتم فيه
+الجيتار=Guitar/العزف/القيتار;النكت=Puns and jokes/كتاب النكت;الكومكس=Savage Starlight comics/المجلات/الكوميكس;الديناصورات=Dinosaurs;الفضاء=Space/رواد الفضاء;الرسم والدفتر=Drawing in her journal/الرسم/المذكرات;الموسيقى=Music/الأغاني;ألعاب الأركيد=Arcade games/ألعاب الفيديو;بطاقات الأبطال=Trading cards/البطاقات;دينا=Dina;الخيل=Horses
+? شيئًا مشهورًا عند جويل
+ساعته المكسورة=His broken watch/الساعة;الجيتار;القهوة=Coffee;قميصه المربعات=His flannel shirt/القميص;بنته سارة=Sarah;لهجة تكساس=His Texan accent/تكساس;نحت الخشب=Wood carving/الخشب;المسدس=His revolver;شنطته=His backpack/الشنطة;لحيته=His beard/اللحية
+? معلومة تعرفها عن آبي
+عضلاتها وتمارينها=Her muscles and workouts/العضلات/الجيم;تخاف من المرتفعات=Fear of heights/المرتفعات;تجمع عملات معدنية=Collects state coins/العملات;أبوها جراح=Her father was a surgeon/أبوها/الجراح;ضفيرتها=Her braid/شعرها/الجديلة;قتلت جويل=She killed Joel/قتل جويل;مضرب القولف=The golf club/القولف;تحب أوين=Her love for Owen/أوين;تساعد ليف ويارا=Helps Lev and Yara/ليف;من جماعة الذئاب=A member of the WLF/الذئاب
+? شخصًا كان في علاقة حب
+إيلي=Ellie;دينا;جيسي=Jesse;آبي;أوين;ميل;رايلي;بيل=Bill;فرانك=Frank;تومي;ماريا=Maria;جويل=Joel;تيس=Tess;كات=Cat
+? شخصًا ظهر لنا أبوه أو أمه أو ولده أو أخوه
+جويل;سارة;آبي;إيلي;سام=Sam;هنري=Henry;تومي;ليف=Lev;يارا=Yara;جيري (أبو آبي);جي جي (ولد دينا)=JJ/ولد دينا;دينا;آنا (أم إيلي)=Anna/أم ايلي
+? معلومة عن الفطر أو العدوى في اللعبة
+اسمه كورديسيبس=It is Cordyceps/كورديسبس;ينتقل بالعضة=Spreads by bites/العض/العضة;ينتقل بالأبواغ في الهواء=Spreads by spores/الأبواغ/السبورز;يتحكم بالمخ=Controls the brain/الدماغ/المخ;بدأ سنة 2013 في اللعبة=Outbreak in 2013/2013;بدأ سنة 2003 في المسلسل=Outbreak in 2003 (show)/2003;إيلي عندها مناعة=Ellie is immune/المناعة;يتحول المصاب في يومين=Turns you within two days/يومين;كل ما طوّل يصير أقوى=Infected evolve with time/يتطور;يطلع على الجسم=Grows out of the body/يطلع من الراس;ما له علاج=No cure/العلاج
+? سلاح ضرب (بدون رصاص) في ذا لاست أوف أس
+الشيف (السكين المصنوع)=Shiv/شيف/السكين;ماسورة=Pipe/أنبوب;مضرب بيسبول=Baseball bat/المضرب;فأس=Axe;ساطور=Machete/ساطور;مطرقة=Hammer;مطواة إيلي=Ellie's switchblade/المطواة;خشبة=Plank/لوح خشب;مضرب القولف;منجل=Sickle;الطوبة=Brick/طوب;القارورة=Bottle/زجاجة
+? شخصية لها دور في مسلسل ذا لاست أوف أس (HBO)
+جويل;إيلي;تيس;بيل;فرانك;سارة;تومي;مارلين;كاثلين=Kathleen;بيري=Perry;هنري;سام;ديفيد;رايلي;ماريا;آبي;دينا;جيسي;غيل (المعالجة)=Gail;يوجين=Eugene;آنا (أم إيلي);جيمس=James
+? نصيحة عشان تنجو من الكليكر
+لا تطلع صوت=Stay silent/الهدوء/لا تتكلم;امش على خفيف=Crouch-walk slowly/امش ببطء/تسحب;ارمِ طوبة أو قارورة=Throw a brick or bottle/طوبة/قارورة;اقتله بالشيف من ورا=Use a shiv from behind/الشيف/السكين;مولوتوف=Use a molotov/النار/حرق;لا تخليه يقرب منك=Keep your distance/ابعد/لا تقرب;استخدم وضع التنصت=Use listen mode/التنصت;شوزن في الراس=Shotgun to the head/الشوزن;اهرب=Run
+? وسيلة نقل ظهرت في ذا لاست أوف أس
+الحصان;سيارة بيل=Bill's truck/السيارة/الشاحنة;القارب=Boat;الهمفي=Humvee/المدرعة;سيارة تومي=Tommy's car;الدبابة=Tank;باص=Bus
+? شيئًا صار ليلة بداية التفشي
+موت سارة=Sarah's death/سارة ماتت;سارة تعطي أبوها الساعة=Sarah gives Joel a watch/الساعة;الجار المصاب يهجم=The infected neighbor attacks/الجار/الجيران;الهروب بسيارة تومي=Escaping in Tommy's car/السيارة/الهروب;حادث السيارة=The car crash/الحادث;الجندي يطلق عليهم=The soldier shoots/الجندي;الأخبار في التلفزيون=The TV news/الأخبار;انفجار في المدينة=The explosion/الانفجار;البيت المحترق=The burning farmhouse/الحريق;الناس تركض في الشوارع=People running in panic/الفوضى
+? شيئًا صار في نهاية الجزء الأول
+جويل أنقذ إيلي من العملية=Joel saved Ellie from surgery/انقذ ايلي/العملية;قتل الجراح=Killed the surgeon/الدكتور;قتل مارلين=Killed Marlene/مارلين;كذب على إيلي=Lied to Ellie/الكذبة;إيلي قالت «أوكي»=Ellie said "Okay"/اوكي;الزرافات=The giraffes/الزرافة;إيلي كادت تغرق=Ellie nearly drowned/الغرق;قتل الفايرفلايز=Killed the Fireflies/الفايرفلايز;رجعوا جاكسون=Returned to Jackson/جاكسون
+? شيئًا موجودًا في بلدة جاكسون
+السد والكهرباء=The dam and electricity/السد/الكهرباء;الإسطبل والخيول=The stables/الخيول/الاسطبل;دوريات الحراسة=Patrols/الدوريات;السور=The wall/الجدار/البوابة;حفلة الرقص=The dance/الرقص/الحفلة;بيت جويل=Joel's house;المطعم=The diner/الأكل;الأطفال والثلج=Kids playing in the snow/حرب الثلج/الأطفال;المدرسة=School;السينما=Movie night/أفلام;المزارع=Farms/الزراعة
+? شخصًا طارد آبي أو حاول يقتلها
+إيلي;تومي;دينا;إسحاق=Isaac;السيرافايت=The Seraphites/الندوب/السكارز;راتلرز=The Rattlers/راتلر;ملك الجرذان=Rat King/رات كينق
+? شخصًا ساعد آبي
+ليف;يارا;أوين;ميل;ماني;نورا;جيري (أبو آبي);الكلبة أليس
+? مهارة أو ترقية لإيلي أو جويل أو آبي
+زيادة الصحة=Max health/الصحة;مسافة التنصت=Listen mode distance/التنصت;سرعة الصناعة=Crafting speed/الصناعة;ثبات السلاح=Weapon sway/الثبات;سرعة العلاج=Healing speed/العلاج;إتقان الشيف=Shiv master/الشيف;قوة الضرب=Melee upgrades/الضرب;الحركة وأنت منبطح=Prone movement speed/الانبطاح;كاتم الصوت=Craft silencers/الكاتم
+? فصلًا (شابتر) من الجزء الأول
+منطقة الحجر=The Quarantine Zone/الحجر;بلدة بيل=Bill's Town;بيتسبرغ;الضواحي=The Suburbs;سد تومي=Tommy's Dam/السد;الجامعة;منتجع البحيرة;محطة الباصات=Bus Depot;مختبر الفايرفلايز=The Firefly Lab/المستشفى;البلدة الأم (المقدمة)=Hometown/البداية;جاكسون;أطراف المدينة=The Outskirts
+? عملًا أو طورًا من عالم ذا لاست أوف أس
+الجزء الأول=The Last of Us/بارت ون;الجزء الثاني=The Last of Us Part II/بارت تو;مسلسل HBO=The HBO series/المسلسل;ليفت بيهايند=Left Behind;ريميك الجزء الأول=The Last of Us Part I (remake)/الريميك;الريماستر=The Last of Us Remastered/ريماستر;فاكشنز (الأونلاين)=Factions/الاونلاين;نو ريتيرن=No Return;كومك أمريكان دريمز=American Dreams (comic)/الكومك
+? شيئًا سووه إيلي ورايلي في المول (ليفت بيهايند)
+لعبة الخيول الدوارة=The carousel/الكاروسيل/الدوارة;كشك التصوير=The photo booth/التصوير;محل الهالوين والأقنعة=The Halloween store/الأقنعة/الهالوين;حرب مسدسات الموية=Water gun fight/مسدسات الماء;الرقص=Dancing/رقصوا;لعبة الأركيد بالخيال=The imaginary arcade game/الأركيد;النكت;سباق تكسير السيارات بالطوب=Brick throwing contest/الطوب;انعضوا=They got bitten/العضة
+? شخصًا انعض أو أصابته العدوى
+إيلي;رايلي;تيس;سام;فرانك;آنا (أم إيلي);يوجين;الجار كوبر=Jimmy Cooper/الجار
+? غرضًا أو لبسًا مميزًا لإيلي
+وشم ذراعها=Her arm tattoo/الوشم;المطواة;شنطتها=Her backpack/الشنطة;حذاء كونفرس=Her Converse shoes/الكونفرس/الجزمة;القميص الأحمر=Her red T-shirt/قميص النخلة;الدفتر=Her journal/المذكرات;الجيتار;القوس=Her bow;قلادة الفايرفلايز=Firefly pendant/السلسلة;الووكمان=Her Walkman
+? شخصًا قاد جماعة في ذا لاست أوف أس
+مارلين;إسحاق;ديفيد;تومي;ماريا;كاثلين;نبية السيرافايت=The Seraphite Prophet/النبية
+? شخصًا كان يدور الانتقام
+إيلي;آبي;تومي;كاثلين;ماني;نورا;جوردان

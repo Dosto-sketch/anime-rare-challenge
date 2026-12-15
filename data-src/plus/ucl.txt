@@ -1,0 +1,64 @@
+? نادي وصل نهائي دوري الأبطال ولا مرة فاز فيه
+أتلتيكو مدريد=Atlético Madrid/اتلتيكو;آرسنال=Arsenal/ارسنال;توتنهام=Tottenham/سبيرز;فالنسيا=Valencia;باير ليفركوزن=Bayer Leverkusen/ليفركوزن;موناكو=Monaco;روما=Roma;ليدز يونايتد=Leeds United/ليدز;سامبدوريا=Sampdoria;فيورنتينا=Fiorentina;سانت إتيان=Saint-Étienne;بوروسيا مونشنغلادباخ=Borussia Mönchengladbach/غلادباخ;آينتراخت فرانكفورت=Eintracht Frankfurt/فرانكفورت;كلوب بروج=Club Brugge;باناثينايكوس=Panathinaikos;مالمو=Malmö
+? نادي لعب نهائي دوري الأبطال من 2010 إلى 2026
+ريال مدريد;برشلونة;ليفربول;بايرن ميونخ;باريس سان جيرمان;مانشستر سيتي;تشيلسي;إنتر ميلان;دورتموند;أتلتيكو مدريد;يوفنتوس;توتنهام;مانشستر يونايتد;آرسنال
+? دولة فاز نادي منها بدوري أبطال أوروبا
+إسبانيا=Spain/اسبانيا;إنجلترا=England/انجلترا;إيطاليا=Italy/ايطاليا;ألمانيا=Germany/المانيا;فرنسا=France;هولندا=Netherlands;البرتغال=Portugal;اسكتلندا=Scotland;رومانيا=Romania;صربيا (يوغوسلافيا)=Serbia (Yugoslavia)/يوغوسلافيا/صربيا
+? مدينة استضافت نهائي دوري الأبطال من 2005 إلى 2026
+لندن=London;مدريد=Madrid;إسطنبول=Istanbul/اسطنبول;باريس=Paris;ميونخ=Munich;ميلان (المدينة)=Milan (city)/ميلانو;لشبونة=Lisbon;بورتو (المدينة)=Porto (city)/بورتو;برلين=Berlin;روما (المدينة)=Rome/روما;أثينا=Athens;موسكو=Moscow;كارديف=Cardiff;كييف=Kyiv;بودابست=Budapest
+? لاعب سجل في نهائي دوري أبطال من 2010 إلى 2026
+كريستيانو رونالدو;ميسي;بيل;راموس;فينيسيوس;نيمار;بنزيما;محمد صلاح;دروغبا;سواريز;هافيرتز=Kai Havertz;ديمبيلي=Ousmane Dembélé;روبن=Arjen Robben;ماني=Sadio Mané;مولر;رودري=Rodri;حكيمي;كومان=Kingsley Coman;ديزيريه دوي=Désiré Doué/دوي;ميليتو=Diego Milito;كارفاخال;أوريجي=Divock Origi;ماندزوكيتش=Mario Mandžukić;غودين=Diego Godín;كفاراتسخيليا=Khvicha Kvaratskhelia/كفارا;روني=Wayne Rooney;دافيد فيا;بيدرو;راكيتيتش;موراتا;كاسيميرو;مارسيلو;أسينسيو;غوندوغان=İlkay Gündoğan;كاراسكو=Yannick Carrasco;مايولو=Senny Mayulu
+? لاعب كان مع ليفربول بطل أوروبا 2005 (إسطنبول)
+جيرارد=Steven Gerrard;دوديك;كاراغر=Jamie Carragher;تشابي ألونسو;هيبيا=Sami Hyypiä;لويس غارسيا=Luis García;سميتشر=Vladimír Šmicer;هامان=Dietmar Hamann;ريسه=John Arne Riise;باروش=Milan Baroš;كيويل=Harry Kewell;سيسيه=Djibril Cissé;ستيف فينان=Steve Finnan;جيمي تراوري=Djimi Traoré
+? لاعب كان مع ليفربول بطل أوروبا 2019
+محمد صلاح;ماني;فيرمينو=Roberto Firmino;فان دايك=Virgil van Dijk;أليسون;ألكسندر أرنولد=Trent Alexander-Arnold/ارنولد;روبرتسون=Andrew Robertson;أوريجي;هندرسون=Jordan Henderson;فابينيو=Fabinho;فاينالدوم=Georginio Wijnaldum;ماتيب=Joël Matip;ميلنر=James Milner;شاكيري;جو غوميز=Joe Gomez;نابي كيتا=Naby Keïta;ستوريدج;لوفرين=Dejan Lovren;تشامبرلين=Alex Oxlade-Chamberlain;مينيوليه=Simon Mignolet
+? لاعب كان مع ميلان بطل أوروبا 2007
+كاكا=Kaká;مالديني=Paolo Maldini;بيرلو=Andrea Pirlo;إنزاغي;غاتوزو=Gennaro Gattuso;سيدورف;نيستا=Alessandro Nesta;ديدا;كافو=Cafu;أمبروسيني=Massimo Ambrosini;جيلاردينو=Alberto Gilardino;أودو=Massimo Oddo;يانكولوفسكي=Marek Jankulovski;سيرجينيو=Serginho;كالادزه=Kakha Kaladze;كوستاكورتا=Alessandro Costacurta
+? لاعب كان مع ميلان بطل أوروبا 2003
+مالديني;شيفتشينكو;إنزاغي;بيرلو;نيستا;غاتوزو;سيدورف;ديدا;روي كوستا=Rui Costa;ريفالدو=Rivaldo;كوستاكورتا;أمبروسيني;كالادزه;سيرجينيو;روكي جونيور=Roque Júnior
+? لاعب كان مع مانشستر يونايتد بطل أوروبا 2008
+كريستيانو رونالدو;روني;تيفيز=Carlos Tévez;غيغز=Ryan Giggs;سكولز=Paul Scholes;فيرديناند=Rio Ferdinand;فيديتش=Nemanja Vidić;إيفرا=Patrice Evra;فان دير سار;كاريك=Michael Carrick;ناني=Nani;هارغريفز;بارك جي سونغ=Park Ji-sung/بارك;أندرسون=Anderson;ويس براون=Wes Brown;فليتشر=Darren Fletcher;أوشي=John O'Shea
+? لاعب كان مع مانشستر يونايتد بطل أوروبا 1999
+بيكهام=David Beckham;غيغز;سولشاير=Ole Gunnar Solskjær;شيرينغهام=Teddy Sheringham;شمايكل;سكولز;روي كين=Roy Keane;آندي كول=Andy Cole;دوايت يورك=Dwight Yorke;غاري نيفيل=Gary Neville;ستام=Jaap Stam;نيكي بات=Nicky Butt;دينيس إيروين=Denis Irwin;بلومكفيست=Jesper Blomqvist;يونسن=Ronny Johnsen
+? لاعب كان مع برشلونة بطل أوروبا 2006
+رونالدينيو;إيتو;ميسي;بويول;ديكو;لارسون;تشافي;إنييستا;بيليتي;جولي;فالديس;رافا ماركيز;فان برونكهورست=Giovanni van Bronckhorst;فان بوميل=Mark van Bommel;إدميلسون=Edmílson;أوليغير=Oleguer;تياغو موتا=Thiago Motta
+? لاعب كان مع برشلونة بطل أوروبا 2009
+ميسي;إيتو;هنري;تشافي;إنييستا;بويول;بيكيه;بوسكيتس;يايا توريه;داني ألفيس;فالديس;بيدرو;أبيدال;سيدو كيتا;سيلفينيو=Sylvinho;بويان=Bojan Krkić;رافا ماركيز
+? لاعب كان مع برشلونة بطل أوروبا 2015
+ميسي;سواريز;نيمار;إنييستا;تشافي;بيكيه;راكيتيتش;بوسكيتس;داني ألفيس;جوردي ألبا;ماسكيرانو;تير شتيغن;بيدرو;ماتيو=Jérémy Mathieu;رافينيا ألكانتارا=Rafinha Alcântara;بارترا=Marc Bartra;كلاوديو برافو=Claudio Bravo
+? لاعب كان مع إنتر بطل أوروبا 2010
+إيتو;ميليتو;شنايدر=Wesley Sneijder;جوليو سيزار;زانيتي=Javier Zanetti;مايكون=Maicon;لوسيو=Lúcio;كامبياسو=Esteban Cambiasso;والتر صامويل=Walter Samuel;ماتيراتزي=Marco Materazzi;بالوتيلي=Mario Balotelli;بانديف=Goran Pandev;كيفو=Cristian Chivu;ستانكوفيتش=Dejan Stanković;تياغو موتا;مونتاري=Sulley Muntari
+? لاعب كان مع تشيلسي بطل أوروبا 2012
+دروغبا;لامبارد=Frank Lampard;تيري=John Terry;تشيك;آشلي كول=Ashley Cole;توريس=Fernando Torres;خوان ماتا=Juan Mata;ديفيد لويز=David Luiz;راميريس=Ramires;أوبي ميكيل=John Obi Mikel/ميكيل;كاهيل=Gary Cahill;إيفانوفيتش=Branislav Ivanović;كالو=Salomon Kalou;مالودا=Florent Malouda;بوسينغوا;بيرتراند=Ryan Bertrand;إيسيان=Michael Essien;ميريليس=Raul Meireles
+? لاعب كان مع تشيلسي بطل أوروبا 2021
+كانتي=N'Golo Kanté;هافيرتز;إدوارد ميندي;ماونت=Mason Mount;روديغر;تياغو سيلفا=Thiago Silva;جورجينيو=Jorginho;ريس جيمس=Reece James;فيرنر=Timo Werner;أزبيليكويتا=César Azpilicueta;بوليسيتش=Christian Pulisic;زياش;جيرو=Olivier Giroud;كوفاسيتش;تشيلويل=Ben Chilwell;كريستنسن=Andreas Christensen;كيبا;ماركوس ألونسو=Marcos Alonso;تامي أبراهام=Tammy Abraham
+? لاعب كان مع بايرن ميونخ بطل أوروبا 2013
+روبن;ريبيري=Franck Ribéry;مولر;نوير;لام=Philipp Lahm;شفاينشتايغر=Bastian Schweinsteiger;كروس;ماندزوكيتش;ألابا;بواتينغ=Jérôme Boateng;دانتي=Dante;خافي مارتينيز=Javi Martínez;ماريو غوميز=Mario Gómez;شاكيري;بيتزارو=Claudio Pizarro;لويز غوستافو=Luiz Gustavo
+? لاعب كان مع بايرن ميونخ بطل أوروبا 2020
+ليفاندوفسكي;مولر;نوير;كومان;كيميش=Joshua Kimmich;غنابري=Serge Gnabry;ألابا;ألفونسو ديفيز=Alphonso Davies;تياغو ألكانتارا;غوريتسكا=Leon Goretzka;كوتينيو=Philippe Coutinho;بواتينغ;بيريسيتش=Ivan Perišić;بافارد=Benjamin Pavard;لوكاس هيرنانديز;زوله=Niklas Süle;خافي مارتينيز;توليسو=Corentin Tolisso
+? لاعب كان مع مانشستر سيتي بطل أوروبا 2023
+هالاند;دي بروين=Kevin De Bruyne;رودري;محرز;فودين=Phil Foden;إيدرسون;غوندوغان;بيرناردو سيلفا=Bernardo Silva;غريليش=Jack Grealish;روبن دياز=Rúben Dias;ووكر=Kyle Walker;ستونز=John Stones;ألفاريز=Julián Álvarez;أكانجي=Manuel Akanji;أكي=Nathan Aké;لابورت=Aymeric Laporte;كالفن فيليبس=Kalvin Phillips
+? لاعب كان مع باريس سان جيرمان بطل أوروبا 2025
+ديمبيلي;حكيمي;دوناروما;ديزيريه دوي;كفاراتسخيليا;فيتينيا=Vitinha;جواو نيفيز=João Neves;ماركينيوس=Marquinhos;باركولا=Bradley Barcola;نونو مينديز=Nuno Mendes;فابيان رويز=Fabián Ruiz;باتشو=Willian Pacho;زاير إيمري=Warren Zaïre-Emery;غونسالو راموس=Gonçalo Ramos;مايولو;لوكاس هيرنانديز;لي كانغ إن=Lee Kang-in;بيرالدو=Lucas Beraldo
+? لاعب كان مع ريال مدريد بطل أوروبا 2014 (العاشرة)
+كريستيانو رونالدو;راموس;بيل;بنزيما;مودريتش;كاسياس;دي ماريا;مارسيلو;تشابي ألونسو;بيبي;فاران;كارفاخال;إيسكو;خضيرة;موراتا;كوينتراو=Fábio Coentrão;أربيلوا=Álvaro Arbeloa;كاسيميرو;ناتشو
+? لاعب كان مع ريال مدريد بطل أوروبا 2022
+بنزيما;فينيسيوس;كورتوا;مودريتش;رودريغو;كروس;كاسيميرو;ألابا;فالفيردي;ميليتاو;كارفاخال;كامافينغا;فيرلان ميندي=Ferland Mendy;ناتشو;أسينسيو;مارسيلو;هازارد;بيل;إيسكو;لوكاس فاسكيز;سيبايوس=Dani Ceballos;يوفيتش=Luka Jović
+? لاعب كان مع ريال مدريد بطل أوروبا 2024
+بيلينغهام;فينيسيوس;كروس;مودريتش;خوسيلو;كارفاخال;رودريغو;روديغر;كورتوا;لونين;فالفيردي;كامافينغا;تشواميني=Aurélien Tchouaméni;إبراهيم دياز;أردا غولر=Arda Güler;ناتشو;فيرلان ميندي;ميليتاو;لوكاس فاسكيز;سيبايوس
+? لاعب كان مع بورتو بطل أوروبا 2004
+ديكو;ريكاردو كارفاليو=Ricardo Carvalho;باولو فيريرا;فيتور بايا;مانيش=Maniche;كوستينيا=Costinha;ماكارثي=Benni McCarthy;ديرلي=Derlei;كارلوس ألبرتو=Carlos Alberto;نونو فالنتي=Nuno Valente;جورجي كوستا=Jorge Costa;بوسينغوا;ألينيتشيف=Dmitri Alenichev
+? لاعب كان مع أياكس بطل أوروبا 1995
+فان دير سار;سيدورف;كلويفرت=Patrick Kluivert;ديفيدز=Edgar Davids;أوفرمارس=Marc Overmars;ريكارد;ليتمانين=Jari Litmanen;كانو=Nwankwo Kanu;فرانك دي بور=Frank de Boer;رونالد دي بور=Ronald de Boer;داني بليند=Danny Blind;فينيدي جورج=Finidi George;رايزيغر=Michael Reiziger
+? مدرب خسر نهائي دوري الأبطال من 2009 إلى 2026
+كلوب;فيرغسون;سيميوني=Diego Simeone;أليغري=Massimiliano Allegri;غوارديولا;بوتشيتينو=Mauricio Pochettino;توخيل;سيموني إنزاغي=Simone Inzaghi;هاينكس;فان خال;ترزيتش=Edin Terzić;أرتيتا=Mikel Arteta
+? ريمونتادا أو رجعة مشهورة في دوري الأبطال (قل الفريق الفائز)
+ليفربول على ميلان 2005=Liverpool vs Milan 2005/اسطنبول/ليفربول وميلان;برشلونة على باريس 6-1=Barcelona 6-1 PSG 2017/برشلونة وباريس/6-1;ليفربول على برشلونة 4-0=Liverpool 4-0 Barcelona 2019/ليفربول وبرشلونة;روما على برشلونة 2018=Roma 3-0 Barcelona 2018/روما وبرشلونة;ريال مدريد على السيتي 2022=Real Madrid vs Man City 2022/ريال والسيتي/ريال مدريد والسيتي;مانشستر يونايتد على بايرن 1999=Man United vs Bayern 1999/يونايتد وبايرن;توتنهام على أياكس 2019=Tottenham vs Ajax 2019/توتنهام واياكس;ريال مدريد على باريس 2022=Real Madrid vs PSG 2022/ريال وباريس;يوفنتوس على أتلتيكو 2019=Juventus vs Atlético 2019/يوفنتوس واتلتيكو;مانشستر يونايتد على باريس 2019=Man United vs PSG 2019/يونايتد وباريس;تشيلسي على نابولي 2012=Chelsea vs Napoli 2012/تشيلسي ونابولي;ديبورتيفو على ميلان 2004=Deportivo vs Milan 2004/ديبورتيفو
+? لاعب أفريقي فاز بدوري أبطال أوروبا
+محمد صلاح;إيتو;دروغبا;ماني;حكيمي;محرز;يايا توريه;إدوارد ميندي;زياش;سيدو كيتا;إيسيان;أوبي ميكيل;كالو;رابح ماجر;مونتاري;كانو;ماكارثي;نابي كيتا;ماتيب;فينيدي جورج
+? لاعب برازيلي فاز بدوري أبطال أوروبا
+رونالدينيو;نيمار;مارسيلو;كاكا;روبرتو كارلوس;داني ألفيس;فينيسيوس;كاسيميرو;رودريغو;ميليتاو;أليسون;فيرمينو;كافو;ديدا;إيدرسون;فابينيو;تياغو سيلفا;ماركينيوس;مايكون;لوسيو;ديفيد لويز;كوتينيو;جوليو سيزار;ريفالدو;أدريانو
+? هداف نسخة من نسخ دوري الأبطال (من 2004 إلى 2025)
+كريستيانو رونالدو;ميسي;ليفاندوفسكي;بنزيما;هالاند;مبابي;هاري كين;رافينيا;كاكا;شيفتشينكو;نيمار;فان نيستلروي;غيراسي=Serhou Guirassy;مورينتس
+? لاعب هولندي أو ألماني فاز بدوري أبطال أوروبا
+روبن;كروس;مولر;نوير;فان دايك;سيدورف;فان دير سار;روديغر;شنايدر;لام;شفاينشتايغر;فاينالدوم;هافيرتز;تير شتيغن;غوندوغان;خضيرة;كلويفرت;ديفيدز;كيميش;كرويف;ريكارد;رونالد كومان;ستام;فان برونكهورست

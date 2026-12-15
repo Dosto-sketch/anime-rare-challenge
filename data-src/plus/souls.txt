@@ -1,0 +1,50 @@
+? زعيمًا في دارك سولز 1
+أورنشتاين=Ornstein;سماو=Smough;أرتورياس=Artorias the Abysswalker;غوين=Gwyn, Lord of Cinder/قوين;سيف (الذئب)=Great Grey Wolf Sif/الذئب;كويلاغ=Chaos Witch Quelaag;نيتو=Gravelord Nito;سيث=Seath the Scaleless;بيد أوف كيوس=Bed of Chaos;الملوك الأربعة=Four Kings;مانوس=Manus, Father of the Abyss;كالاميت=Black Dragon Kalameet;كابرا ديمون=Capra Demon;توروس ديمون=Taurus Demon;غارغويل الجرس=Bell Gargoyle/القارقويل;أسايلم ديمون=Asylum Demon;غويندولين=Dark Sun Gwyndolin;بريسيلا=Crossbreed Priscilla;آيرون غولم=Iron Golem;غايبينغ دراغون=Gaping Dragon
+? زعيمًا في دارك سولز 3
+الملك بلا اسم=Nameless King/نيملس كينق;سلايف نايت غايل=Slave Knight Gael/قيل;سول أوف سيندر=Soul of Cinder;ميدير=Darkeater Midir;بونتيف سوليفان=Pontiff Sulyvahn/بونتيف;حراس الهاوية=Abyss Watchers/ابس واتشرز;سيستر فريدا=Sister Friede;الراقصة=Dancer of the Boreal Valley/دانسر;الأميران التوأم=Twin Princes (Lorian and Lothric)/لوثريك;إيوديكس غوندير=Iudex Gundyr/قوندير;فوردت=Vordt of the Boreal Valley;ألدريتش=Aldrich, Devourer of Gods;يورم العملاق=Yhorm the Giant;درع قاتل التنين=Dragonslayer Armour;أوسيروس=Oceiros, the Consumed King;وولنير=High Lord Wolnir;البطل غوندير=Champion Gundyr
+? زعيمًا في دارك سولز 2
+المطارد=The Pursuer/بيرسور;فيوم نايت=Fume Knight;السير ألون=Sir Alonne;سميلتر ديمون=Smelter Demon;ناشاندرا=Nashandra;الملك العاجي المحترق=Burnt Ivory King;فيلستادت=Velstadt, the Royal Aegis;آخر العمالقة=The Last Giant;لوست سينر=Lost Sinner;فارس المرآة=Looking Glass Knight;تنين غارديان=Guardian Dragon;سين التنين النائم=Sinh, the Slumbering Dragon;حراس الأطلال=Ruin Sentinels
+? زعيمًا في إضافة إلدن رينغ «ظل شجرة الأرض»
+ميسمر=Messmer the Impaler;بروميسد كونسورت رادان=Promised Consort Radahn/رادان/ميكيلا;ريلانا=Rellana, Twin Moon Knight;بايل التنين=Bayle the Dread;ميدرا=Midra, Lord of Frenzied Flame;الأسد الراقص=Divine Beast Dancing Lion/دانسنق لايون;رومينا=Romina, Saint of the Bud;القائد غايوس=Commander Gaius/قايوس;فارس التعفن=Putrescent Knight;تجسيد شجرة الظل=Scadutree Avatar;ميتير=Metyr, Mother of Fingers
+? كلاس (فئة بداية) في إلدن رينغ
+ساموراي=Samurai;فاغابوند=Vagabond;هيرو=Hero/بطل;واريور=Warrior/محارب;ريتش (بلا شيء)=Wretch/رتش;أسترولوجر=Astrologer/منجم/ساحر;بروفيت=Prophet;كونفيسور=Confessor;بانديت=Bandit/قاطع طريق;بريزنر=Prisoner/سجين
+? إحصائية تطوّرها في ألعاب السولز
+الفيقور (الصحة)=Vigor/فيقور/الصحة;القوة=Strength/سترنقث;الدكس=Dexterity/ديكستريتي/الرشاقة;الذكاء=Intelligence/انتلجنس;الإيمان=Faith/فيث;التحمل=Endurance/اندورنس/الستامينا;المايند=Mind/المانا;الأركين=Arcane/اركين;الأتونمنت=Attunement;الفايتاليتي=Vitality
+? تنينًا له اسم في ألعاب السولز
+بلاسيدوساكس=Dragonlord Placidusax;ميدير;بايل التنين;فورتيساكس=Lichdragon Fortissax;سيث;كالاميت;أغيل=Flying Dragon Agheel;لانسيكس=Ancient Dragon Lansseax;غريول=Elder Dragon Greyoll;سين التنين النائم;سمراغ=Glintstone Dragon Smarag
+? رماد روح (سبيريت آش) تستدعيه في إلدن رينغ
+الميميك تير=Mimic Tear/ميميك;بلاك نايف تيش=Black Knife Tiche/تيش;الذئاب الوحيدة=Lone Wolf Ashes/الذئاب;لاتينا=Latenna the Albinauric;لوتيل بلا رأس=Lhutel the Headless;أوليغ=Ancient Dragon Knight/Banished Knight Oleg;قنديل البحر=Spirit Jellyfish/القنديل;إنغفال=Banished Knight Engvall;المحاربون الهياكل=Skeletal Militiamen/الهياكل العظمية;سحرة غلينتستون=Glintstone Sorcerer Ashes
+? نصف إله أو فردًا من عائلة ماريكا في إلدن رينغ
+مالينيا=Malenia, Blade of Miquella;راني=Ranni the Witch;رادان=Starscourge Radahn;ميكيلا=Miquella;مورغوت=Morgott, the Omen King;موغ=Mohg, Lord of Blood;غودوين=Godwyn the Golden;رايكارد=Rykard, Lord of Blasphemy;ميسمر;غودفري=Godfrey, First Elden Lord/هورا لو;راداغون=Radagon of the Golden Order;رينالا=Rennala, Queen of the Full Moon;غودريك=Godrick the Grafted
+? تأثيرًا (ستيتس) يصيبك أو تصيب به العدو
+النزيف=Bleed/بليد;السم=Poison/بويزن;التعفن القرمزي=Scarlet Rot/روت/سكارلت روت;التجمد=Frostbite/فروست;النوم=Sleep;الجنون=Madness;الموت الفوري=Death Blight/ديث بلايت;اللعنة=Curse/كيرس;التوكسيك=Toxic
+? نهاية من نهايات إلدن رينغ
+نهاية النجوم (راني)=Age of Stars/نهاية راني;نهاية اللهب المجنون=Lord of Frenzied Flame/فرينزيد فليم;نهاية إلدن لورد=Age of Fracture/العادية;نهاية الكمال=Age of Order/قولد ماسك;نهاية اللعنة=Blessing of Despair/دنق ايتر;نهاية الموتى (فيا)=Age of the Duskborn/فيا
+? نوع سلاح في ألعاب السولز
+الكاتانا=Katana;السيف العظيم=Greatsword/سيف كبير;الرمح=Spear;الخنجر=Dagger;القوس=Bow;العصا السحرية=Staff/عصا;الفأس=Axe;المطرقة=Hammer;المنجل=Scythe/الريبر;السوط=Whip;القبضات والمخالب=Fists and claws/المخالب;الهالبرد=Halberd;النشاب=Crossbow;الكولوسال=Colossal sword
+? أداة للذراع الصناعية في سيكيرو
+الشوريكن=Loaded Shuriken/شوريكن;المفرقعات=Shinobi Firecracker/الألعاب النارية;المظلة=Loaded Umbrella/مظلة;الفأس=Loaded Axe;قاذف اللهب=Flame Vent/النار;الرمح=Loaded Spear;ريش الضباب=Mist Raven/الغراب;سابيمارو (السم)=Sabimaru;الصافرة=Finger Whistle;المروحة السحرية=Divine Abduction/المروحة
+? سلاحًا من أسلحة بلودبورن
+سو كليفر (المنشار)=Saw Cleaver/المنشار;سيف لودفيغ المقدس=Ludwig's Holy Blade;سيف القمر=Holy Moonlight Sword/مون لايت;راكويو=Rakuyo;عصا السوط=Threaded Cane/العصا;فأس الصياد=Hunter Axe/الفأس;نصل الدفن=Burial Blade/المنجل;تشيكاغي=Chikage;المنشار الدوار=Whirligig Saw;مطرقة كيرك=Kirkhammer;مخالب الوحش=Beast Claw
+? زعيمًا من إضافة بلودبورن «ذا أولد هنترز»
+ليدي ماريا=Lady Maria of the Astral Clocktower/ماريا;لودفيغ=Ludwig the Accursed;يتيم كوس=Orphan of Kos/اورفن;لورانس=Laurence, the First Vicar;ليفينغ فيليرز=Living Failures
+? شخصية تلعب فيها في إلدن رينغ نايت رين
+وايلدر=Wylder;دوقة=Duchess/دتشس;آيرون آي=Ironeye/ايرون اي;غارديان=Guardian;رايدر=Raider;ريفينانت=Revenant;ريكلوز=Recluse;إكسيكيوتر=Executor
+? زعيمًا في ديمونز سولز
+فليم لوركر=Flamelurker;الملك ألانت=King Allant;مان إيتر=Maneater;فالانكس=Phalanx;تاور نايت=Tower Knight/فارس البرج;بينيتريتر=Penetrator;ستورم كينغ=Storm King/ملك العاصفة;الراهب العجوز=Old Monk;أستريا=Maiden Astraea;إله التنانين=Dragon God/دراقون قود;آرمور سبايدر=Armor Spider/العنكبوت;أولد هيرو=Old Hero
+? شخصية ترقّي مستواك أو ترشدك في ألعاب السولز
+ميلينا=Melina;حارسة النار=Fire Keeper/فاير كيبر;الدمية=Plain Doll/الدول;ميدن إن بلاك=Maiden in Black;إيميرالد هيرالد=Emerald Herald;إيما=Emma, the Gentle Blade;كورو=Kuro, the Divine Heir
+? تاجرًا أو حدادًا في ألعاب السولز
+باتشز=Patches;أندريه الحداد=Andre of Astora/اندريه;هيوغ الحداد=Smithing Master Hewg/هيوق;إيجي=War Counselor Iji;كاليه التاجر=Merchant Kalé;غافلان=Lonesome Gavlan;غريرات=Greirat;العجوزة خادمة الضريح=Shrine Handmaid;الحداد العملاق=Giant Blacksmith;الحداد لينيغراست=Blacksmith Lenigrast
+? قلعة أو دنجن كبير في إلدن رينغ
+قلعة ستورمفيل=Stormveil Castle/ستورم فيل;أكاديمية رايا لوكاريا=Raya Lucaria Academy/الأكاديمية;ليندل العاصمة=Leyndell, Royal Capital/ليندل;فولكانو مانور=Volcano Manor;قلعة ريدمان=Redmane Castle/قلعة رادان;هاليغتري=Miquella's Haligtree/هاليق تري;فارم أزولا=Crumbling Farum Azula/فاروم ازولا;قصر موغوين=Mohgwyn Palace;نوكرون=Nokron, Eternal City;قلعة الظل=Shadow Keep
+? منطقة أو مكانًا في سيكيرو
+قلعة آشينا=Ashina Castle/القلعة;قصر هيراتا=Hirata Estate/هيراتا;معبد سينبو=Senpou Temple;قصر النافورة=Fountainhead Palace;الوادي الغارق=Sunken Valley;أعماق آشينا=Ashina Depths;قرية ميبو=Mibu Village;ضواحي آشينا=Ashina Outskirts;المعبد المهجور=Dilapidated Temple/معبد النحات;خزان آشينا=Ashina Reservoir
+? منطقة في دارك سولز 3
+إيريثيل=Irithyll of the Boreal Valley;فايرلينك شراين=Firelink Shrine;مستوطنة الموتى=Undead Settlement;الكاتدرائية=Cathedral of the Deep;قلعة لوثريك=Lothric Castle;آنور لوندو=Anor Londo;قمة التنانين=Archdragon Peak;قلعة فارون=Farron Keep/المستنقع;المدينة المحلقة=The Ringed City/رينقد سيتي;لوحة أريانديل=Painted World of Ariandel;سراديب كارثوس=Catacombs of Carthus;السور العالي=High Wall of Lothric;العاصمة المدنسة=Profaned Capital
+? غلطة تموّت اللاعب المبتدئ في ألعاب السولز
+يستعجل ويضرب كثير=Getting greedy/الطمع/الاستعجال;يطيح من حافة=Falling off a ledge/السقوط/الطيحة;يروّل كثير بلا توقيت=Panic rolling/التدحرج/الرول;تخلص الستامينا=Running out of stamina/الستامينا;يفتح صندوق ميميك=Opening a mimic chest/الميميك/الصندوق;يشيل دروع ثقيلة=Being overloaded/الوزن/الثقل;يدخل منطقة أعلى منه=Entering an area too early/منطقة صعبة;ما يطوّر الصحة=Not leveling Vigor/الصحة;يتجمعون عليه الأعداء=Fighting many enemies at once/الكثرة;يشرب العلاج بوقت غلط=Healing at the wrong time/العلاج;يضرب شخصية مسالمة=Attacking an NPC/ضرب NPC
+? عدوًا عاديًا مزعجًا في ألعاب السولز
+الميميك=Mimic/الصندوق;الكلاب=Dogs/كلب;الباسيليسك=Basilisk/الضفادع;فارس البوتقة=Crucible Knight/كروسيبل نايت;الدب الروني=Runebear/الدب;اليد العملاقة=Fingercreeper/اليد;قناصو آنور لوندو=Silver Knight archers/الفرسان الفضية;الهياكل العظمية=Skeletons/الهياكل;السرطان العملاق=Giant crab/الكابوريا;الفئران=Rats/الجرذان;الكلينروت نايت=Cleanrot Knight;الريفينانت=Royal Revenant
+? لعبة تشبه السولز بس مو من فروم سوفتوير
+لايز أوف بي=Lies of P/لايز اوف بي;نيوه=Nioh;بلاك ميث ووكونغ=Black Myth: Wukong/ووكونق;لوردز أوف ذا فولن=Lords of the Fallen;وو لونغ=Wo Long: Fallen Dynasty;جيداي فولن أوردر=Star Wars Jedi: Fallen Order;ذا سيرج=The Surge;مورتال شيل=Mortal Shell;ستيل رايزنغ=Steelrising;ريمنانت=Remnant;كود فين=Code Vein;هولو نايت=Hollow Knight;خازان=The First Berserker: Khazan;وو تشانغ=Wuchang: Fallen Feathers

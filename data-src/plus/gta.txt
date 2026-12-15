@@ -1,0 +1,57 @@
+? شيئًا تعرفه عن تريفور
+مجنون=He is crazy/مجنون;طيار=A pilot/الطيران;عايش في الصحراء=Lives in Sandy Shores/ساندي شورز/الصحراء;بيته كرفان=His trailer/الكرفان;صديق مايكل القديم=Michael's old friend/مايكل;قتل جوني=He killed Johnny/جوني;يغضب بسرعة=Short temper/العصبية;من كندا=From Canada/كندا;شعره الخفيف=His balding hair/شعره;يخطف باتريشيا=Patricia Madrazo/باتريشيا;له وضع الغضب=His rage ability/الغضب
+? شيئًا تعرفه عن مايكل
+لص بنوك قديم=A retired bank robber/البنوك;زيّف موته=He faked his death/زيف موته;بيته في فاينوود=His Rockford Hills mansion/البيت/الفيلا;زوجته أماندا=His wife Amanda/أماندا;عيونه للمعالج النفسي=His therapist/الطبيب النفسي;يحب الأفلام القديمة=He loves old movies/الأفلام;ولده جيمي كسول=His son Jimmy/جيمي;بنته تريسي=His daughter Tracey/تريسي;يلبس بدلة=His suits/البدلة;قدرته تبطيء الوقت=Bullet time/تبطيء الوقت;صفقة مع ديف=His deal with Dave Norton/ديف
+? شيئًا تعرفه عن فرانكلين
+صديقه لامار=Lamar/لامار;كلبه تشوب=Chop/تشوب/الكلب;سواق محترف=A great driver/السواقة;يسترد سيارات=Repo man/سحب السيارات;عايش مع خالته=Lives with his aunt/خالته;من غروف ستريت=From Forum Drive/الحي;مايكل علمه=Mentored by Michael/مايكل;يغتال لليستر=Assassinations for Lester/ليستر;بيته على التل=His Vinewood Hills house/البيت الجديد;قدرته في السواقة=Slow-motion driving/تبطيء السواقة
+? شيئًا تعرفه عن سي جيه
+من غروف ستريت=Grove Street/قروف ستريت;أخوه سويت=Sweet/سويت;أخته كيندل=Kendl/كيندل;أمه انقتلت=His mother was killed/أمه;لبسه أخضر=Green clothes/الأخضر;رجع من ليبرتي سيتي=Returned from Liberty City/ليبرتي سيتي;سمول يخونه=Betrayed by Big Smoke/بيق سموك;يسمن أو يضعف=He can get fat or muscular/الجيم/السمنة;يركب دراجة=He rides a bike/السيكل;جملة «اتبع القطار يا سي جيه»=Follow the damn train, CJ/القطار;يلعب حرب العصابات=Gang wars/العصابات
+? شيئًا تعرفه عن نيكو بيليك
+من صربيا أو شرق أوروبا=From Eastern Europe/صربيا;ابن عمه رومان=His cousin Roman/رومان;كان جندي=He fought in a war/الحرب;مهاجر=An immigrant/مهاجر;جا بالسفينة=Arrived by ship/السفينة;يدور على خاين=Seeks a traitor/الخاين/دارو;رومان يعزمه بولينق=Roman's bowling calls/البولنق/البولينغ;لهجته=His accent/اللهجة;الجاكيت=His jacket/الجاكيت;حبيبته كيت=Kate/كيت
+? سرقة (هايست) من قصة جي تي إيه 5 أو الأونلاين
+سرقة محل المجوهرات=The Jewel Store Job/المجوهرات;سرقة الديبوزيتوري (الذهب)=The Big Score/البيق سكور/الذهب;بنك باليتو=The Paleto Score/باليتو;سرقة الكازينو=The Diamond Casino Heist/الكازينو;كايو بيريكو=Cayo Perico Heist/كايو بريكو;المكتب الفيدرالي=The Bureau Raid;سفينة ميريويذر=The Merryweather Heist/ميريويذر;فليكا=The Fleeca Job/فليكا;باسيفيك ستاندرد=The Pacific Standard Job/باسيفيك;هروب السجن=The Prison Break/السجن;الدومز داي=The Doomsday Heist/دومزداي
+? سببًا يزيد عليك نجوم الشرطة
+قتل شخص=Killing someone/القتل;تدهس الناس=Running people over/الدهس;تسرق سيارة قدام شرطي=Stealing a car near a cop/سرقة السيارة;تضرب شرطي=Attacking a cop/ضرب شرطي;تطلق نار=Shooting/الرصاص;تدخل القاعدة العسكرية=Entering the military base/القاعدة العسكرية;تسرق محل=Robbing a store/سرقة محل;تدخل المطار بالسيارة=Entering the airport/المطار;تفجر سيارات=Blowing up cars/التفجير;تصدم سيارة شرطة=Hitting a police car/سيارة الشرطة
+? طريقة تهرب فيها من الشرطة في قراند
+تختبي في زقاق=Hiding in an alley/الزقاق/تختبي;الصبغ والتصليح (باي أند سبري)=Pay 'n' Spray/الصبغ/لوس سانتوس كستمز;تغير سيارتك=Switching cars/تغيير السيارة;تطير بهليكوبتر=Flying away/الطيارة/الهليكوبتر;تنزل نفق أو مترو=Using tunnels/النفق/المترو;تغوص بالبحر=Diving in the sea/البحر;كود الشرطة=Cheat code/الكود;تتصل بليستر=Calling Lester/ليستر;تطلع للجبل=Going to the mountains/الجبل;تموت=Dying/الموت;تروح بعيد=Driving far away/بعيد
+? كود أو غش يحب اللاعبين يستخدمونه
+نقص النجوم=Lower wanted level/الشرطة;أسلحة=Weapons/سلاح;فلوس=Money;صحة ودرع=Health and armor/الصحة;الدبابة=Spawn a tank/دبابة;السيارات تطير=Flying cars/تطير;الطقس=Change weather/الجو;الناس يتهاوشون=Riot mode/الفوضى;جت باك=Jetpack/الجيت باك;هليكوبتر أو طيارة=Spawn a helicopter/الطيارة;ما تموت=Invincibility/عدم الموت;قوة القفز=Super jump/النط العالي
+? سيارة أو دراجة معروفة في عالم GTA
+إنفيرنوس=Infernus/انفيرنس;بانشي=Banshee;تشيتا=Cheetah;سلطان=Sultan;أدر=Adder;زينتورنو=Zentorno;دي لوكسو=Deluxo;أوبريسور=Oppressor/ابريسر;كوروما المصفحة=Armored Kuruma/كوروما;بي سي جي 600=PCJ-600/الدباب;إليجي=Elegy;سانشيز=Sanchez;بولت=Bullet;فينيكس=Phoenix;تورسمو=Turismo;تي 20=T20
+? راديو أو نوع إذاعة في جي تي إيه
+راديو لوس سانتوس=Radio Los Santos;نون ستوب بوب=Non-Stop-Pop;كي روز=K-Rose;راديو إكس=Radio X;كي-دي إس تي=K-DST;بلاي باك=Playback FM;فلاش إف إم=Flash FM;إيموشن=Emotion 98.3;في روك=V-Rock;فلاي لو=FlyLo FM;وست كوست كلاسيكس=West Coast Classics
+? نشاطًا أو لعبة جانبية في GTA 5
+القولف=Golf;التنس=Tennis;اليوغا=Yoga;السباقات=Street races/السباق;القفز بالمظلة=Parachuting/البراشوت;الصيد=Hunting;الدارتس=Darts/السهام;السينما=Cinema;الغوص=Diving;ترايثلون=Triathlon;مدرسة الطيران=Flight school/الطيران;ميدان الرماية=Shooting range/الرماية;البورصة=Stock market/الأسهم;الأفعوانية=Roller coaster/الملاهي
+? سرًا أو شيئًا غريبًا في GTA 5
+اليوفو (الأطباق الطايرة)=UFOs/الفضائيين/UFO;بيغ فوت=Bigfoot/بق فوت;جبل تشيلياد=Mount Chiliad mystery/تشيلياد;شبح جبل غوردو=Mount Gordo ghost/الشبح;الفضائي المتجمد=Frozen alien/الفضائي المجمد;التحول لحيوان (البيوتي)=Peyote plants/البيوتي;قاتل الإنفينيتي=The Infinity Killer;الحوت=Whale/الحوت;السفينة الغارقة=Sunken ship;قصاصات الرسالة=Letter scraps/قصاصات الرسالة
+? شخصية من فايس سيتي
+تومي فيرسيتي=Tommy Vercetti;لانس فانس=Lance Vance/لانس;سوني فوريلي=Sonny Forelli;كين روزنبرغ=Ken Rosenberg;ريكاردو دياز=Ricardo Diaz/دياز;الكولونيل كورتيز=Juan Cortez/كورتيز;مرسيدس=Mercedes Cortez;فيل كاسيدي=Phil Cassidy;أومبرتو=Umberto Robina;ستيف سكوت=Steve Scott;لوف فيست=Love Fist;آفري كارينغتون=Avery Carrington
+? شخصية من جي تي إيه 3 أو ليبرتي سيتي ستوريز
+كلود=Claude;كاتالينا=Catalina;توني سيبرياني=Toni Cipriani;سالفاتوري ليوني=Salvatore Leone;ماريا=Maria Latore;8-بول=8-Ball;أسوكا كاسين=Asuka Kasen;دونالد لوف=Donald Love;ليون ماكافري=Leon McAffrey;ميغيل=Miguel
+? شيئًا يخص جي تي إيه 6
+لوسيا=Lucia Caminos;جيسون=Jason Duval;فايس سيتي=Vice City/ميامي;ولاية ليونيدا=Leonida/ليونيدا;التأجيل=The delays/تأجيل;التريلر=The trailer;التسريبات=The leaks/تسريبات;التماسيح=Alligators/التمساح;الشواطئ=Beaches/البحر;السوشال ميديا داخل اللعبة=In-game social media/السوشال;السعر الغالي=Its price/السعر;كال هامبتون=Cal Hampton;بوبي آيك=Boobie Ike
+? شيئًا يخلي جي تي إيه أونلاين ممتع أو مزعج
+السرقات مع الأصحاب=Heists with friends/الهايست;الهاكرز=Hackers/الهكر;الأوبريسور=Oppressor griefers/اوبريسر;تعديل السيارات=Customizing cars/التعديل;السباقات;القريفرز=Griefers/المخربين;الفلوس تجي ببطء=Grinding for money/الفارم/الفلوس;اللودينق=Loading screens/التحميل;البيوت والمكاتب=Properties/العقارات;الكازينو=The casino;التحديثات=Updates/الابديت;الآر بي=Roleplay/الرول بلاي
+? شخصية تعطيك مهمات أو شغل
+ليستر=Lester Crest;تريفور=Trevor Philips;بيغ سموك=Big Smoke/بيق سموك;رايدر=Ryder;تينبيني=Officer Tenpenny;سويت=Sweet Johnson/سويت;مايك تورينو=Mike Toreno;مارتن مادرازو=Martin Madrazo;سيزار=Cesar Vialpando;وو زي مو=Wu Zi Mu/ووزي;ذا تروث=The Truth;رومان=Roman Bellic;ستيف هاينز=Steve Haines;ديفين ويستون=Devin Weston;ليتل جيكوب=Little Jacob;سيمون=Simeon Yetarian
+? معلمًا أو مكانًا في خريطة لوس سانتوس
+لوحة فاينوود=Vinewood Sign/اللافتة;شاطئ فيسبوتشي=Vespucci Beach/الشاطئ;رصيف ديل بيرو=Del Perro Pier/الملاهي/الرصيف;جبل تشيلياد=Mount Chiliad;قاعدة زانكودو=Fort Zancudo/القاعدة العسكرية;المطار=Los Santos International Airport;المرصد=Galileo Observatory/المرصد;برج مايز بانك=Maze Bank Tower/ميز بنك;غروف ستريت=Grove Street;ساندي شورز=Sandy Shores;باليتو باي=Paleto Bay;الكازينو;السجن=Bolingbroke Penitentiary;لا ميسا=La Mesa;بحر ألامو=Alamo Sea
+? مدينة حقيقية قلدتها جي تي إيه أو مكانًا حقيقيًا
+لوس أنجلوس=Los Angeles;نيويورك=New York;ميامي=Miami;سان فرانسيسكو=San Francisco;لاس فيغاس=Las Vegas;لندن=London
+? شيئًا مشهورًا في جي تي إيه 4
+رومان يعزمك بولينق=Roman's bowling/البولنق;فيزياء السيارات الثقيلة=Car physics/الفيزيا;ليبرتي سيتي=Liberty City;تمثال السعادة=Statue of Happiness/التمثال;الجوال=The phone/الموبايل;الحوادث يطير من القزاز=Flying through the windshield/الطيران من السيارة;الخيار بين صفقة وانتقام=The deal or revenge ending/النهايتين;القطار والمترو=The subway/المترو;الجو الكئيب=Its gloomy mood/الجو;الأصدقاء والطلعات=Friend activities/الأصدقاء
+? شيئًا يسويه اللاعب أول ما يفتح قراند
+يسرق سيارة=Steal a car/سيارة;يجيب نجوم=Get a wanted level/الشرطة;يكتب أكواد=Enter cheats/الأكواد;يصدم الناس=Run people over/الدهس;يشتري سلاح=Buy weapons/السلاح;يعدل سيارته=Mod his car/التعديل;يسوق في المدينة=Cruise around/السواقة;يكمل مهمة=Do a mission/المهمات;يروح للمطار ياخذ طيارة=Steal a plane/الطيارة;يغير ملابسه=Change clothes/الملابس;يفجر سيارات=Blow things up/التفجير
+? منظمة أو شركة أو ماركة خيالية في جي تي إيه
+لايف إنفيدر=LifeInvader/لايف انفيدر;ميريويذر=Merryweather;ويزل نيوز=Weazel News;كلاكين بيل=Cluckin' Bell;برغر شوت=Burger Shot;أمونيشن=Ammu-Nation;مايز بانك=Maze Bank;إف آي بي=FIB;ليجندري موتور سبورت=Legendary Motorsport;باي أند سبري=Pay 'n' Spray;سبرنك=Sprunk;آي فروت=iFruit;بليتر=Bleeter;وارستوك=Warstock
+? نهاية أو قرارًا كبيرًا في القصة
+الخيار سي (ينقذ الاثنين)=Deathwish (Option C)/الخيار الثالث/سي;قتل تريفور=Killing Trevor/تريفور;قتل مايكل=Killing Michael/مايكل;موت رومان=Roman's death/رومان;موت كيت=Kate's death/كيت;موت بيغ سموك=Big Smoke's death/بيق سموك;موت تينبيني=Tenpenny's death/تينبيني;قتل لانس=Killing Lance/لانس;قتل كاتالينا=Killing Catalina/كاتالينا
+
+? شخصية من عائلة أو أهل بطل في جي تي إيه
+أماندا=Amanda De Santa;جيمي=Jimmy De Santa;تريسي=Tracey De Santa;سويت=Sweet Johnson;كيندل=Kendl Johnson;رومان=Roman Bellic;دينيس=Denise Clinton/خالة فرانكلين;أم سي جيه=Beverly Johnson/أم سي جي;أم تريفور=Mrs. Philips
+? شيئًا تحتاجه أو تشتريه لما تعدل سيارتك
+نيترو=Nitro/نايتروس;محرك=Engine;لون=Paint/الصبغ;جنوط=Rims/كفرات;تيربو=Turbo;تصفيح=Armor/الدرع;تظليل=Window tint/التظليل;جناح خلفي=Spoiler/سبويلر;لوحة=License plate/اللوحة;إضاءة نيون=Neon lights/نيون;بوق=Horn/هرن;فرامل=Brakes;هيدروليك=Hydraulics;دعامية=Bumper
+? سببًا يخلي سان أندرياس محبوبة للحين
+القصة=The story/قصة سي جيه;الأكواد=The cheats/الأكواد;الخريطة الكبيرة=The big map/الخريطة;الطيارات والجت باك=Planes and jetpack/الجت باك;الذكريات=Nostalgia/الطفولة;تغيير شكل البطل=Customizing CJ/الجيم/الملابس;حروب العصابات=Gang wars/العصابات;المودات=Mods/المود;اللعب مع صديقك=Two-player mode/لاعبين;الراديو=The radio/الأغاني;المهمات المتنوعة=Varied missions/المهمات
+? مهمة يتذكرها لاعبين جي تي إيه
+مهمة القطار=Wrong Side of the Tracks/القطار;هليكوبتر زيرو الصغيرة=Supply Lines/زيرو/الطيارة الصغيرة;هليكوبتر المتفجرات في فايس سيتي=Demolition Man/ديموليشن مان;مدرسة الطيران=Learning to Fly/الطيران;سرقة المجوهرات=The Jewel Store Job/المجوهرات;تعذيب تريفور للرجل=By the Book/التعذيب;سرقة البنك في جي تي إيه 4=Three Leaf Clover/ثري ليف كلوفر;دخول منطقة 69=Black Project/اريا 69;سرقة كازينو كاليغولا=Breaking the Bank at Caligula's/الكازينو;المقدمة في الثلج=Prologue/الثلج/لودندورف;آخر مهمة وبيغ سموك=End of the Line/بيق سموك

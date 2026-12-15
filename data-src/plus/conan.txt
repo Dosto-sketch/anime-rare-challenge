@@ -1,0 +1,58 @@
+? شيئًا تعرفه عن كونان إيدوغاوا
+شينيتشي كودو=He is Shinichi Kudo/شينيتشي;تصغّر بسم=Shrunk by a poison/السم/تصغر;نظارته=His glasses/النظارة;ربطة عنقه=His bow tie/الفيونكة/الببيون;محقق ذكي=A brilliant detective/ذكي/محقق;يحب شارلوك هولمز=He loves Sherlock Holmes/شارلوك هولمز;يحب كرة القدم=He loves soccer/كرة القدم;ساكن عند موري=He lives with the Mouris/بيت موري/توغو;صوته نشاز=He is tone-deaf/الغناء;يحب ران=He loves Ran/ران;يحل الجرائم=He solves murders/الجرائم;بدلته الزرقاء=His blue suit/البدلة
+? شيئًا تعرفه عن كوغورو موري (توغو)
+كوغورو النايم=Sleeping Kogoro/النائم/نايم;محقق خاص=A private detective/محقق;أبو ران=Ran's father/ران;يحب الجميلات=He likes pretty women/البنات;يحب يوكو أوكينو=A fan of Yoko Okino/يوكو;كان شرطي=A former policeman/شرطي;كسول=Lazy/الكسل;منفصل عن زوجته=Separated from his wife/زوجته/ايري;شاطر في الجودو=Good at judo/الجودو;يغلط في التحليل=His wrong deductions/الغلط/الاستنتاج الغلط;يتراهن على الخيول=He bets on horses/الخيول;شنبه=His mustache/الشارب
+? شيئًا تعرفه عن ران
+كاراتيه=Karate/الكاراتيه;تحب شينيتشي=She loves Shinichi/شينيتشي;بنت كوغورو=Kogoro's daughter/كوغورو;تخاف من الأشباح=She fears ghosts/الأشباح;تسريحة شعرها=Her pointy hair/شعرها;صديقتها سونوكو=Her friend Sonoko/سونوكو;تطبخ لأبوها=She cooks/الطبخ;تنتظر شينيتشي=She waits for Shinichi/الانتظار;قوية=She is strong/قوية;شكت في كونان=She suspected Conan/الشك
+? شيئًا تعرفه عن آي هايبارا
+اسمها شيهو ميانو=Shiho Miyano/شيهو;كانت شيري في المنظمة=She was Sherry/شيري;صنعت السم=She created APTX 4869/السم;ساكنة عند أغاسا=She lives with Agasa/أغاسا;عالمة=A scientist/عالمة;شعرها بني محمر=Her reddish hair/شعرها;باردة وساخرة=Cold and sarcastic/باردة;أختها أكيمي=Her sister Akemi/اكيمي/أختها;تصغرت مثل كونان=She shrank too/تصغرت;تخاف من جين=She fears Gin/جين;تحب الماركات والموضة=She likes fashion/الموضة/الشنط;تحس برجال المنظمة=Senses the Organization/الإحساس
+? شيئًا تعرفه عن هيجي هاتوري
+محقق من أوساكا=Detective from Osaka/اوساكا;منافس وصديق شينيتشي=Shinichi's rival and friend/شينيتشي;القبعة=His cap/الكاب;بشرته سمرا=His dark skin/أسمر;كازوها=Kazuha;الكيندو=Kendo/السيف;دراجته النارية=His motorcycle/الدباب;لهجته=His Kansai dialect/اللهجة;أبوه قائد شرطة=His father is a police chief/أبوه;يعرف سر كونان=He knows Conan's secret/السر;يغلط ويناديه كودو=He slips and says Kudo/كودو
+? شيئًا تعرفه عن المنظمة السوداء
+يلبسون أسود=They wear black/الأسود;أسماؤهم أسماء مشروبات=Codenames from drinks/الأسماء الحركية/المشروبات;صنعوا سم APTX 4869=APTX 4869/السم;زعيمهم غامض=The mysterious boss/الزعيم;سيارة جين بورش=Gin's Porsche/البورش;القناصة=Snipers/القنص;فيهم جواسيس=They have moles/الجواسيس;يفجرون المباني=They blow up evidence/التفجير;قتلوا أكيمي=They killed Akemi/اكيمي;القرية المهجورة=The abandoned village/القرية
+? شيئًا أو أسلوبًا يكشف فيه كونان المجرم
+البصمات=Fingerprints/البصمة;الدم=Blood stains/الدم;كذبة القاتل=The killer's slip/كذبة/زلة لسان;الغرفة المغلقة=The locked-room trick/الغرفة المقفلة;خيط صيد=Fishing line/الخيط;رسالة الضحية قبل الموت=Dying message/رسالة الضحية;وقت الوفاة=Time of death/الوقت;كاميرات المراقبة=Security cameras/الكاميرات;شعر أو خيط ملابس=Hair or fibers/الشعر;السم في كوب=Poison in a cup/السم;آثار الأقدام=Footprints/الأقدام;يخدر كوغورو=Putting Kogoro to sleep/الإبرة;الثلج يذوب=Melting ice/الثلج
+? وسيلة أو سلاحًا تُستخدم في جرائم كونان
+سكين=Knife/السكين;سم=Poison/السم;مسدس=Gun/المسدس;حبل=Rope/الخنق/الحبل;قنبلة=Bomb/المتفجرات;دفع من مكان عالي=Pushing from a height/الدفع;تمثال أو شيء ثقيل=Blunt object/ضربة على الراس;غرق=Drowning/الغرق;كهرباء=Electricity/صعق;حرق=Fire/النار;بندقية قنص=Sniper rifle/القنص;قوس=Bow
+? مكانًا تصير فيه الجرائم في كونان
+فندق=Hotel/الفندق;قطار=Train/القطار;مطعم=Restaurant/المطعم;قصر أو فيلا=Mansion/القصر;سفينة=Ship/السفينة;مدرسة=School/المدرسة;متحف=Museum/المتحف;مدينة الملاهي=Amusement park/الملاهي;الينابيع الحارة=Hot spring inn/الينابيع;جزيرة=Island/الجزيرة;منتجع التزلج=Ski resort/التزلج;موقف سيارات=Parking lot/الباركنق;السينما=Cinema;حمام عام=Public restroom/الحمام;الملعب=Stadium
+? سيارة أو مركبة في كونان
+بورش جين=Gin's Porsche 356A/البورش;خنفساء أغاسا=Agasa's VW Beetle/فولكس واجن;سكيت بورد كونان=Conan's skateboard/السكيت;مازدا أمورو=Amuro's Mazda RX-7/مازدا;موستانق أكاي=Akai's Ford Mustang/موستانق;سيارة ساتو=Sato's Mazda RX-7;دراجة هيجي=Heiji's motorcycle/الدباب;دراجة سيرا=Sera's motorcycle;طيارة كيد الشراعية=Kid's hang glider/الشراعية;سيارة الشرطة=Police car;هارلي فيرموث=Vermouth's Harley
+? شخصية من اف بي آي أو دخلت المنظمة كجاسوس
+أكاي=Shuichi Akai;جودي=Jodie Starling;كامل=Andre Camel;جيمس بلاك=James Black;أمورو=Toru Amuro/بوربون;كير=Kir/رينا;سكوتش=Scotch;ستاوت=Stout;إيثان هوندو=Ethan Hondou
+? شيئًا تعرفه عن توأمورو (بوربون)
+يشتغل في مقهى بوارو=He works at Café Poirot/المقهى;ثلاث هويات=Three identities/الهويات;شرطي سري=A secret police officer/الأمن الوطني;يكره أكاي=He hates Akai/اكاي;شعره أشقر=His blond hair/الشعر;بشرته سمرا;سيارته مازدا بيضا=His white Mazda/السيارة;تلميذ كوغورو=Kogoro's apprentice/كوغورو;ساندويتشاته لذيذة=His sandwiches/الساندويتش;يضرب بوكس=He boxes/البوكس;اسمه الحقيقي فورويا=Rei Furuya/فورويا
+? شخصية من مدرسة تيتان الثانوية
+ران=Ran Mouri;شينيتشي=Shinichi Kudo;سونوكو=Sonoko Suzuki;سيرا=Masumi Sera;إيسوكي=Eisuke Hondou;جودي;أراييدي=Tomoaki Araide
+? فيلمًا من أفلام المحقق كونان
+القناص من بُعد آخر=Dimensional Sniper;الكابوس الأسود=The Darkest Nightmare/الكابوس;رسالة الحب القرمزية=The Crimson Love Letter;زيرو المنفذ=Zero the Enforcer/زيرو;قبضة الياقوت الأزرق=The Fist of Blue Sapphire;الرصاصة القرمزية=The Scarlet Bullet;عروس الهالوين=The Bride of Halloween/هالوين;الغواصة الحديدية السوداء=Black Iron Submarine/الغواصة;نجمة المليون دولار=The Million-Dollar Pentagram;شبح شارع بيكر=The Phantom of Baker Street/شارع بيكر;ناطحة السحاب الموقوتة=The Time-Bombed Skyscraper;أسيرة عيونها=Captured in Her Eyes;الهدف الرابع عشر=The Fourteenth Target;ضد لوبين الثالث=Lupin III vs. Conan/لوبين;الشاهد الوامض=One-Eyed Flashback
+? شخصًا كان هدف المنظمة السوداء أو ضحيتها
+شينيتشي;هايبارا=Ai Haibara;أكيمي=Akemi Miyano;أكاي;كير;تيكيلا=Tequila;بيسكو=Pisco;كالفادوس=Calvados;إيريش=Irish;سكوتش;إيثان هوندو
+? شيئًا يسوونه فرقة المحققين الصغار
+يحلون ألغاز=Solving mysteries/الألغاز;تخييم مع أغاسا=Camping with Agasa/التخييم;يلعبون كرة=Playing soccer/كرة القدم;ياكلون=Eating/الأكل/رز الأنقليس;ينخطفون أو يضيعون=Getting kidnapped or lost/يضيعون;ألغاز أغاسا السخيفة=Agasa's riddles/ألغاز أغاسا;يلعبون ألعاب فيديو=Playing video games/ألعاب الفيديو;يتابعون كامن يايبا=Watching Kamen Yaiba/كامن يايبا;يكلمون بعض بشارة الفرقة=Detective badge/الشارة;يتتبعون مجرم=Tailing suspects/المطاردة
+? شيئًا يميز الدكتور أغاسا
+مخترع=An inventor/الاختراعات;أصلع وشنب=Bald with a mustache/أصلع;سيارته الخنفساء=His Beetle/السيارة;سمين=Chubby/وزنه;هايبارا تمنعه من الأكل=Haibara's diet rules/الدايت;يقول ألغاز=He tells riddles/الألغاز;جار شينيتشي=Shinichi's neighbor/جاره;يعرف السر=He knows the secret/السر;يلبس معطف أبيض=His lab coat/المعطف;حبيبته القديمة فوساي=His old love Fusae/فوساي
+? شيئًا يميز أكاي أو سوبارو أوكيا
+قناص بارع=A great sniper/القنص;قبعته الصوف=His knit cap/القبعة;زيّف موته=He faked his death/الموت;ساكن في بيت كودو=Lives in the Kudo house/بيت شينيتشي;الطبخ=He learned to cook/الكاري;عيونه مغمضة=His closed eyes/العيون;كان راي في المنظمة=He was Rye/راي;جين خصمه=Gin's enemy/جين;من الاف بي آي=An FBI agent/FBI;الهالات تحت عيونه=Marks under his eyes/الهالات;جيت كون دو=Jeet Kune Do
+? أخًا أو أختًا أو قريبًا له دور
+أكاي;سيرا;شوكيتشي هانيدا=Shukichi Haneda;ماري سيرا=Mary Sera;هايبارا;أكيمي;سونوكو;أياكو=Ayako Suzuki;كير;إيسوكي;ران
+? شخصية يحبها أحد في فرقة الشرطة أو تطلع معهم
+تاكاغي=Wataru Takagi;ساتو=Miwako Sato;شيراتوري=Ninzaburo Shiratori;ميغوري=Juzo Megure;تشيبا=Kazunobu Chiba;يومي=Yumi Miyamoto;ماتسودا=Jinpei Matsuda;ناييكو=Naeko Miike;المعلمة كوباياشي=Sumiko Kobayashi
+? نقطة ضعف أو شيئًا يضايق كونان
+صغير ومحد يصدقه=Nobody listens to a kid/طفل;ما يعرف يغني=He can't sing/الغناء;يكذب على ران=Lying to Ran/ران;المنظمة السوداء=The Black Organization/المنظمة;الزبيب=Raisins;يرجع لحجمه ثم يصغر=Reverting temporarily/الرجوع;المدرسة الابتدائية=Elementary school/المدرسة;كايتو كيد يهرب=Kid keeps escaping/كيد;كوغورو يضربه على راسه=Kogoro hits him/الضرب
+? شيئًا يحتاجه كونان عشان يرجع شينيتشي
+ترياق هايبارا=Haibara's antidote/الترياق/الدواء;عينة السم=A sample of APTX 4869/السم;معلومات عن المنظمة=Organization data/المعلومات;القبض على المنظمة=Defeating the Organization/القبض على المنظمة;بيانات التجارب=Research data/البيانات;الزكام يساعد=Having a cold/زكام
+? سببًا يخلي المجرم يقتل في كونان
+انتقام=Revenge/الانتقام;فلوس=Money/المال/الميراث;غيرة=Jealousy/الحب;ابتزاز=Blackmail/التهديد;حادث قديم=An old accident/الماضي;إخفاء سر=Hiding a secret/السر;سوء فهم=A misunderstanding/سوء الفهم;طرد من الشغل=Work grudge/الشغل;سرقة اختراع أو كتاب=Stolen work/السرقة;إهانة=Humiliation/الإهانة
+? مدينة أو مكانًا حقيقيًا راح له كونان
+أوساكا=Osaka;طوكيو=Tokyo;كيوتو=Kyoto;لندن=London;هوكايدو=Hokkaido;سنغافورة=Singapore;هاواي=Hawaii;نيويورك=New York;أوكيناوا=Okinawa;ناغانو=Nagano;هاكوداته=Hakodate;ناغويا=Nagoya
+
+? شيئًا يميز كايتو كيد عن باقي اللصوص
+يرسل بطاقة قبل السرقة=Sends a notice/البطاقة/الرسالة;لبسه أبيض=White suit/الأبيض;يرجع الجواهر=Returns the jewels/يرجع المسروقات;ساحر وألعاب خفة=A magician/السحر/الخفة;يتنكر بأي شخص=Master of disguise/التنكر;ما يقتل أحد=Never kills/ما يقتل;يطير بالشراعية=His hang glider/الطيران;يحبه الجمهور=He has fans/الجمهور;يدور جوهرة باندورا=Seeks Pandora/باندورا;مسدس ورق اللعب=His card gun/ورق اللعب
+? سببًا يخلي القضية صعبة على الشرطة
+حجة غياب قوية=A solid alibi/حجة الغياب;غرفة مقفلة من داخل=A locked room/الغرفة المغلقة;شكلها انتحار=It looks like suicide/الانتحار;شكلها حادث=It looks like an accident/حادث;أداة الجريمة مختفية=The weapon is missing/السلاح مختفي;المشتبهين كثير=Too many suspects/المشتبه فيهم;شاهد يكذب=A lying witness/الكذب;القاتل متنكر=A disguised killer/التنكر;ما فيه دليل=No evidence/الدليل
+? شخصية كبيرة بالسن أو من الأهل في كونان
+أغاسا=Professor Agasa;كوغورو=Kogoro Mouri;إيري=Eri Kisaki;يوساكو=Yusaku Kudo;يوكيكو=Yukiko Kudo;هيزو هاتوري=Heizo Hattori/أبو هيجي;شيزوكا هاتوري=Shizuka Hattori/أم هيجي;جيروكيتشي سوزوكي=Jirokichi Suzuki/عم سونوكو;فوساي=Fusae Kinoshita;ماري سيرا
+
+// too wide to play (no closed set of answers): the narrower questions replace them
+~ شخصية من المحقق كونان

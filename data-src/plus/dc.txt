@@ -1,0 +1,56 @@
+? فيلمًا بطله باتمان
+فارس الظلام=The Dark Knight/ذا دارك نايت;باتمان يبدأ=Batman Begins/باتمان بيقنز;نهوض فارس الظلام=The Dark Knight Rises/دارك نايت رايزز;ذا باتمان=The Batman/باتمان 2022;باتمان ضد سوبرمان=Batman v Superman: Dawn of Justice/باتمان في سوبرمان;باتمان 1989=Batman (1989);باتمان ريترنز=Batman Returns/باتمان يعود;باتمان فوريفر=Batman Forever;باتمان وروبن=Batman & Robin;ليغو باتمان=The Lego Batman Movie
+? فيلمًا من عالم دي سي القديم (من 2013 إلى 2023)
+مان أوف ستيل=Man of Steel/رجل الفولاذ;وندر وومن=Wonder Woman (film);أكوامان=Aquaman (film);فرقة الانتحار=Suicide Squad (film)/سوسايد سكواد;باتمان ضد سوبرمان;رابطة العدالة=Justice League (film)/جستس ليق;شازام=Shazam! (film);ذا فلاش=The Flash (film);بلاك آدم=Black Adam (film);وندر وومن 1984=Wonder Woman 1984;بيردز أوف بري=Birds of Prey/طيور جارحة;بلو بيتل=Blue Beetle (film);ذا سوسايد سكواد 2021=The Suicide Squad
+? شخصًا صار روبن
+ديك غرايسون=Dick Grayson/نايتوينغ/نايت وينق;جيسون تود=Jason Todd/ريد هود;داميان وين=Damian Wayne;تيم دريك=Tim Drake;ستيفاني براون=Stephanie Brown;كاري كيلي=Carrie Kelley
+? عدوًا لفلاش
+ريفيرس فلاش=Reverse-Flash/الفلاش العكسي;كابتن كولد=Captain Cold;زوم=Zoom;الغوريلا غرود=Gorilla Grodd/قرود/الغوريلا;سافيتار=Savitar;كابتن بوميرانغ=Captain Boomerang;ميرور ماستر=Mirror Master;هيت ويف=Heat Wave;ويذر ويزارد=Weather Wizard;تريكستر=Trickster
+? شخصية من أفلام وندر وومن
+وندر وومن;ستيف تريفور=Steve Trevor/ستيف;آريس=Ares;تشيتا=Cheetah;ماكسويل لورد=Maxwell Lord;الملكة هيبوليتا=Hippolyta/هيبوليتا;أنتيوبي=Antiope;دكتورة بويزن=Doctor Poison;لودندورف=General Ludendorff;إيتا كاندي=Etta Candy
+? شخصية من أفلام أكوامان
+أكوامان;ميرا=Mera;بلاك مانتا=Black Manta;أوشن ماستر (أورم)=Ocean Master/اورم;أتلانا=Atlanna;فولكو=Vulko;الملك نيريوس=King Nereus;توم كاري=Tom Curry;كاراثين=Karathen;دكتور شين=Dr. Stephen Shin
+? لونًا من ألوان الفوانيس (حلقات القوة) في دي سي
+الأخضر=Green (Will)/أخضر;الأصفر=Yellow (Fear)/أصفر;الأحمر=Red (Rage)/أحمر;الأزرق=Blue (Hope)/أزرق;البرتقالي=Orange (Greed)/برتقالي;البنفسجي=Violet (Love)/بنفسجي;النيلي=Indigo (Compassion)/نيلي;الأسود=Black (Death)/أسود;الأبيض=White (Life)/أبيض
+? شخصًا حمل خاتم الفانوس الأخضر
+هال جوردان=Hal Jordan/هال;جون ستيوارت=John Stewart;غاي غاردنر=Guy Gardner;كايل راينر=Kyle Rayner;سينسترو=Sinestro;كيلوغ=Kilowog;جيسيكا كروز=Jessica Cruz;سايمون باز=Simon Baz;آلان سكوت=Alan Scott;آبين سور=Abin Sur
+? قدرة من قدرات سوبرمان
+الطيران=Flight/يطير;القوة الخارقة=Super strength/قوي/القوة;نظر الليزر=Heat vision/الليزر من عيونه/النظر الحراري;النفس المتجمد=Freeze breath/النفخ/نفس ثلجي;السرعة الخارقة=Super speed/السرعة/سريع;نظر الأشعة السينية=X-ray vision/يشوف ورا الجدران/اكس راي;السمع الخارق=Super hearing/السمع;ما يأثر فيه الرصاص=Invulnerability/المناعة/ضد الرصاص;يستمد قوته من الشمس=Solar absorption/الشمس
+? شيئًا يوقف سوبرمان أو يضعفه
+الكريبتونايت=Kryptonite/كريبتونيت/الحجر الأخضر;السحر=Magic;الشمس الحمراء=Red sunlight/ضوء الشمس الأحمر;دومزداي=Doomsday;خوفه على لويس لين=Threatening Lois Lane/لويس لين/حبيبته;كريبتوني ثاني مثله=Another Kryptonian/زود/جنرال زود
+? شخصية من فيلم الجوكر (2019 أو الجزء الثاني)
+آرثر فليك (الجوكر)=Arthur Fleck/الجوكر/ارثر;موراي فرانكلين=Murray Franklin/موراي;هارلي (لي كوينزل)=Lee Quinzel/هارلي كوين/لي;أمه بيني=Penny Fleck/أمه/بيني;صوفي (الجارة)=Sophie Dumond/جارته/صوفي;توماس وين=Thomas Wayne;بروس وين الصغير=Young Bruce Wayne/بروس وين;راندال=Randall;غاري (القصير)=Gary Puddles/القزم;هارفي دنت=Harvey Dent
+? شخصية من فيلم «ذا باتمان» (2022)
+باتمان;ذا ريدلر=The Riddler/الريدلر/رجل الألغاز;كات وومن;البطريق=The Penguin/بنقوين/اوزوالد;جيم غوردون=Jim Gordon/قوردون;ألفريد;كارمين فالكوني=Carmine Falcone/فالكوني;الجوكر;المدعي كولسون=Gil Colson;العمدة ميتشل=Mayor Mitchell/العمدة;بيلا ريال=Bella Reál
+? شخصية من فيلم «نهوض فارس الظلام»
+باتمان;بين=Bane;كات وومن;ألفريد;جيم غوردون;جون بليك=John Blake (Robin)/روبن/بليك;تاليا الغول=Talia al Ghul/تاليا/ميراندا;لوسيوس فوكس=Lucius Fox;سكيركرو=Scarecrow/الفزاعة;فولي=Peter Foley;داغيت=John Daggett
+? شيئًا سواه الجوكر في فيلم «فارس الظلام»
+سرقة البنك=The bank robbery/سرق البنك;خدعة القلم=The pencil trick/القلم;حرق الفلوس=Burning the money/حرق كومة الفلوس;تفجير المستشفى=Blowing up the hospital/المستشفى;خطف هارفي وريتشل=Kidnapping Harvey and Rachel/ريتشل وهارفي/خطف ريتشل;تجربة السفينتين=The two ferries/السفينتين/السفن;تحويل هارفي دنت لشرير=Corrupting Harvey Dent/خرب هارفي دنت;اقتحام حفلة بروس وين=Crashing the fundraiser/الحفلة;لبس زي ممرضة=Dressing as a nurse/الممرضة;محاولة اغتيال العمدة=Trying to kill the mayor/العمدة;يخلي نفسه ينمسك=Getting arrested on purpose/السجن/التحقيق
+? شخصية من فيلم سوبرمان (2025)
+سوبرمان=Superman;ليكس لوثر=Lex Luthor;لويس لين=Lois Lane;كريبتو (الكلب)=Krypto/الكلب;مستر تيريفك=Mister Terrific;غاي غاردنر;هوك غيرل=Hawkgirl/هوك قيرل;ميتامورفو=Metamorpho;المهندسة=The Engineer;ألترامان=Ultraman;جيمي أولسن=Jimmy Olsen;إيف=Eve Teschmacher;سوبر غيرل=Supergirl;بيري وايت=Perry White;جوناثان كينت=Jonathan Kent/أبو كلارك
+? شخصية من واتشمن (Watchmen)
+رورشاك=Rorschach;دكتور مانهاتن=Doctor Manhattan;أوزيماندياس=Ozymandias;ذا كوميديان=The Comedian/الكوميدي;نايت آول=Nite Owl;سيلك سبيكتر=Silk Spectre
+? عضوًا في تين تايتنز
+روبن=Robin;ريفن=Raven;ستارفاير=Starfire;بيست بوي=Beast Boy;سايبورغ=Cyborg;تيرا=Terra;كيد فلاش=Kid Flash;وندر غيرل=Wonder Girl;سوبر بوي=Superboy;بلو بيتل=Blue Beetle
+? الاسم الحقيقي لبطل من دي سي
+بروس وين=Bruce Wayne;كلارك كينت=Clark Kent;باري ألن=Barry Allen;ديانا برنس=Diana Prince/ديانا;آرثر كاري=Arthur Curry;هال جوردان;أوليفر كوين=Oliver Queen;فيكتور ستون=Victor Stone;بيلي باتسون=Billy Batson;كارا=Kara Zor-El;ديك غرايسون
+? مسلسلًا مأخوذًا من دي سي
+ذا فلاش (مسلسل)=The Flash (series)/ذا فلاش/فلاش;آرو=Arrow/السهم;غوثام=Gotham/قوثام;بيس ميكر=Peacemaker (series);ذا بنغوين=The Penguin (series)/البطريق;سمولفيل=Smallville;سوبر غيرل=Supergirl (series);لوسيفر=Lucifer;تايتنز=Titans;ليجندز=Legends of Tomorrow;باتوومن=Batwoman;بلاك لايتنينغ=Black Lightning;دوم باترول=Doom Patrol;ساندمان=The Sandman;كريبتون=Krypton
+? شخصية من مسلسل «ذا بنغوين»
+أوز كوب=The Penguin/اوز/البطريق;صوفيا فالكوني=Sofia Falcone (Gigante)/صوفيا;فيكتور=Victor Aguilar/فيك;سالفاتور ماروني=Salvatore Maroni/ماروني;فرانسيس (أم أوز)=Francis Cobb/أمه;إيف كارلو=Eve Karlo;ألبرتو فالكوني=Alberto Falcone;دكتور جوليان راش=Dr. Julian Rush
+? شخصية من فيلم «ذا سوسايد سكواد» (2021) أو بيس ميكر
+بيس ميكر=Peacemaker;هارلي كوين=Harley Quinn;بلود سبورت=Bloodsport;كينغ شارك=King Shark/القرش;رات كاتشر 2=Ratcatcher 2;بولكا دوت مان=Polka-Dot Man;ستارو=Starro/نجمة البحر;ريك فلاغ=Rick Flag;أماندا والر=Amanda Waller;فيجيلانتي=Vigilante;إيغلي (النسر)=Eagly/النسر;ويزل=Weasel;ذا ثينكر=The Thinker;سافانت=Savant
+? سلاحًا أو أداة لبطل أو شرير في دي سي
+حبل الحقيقة=Lasso of Truth/حبل وندر وومن/الحبل الذهبي;باتارانغ=Batarang/باتارانق;رمح أكوامان=Trident of Atlan/الرمح الثلاثي/الترايدنت;خاتم الفانوس الأخضر=Green Lantern ring/الخاتم;قوس غرين آرو=Green Arrow's bow/القوس;مضرب هارلي=Harley's bat/المضرب/مطرقة هارلي;أساور وندر وومن=Bracelets of Submission/الأساور;مظلة البطريق=The Penguin's umbrella/المظلة;مسدس التجميد=Freeze gun/سلاح مستر فريز;عصي نايتوينغ=Nightwing's escrima sticks/العصي
+? شخصًا عنده سرعة فلاش
+باري ألن;والي ويست=Wally West;ريفيرس فلاش;زوم;بارت ألن (إمبلس)=Bart Allen/امبلس;جاي غاريك=Jay Garrick;سافيتار;غودسبيد=Godspeed;جيسي كويك=Jesse Quick
+? شيئًا موجودًا في كهف باتمان
+سيارة باتمان=Batmobile/الباتموبيل/السيارة;كمبيوتر باتمان=Batcomputer/الكمبيوتر;بدلات باتمان=Batsuits/البدلة/البدل;الخفافيش=Bats/خفافيش;بدلة روبن (جيسون تود)=Jason Todd's suit memorial/بدلة روبن;العملة العملاقة=The giant penny/العملة;الديناصور=The dinosaur/ديناصور;ورقة الجوكر الكبيرة=The giant Joker card/ورقة الجوكر;طيارة باتمان=Batwing/الطيارة/باتوينق;ألفريد
+? مركبة يستخدمها باتمان
+سيارة باتمان;طيارة باتمان;التمبلر=The Tumbler/تمبلر/الدبابة;دباب باتمان=Batcycle/باتبود/الدباب/الدراجة;قارب باتمان=Batboat/القارب;ذا بات=The Bat/الهليكوبتر
+? شخصية من أفلام شازام
+شازام=Shazam;بيلي باتسون;فريدي=Freddy Freeman;دكتور سيفانا=Doctor Sivana/سيفانا;الساحر=The Wizard/ويزارد;ماري=Mary Bromfield;دارلا=Darla Dudley;يوجين=Eugene Choi;بيدرو=Pedro Peña;هيسبيرا=Hespera;كاليبسو=Kalypso
+? شخصًا يعرف إن بروس وين هو باتمان
+ألفريد;روبن;لوسيوس فوكس;كات وومن;سوبرمان;ريتشل=Rachel Dawes;راس الغول=Ra's al Ghul;بين;تاليا الغول;وندر وومن;باربرا غوردون=Barbara Gordon/باتقيرل;هاش=Hush;جون بليك
+? مكانًا داخل مدينة غوثام
+مصحة أركهام=Arkham Asylum/اركام/اركهام;كهف باتمان=Batcave/الكهف;قصر وين=Wayne Manor/بيت بروس;قسم شرطة غوثام=GCPD/مركز الشرطة;برج وين=Wayne Tower/شركة وين;زقاق الجريمة=Crime Alley/الزقاق;مصنع إيس للكيماويات=Ace Chemicals/مصنع الكيماويات;آيسبرغ لاونج=Iceberg Lounge/نادي البطريق;سجن بلاكغيت=Blackgate Penitentiary/السجن

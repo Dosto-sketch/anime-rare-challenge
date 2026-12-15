@@ -1,0 +1,50 @@
+? شيئًا لازم تسويه في أول يوم بماينكرافت
+تكسر شجر=Punch trees/الخشب/قطع الشجر;تسوي كرافتنق تيبل=Make a crafting table/كرافتينق/طاولة;تسوي فأس أو بيكاكس=Make a pickaxe/بيكاكس;تبني بيت=Build a shelter/البيت/ملجأ;تسوي سرير=Make a bed/السرير;تجمع أكل=Get food/الأكل;تدور فحم=Find coal/الفحم;تسوي مشاعل=Make torches/تورش/المشعل;تجمع حجر=Mine cobblestone/الحجر;تسوي فرن=Make a furnace/الفرن;تسوي صندوق=Make a chest/الصندوق;تصيد غنم للصوف=Get wool/الصوف;تسوي سيف=Make a sword/السيف
+? شيئًا يخليك تموت في ماينكرافت
+اللافا=Lava/لافا/الحمم;الكريبر=Creeper;السقوط=Falling/الطيحة;الجوع=Starvation/جوع;الغرق=Drowning/غرق;الزومبي=Zombie;السكلتون=Skeleton/السهام;الفويد=The Void/الفراغ;النار=Fire/الحريق;الواردن=Warden;تنفجر مع السرير في النذر=Bed in the Nether/السرير;الإندرمان=Enderman;الاختناق برمل=Suffocating in sand/الرمل;الصبار=Cactus;البرق=Lightning;السم=Poison
+? شيئًا تحتاجه أو تسويه عشان تقتل الإندر دراغون
+عيون الإندر=Eyes of Ender/عين الاندر;بليز رود=Blaze rods/بليز;إندر بيرل=Ender pearls/اللؤلؤ;تروح النذر=Going to the Nether/النذر;تلقى السترونق هولد=Finding the stronghold/السترونقهولد;تشغل بوابة الإند=Activating the End portal/البوابة;تكسر الكرستالات=Destroying the crystals/الكرستال;قوس وسهام=Bow and arrows/القوس;درع قوي=Good armor/الدرع;أسرّة تنفجر=Beds/السرير;بلوكات تطلع عليها=Blocks/البلوكات;موية تنقذك=Water bucket/سطل الموية;جرعات=Potions/بوشن
+? موبًا أو شيئًا تلقاه في النذر
+بيغلين=Piglin/بيقلين;الغاست=Ghast/قاست;البليز=Blaze;ماغما كيوب=Magma Cube/ماقما;الويذر سكلتون=Wither Skeleton;السترايدر=Strider;الهوغلين=Hoglin/هوقلين;زومبي بيغلين=Zombified Piglin/زومبي بقلين;اللافا;الغلوستون=Glowstone/قلوستون;الكوارتز=Nether Quartz/كوارتز;قلعة النذر=Nether Fortress/الفورترس;الباستيون=Bastion;النذرايت=Netherite/ابريشن;السول ساند=Soul Sand
+? شيئًا تلقاه في الإند
+الإندر دراغون=Ender Dragon/التنين;الإندرمان;مدينة الإند=End City;الإيلايترا=Elytra/الأجنحة;الشولكر=Shulker;الكورس فروت=Chorus fruit/كورس;حجر الإند=End Stone/اند ستون;بيضة التنين=Dragon Egg/البيضة;كرستال الإند=End Crystal/الكرستال;سفينة الإند=End Ship/السفينة;رأس التنين=Dragon Head/راس التنين;الأوبسيديان=Obsidian
+? شيئًا تحتاجه للطيران أو التنقل بسرعة
+الإيلايترا;الصواريخ=Firework rockets/الألعاب النارية;القارب=Boat;الحصان=Horse/خيل;عربة المنجم=Minecart/ماين كارت/القطار;بوابة النذر=Nether portal/البورتال;الركض=Sprinting/السبرنت;الثلج مع القارب=Ice boat highway/قارب على الثلج;جرعة السرعة=Potion of Swiftness/السرعة;السترايدر;ريبتايد ترايدنت=Riptide trident/الترايدنت;الجمل=Camel;إندر بيرل
+? نوع قروي (مهنة) في ماينكرافت
+المزارع=Farmer/فارمر;المكتبي=Librarian/الكتب;الحداد=Toolsmith/حداد;صانع الدروع=Armorer/ارمورر;صانع الأسلحة=Weaponsmith;الجزار=Butcher;الكاهن=Cleric;صانع الأسهم=Fletcher/فلتشر;الراعي=Shepherd;الصياد=Fisherman;البنّاء=Mason/ميسون;رسام الخرائط=Cartographer/الخرائط;صانع الجلد=Leatherworker;النيتويت (بلا شغل)=Nitwit/نيتويت
+? شيئًا من عالم الريدستون
+غبار الريدستون=Redstone dust/الريدستون;المكبس=Piston/بيستون;مكبس لاصق=Sticky piston/ستيكي بيستون;الريبيتر=Repeater;الذراع=Lever/ليفر;الزر=Button;الأوبزيرفر=Observer;الهوبر=Hopper;الديسبنسر=Dispenser;الكومباريتر=Comparator;البريشر بليت=Pressure plate;المصباح=Redstone lamp/اللمبة;تورش الريدستون=Redstone torch;الدروبر=Dropper;التي إن تي=TNT
+? نوع مزرعة أو فارم يسويها اللاعبين
+مزرعة حديد=Iron farm/ايرون فارم;مزرعة قمح=Wheat farm/القمح;مزرعة موبات=Mob farm/اكس بي فارم;مزرعة قصب=Sugar cane farm/السكر;مزرعة كريبر=Creeper farm/البارود;مزرعة دجاج=Chicken farm/الدجاج;مزرعة بقر=Cow farm/البقر;مزرعة إندرمان=Enderman farm;مزرعة بطيخ ويقطين=Melon and pumpkin farm/البطيخ;مزرعة قرويين=Villager breeder/القرويين;مزرعة ذهب=Gold farm/الذهب;مزرعة بامبو=Bamboo farm;مزرعة شجر=Tree farm/الشجر;مزرعة غنم=Sheep farm/الصوف
+? لونًا أو طريقة تطلع منها صبغة
+الورد الأحمر=Poppy/الورد;الصبار=Cactus/أخضر;لازورد=Lapis Lazuli/لابس;حبر الحبار=Ink sac/الحبر;عظم مطحون=Bone meal/بون ميل;حبوب الكاكاو=Cocoa beans/كاكاو;الشمندر=Beetroot;دوار الشمس=Sunflower;زهرة الويذر=Wither Rose;الهندباء=Dandelion
+? حيوانًا تقدر تروضه أو تربيه معك
+الذئب=Wolf/الكلب;القطة=Cat;الحصان;الببغاء=Parrot;اللاما=Llama;الحمار=Donkey;الأكسولوتل=Axolotl;الثعلب=Fox;النحل=Bee;الألاي=Allay;السنيفر=Sniffer;الجمل;الأرماديلو=Armadillo;البغل=Mule
+? زعيمًا أو موبًا قويًا وصعب
+الإندر دراغون;الويذر=Wither;الواردن;الإلدر غارديان=Elder Guardian;الرافجر=Ravager;الإيفوكر=Evoker;البيغلين بروت=Piglin Brute;البريز=Breeze;الكريكينغ=Creaking;الآيرون غولم=Iron Golem/قولم
+? مبنى يحب اللاعبين يبنونه
+بيت خشب=Wooden house/البيت;قلعة=Castle;برج=Tower;قرية=Village;مزرعة=Farm;جسر=Bridge;بيت شجرة=Treehouse;قبو سري=Secret base/بيس سري;سفينة=Ship;بيت تحت الموية=Underwater base;قطار أو سكة=Railway/سكة حديد;تمثال بكسل آرت=Pixel art/بكسل ارت;مول أو مدينة=City/مدينة;أفعوانية=Roller coaster;بيت حديث=Modern house/فيلا
+? شيئًا مشهورًا في عالم يوتيوب ماينكرافت
+دريم=Dream;تكنوبليد=Technoblade;ديسكفري مانهنت=Manhunt/مانهنت;سكاي وورز=SkyWars;بيد وورز=Bed Wars/بدوورز;سكاي بلوك=Skyblock;سبيدرن=Speedrun;هايبكسل=Hypixel;هنقر قيمز=Hunger Games;بارتي باركور=Parkour/الباركور;بيو دي باي=PewDiePie;جورج نوت فاوند=GeorgeNotFound;تومي إنيت=TommyInnit;هاردكور=Hardcore/100 يوم
+? خطر أو صوتًا يخوفك في الكهوف
+صوت الكريبر=Creeper hiss/تسس;أصوات الكهف=Cave sounds/صوت الكهف;الظلام=Darkness/ظلام;اللافا;الواردن;السكلتون;الزومبي;العنكبوت=Spider/العناكب;عنكبوت الكهف السام=Cave Spider;السقوط في حفرة=Falling into a pit/الحفر;السكالك=Sculk shrieker/سكلك;تضيع=Getting lost/الضياع;السلفرفش=Silverfish
+? شيئًا تلقاه في صناديق الكنوز
+ألماس=Diamonds/الماس/دايموند;ذهب=Gold;حديد=Iron;تفاحة ذهبية=Golden apple/التفاحة;خبز=Bread;كتاب مسحور=Enchanted book/انشانت;سرج=Saddle/سادل;درع حصان=Horse armor;زمرد=Emerald/ايمرالد;نيم تاق=Name tag;خريطة كنز=Treasure map/الخريطة;اسطوانة موسيقى=Music disc/الديسك;قالب زخرفة=Armor trim template;توتم=Totem of Undying
+? طريقة تحصل فيها اكس بي (خبرة)
+قتل الموبات=Killing mobs/الموبات;التعدين=Mining ores/تعدين;الفرن=Smelting/السملت;الصيد=Fishing/صيد السمك;تربية الحيوانات=Breeding animals/التزاوج;المتاجرة مع القرويين=Trading/التريد;قتل التنين=Killing the dragon/التنين;قارورة الخبرة=Bottle o' Enchanting/زجاجة;مزرعة موبات
+? شيئًا يخلي بيتك آمن بالليل
+مشاعل=Torches/تورش/الإضاءة;باب=Door;سور=Fence/الفنس;تنام بالسرير=Sleeping/السرير;آيرون غولم;كلاب=Dogs/ذئاب;حفرة حوله=Moat/الخندق;خندق لافا=Lava moat/اللافا;قطط تطرد الكريبر=Cats/القطط;سقف وجدران=Roof and walls/الجدران;باب حديد=Iron door;سلابز=Slabs
+? شيئًا يتغير أو انضاف في تحديثات ماينكرافت
+الواردن;الأكسولوتل;النحل;الثعلب;الباندا=Panda;النذرايت;الإيلايترا;السنيفر;شجر الكرز=Cherry blossom/الكرز;الآرمور تريم=Armor trims;الكوبر=Copper/نحاس;الترايدنت=Trident;الترايل تشامبر=Trial Chambers;البامبو=Bamboo;الألاي;الكريكينغ;الهابي غاست=Happy Ghast
+? موبًا يعيش أو ينلقى في الموية
+الحبار=Squid;الدولفين=Dolphin;الغارديان=Guardian;الدراوند=Drowned;السلحفاة=Turtle;الأكسولوتل;السلمون=Salmon;البفر فش=Pufferfish/سمكة منتفخة;الحبار المضيء=Glow Squid;سمك القد=Cod;السمكة الاستوائية=Tropical fish;الإلدر غارديان;الشرغوف=Tadpole
+? مادة تصنع منها أدواتك بالترتيب
+الخشب=Wood;الحجر=Stone/كوبلستون;الحديد=Iron;الألماس=Diamond;النذرايت;الذهب=Gold;النحاس=Copper
+? مخلوقًا تبنيه أو تستدعيه بنفسك
+الآيرون غولم;السنو غولم (رجل الثلج)=Snow Golem/رجل الثلج;الويذر;الكوبر غولم=Copper Golem;الإندر دراغون (إعادة إحيائه)=Respawned Ender Dragon
+? شيئًا يحترق في الفرن أو ينحط كوقود
+فحم=Coal;خشب=Wood planks/الخشب;سطل لافا=Lava bucket/اللافا;فحم خشب=Charcoal/تشاركول;بليز رود=Blaze rod;عصي=Sticks/العصا;بامبو=Bamboo;بلوك فحم=Block of coal;بلوك كلب بحر=Dried kelp block/الكلب المجفف;شتلات=Saplings
+? حركة أو خدعة يعرفها اللاعب الخبير
+إم إل جي بالموية=MLG water bucket/MLG/سطل الموية;الكريتيكال وأنت تنط=Critical hits/كريت;السبيد بريدج=Speed bridging/بريدج;الحفر على مستوى الألماس=Strip mining/مستوى الألماس/Y11;النوم يتخطى الليل=Skipping the night/النوم;الشيلد=Blocking with a shield/الدرع;مضاعفة المصادر بالفورتشن=Fortune/فورتشن;إشارة F3=The F3 screen/F3;الشفت عند الحافة=Sneaking at edges/الشفت;تفجير النذرايت بالأسرة=Bed mining/السرير;علاج الزومبي القروي=Curing a zombie villager/علاج الزومبي;ستراتيجية سبيدرن الإند=One-cycling the dragon/ون سايكل
+? شخصية أو شيئًا من فيلم ماينكرافت
+ستيف=Steve;تشيكن جوكي=Chicken Jockey/تشكن جوكي;غاريت=Garrett;هنري=Henry;ناتالي=Natalie;داون=Dawn;دينيس الذئب=Dennis/الذئب;مالغوشا=Malgosha;النيتويت (بلا شغل);لافا تشيكن=Lava Chicken/الدجاجة;الأورب (الكرة)=The Orb of Dominion/الاورب

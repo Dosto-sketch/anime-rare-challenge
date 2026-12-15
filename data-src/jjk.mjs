@@ -50,7 +50,7 @@ export const E = {
   "awasaka": ["أواساكا", "Jiro Awasaka", 10, ["awasaka","اواساكا"]],
   "shigemo": ["شيغيمو", "Haruta Shigemo", 12, ["shigemo","شيغيمو"]],
   "hakari": ["كينجي هاكاري", "Kinji Hakari", 70, ["hakari","kinji hakari","هاكاري","كينجي هاكاري"]], // fame by hand
-  "higuruma": ["هيروми هيغوروما", "Hiromi Higuruma", 60, ["higuruma","hiromi higuruma","هيغوروما","هيغوروما هيرومي"]], // fame by hand
+  "higuruma": ["هيرومي هيغوروما", "Hiromi Higuruma", 60, ["higuruma","hiromi higuruma","هيغوروما","هيغوروما هيرومي"]], // fame by hand
   "kashimo": ["هاجيمي كاشيمو", "Hajime Kashimo", 55, ["kashimo","hajime kashimo","كاشيمو"]], // fame by hand
   "yorozu": ["يوروزو", "Yorozu", 40, ["yorozu","يوروزو"]], // fame by hand
   "takaba": ["فوميهيكو تاكابا", "Fumihiko Takaba", 40, ["takaba","تاكابا"]], // fame by hand

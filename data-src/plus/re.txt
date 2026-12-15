@@ -1,0 +1,50 @@
+? شخصية من ريزدنت إيفل 2
+ليون=Leon S. Kennedy;كلير=Claire Redfield;آدا=Ada Wong;مستر إكس=Mr. X;شيري=Sherry Birkin;ويليام بيركن=William Birkin;مارفن=Marvin Branagh;آنيت=Annette Birkin;القائد آيرونز=Chief Irons/آيرونز/مدير الشرطة;هنك=HUNK;روبرت كيندو=Robert Kendo/كيندو;بن=Ben Bertolucci
+? وحشًا تواجهه في ريزدنت إيفل 2
+مستر إكس;الزومبي=Zombies/زومبي;الليكر=Licker;ويليام بيركن;الكلاب الزومبي=Zombie dogs/كلاب;التمساح=Giant Alligator/التمساح العملاق;آيفي (النباتات)=Ivy/النبتة/النباتات;العناكب=Giant spiders/عنكبوت;الوحش جي الصغير=G-Adult/جي ادلت
+? شخصية من ريزدنت إيفل 3
+جيل=Jill Valentine;نيميسيس=Nemesis;كارلوس=Carlos Oliveira;نيكولاي=Nikolai Zinoviev;ميخائيل=Mikhail Victor;براد=Brad Vickers;تايريل=Tyrell Patrick;مورفي=Murphy Seeker;داريو=Dario Rosso;ناثانيل بارد=Nathaniel Bard
+? شخصية من ريزدنت إيفل 1 (القصر)
+جيل;كريس=Chris Redfield;ويسكر=Albert Wesker;باري=Barry Burton;ريبيكا=Rebecca Chambers;ليزا تريفور=Lisa Trevor;ريتشارد=Richard Aiken;جوزيف=Joseph Frost;إنريكو=Enrico Marini;براد;فورست=Forest Speyer;تايرنت=Tyrant
+? وحشًا تواجهه في قصر ريزدنت إيفل 1
+الزومبي;الكلاب الزومبي;الهنتر=Hunter;الثعبان العملاق=Yawn/الأفعى/ثعبان;تايرنت;الغربان=Crows/غراب;العناكب;القرش=Neptune/سمك القرش;النبتة 42=Plant 42/النبتة;ليزا تريفور;كريمسون هيد=Crimson Head/الزومبي الأحمر;النحل=Wasps/الدبابير
+? شخصية من ريزدنت إيفل 5
+كريس;شيفا=Sheva Alomar;ويسكر;جيل;إكسيلا=Excella Gionne;إيرفينغ=Ricardo Irving;جوش=Josh Stone;سبنسر=Oswell E. Spencer
+? شخصية من ريزدنت إيفل 6
+ليون;كريس;جيك=Jake Muller;آدا;شيري;هيلينا=Helena Harper;بيرس=Piers Nivans;سيمونز=Derek Simmons;كارلا=Carla Radames;أوستاناك=Ustanak
+? شخصية من كود فيرونيكا
+كلير;ستيف=Steve Burnside;كريس;ويسكر;أليكسيا=Alexia Ashford;ألفريد آشفورد=Alfred Ashford;رودريغو=Rodrigo Juan Raval;نوسفيراتو=Nosferatu
+? عدوًا تواجهه في ريزدنت إيفل 4
+أهل القرية (القانادو)=Ganado/القرويين/قانادو;أبو المنشار (دكتور سلفادور)=Dr. Salvador/المنشار/سلفادور;إل جيغانتي (العملاق)=El Gigante/العملاق;ريجينيرادور=Regenerador/ريجنريتر;فيردوغو=Verdugo;غارادور=Garrador/الأعمى أبو المخالب;رامون سالازار=Ramon Salazar/سالازار;كراوزر=Jack Krauser;المختار بيتوريس مينديز=Bitores Mendez/مينديز/شيخ القرية;ديل لاغو=Del Lago/وحش البحيرة;اللورد سادلر=Osmund Saddler/سادلر;نوفيستادور (الحشرات)=Novistador/الحشرات;الكلاب=Colmillos/كلاب
+? مكانًا تمر فيه في ريزدنت إيفل 4
+القرية=The village;القلعة=The castle/قلعة سالازار;الجزيرة=The island;البحيرة=The lake;الكنيسة=The church;المزرعة=The farm;المنجم=The mines/المناجم;بيت المختار=Village chief's manor;المقبرة=The graveyard;المجاري=The sewers;متاهة الحديقة=The hedge maze/المتاهة;المختبر=The island laboratory
+? شريرًا من ريزدنت إيفل فيليج
+ليدي ديمتريسكو=Lady Dimitrescu;هايزنبرغ=Karl Heisenberg;الأم ميراندا=Mother Miranda/ميراندا;دونا بينيفينتو=Donna Beneviento/دونا;مورو=Salvatore Moreau/السمكة;بيلا=Bela Dimitrescu;كاساندرا=Cassandra Dimitrescu;دانييلا=Daniela Dimitrescu;الجنين العملاق=The giant fetus (Beneviento)/البيبي/الطفل;الليكانز=Lycans/المستذئبين
+? مكانًا في ريزدنت إيفل فيليج
+قلعة ديمتريسكو=Castle Dimitrescu/القلعة;القرية;بيت الدمى (بينيفينتو)=House Beneviento/بيت دونا/بيت الدمى;مصنع هايزنبرغ=Heisenberg's factory/المصنع;بحيرة مورو=Moreau's reservoir/الخزان/البحيرة;الحصن=The Stronghold;موقع الطقوس=Ceremony Site;المقبرة;محل ديوك=Duke's Emporium/ديوك
+? فردًا من عائلة بيكر أو شخصًا كان معهم في البيت
+جاك بيكر=Jack Baker;مارغريت=Marguerite Baker;لوكاس=Lucas Baker;زوي=Zoe Baker;إيفلين=Eveline;ميا=Mia Winters;جو بيكر=Joe Baker;إيثان=Ethan Winters
+? غرضًا تفتح به باب أو تحل به لغز في ريزدنت إيفل
+المفتاح=Key/مفاتيح;مفتاح القلب (هارت)=Heart Key;مفتاح البستوني (سبيد)=Spade Key;مفتاح الألماس (دايموند)=Diamond Key;مفتاح النادي (كلوب)=Club Key;الميداليات=Medallions/ميدالية/ميداليات التمثال;ذراع التدوير (الكرنك)=Crank/الكرنك;قاطع الحديد=Bolt cutters/القطاعة;الجوهرة=Jewel/جواهر;البطارية=Battery;الفتيل الكهربائي (فيوز)=Fuse/فيوز;الأقنعة=Masks/قناع;اللوكبيك=Lockpick/فاتح الاقفال;الكتاب=Book
+? غرفة أو مكانًا في مركز شرطة راكون
+القاعة الرئيسية=Main Hall/الصالة الرئيسية;غرفة الإظلام=Dark Room/غرفة التحميض;مكتب S.T.A.R.S=S.T.A.R.S. office/مكتب ستارز;المكتبة=Library;المشرحة=Morgue;الزنزانات=Detention cells/السجن;برج الساعة=Clock Tower/الساعة;موقف السيارات=Parking garage/الباركنق;مكتب القائد=Chief's office/مكتب المدير;غرفة الاستجواب=Interrogation room/التحقيق;السطح=Rooftop;الحمامات=Showers/غرفة الدش;غرفة الكلاب=Kennel
+? فيلمًا من أفلام ريزدنت إيفل
+ريزدنت إيفل (2002)=Resident Evil (2002)/الأول;أبوكاليبس=Resident Evil: Apocalypse/الثاني;إكستنكشن=Resident Evil: Extinction/الثالث;أفترلايف=Resident Evil: Afterlife/الرابع;ريتربيوشن=Resident Evil: Retribution/الخامس;ذا فاينل شابتر=Resident Evil: The Final Chapter/السادس;مرحبًا بكم في راكون سيتي=Welcome to Raccoon City/ويلكم تو راكون سيتي;ديجنريشن (أنيميشن)=Resident Evil: Degeneration;دامنيشن (أنيميشن)=Resident Evil: Damnation;فينديتا (أنيميشن)=Resident Evil: Vendetta;ديث آيلاند (أنيميشن)=Resident Evil: Death Island
+? شخصًا عنده أخ أو أخت أو ولد أو والد معروف في السلسلة
+كريس;كلير;شيري;إيثان;ويليام بيركن;روز=Rosemary Winters/بنت ايثان;ميا;جيك;ويسكر;مويرا=Moira Burton;باري;أليكسيا;ألفريد آشفورد;لوكاس;زوي;آشلي=Ashley Graham
+? شخصًا تحوّل إلى وحش في ريزدنت إيفل
+ويليام بيركن;ويسكر;كراوزر;جاك بيكر;مارغريت;اللورد سادلر;رامون سالازار;ليدي ديمتريسكو;ستيف;مارفن;لوكاس;سيمونز;أليكسيا;براد;بيرس;ليزا تريفور;هايزنبرغ
+? شخصًا مات في سلسلة ريزدنت إيفل
+ويسكر;لويس=Luis Sera;إيثان;مارفن;كراوزر;ويليام بيركن;آنيت;اللورد سادلر;ستيف;بيرس;ميخائيل;براد;مايك (الطيار)=Mike the pilot/الطيار;ليدي ديمتريسكو;جاك بيكر;القائد آيرونز;سبنسر
+? شيئًا تشتريه أو تسويه عند التاجر
+تشتري أسلحة=Buying weapons/سلاح/أسلحة;تطوّر السلاح=Upgrading weapons/تطوير/ترقية;تبيع الكنوز=Selling treasures/الكنوز/بيع;رشاش الإسعاف=First Aid Spray/اسعافات/بخاخ;توسعة الشنطة=Attache case upgrade/الشنطة/الحقيبة;خريطة الكنز=Treasure map/الخريطة;قاذفة صواريخ=Rocket launcher/آر بي جي;درع=Body armor/الدرع;طلبات التاجر الجانبية=Merchant requests/الطلبات/المهام;ميدان الرماية=Shooting range/الرماية;إصلاح السكين=Repairing the knife/السكين
+? وظيفة أو شغلة لأحد شخصيات ريزدنت إيفل
+شرطي=Police officer/ضابط;عميل حكومي=Government agent/عميل;جندي=BSAA soldier/عسكري;عالم فيروسات=Virologist/عالم/دكتور;جاسوسة=Spy/جاسوس;مرتزق=Mercenary;مهندس أنظمة=Systems engineer/مهندس;صاحب محل أسلحة=Gun shop owner/بائع سلاح;تاجر=Merchant;طيار=Pilot;صحفي=Journalist;مسعفة=Medic/ممرضة
+? شخصًا يرافقك أو تنقذه في ريزدنت إيفل
+آشلي;شيفا;لويس;آدا;شيري;كارلوس;كلير;ريبيكا;باري;ستيف;ميا;مويرا;ناتاليا=Natalia Korda;هيلينا;مايك (الطيار)
+? شخصًا اشتغل لشركة أمبريلا
+ويسكر;ويليام بيركن;آنيت;سبنسر;نيكولاي;كارلوس;هنك;ميخائيل;جيمس ماركوس=James Marcus/ماركوس;ناثانيل بارد;تايريل;القائد آيرونز
+? شخصية من ألعاب ريزدنت إيفل ريفيليشنز (1 أو 2)
+جيل;كلير;كريس;باري;مويرا;ناتاليا;باركر=Parker Luciani;جيسيكا=Jessica Sherawat;أليكس ويسكر=Alex Wesker;رايموند=Raymond Vester
+? وسيلة نقل أو هروب ظهرت في ريزدنت إيفل
+الهليكوبتر=Helicopter/طيارة/مروحية;القطار=Train;سيارة الشرطة=Police car;الجت سكي=Jet ski/الدباب البحري;القارب=Boat;مترو راكون=Raccoon City subway/المترو;عربة المنجم=Mine cart/العربة;الشاحنة=Truck;التلفريك=Cable car;السفينة=Ship;الدباب=Motorcycle/دراجة نارية

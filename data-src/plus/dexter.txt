@@ -1,0 +1,33 @@
+@3
+@4
++ كاسي=Cassie Jollenston
+@5
++ الممرضة ماري=Nurse Mary
+@8
+@31
+@34
+@35
+@37
+@41
++ فينس ماسوكا
+@42
+@43
++ ديبرا مورغان
+@44
+@53
+@54
++ دكستر مورغان
+@55
+@58
+@63
++ هاريسون مورغان
+@65
+@66
+@67
+@68
+? خطوة يسويها دكستر قبل القتل أو بعده
+تخدير الضحية بالإبرة=Injecting the victim/الابرة/التخدير/يخدره;تغليف الغرفة بالبلاستيك=Plastic-wrapping the room/البلاستيك/النايلون/التغليف;تعليق صور الضحايا=Putting up photos of the victims/الصور;جرح الخد وأخذ نقطة دم=Cutting the cheek for a blood sample/عينة الدم/جرح الخد/شريحة الدم;ربط الضحية على الطاولة=Strapping the victim to a table/الطاولة/ربط الضحية;التأكد من الدليل=Confirming the proof/التأكد/الأدلة;الطعن بالسكين=Stabbing/السكين/الطعن;تقطيع الجثة=Cutting up the body/التقطيع;تعبئتها في أكياس سوداء=Black trash bags/أكياس الزبالة/الأكياس;رميها في البحر=Dumping it in the ocean/البحر/المحيط;لبس القفازات=Wearing gloves/القفازات
+? مهنة أحد شخصيات دكستر
+محلل بقع دم=Blood spatter analyst/خبير دم/محلل دم;محقق جرائم=Homicide detective/محقق/شرطي/ضابط;عميل فيدرالي=FBI agent/اف بي اي;صحفية=Journalist/صحفي;طبيبة نفسية=Psychiatrist/دكتورة نفسية/طبيب نفسي;مدعي عام=Prosecutor/مدعي/محامي;مدرس=Teacher/معلم;متحدث تحفيزي=Motivational speaker/محفز;مربية أطفال=Nanny/مربية;بائعة زهور=Florist/زهور/صاحبة مشتل;محقق خاص=Private investigator/تحري خاص
+? مكانًا يتكرر في مسلسل دكستر
+شقة دكستر=Dexter's apartment/الشقة/بيت دكستر;مركز شرطة ميامي=Miami Metro station/مركز الشرطة/القسم;القارب «سلايس أوف لايف»;مختبر الدم=The blood lab/المختبر/اللاب;بيت ريتا=Rita's house;المرسى=The marina/الميناء;غرفة القتل;بيت الثالوث=Trinity's house/بيت ميتشل;المستنقعات (إيفرغليدز);مطعم أنجيل=Angel's restaurant/المطعم

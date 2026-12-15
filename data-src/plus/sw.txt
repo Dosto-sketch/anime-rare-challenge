@@ -1,0 +1,57 @@
+? شخصية من فيلم «أمل جديد» (الفيلم الأول 1977)
+لوك سكايووكر=Luke Skywalker/لوك;ليا=Princess Leia/الأميرة ليا;هان سولو=Han Solo;دارث فيدر=Darth Vader/فيدر;أوبي وان=Obi-Wan Kenobi;تشوباكا=Chewbacca;آر2-دي2=R2-D2;سي-3بي أو=C-3PO;تاركين=Grand Moff Tarkin;غريدو=Greedo;العم أوين=Owen Lars/اوين;العمة بيرو=Beru Lars/بيرو;ويدج=Wedge Antilles
+? شخصية من فيلم «الإمبراطورية ترد الضربات»
+دارث فيدر;لوك سكايووكر;يودا=Yoda;لاندو=Lando Calrissian;بوبا فيت=Boba Fett;هان سولو;ليا;تشوباكا;الإمبراطور بالباتين=Emperor Palpatine/بالباتين;لوبوت=Lobot;بيات=Admiral Piett;بوسك=Bossk
+? شخصية من «عودة الجيداي»
+جابا=Jabba the Hutt;لوك سكايووكر;الإمبراطور بالباتين;دارث فيدر;ويكيت=Wicket;ليا;هان سولو;لاندو;بوبا فيت;الأدميرال أكبار=Admiral Ackbar/أكبار;مون موثما=Mon Mothma;بيب فورتونا=Bib Fortuna;يودا;الرانكور=Rancor
+? شخصية من «تهديد الشبح» (الجزء الأول)
+أناكين=Anakin Skywalker;كواي غون جين=Qui-Gon Jinn;أوبي وان;دارث مول=Darth Maul;بادمي=Padmé Amidala;جار جار بينكس=Jar Jar Binks;شمي=Shmi Skywalker/أم أناكين;واتو=Watto;سيبولبا=Sebulba;بالباتين=Palpatine;ميس ويندو=Mace Windu;نوت غونراي=Nute Gunray;بوس ناس=Boss Nass
+? شخصية من «انتقام السيث» أو «هجوم المستنسخين»
+أناكين;أوبي وان;بادمي;بالباتين;الجنرال غريفيوس=General Grievous;الكونت دوكو=Count Dooku;ميس ويندو;يودا;جانغو فيت=Jango Fett;بيل أورغانا=Bail Organa;القائد كودي=Commander Cody;كي آدي موندي=Ki-Adi-Mundi;زام ويسل=Zam Wesell
+? شخصية من الثلاثية الجديدة (راي)
+راي=Rey;كايلو رين=Kylo Ren;فين=Finn;بو دامرون=Poe Dameron;بي بي-8=BB-8;سنوك=Snoke;الكابتن فازما=Captain Phasma;الجنرال هكس=General Hux;روز=Rose Tico;ماز كاناتا=Maz Kanata;هولدو=Vice Admiral Holdo;دي جي=DJ;زوري بليس=Zorii Bliss
+? شخصية من مسلسل الماندالوريان
+الماندالوريان (دين جارين)=Din Djarin/ماندو;غروغو (بيبي يودا)=Grogu/بيبي يودا;بو كاتان=Bo-Katan Kryze;موف غيديون=Moff Gideon;كارا ديون=Cara Dune;غريف كارغا=Greef Karga;آي جي-11=IG-11;كويل=Kuiil;الأرمورر=The Armorer;بوبا فيت;فينيك شاند=Fennec Shand;أسوكا=Ahsoka Tano;بيلي موتو=Peli Motto
+? شخصية من مسلسل كلون وورز (حروب المستنسخين)
+أسوكا;أناكين;أوبي وان;الكابتن ريكس=Captain Rex;القائد كودي;فايفز=Fives;إيكو=Echo;آساج فينتريس=Asajj Ventress;دارث مول;سافاج أوبريس=Savage Opress;بو كاتان;كاد بين=Cad Bane;بلو كون=Plo Koon;هوندو=Hondo Ohnaka
+? شخصية من «روغ وان» أو مسلسل «أندور»
+كاسيان أندور=Cassian Andor;جين إرسو=Jyn Erso;كي-2إس أو=K-2SO;تشيروت إيموي=Chirrut Îmwe;باز مالباس=Baze Malbus;كرينيك=Orson Krennic;غالين إرسو=Galen Erso;لوثين=Luthen Rael;مون موثما;بيكس=Bix Caleen;ديدرا ميرو=Dedra Meero;سيريل كارن=Syril Karn;ساو غيريرا=Saw Gerrera;دارث فيدر
+? شيئًا تعرفه عن دارث فيدر
+أبو لوك=Luke's father/أبو لوك/انا ابوك;كان أناكين=He was Anakin/اناكين;قناعه الأسود=His black mask/القناع;صوت تنفسه=His breathing/التنفس;سيفه الأحمر=His red lightsaber/السيف الأحمر;يخنق بالقوة=Force choke/الخنق;فقد أطرافه=He lost his limbs/يديه ورجوله;احترق في مصطفر=Burned on Mustafar/مصطفر/الحرق;قتل الإمبراطور=He killed the Emperor/الامبراطور;العباءة=His cape/الكيب;زوجته بادمي=His wife Padmé/بادمي;يكره الرمل=He hates sand/الرمل
+? شيئًا تعرفه عن يودا
+أخضر=He is green/اللون الأخضر;قصير=He is tiny/صغير;يقلب الكلام=His backwards speech/كلامه المقلوب;آذانه الكبيرة=His big ears/اذانه;عمره 900 سنة=He is 900 years old/900/كبير بالعمر;عصاه=His cane/العصا;درّب لوك=He trained Luke/لوك;عايش في داغوبا=Lived on Dagobah/داغوبا/المستنقع;سيفه الأخضر=His green lightsaber/السيف;حكيم=Wise/الحكمة;رفع المركبة بالقوة=Lifted the X-wing/رفع الطيارة
+? شيئًا يميز هان سولو
+الميلينيوم فالكون=The Millennium Falcon/الفالكون;صديقه تشوباكا=Chewbacca/تشوباكا;مهرب=A smuggler/التهريب;مسدسه=His blaster/السلاح;جملة «أعرف»=I know/أعرف;تجمد بالكاربونايت=Frozen in carbonite/التجميد;ديون جابا=His debt to Jabba/جابا;زوج ليا=Leia's husband/ليا;ولده كايلو قتله=Killed by his son/كايلو;السديري الأسود=His vest/السديري;يقول ما أصدق بالقوة=Doubts the Force/القوة
+? سلاحًا أو أداة قتال في ستار وورز
+اللايت سيبر=Lightsaber/سيف الليزر/السيف;البلاستر=Blaster/المسدس;السيف المزدوج=Double-bladed lightsaber/سيف مول;القنبلة الحرارية=Thermal detonator/القنبلة;نشاب تشوباكا=Bowcaster/القوس;عصا كهربائية=Electrostaff/العصا;الرمح البيسكار=Beskar spear/الرمح;الدارك سيبر=Darksaber/السيف الأسود;قاذف اللهب=Flamethrower/النار;مدافع الليزر=Laser cannons/الليزر;نجمة الموت=Death Star
+? معركة أو مكان معركة في ستار وورز
+معركة إندور=Battle of Endor/اندور;معركة هوث=Battle of Hoth/هوث;معركة يافين (نجمة الموت)=Battle of Yavin/يافين/تدمير نجمة الموت;معركة جيونوسيس=Battle of Geonosis/جيونوسيس;معركة سكاريف=Battle of Scarif/سكاريف;معركة نابو=Battle of Naboo/نابو;معركة كورسكانت=Battle of Coruscant/كورسكانت;معركة كاشيك=Battle of Kashyyyk/كاشيك;معركة كريت=Battle of Crait/كريت;معركة إكسيغول=Battle of Exegol/اكسيغول;معركة جاكو=Battle of Jakku/جاكو
+? مبارزة بالسيوف الضوئية (اكتب واحد من المتبارزين)
+أناكين;أوبي وان;لوك سكايووكر;دارث مول;كواي غون جين;كايلو رين;راي;الكونت دوكو;يودا;بالباتين;الجنرال غريفيوس;ميس ويندو;أسوكا
+? شخصًا تدرب على يد جيداي أو سيث
+لوك سكايووكر;أناكين;أوبي وان;أسوكا;راي;كايلو رين;دارث مول;غروغو (بيبي يودا);كواي غون جين;الكونت دوكو;آساج فينتريس;سافاج أوبريس;إيزرا=Ezra Bridger;سابين=Sabine Wren
+? صائد جوائز في ستار وورز
+بوبا فيت;جانغو فيت;الماندالوريان (دين جارين);غريدو;بوسك;كاد بين;فينيك شاند;آي جي-88=IG-88;دينغار=Dengar;زام ويسل;أورا سينغ=Aurra Sing;آي جي-11;فور لوم=4-LOM
+? لعبة فيديو من ستار وورز
+باتلفرونت=Star Wars Battlefront/باتل فرونت;جيداي فولن أوردر=Jedi: Fallen Order/فولن اوردر;جيداي سرفايفر=Jedi: Survivor;كوتور=Knights of the Old Republic/KOTOR;ليغو ستار وورز=LEGO Star Wars/ليقو;آوتلوز=Star Wars Outlaws;ذا فورس أنليشد=The Force Unleashed;سكوادرونز=Star Wars Squadrons;ذا أولد ريببلك=The Old Republic;ريببلك كوماندو=Republic Commando
+? نوع جندي أو قوات في ستار وورز
+ستورمتروبر=Stormtrooper/الجنود البيض;الكلون تروبر=Clone trooper/المستنسخين;درويد القتال=Battle droid/الدرويد;السنوتروبر=Snowtrooper/جنود الثلج;سكاوت تروبر=Scout trooper;ديث تروبر=Death trooper;الحرس الأحمر=Royal Guard/حرس الامبراطور;سوبر باتل درويد=Super battle droid;الدرويديكا=Droideka;طيار التاي=TIE pilot/الطيار;دارك تروبر=Dark trooper
+? جملة أو اقتباسًا مشهورًا من ستار وورز
+لتكن القوة معك=May the Force be with you/القوة معك;أنا أبوك=I am your father/انا والدك;أحبك.. أعرف=I love you. I know/أعرف;عندي إحساس سيئ بهذا=I have a bad feeling about this/احساس سيئ;هذا فخ=It's a trap!/فخ;أنت أخوي يا أناكين=You were my brother/كنت أخوي;ساعدني يا أوبي وان=Help me, Obi-Wan Kenobi/ساعدني;هذا هو الطريق=This is the Way/هذا الطريق;قوة لا محدودة=Unlimited power!/قوة غير محدودة;مرحبًا هناك=Hello there/هلو ذير;ما أحب الرمل=I don't like sand/الرمل;افعل أو لا تفعل=Do or do not/افعلها
+? حيوانًا أو كائنًا يركبونه أو يواجهونه
+التونتون=Tauntaun;الرانكور;البانثا=Bantha;دودة الكهف (إكسوغورث)=Exogorth/الدودة;الوامبا=Wampa;الديوباك=Dewback;السارلاك=Sarlacc;البورغ=Porg;كرايت دراغون=Krayt dragon/التنين;النيكسو=Nexu;الفاثير=Fathier;الأكلاي=Acklay
+? مكانًا مشهورًا داخل كواكب ستار وورز
+حانة موس آيسلي=Mos Eisley Cantina/الكانتينا/الحانة;معبد الجيداي=Jedi Temple/المعبد;نجمة الموت;قصر جابا=Jabba's palace/القصر;مزرعة لوك=Lars homestead/المزرعة;مدينة السحاب=Cloud City/السحاب;قاعدة إيكو=Echo Base;مجلس الشيوخ=The Galactic Senate/المجلس;قلعة فيدر=Vader's castle;غابة الإيووك=Ewok Village/قرية الايووك;غرفة العرش=The throne room;مصنع الكلون في كامينو=Kamino cloning facility/كامينو
+? شخصية خانت أو غيّرت ولاءها
+أناكين;لاندو;كايلو رين;فين;الكونت دوكو;الجنرال هكس;آساج فينتريس;غالين إرسو;دي جي;هان سولو;بالباتين
+? شخصية أنثى في ستار وورز
+ليا;راي;بادمي;أسوكا;جين إرسو;بو كاتان;مون موثما;الكابتن فازما;روز;آساج فينتريس;سابين;هيرا=Hera Syndulla;فينيك شاند;شمي;ماز كاناتا
+? شخصية من مسلسل ريبلز أو أسوكا
+أسوكا;إيزرا;سابين;هيرا;كانان=Kanan Jarrus;زيب=Zeb Orrelios;تشوبر=Chopper;ثرون=Grand Admiral Thrawn;بايلان سكول=Baylan Skoll;شين هاتي=Shin Hati;الكابتن ريكس;هويانغ=Huyang;الغراند إنكويزيتور=Grand Inquisitor
+? شخصًا لبس خوذة أو قناعًا مشهورًا
+دارث فيدر;كايلو رين;بوبا فيت;الماندالوريان (دين جارين);جانغو فيت;الكابتن فازما;بو كاتان;لوك سكايووكر;ليا;بلو كون;الجنرال غريفيوس;دارث ريفان=Darth Revan;الأرمورر
+
+// too wide to play (no closed set of answers): the narrower questions replace them
+~ شخصية من حرب النجوم (ستار وورز)
+? شيئًا يميز الجيداي عن الناس العاديين
+السيف الضوئي=Lightsaber/سيف الليزر;القوة=The Force;الرداء البني=Brown robes/الرداء;يحرك الأشياء من بعيد=Moving things with the Force/التحريك;خدعة العقل=Jedi mind trick/التحكم بالعقل;ممنوع يتزوج=Not allowed to marry/الزواج;يتدرب من صغره=Trained from childhood/التدريب;عنده بادوان=Has a Padawan/بادوان/تلميذ;يقفز عالي=Force jump/القفز;يتوقع الخطر=Senses danger/الإحساس;يصير شبح بعد موته=Becomes a Force ghost/شبح;ضفيرة المتدرب=Padawan braid/الضفيرة

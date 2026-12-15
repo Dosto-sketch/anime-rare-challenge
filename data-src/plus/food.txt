@@ -1,0 +1,61 @@
+? شي تحطه في الشاورما
+ثوم=Garlic sauce/ثومية;بطاطس=Fries/بطاطا;مخلل=Pickles/خيار مخلل;دجاج=Chicken;لحم=Meat;طحينة=Tahini;طماطم=Tomato;بقدونس=Parsley;بصل=Onion;شطة=Hot sauce/حار;خس=Lettuce;دبس رمان=Pomegranate molasses;ملفوف=Cabbage;جبن=Cheese
+? شي تحطه على البيتزا
+جبن;ببروني=Pepperoni;زيتون=Olives;فطر=Mushroom/مشروم;طماطم;فلفل=Bell pepper/فلفل رومي;دجاج;بصل;ذرة=Corn;أناناس=Pineapple;ريحان=Basil;لحم;هالبينو=Jalapeño;تونة=Tuna;جرجير=Arugula;زعتر=Oregano/اوريغانو;خضار=Vegetables;رانش=Ranch
+? شي تحطه في السلطة
+خيار=Cucumber;طماطم;خس;جزر=Carrot;ليمون=Lemon;زيت زيتون=Olive oil;بصل;زيتون;ذرة;جبنة فيتا=Feta/جبن فيتا;فلفل;جرجير;بقدونس;نعناع=Mint;ملفوف;شمندر=Beetroot/بنجر;أفوكادو=Avocado;خبز محمص=Croutons/كروتون;دبس رمان;رمان=Pomegranate;سماق=Sumac
+? صوص أو غموس
+كاتشب=Ketchup;مايونيز=Mayonnaise;ثوم;باربكيو=Barbecue/بي بي كيو;رانش;خردل=Mustard/مسترد;شطة;صويا=Soy sauce;حلو حار=Sweet chili/سويت تشيلي;جبن;طحينة;حمص=Hummus;ديناميت=Dynamite;تاباسكو=Tabasco;سيراتشا=Sriracha;ألف جزيرة=Thousand Island;غواكامولي=Guacamole;صلصة=Salsa;بيستو=Pesto
+? طريقة طبخ
+قلي=Frying/مقلي;سلق=Boiling/مسلوق;شوي=Grilling/مشوي;فرن=Baking/الخبز بالفرن;بخار=Steaming/على البخار;مندي=Mandi (tannour);مظبي=Madhbi;تدخين=Smoking/مدخن;ضغط=Pressure cooking/قدر الضغط;قلاية هوائية=Air frying/اير فراير;تحمير=Sautéing/تشويح
+? شي موجود في كل مطبخ
+ثلاجة=Fridge;فرن=Oven;ملعقة=Spoon;سكين=Knife;قدر=Pot;صحن=Plate;مايكرويف=Microwave;غلاية=Kettle/كيتل;كوب=Cup/كاس;مغسلة=Sink;شوكة=Fork;مقلاة=Frying pan/طاوة;ملح=Salt;خلاط=Blender;غسالة صحون=Dishwasher;لوح تقطيع=Cutting board;مناديل=Tissues;ولاعة=Lighter;قلاية هوائية
+? طبق رز
+كبسة=Kabsa;مندي;بخاري=Bukhari;برياني=Biryani;مقلوبة=Maqluba;مظبي;رز أبيض=White rice/رز;سليق=Saleeg;مجبوس=Machboos/مكبوس;ريزوتو=Risotto;سوشي=Sushi;مجدرة=Mujaddara;مدفون=Madfoon;صيادية=Sayadieh;كشري=Koshari;رز مقلي=Fried rice;باييلا=Paella;زربيان=Zurbian;رز بالحليب=Rice pudding
+? شي ينحشي أو محشي
+ورق عنب=Grape leaves/ورق العنب;كوسة=Zucchini/كوسا;سمبوسة=Samosa;باذنجان=Eggplant;ملفوف;فلفل;كبة=Kibbeh;قطايف=Qatayef;خروف=Stuffed lamb;دجاج;فطاير=Pies/فطيرة;بصل;معمول=Maamoul;مومو أو دمبلنغ=Dumplings/دمبلنق;تاكو=Taco;رافيولي=Ravioli
+? نوع خبز
+صامولي=Samoli;تميس=Tamees;خبز عربي=Pita/شامي/بر;توست=Toast;بريوش=Brioche;تنور=Tandoor bread;باغيت=Baguette;صاج=Saj/مرقوق;بوري=Puri;برجر=Burger bun/خبز برجر;نان=Naan;تورتيلا=Tortilla;فوكاشيا=Focaccia;براتا=Paratha;كرواسون=Croissant;رقاق=Regag;شراك=Shrak;ساوردو=Sourdough;بيغل=Bagel;ملوح=Mulawah
+? شوربة
+عدس=Lentil;شوفان=Oat;خضار;دجاج;ذرة;مشروم=Mushroom soup;حب=Wheat/شوربة حب;طماطم;بحرية=Seafood;رامن=Ramen;حريرة=Harira;بصل;بطاطس;لسان عصفور=Orzo;يقطين=Pumpkin;بروكلي=Broccoli
+? أكلة هندية أو باكستانية
+برياني;كاري=Curry;تكا=Tikka;بوري;سمبوسة;مسالا=Masala;بتر تشيكن=Butter chicken;نان;دال=Dal;براتا;تندوري=Tandoori;كباب=Kebab/سيخ كباب;دوسا=Dosa;حليم=Haleem;كراهي=Karahi;كورما=Korma;نهاري=Nihari;باني بوري=Pani puri
+? أكلة أمريكية أو مكسيكية
+برجر=Burger;تاكو;ستيك=Steak;هوت دوق=Hot dog/هوت دوغ;بوريتو=Burrito;ناتشوز=Nachos;أجنحة=Chicken wings/اجنحة بافلو/وينقز;ماك آند تشيز=Mac and cheese;كساديا=Quesadilla;ريبز=Ribs/اضلاع;بان كيك=Pancakes;فاهيتا=Fajita;فيلي ستيك=Philly cheesesteak;دونات=Donut;بريسكت=Brisket;إنتشيلادا=Enchilada;مكسيكان رايس=Mexican rice;كلوب ساندويتش=Club sandwich
+? نوع مكرونة
+سباغيتي=Spaghetti/سباقيتي;بيني=Penne/بنا;فوتوتشيني=Fettuccine;لازانيا=Lasagna;معكرونة الكوع=Macaroni;رافيولي;إندومي=Indomie/نودلز;فارفالي=Farfalle/الفراشة;شعيرية=Vermicelli;لينغويني=Linguine;فوسيلي=Fusilli/لولبية;نيوكي=Gnocchi;ريغاتوني=Rigatoni;رامن;تالياتيلي=Tagliatelle;باستا الصدف=Shells
+? صوص أو طريقة للباستا
+ألفريدو=Alfredo;بولونيز=Bolognese;وايت صوص=White sauce/بيضاء;ريد صوص=Red sauce/حمراء/ارابياتا;بيستو;كاربونارا=Carbonara;بينك صوص=Pink sauce/وردية;ترافل=Truffle/كمأة;ماك آند تشيز;زيت وثوم=Aglio e olio;نابوليتان=Napoletana
+? نكهة آيسكريم
+فانيلا=Vanilla;شوكولاتة=Chocolate;فراولة=Strawberry;مانجو=Mango;لوتس=Lotus;أوريو=Oreo;كراميل=Caramel;فستق=Pistachio;كوكيز=Cookies and cream;ليمون;كاندي=Cotton candy/غزل البنات;نعناع;قهوة=Coffee;توت=Berry;جوز هند=Coconut;بندق=Hazelnut;تشيز كيك=Cheesecake;مستكة=Mastic
+? نكهة عصير طازج
+برتقال=Orange;مانجو;ليمون;فراولة;رمان;أفوكادو;جوافة=Guava;كوكتيل=Cocktail/مشكل;بطيخ=Watermelon/حبحب;جزر;موز بالحليب=Banana milk/موز;أناناس;تفاح=Apple;توت;كيوي=Kiwi;قصب السكر=Sugarcane/قصب;ليمون بالنعناع=Mint lemonade
+? نوع كيك أو معجنات حلوة
+تشيز كيك;كيك شوكولاتة=Chocolate cake;ريد فيلفت=Red velvet;دونات;كرواسون;براونيز=Brownies;كوكيز;تيراميسو=Tiramisu;كب كيك=Cupcake;سينابون=Cinnamon roll/سينامون;كيك الجزر=Carrot cake;إكلير=Éclair;مافن=Muffin;كيك التمر=Date cake;وافل=Waffle;سان سيباستيان=San Sebastián cheesecake;مولتن=Molten cake;ماكرون=Macaron;كيك الحليب=Tres leches/تريليشيا
+? حلى عربي أو شرقي
+كنافة=Kunafa;بقلاوة=Baklava;بسبوسة=Basbousa;لقيمات=Luqaimat;قطايف;أم علي=Umm Ali;معمول;مهلبية=Muhallabia;زلابية;رز بالحليب;حلاوة الجبن=Halawet el jibn;غريبة=Ghorayeba;بلح الشام=Balah el Sham;عوامة=Awameh;هريسة=Harissa/نمورة;حلاوة طحينية=Halva;مشبك=Mushabak
+? شي تاكله مع التمر أو فيه
+قهوة;طحينة;مكسرات=Nuts/لوز;قشطة=Cream;لبن=Laban;زبدة=Butter;إقط=Iqt;شوكولاتة;حليب=Milk;سمن=Ghee;سمسم=Sesame;جوز=Walnut;فستق;جبن كريمي=Cream cheese
+? شي تاكله في السينما أو وأنت تتفرج
+فشار=Popcorn;ناتشوز;شيبس=Chips;هوت دوق;شوكولاتة;بيبسي=Pepsi/كولا;حلاوة جيلي=Gummies/جيلي;آيسكريم=Ice cream;فصفص=Sunflower seeds/حب;بطاطس;مكسرات;ذرة;ام اند امز=M&M's;برجر;بيتزا=Pizza
+? شي تاكله وأنت تسوي رجيم
+سلطة=Salad;دجاج;بيض=Eggs;شوفان=Oats;تونة;تفاح;خيار;زبادي يوناني=Greek yogurt/زبادي;سمك=Fish/سالمون;خضار;موية=Water;بروكلي;كينوا=Quinoa;رز بني=Brown rice;بطاطا حلوة=Sweet potato;قهوة سودا=Black coffee;لوز=Almonds;خبز أسمر=Brown bread;بروتين=Protein shake;شوربة=Soup;شاي أخضر=Green tea
+? شي يخليك تبكي أو تحترق لما تاكله (حار)
+شطة;هالبينو;فلفل أحمر=Red chili/فلفل حار;إندومي كوري حار=Samyang noodles/اندومي كوري;تاباسكو;كاري;أجنحة بافلو=Buffalo wings;برياني;وسابي=Wasabi;كيمتشي=Kimchi;زنجبيل=Ginger;دقوس=Daqoos;سيراتشا;فلفل أسود=Black pepper;تاكيس=Takis
+? شي تشتريه من المخبز
+خبز=Bread;فطاير;كرواسون;كيك=Cake;تميس;بيتزا;دونات;بسكوت=Biscuits/كوكيز;باغيت;شابورة=Rusk/شابوره;معمول;لقيمات;كعك=Kaak/بريتزل;بريوش;كب كيك
+? أكلة تنوكل باليد
+كبسة;سمبوسة;برجر;بيتزا;شاورما=Shawarma;بطاطس;أجنحة;ساندويتش=Sandwich;تمر=Dates;فشار;تاكو;عصيدة=Aseedah;ورق عنب;سوشي;لقيمات;فلافل=Falafel;مندي
+? أكلة أو شي أبيض اللون
+رز;حليب;بيض;جبن;زبادي=Yogurt;سكر=Sugar;ملح;لبن;قشطة;طحين=Flour;ثوم;جوز هند;مايونيز;مهلبية;لبنة=Labneh;مشروم;بصل;مارشميلو=Marshmallow;شوكولاتة بيضاء=White chocolate
+
+// too wide to play (no closed set of answers): the narrower questions replace them
+~ مشروبًا باردًا
+~ حلى (شرقي أو غربي)
+~ شي تاكله على الفطور
+? شي تحطه في ساندويتش الفطور
+بيض;جبن;فول=Foul;لبنة;مربى=Jam;زبدة;عسل=Honey;تونة;زعتر;نوتيلا=Nutella;زيتون;خيار;زبدة الفول السوداني=Peanut butter;طماطم;فلافل;كبدة=Liver;حلاوة طحينية;مرتديلا=Mortadella;قشطة;أفوكادو;حمص
+? شي تاكله أو تشربه في البرد
+شوربة;هوت شوكليت=Hot chocolate;كرك=Karak;شاي;كستناء=Chestnuts/ابو فروة;سحلب=Sahlab;حنيني=Hanini;عصيدة;مرقوق=Margoog;بطاطا حلوة;جريش=Jareesh;مندي;زنجبيل;حليب;عدس;قهوة;فول;قرصان=Qursan;ذرة
+? مشروبًا تطلبه باردًا مع الأكل
+بيبسي;كولا=Coca-Cola/كوكاكولا;سفن أب=7UP/سفن;موية;لبن;ميرندا=Mirinda;عصير برتقال=Orange juice/برتقال;حمضيات=Citrus soda;سبرايت=Sprite;ماونتن ديو=Mountain Dew/ديو;آيس تي=Iced tea;ليمون بالنعناع;فانتا=Fanta;سوبيا=Sobia;شعير=Malt drink;ميلك شيك=Milkshake;كينزا=Kinza;فيمتو=Vimto;مشروب طاقة=Energy drink/ريد بول

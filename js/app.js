@@ -59,7 +59,7 @@ async function selectGame(id) {
 // Each game is its own world: its scene behind everything, its colours and material on the panels (see style.css).
 const art = (id, small) => `img/bg/${id}${small ? "-sm" : ""}.jpg`;
 // Scenes that exist in real 4K (never upscaled): a 3840px file for big or sharp screens.
-const XL = new Set(["op", "hxh", "aot", "got", "hotd", "bb", "fb", "monster", "sopranos", "dexter", "dark", "aksk", "lotr", "words", "naruto", "jjk", "jojo", "bleach", "mcu", "dc", "re", "rdr", "tlou", "souls", "sh", "gow", "daily", "homealone", "vinland", "bcs", "st", "spl", "ucl", "epl", "clasico", "db", "ds", "conan", "pb", "heist", "disney", "mc", "geo", "ksa", "animals", "science", "brands"]);
+const XL = new Set(["op", "hxh", "aot", "got", "hotd", "bb", "fb", "monster", "sopranos", "dexter", "dark", "aksk", "lotr", "words", "naruto", "jjk", "jojo", "bleach", "mcu", "dc", "re", "rdr", "tlou", "souls", "sh", "gow", "daily", "homealone", "vinland", "bcs", "st", "spl", "ucl", "epl", "clasico", "db", "ds", "conan", "pb", "heist", "disney", "mc", "geo", "ksa", "animals", "science", "brands", "tech", "web", "hist", "arab"]);
 const artXL = id => XL.has(id) ? `img/bg/${id}-xl.jpg` : art(id);
 // A real picture element, not a CSS background: browsers' night modes repaint backgrounds and would wipe the scene.
 function setScene(back, id) {
@@ -101,7 +101,7 @@ function showMe() {
 const tierChip = (t, label = t.name) => `<span class="chip" data-tier="${t.id}"><span class="dot"></span>${label}</span>`;
 const numAr = n => n.toLocaleString("ar-SA-u-nu-latn");
 
-// The front door: pick a category first (anime, series, movies, games, sports, daily life, general), then a work inside it.
+// The front door: pick a category first, then a work inside it.
 // The "?v=" on the pictures below: bump it when a section picture changes, so no device shows an older one.
 const CAT_INFO = {
   anime: { sub: "ون بيس، ناروتو، هجوم العمالقة وغيرها" },
@@ -112,6 +112,8 @@ const CAT_INFO = {
   places: { sub: "دول العالم وعواصمها، ومدن السعودية وأكلها" },
   food: { sub: "أكل وشرب، مطاعم وكوفيات وماركات" },
   nature: { sub: "حيوانات، فضاء، علماء واختراعات" },
+  tech: { sub: "أجهزة، برمجة، تطبيقات، سوشال ميديا" },
+  history: { sub: "حضارات، حروب، خلفاء، شعراء" },
   daily: { sub: "جيعان وش تاكل؟ صحيت وش أول شي تسويه؟" },
   general: { sub: "كلمات مرتبطة، اسم حيوان جماد، كود نيمز" },
 };
@@ -192,7 +194,7 @@ function catScreen(cat) {
     <section class="hub-hero cat-head pop">
       <button class="link-btn" id="to-cats" type="button">${ICONS.back}<span>كل الأقسام</span></button>
       <h1 data-cat="${cat}">${label}</h1>
-      <p class="lead">${["general", "daily", "places", "food", "nature"].includes(cat) ? "اختر اللعبة اللي تعجبك." : "اختر العمل اللي تعرفه زين."}</p>
+      <p class="lead">${["general", "daily", "places", "food", "nature", "tech", "history"].includes(cat) ? "اختر اللعبة اللي تعجبك." : "اختر العمل اللي تعرفه زين."}</p>
     </section>
     <div class="games">${list.map((g, i) => `
         <button class="game-card${g.how ? " has-how" : ""} obj" data-id="${g.id}" data-world="${g.id}" style="--i:${i};--at:${cardAt(g.id)}%;--l:${WORLDS[g.id]?.en?.length ?? 1}">

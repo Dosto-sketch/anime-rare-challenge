@@ -1,0 +1,52 @@
+? لاعبًا كان مع الأرجنتين بطلة كأس العالم 2022
+ميسي=Lionel Messi;إيميليانو مارتينيز=Emiliano Martínez/ديبو;دي ماريا=Ángel Di María;خوليان ألفاريز=Julián Álvarez/الفاريز;إنزو فيرنانديز=Enzo Fernández/انزو;ماك أليستر=Alexis Mac Allister;دي باول=Rodrigo De Paul;أوتاميندي=Nicolás Otamendi;لاوتارو=Lautaro Martínez;روميرو=Cristian Romero/كوتي;ديبالا=Paulo Dybala;مونتيل=Gonzalo Montiel;مولينا=Nahuel Molina;أكونيا=Marcos Acuña;تاليافيكو=Nicolás Tagliafico;باريديس=Leandro Paredes;ليساندرو مارتينيز=Lisandro Martínez;بابو غوميز=Papu Gómez
+? لاعبًا كان مع فرنسا بطلة كأس العالم 2018
+مبابي=Kylian Mbappé;غريزمان=Antoine Griezmann;بوغبا=Paul Pogba;كانتي=N'Golo Kanté;جيرو=Olivier Giroud;فاران=Raphaël Varane;لوريس=Hugo Lloris;أومتيتي=Samuel Umtiti;بافارد=Benjamin Pavard;ماتويدي=Blaise Matuidi;لوكاس هيرنانديز=Lucas Hernandez;ديمبيلي=Ousmane Dembélé;فقير=Nabil Fekir/نبيل فقير;ليمار=Thomas Lemar;توليسو=Corentin Tolisso;توفان=Florian Thauvin;بنجامين ميندي=Benjamin Mendy
+? لاعبًا كان مع ألمانيا بطلة كأس العالم 2014
+توماس مولر=Thomas Müller;كلوزه=Miroslav Klose;نوير=Manuel Neuer;كروس=Toni Kroos;أوزيل=Mesut Özil;غوتزه=Mario Götze;لام=Philipp Lahm;شفاينشتايغر=Bastian Schweinsteiger;هوملس=Mats Hummels;بواتينغ=Jérôme Boateng;خضيرة=Sami Khedira;شورله=André Schürrle;بودولسكي=Lukas Podolski;ميرتساكر=Per Mertesacker;هوفيديس=Benedikt Höwedes;كرامر=Christoph Kramer;مصطفي=Shkodran Mustafi;دراكسلر=Julian Draxler
+? لاعبًا كان مع إسبانيا بطلة كأس العالم 2010
+إنييستا=Andrés Iniesta;تشافي=Xavi;كاسياس=Iker Casillas;راموس=Sergio Ramos;ديفيد فيا=David Villa;توريس=Fernando Torres;بويول=Carles Puyol;بيكيه=Gerard Piqué;تشابي ألونسو=Xabi Alonso;بوسكيتس=Sergio Busquets;بيدرو=Pedro;فابريغاس=Cesc Fàbregas;دافيد سيلفا=David Silva;خيسوس نافاس=Jesús Navas;كابديفيلا=Joan Capdevila;خوان ماتا=Juan Mata;يورينتي=Fernando Llorente;أربيلوا=Álvaro Arbeloa;بيبي رينا=Pepe Reina;فالديس=Víctor Valdés
+? لاعبًا كان مع إيطاليا بطلة كأس العالم 2006
+كانافارو=Fabio Cannavaro;بوفون=Gianluigi Buffon;بيرلو=Andrea Pirlo;توتي=Francesco Totti;ديل بييرو=Alessandro Del Piero;ماتيراتزي=Marco Materazzi;غاتوزو=Gennaro Gattuso;غروسو=Fabio Grosso;نيستا=Alessandro Nesta;زامبروتا=Gianluca Zambrotta;لوكا توني=Luca Toni;إنزاغي=Filippo Inzaghi;دي روسي=Daniele De Rossi;كامورانيزي=Mauro Camoranesi;بيروتا=Simone Perrotta;جيلاردينو=Alberto Gilardino;بارزالي=Andrea Barzagli
+? لاعبًا كان مع البرازيل بطلة كأس العالم 2002
+رونالدو البرازيلي=Ronaldo Nazário/رونالدو;رونالدينيو=Ronaldinho;ريفالدو=Rivaldo;روبرتو كارلوس=Roberto Carlos;كافو=Cafu;كاكا=Kaká;لوسيو=Lúcio;ماركوس=Marcos;جيلبرتو سيلفا=Gilberto Silva;دينيلسون=Denílson;ديدا=Dida;روكي جونيور=Roque Júnior;إدميلسون=Edmílson;كليبرسون=Kléberson;جونينيو باوليستا=Juninho Paulista;بيليتي=Juliano Belletti
+? لاعبًا كان مع فرنسا بطلة كأس العالم 1998
+زيدان=Zinedine Zidane;هنري=Thierry Henry;ديشامب=Didier Deschamps;تورام=Lilian Thuram;بارتيز=Fabien Barthez;ديسايي=Marcel Desailly;لوران بلان=Laurent Blanc;فييرا=Patrick Vieira;بيتي=Emmanuel Petit;تريزيغيه=David Trezeguet;دجوركاييف=Youri Djorkaeff;ليزارازو=Bixente Lizarazu;بيريس=Robert Pirès;كاريمبو=Christian Karembeu;دوغاري=Christophe Dugarry;لوبوف=Frank Leboeuf;غيفارش=Stéphane Guivarc'h
+? لاعبًا كان مع المغرب في كأس العالم 2022
+حكيمي=Achraf Hakimi;بونو=Yassine Bounou;زياش=Hakim Ziyech;النصيري=Youssef En-Nesyri;أمرابط=Sofyan Amrabat;أوناحي=Azzedine Ounahi;بوفال=Sofiane Boufal;سايس=Romain Saïss;مزراوي=Noussair Mazraoui;نايف أكرد=Nayef Aguerd/اكرد;أملاح=Selim Amallah;جواد الياميق=Jawad El Yamiq/الياميق;عطية الله=Yahia Attiyat Allah;حمدالله=Abderrazak Hamdallah;عبد الصمد الزلزولي=Abde Ezzalzouli/الزلزولي;صابيري=Abdelhamid Sabiri;أبو خلال=Zakaria Aboukhlal;شديرة=Walid Cheddira;بدر بانون=Badr Benoun
+? لاعبًا كان مع كرواتيا وصيفة كأس العالم 2018
+مودريتش=Luka Modrić;راكيتيتش=Ivan Rakitić;بيريسيتش=Ivan Perišić;ماندزوكيتش=Mario Mandžukić;بروزوفيتش=Marcelo Brozović;كوفاسيتش=Mateo Kovačić;سوباسيتش=Danijel Subašić;لوفرين=Dejan Lovren;فيدا=Domagoj Vida;ريبيتش=Ante Rebić;كراماريتش=Andrej Kramarić;فرساليكو=Šime Vrsaljko;بادلي=Milan Badelj
+? منتخبًا وصل نصف نهائي كأس العالم من 2002 إلى 2022
+البرازيل=Brazil;ألمانيا=Germany;فرنسا=France;الأرجنتين=Argentina;إيطاليا=Italy;إسبانيا=Spain;هولندا=Netherlands;البرتغال=Portugal;كرواتيا=Croatia;المغرب=Morocco;بلجيكا=Belgium;إنجلترا=England;الأوروغواي=Uruguay;تركيا=Turkey;كوريا الجنوبية=South Korea
+? منتخبًا أفريقيًا شارك في كأس العالم
+المغرب;مصر=Egypt;السنغال=Senegal;الكاميرون=Cameroon;نيجيريا=Nigeria;غانا=Ghana;الجزائر=Algeria;تونس=Tunisia;ساحل العاج=Ivory Coast;جنوب أفريقيا=South Africa;توغو=Togo;أنغولا=Angola;الكونغو الديمقراطية (زائير)=DR Congo (Zaire)/الكونغو;الرأس الأخضر=Cape Verde
+? منتخبًا من آسيا (مع أستراليا) شارك في كأس العالم
+السعودية=Saudi Arabia;اليابان=Japan;كوريا الجنوبية;إيران=Iran;أستراليا=Australia;قطر=Qatar;العراق=Iraq;الكويت=Kuwait;الإمارات=United Arab Emirates;الصين=China;كوريا الشمالية=North Korea;الأردن=Jordan;أوزبكستان=Uzbekistan;إندونيسيا=Indonesia
+? منتخبًا من أمريكا الجنوبية شارك في كأس العالم
+البرازيل;الأرجنتين;الأوروغواي;كولومبيا=Colombia;تشيلي=Chile;الإكوادور=Ecuador;باراغواي=Paraguay;بيرو=Peru;بوليفيا=Bolivia
+? منتخبًا أوروبيًا شارك في كأس العالم 2022
+فرنسا;إنجلترا;البرتغال;إسبانيا;ألمانيا;هولندا;كرواتيا;بلجيكا;سويسرا=Switzerland;بولندا=Poland;الدنمارك=Denmark;صربيا=Serbia;ويلز=Wales
+? منتخبًا شارك في كأس العالم مرة وحدة بس
+آيسلندا=Iceland;الكويت;الإمارات;الصين;جامايكا=Jamaica;الأردن;أوزبكستان;الرأس الأخضر;كوراساو=Curaçao;توغو;أنغولا;ترينيداد وتوباغو=Trinidad and Tobago;أوكرانيا=Ukraine;سلوفاكيا=Slovakia;كوبا=Cuba;إندونيسيا
+? مدينة استضافت مباريات كأس العالم 2026
+نيويورك نيوجيرسي=New York New Jersey/نيويورك;لوس أنجلوس=Los Angeles;ميامي=Miami;دالاس=Dallas;المكسيكو سيتي=Mexico City/مكسيكو سيتي;هيوستن=Houston;أتلانتا=Atlanta;سياتل=Seattle;بوسطن=Boston;فيلادلفيا=Philadelphia;تورونتو=Toronto;فانكوفر=Vancouver;سان فرانسيسكو=San Francisco Bay Area;كانساس سيتي=Kansas City;مونتيري=Monterrey;غوادالاخارا=Guadalajara
+? مدينة سعودية راح تستضيف مباريات كأس العالم 2034
+الرياض=Riyadh;جدة=Jeddah;الخبر=Al Khobar;أبها=Abha;نيوم=NEOM
+? مدينة لعبوا فيها نهائي كأس العالم
+الدوحة (لوسيل)=Lusail/لوسيل/الدوحة;موسكو=Moscow;ريو دي جانيرو=Rio de Janeiro/ريو;جوهانسبرغ=Johannesburg;برلين=Berlin;باريس=Paris;يوكوهاما=Yokohama;لوس أنجلوس (باسادينا)=Pasadena/باسادينا;روما=Rome;مدريد=Madrid;مكسيكو سيتي (الأزتيكا)=Estadio Azteca, Mexico City/مكسيكو سيتي;لندن=London;بوينس آيرس=Buenos Aires;ميونخ=Munich;مونتيفيديو=Montevideo;نيوجيرسي (نيويورك)=New Jersey/نيويورك;بيرن=Bern;سانتياغو=Santiago;ستوكهولم=Stockholm
+? لاعبًا سجل هاتريك في كأس العالم (إلى 2022)
+كريستيانو رونالدو=Cristiano Ronaldo;مبابي;هاري كين=Harry Kane;توماس مولر;غونسالو راموس=Gonçalo Ramos;شاكيري=Xherdan Shaqiri;كلوزه;هيغواين=Gonzalo Higuaín;باتيستوتا=Gabriel Batistuta;بيليه=Pelé;جيف هيرست=Geoff Hurst;جوست فونتين=Just Fontaine;أوزيبيو=Eusébio;باوليتا=Pauleta;غيرد مولر=Gerd Müller;باولو روسي=Paolo Rossi;لينيكر=Gary Lineker;كوتشيش=Sándor Kocsis;سالينكو=Oleg Salenko
+? لاعبًا أخذ كرت أحمر مشهور في كأس العالم
+زيدان;بيكهام=David Beckham;روني=Wayne Rooney;سواريز=Luis Suárez;رونالدينيو;بيبي=Pepe;مارادونا=Diego Maradona;فينسنت أبوبكر=Vincent Aboubakar/ابوبكر;توتي;كلويفرت=Patrick Kluivert;فيليبي ميلو=Felipe Melo;لوران بلان;ديسايي;دومفريس=Denzel Dumfries;بواتينغ;ريكارد=Frank Rijkaard
+? لحظة مشهورة في تاريخ كأس العالم
+نطحة زيدان=Zidane's headbutt/النطحة/زيدان وماتيراتزي;يد مارادونا=Hand of God/مارادونا باليد;ألمانيا 7-1 البرازيل=Germany 7-1 Brazil/7-1/سبعة البرازيل;السعودية تفوز على الأرجنتين=Saudi Arabia beats Argentina/فوز السعودية;ميسي يرفع الكأس بالبشت=Messi lifts the cup in a bisht/البشت/ميسي يرفع الكأس;هاتريك مبابي في النهائي=Mbappé's final hat-trick/مبابي;عضة سواريز=Suárez's bite/العضة;يد سواريز ضد غانا=Suárez's handball/سواريز وغانا;هدف العويران=Al-Owairan's goal/العويران;هدف إنييستا=Iniesta's goal/انييستا;باجيو يضيع البلنتي=Baggio's missed penalty/باجيو;المغرب يوصل نصف النهائي=Morocco's semi-final/المغرب;صدة ديبو مارتينيز=Martínez's save/ديبو;هدف مارادونا على الإنجليز=Goal of the Century/هدف القرن
+? لاعبًا لعب أو تواجد في أربع نسخ من كأس العالم أو أكثر
+ميسي;كريستيانو رونالدو;مودريتش;بوفون;راموس;كلوزه;نوير;سامي الجابر=Sami Al-Jaber;الدعيع=Mohamed Al-Deayea;سواريز;كافاني=Edinson Cavani;كاسياس;تشافي;بوسكيتس;بيليه;مارادونا;مالديني=Paolo Maldini;كافو;رونالدو البرازيلي;كانافارو;هنري;إيتو=Samuel Eto'o;ماتيوس=Lothar Matthäus;رافا ماركيز=Rafael Márquez;أوتشوا=Guillermo Ochoa;غواردادو=Andrés Guardado
+? نجمًا كبيرًا ما فاز بكأس العالم
+كريستيانو رونالدو;نيمار=Neymar;مودريتش;كرويف=Johan Cruyff;هاري كين;بيكهام;باجيو=Roberto Baggio;زيكو=Zico;بلاتيني=Michel Platini;محمد صلاح=Mohamed Salah;روبن=Arjen Robben;فيغو=Luís Figo;إبراهيموفيتش=Zlatan Ibrahimović;ليفاندوفسكي=Robert Lewandowski;بوشكاش=Ferenc Puskás;مالديني;دي بروين=Kevin De Bruyne;أوزيبيو;فان باستن=Marco van Basten;جيرارد=Steven Gerrard;هازارد=Eden Hazard;سواريز;بيل=Gareth Bale;باتيستوتا;جورج ويا=George Weah
+? لاعبًا ضيّع ضربة جزاء أو ترجيح في كأس العالم
+باجيو;هاري كين;ميسي;كريستيانو رونالدو;رودريغو=Rodrygo;تريزيغيه;جيان=Asamoah Gyan/اسامواه جيان;كومان=Kingsley Coman;تشواميني=Aurélien Tchouaméni;زيكو;بلاتيني;بوسكيتس;ليفاندوفسكي;مودريتش;سالم الدوسري=Salem Al-Dawsari;ماركينيوس=Marquinhos;لامبارد=Frank Lampard;جيرارد;باريزي=Franco Baresi;سقراط=Sócrates
+? مفاجأة كبيرة في كأس العالم (اكتب الفريق اللي سواها)
+السعودية;المغرب;كوريا الجنوبية;اليابان;السنغال;الكاميرون;كوستاريكا=Costa Rica;كرواتيا;غانا;تونس;الجزائر;آيسلندا;كوريا الشمالية;تركيا
+? شيئًا تتذكره من كأس العالم قطر 2022
+استاد لوسيل=Lusail Stadium/لوسيل;لعّيب=La'eeb/لعيب;فوز السعودية على الأرجنتين=Saudi win over Argentina/السعودية والارجنتين;إنجاز المغرب=Morocco's run/المغرب;ميسي بالبشت=Messi's bisht/البشت;المترو=The metro/مترو الدوحة;أغنية هيا هيا=Hayya Hayya/هيا هيا;النهائي الخرافي=The final/الأرجنتين وفرنسا;ملعب 974 بالحاويات=Stadium 974/974;الجو والتكييف=Cooled stadiums/التكييف;بطاقة هيا=Hayya card;استاد البيت الخيمة=Al Bayt Stadium/البيت;كرة الرحلة=Al Rihla/الرحلة;اليابانيين ينظفون المدرجات=Japanese fans cleaning/اليابانيين;مورغان فريمان والمفتاح=Opening ceremony/الافتتاح

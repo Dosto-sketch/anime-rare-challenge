@@ -27,6 +27,7 @@
 // no measure covers keeps fame^2 as above.
 import { readdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 import { pathToFileURL } from "node:url";
+import { norm, findAnswer, prepGame } from "../js/match.js";
 
 const SRC = new URL("../data-src/", import.meta.url), OUT = new URL("../js/data/", import.meta.url);
 const MAX_ANSWERS = 75;
@@ -64,6 +65,31 @@ export function spread(rows, fameOf, said = []) {
   }
   const sum = s.reduce((t, o) => t + o.v, 0);
   return s.map(o => [o.i, Math.min(99, Math.max(.05, +(o.v / sum * 100).toFixed(3)))]);
+}
+
+// data-src/plus/<id>.txt: the "at least forty questions each" round (December 2026). One item per block:
+//   ? question                 then a line of answers, best known first: name ; name ; Arabic=English/alias/alias
+//                              (a bare name must already be an answer of this bank: its Arabic, English or alias)
+//   @12                        ask question 12 of the source again (fix.keep had dropped it), with optional lines
+//   + answers   - answers   = new wording
+//   ~ text                     stop asking the question that starts with this text (too wide: no closed answer set)
+const splitAns = l => l.split(";").map(x => x.trim()).filter(Boolean);
+function readPlus(id) {
+  const u = new URL(`plus/${id}.txt`, SRC), ask = [], back = [], stop = [], errors = [];
+  if (!existsSync(u)) return { ask, back, stop, errors };
+  let cur = null;
+  for (const l of readFileSync(u, "utf8").split(/\r?\n/).map(x => x.trim()).filter(x => x && !x.startsWith("//"))) {
+    const body = l.slice(1).trim();
+    if (l[0] === "?") ask.push(cur = { q: body.startsWith("!") ? body.slice(1) : "اذكر " + body, a: null });
+    else if (l[0] === "@") back.push(cur = { n: +body, add: [], del: [], q: null });
+    else if (l[0] === "~") stop.push(body);
+    else if (cur && "add" in cur && l[0] === "+") cur.add = splitAns(body);
+    else if (cur && "add" in cur && l[0] === "-") cur.del = splitAns(body);
+    else if (cur && "add" in cur && l[0] === "=") cur.q = "اذكر " + body;
+    else if (cur && cur.a === null) cur.a = splitAns(l);
+    else errors.push(`${id}: stray line: ${l.slice(0, 80)}`);
+  }
+  return { ask, back, stop, errors };
 }
 
 const MEASURES = [["w", n => Math.pow(n, 1.5)], ["p", n => Math.pow(n, 0.75)]];
@@ -179,14 +205,72 @@ async function build(id) {
   const stray = Object.keys(more.q).filter(q => !usedMore.has(q));
   if (stray.length) throw new Error(`${id}: data-src/more names questions that are not asked: ${stray.join(" | ")}`);
   for (const e of ents) if (more.al[e[1]]) e[3] = [...new Set([...e[3], ...more.al[e[1]]])].filter(x => x !== e[0]);
+  // The "plus" round: questions asked again, new ones, and the too-wide ones that stop.
+  const plus = readPlus(id), bad = plus.errors;
+  const byName = new Map(), full = new Map(), put = (n, k) => { const x = norm(n); if (x && !byName.has(x)) byName.set(x, k); };
+  Object.keys(E).forEach(k => put(E[k][0], () => entity(k))); ents.forEach((e, i) => put(e[0], () => i));
+  Object.keys(E).forEach(k => put(E[k][1], () => entity(k))); ents.forEach((e, i) => put(e[1], () => i));
+  Object.keys(E).forEach(k => (E[k][3] || []).forEach(a => put(a, () => entity(k)))); ents.forEach((e, i) => (e[3] || []).forEach(a => put(a, () => i)));
+  // With "Arabic=English" only a full name counts as the same answer (an alias such as «باتمان» for Bruce Wayne does not).
+  Object.keys(E).forEach(k => [E[k][1], E[k][0]].forEach(n => { if (!full.has(norm(n))) full.set(norm(n), () => entity(k)); }));
+  ents.forEach((e, i) => [e[1], e[0]].forEach(n => { if (!full.has(norm(n))) full.set(norm(n), () => i); }));
+  const named = (s, q) => {
+    const at = s.indexOf("=");
+    if (at < 0) { const f = byName.get(norm(s)); if (!f) { bad.push(`${id}: unknown «${s}» | ${q}`); return -1; } return f(); }
+    const ar = s.slice(0, at).trim(), [en, ...al] = s.slice(at + 1).split("/").map(x => x.trim()).filter(Boolean);
+    const same = ents.findIndex(e => e[1].toLowerCase() === en.toLowerCase()), f = same >= 0 ? () => same : full.get(norm(en)) || full.get(norm(ar));
+    const i = f ? f() : entity(null, [ar, en, 1, al]);
+    if (!f) [ar, en].forEach(n => full.set(norm(n), () => i));
+    if (f && process.env.MERGE && norm(ents[i][0]) !== norm(ar)) console.log(`  ${ar}=${en} → ${ents[i][0]}=${ents[i][1]} | ${q.slice(0, 60)}`);
+    if (f) ents[i][3] = [...new Set([...ents[i][3], ar, ...al])].filter(x => x !== ents[i][0]);
+    put(ar, () => i); al.forEach(a => put(a, () => i));
+    return i;
+  };
+  for (const b of plus.back) {
+    const [q0, spec] = src.Q[b.n] || []; if (!q0) { bad.push(`${id}: no question ${b.n}`); continue; }
+    const q = b.q || q0, est = ai[q0] || {};
+    const list = (typeof spec === "string" ? spec.trim().split(/\s+/) : spec).map(x => typeof x === "string" ? entity(x) : typeof x[2] === "number" ? entity(null, x) : entity(x[0]));
+    const del = new Set(b.del.map(x => named(x, q))), rows = list.filter(i => !del.has(i)).map((i, k) => [i, est[ents[i][1]] || Math.pow(ents[i][2] || 1, 2) / 400]);
+    const mid = rows.map(x => x[1]).sort((x, y) => x - y)[rows.length >> 1];
+    for (const x of b.add) { const i = named(x, q); if (i >= 0 && !rows.some(r => r[0] === i)) rows.push([i, mid]); }
+    const t = rows.reduce((x, r) => x + r[1], 0);
+    questions.push([q, settle(q, rows.map(([i, w]) => [i, w / t * 100]))]);
+  }
+  for (const { q, a } of plus.ask) {
+    const rows = [];
+    for (const x of a || []) { const i = named(x, q); if (i < 0) continue; if (rows.some(r => r[0] === i)) { bad.push(`${id}: twice «${x}» | ${q}`); continue; } rows.push([i, 1 / Math.pow(rows.length + 1.5, 1.1)]); }
+    if (rows.length < 5) bad.push(`${id}: ${rows.length} answers | ${q}`);
+    const t = rows.reduce((x, r) => x + r[1], 0);
+    questions.push([q, settle(q, rows.map(([i, w]) => [i, w / t * 100]))]);
+  }
+  for (const s of plus.stop) { const k = questions.findIndex(([q]) => q.replace("اذكر ", "").startsWith(s)); if (k < 0) bad.push(`${id}: nothing to stop: ${s}`); else questions.splice(k, 1); }
+  if (bad.length) { console.log(bad.join("\n")); process.exitCode = 1; }
   const seen = new Set();
   for (const [q] of questions) { if (seen.has(q)) throw new Error(`${id}: question repeated: ${q}`); seen.add(q); }
+  // A second name two answers of one question share («المستشفى» for both hospitals) stays with the one whose real
+  // name it is, or else with the better known one. A question lists what its answers lose as [answer, rate, [names]].
+  const clash = new Set();
+  for (let again = true, round = 0; again && round < 6; round++) {
+    again = false; clash.clear();
+    const g = { questions: questions.map(([q, a]) => ({ q, rows: a, a: a.map(([i, p, no = []]) => [ents[i][0], ents[i][1], p, (ents[i][3] || []).filter(n => !no.includes(n))]) })) };
+    prepGame(g);
+    for (const Q of g.questions) Q.a.forEach((a, k) => [a[0], a[1], ...a[3]].forEach((w, n) => {
+      const got = findAnswer(Q, w), rival = got >= 0 && got !== k ? Q.a[got][3].filter(x => norm(x) === norm(w)) : [];
+      const twin = Q.a.findIndex((b, j) => j !== k && [b[0], b[1], ...b[3]].some(x => norm(x) === norm(w)));
+      if (got === k && (n < 2 || twin < 0 || twin > k)) return;
+      const lose = (j, names) => { const r = Q.rows[j]; r[2] = [...new Set([...(r[2] || []), ...names])]; again = true; };
+      if (n >= 2) lose(k, [w]);
+      else if (got !== k && rival.length) lose(got, rival);
+      else if (got !== k) clash.add(`${id}: «${w}» (${a[1]}) reads as ${Q.a[got]?.[1]} | ${Q.q}`);
+    }));
+  }
+  if (clash.size) { console.log([...clash].join("\n")); process.exitCode = 1; }
   const J = v => JSON.stringify(v);
   const text = `// Generated by scripts/build-data.mjs from data-src/${id}.mjs. Edit that file, not this one.\n` +
     `// Each answer: [Arabic name, English name, estimated pick rate %, aliases[]]\n` +
     `const E = [\n${ents.map(([ar, en, , al]) => J([ar, en, al])).join(",\n")}\n];\n` +
     `const Q = [\n${questions.map(J).join(",\n")}\n];\n` +
-    `export const QUESTIONS = Q.map(([q, a]) => ({ q, a: a.map(([i, p]) => [E[i][0], E[i][1], p, E[i][2]]) }));\n`;
+    `export const QUESTIONS = Q.map(([q, a]) => ({ q, a: a.map(([i, p, no]) => [E[i][0], E[i][1], p, no ? E[i][2].filter(n => !no.includes(n)) : E[i][2]]) }));\n`;
   writeFileSync(new URL(`${id}.js`, OUT), text);
   return questions.filter(([, a]) => a.length >= 5).length; // playable: the game only asks questions with 5+ answers
 }

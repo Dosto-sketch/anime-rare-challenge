@@ -1,0 +1,58 @@
+? سلالة خيل في ريد ديد ريدمبشن 2
+العربي=Arabian/خيل عربي;الموستانغ=Mustang/موستانق;ميزوري فوكس تروتر=Missouri Fox Trotter;ثوروبريد=Thoroughbred;توركومان=Turkoman;أبالوزا=Appaloosa;تينيسي ووكر=Tennessee Walker;الشاير=Shire;أندلسي=Andalusian;مورغان=Morgan;أمريكان ستاندردبريد=American Standardbred;نوكوتا=Nokota;أمريكان بينت=American Paint;كنتاكي سادلر=Kentucky Saddler;أردينيه=Ardennes;كريولو=Criollo
+? عصابة أو جهة معادية في ريد ديد 2
+الأودريسكول=O'Driscoll Boys/اودريسكول;البينكرتون=Pinkertons/بنكرتون;غزاة ليموين=Lemoyne Raiders/ليموين رايدرز;عائلة مورفري=Murfree Brood/مورفري;إخوان سكينر=Skinner Brothers/سكينر;ديل لوبو=Del Lobo Gang;عائلة بريثويت=Braithwaites/بريثويت;عائلة غراي=The Grays/قراي;الجيش الأمريكي=U.S. Army/الجيش;عصابة لارامي=Laramie Gang
+? سمكة تصيدها في ريد ديد 2
+السلمون=Salmon/سالمون;الباس=Bass;القط (كات فيش)=Catfish/كات فيش/القرموط;بلو جيل=Bluegill/بلوقيل;التراوت=Trout/سلمون مرقط;البايك=Pike;الستورجن=Sturgeon/حفش;البيرش=Perch;المسكي=Muskie;الغار=Longnose Gar/قار;سمك الشمس=Redfin Pickerel/بيكريل;روك باس=Rock Bass
+? حيوانًا أسطوريًا تصيده في ريد ديد 2
+الدب الأسطوري=Legendary Grizzly Bear/دب/الدب;البيسون الأبيض=Legendary White Bison/البيسون/الثور;الوعل (بَك)=Legendary Buck/الغزال/البك;النمر جاغوارو=Giaguaro Panther/النمر/البانثر;الموظ=Legendary Moose/موس;الذئب الأسطوري=Legendary Wolf/ذئب;التمساح=Legendary Bullgator/تمساح;الثعلب=Legendary Fox/ثعلب;القندس=Legendary Beaver/قندس;الكوغر=Legendary Cougar/كوقر/أسد الجبال;الأيل=Legendary Elk/إلك;الكبش=Legendary Bighorn Ram/كبش;القيوط=Legendary Coyote/كايوتي
+? مكانًا في خريطة ريد ديد ريدمبشن 1
+أرماديلو=Armadillo;بلاك ووتر=Blackwater;مزرعة ماكفارلين=MacFarlane's Ranch;تشوباروسا=Chuparosa;إسكاليرا=Escalera;بيتشرز هوب=Beecher's Hope/مزرعة جون;ثيفز لاندينغ=Thieves' Landing;فورت ميرسر=Fort Mercer;إل بريسيديو=El Presidio;مانزانيتا=Manzanita Post;كوتشيناي=Cochinay;كاسا مادروغادا=Casa Madrugada
+? شخصًا طارده جون مارستون في الجزء الأول
+بيل=Bill Williamson;خافيير=Javier Escuella;داتش=Dutch van der Linde;أليندي=Colonel Allende/الكولونيل اليندي;دي سانتا=Captain De Santa;إدغار روس=Edgar Ross
+? شخصية من المكسيك في الجزء الأول
+أبراهام رييس=Abraham Reyes/رييس;لويزا=Luisa Fortuna;لاندن ريكتس=Landon Ricketts/ريكتس;أليندي;دي سانتا;خافيير;إسبينوزا=Captain Espinoza
+? مكانًا أو شيئًا سرقته عصابة فان دير ليند أو حاولت تسرقه
+بنك سان دينيس=Saint Denis bank/بنك سانت دينيس;بنك فالنتاين=Valentine bank;سفينة بلاك ووتر=The Blackwater ferry/العبّارة/بلاك ووتر;قطار كورنوال=Leviticus Cornwall's train/القطار;محطة ترام سان دينيس=The trolley station/الترام;خيول عائلة بريثويت=The Braithwaite horses/الخيول;قارب القمار النهري=The gambling riverboat/السفينة النهرية;رواتب الجيش=The army payroll train/قطار الجيش;أغنام فالنتاين=The sheep at Valentine/الأغنام/الخرفان;عربة البنك=The bank wagon/العربة;بنك رودس=Rhodes bank
+? شخصًا أثّر في حياة آرثر مورغان
+داتش;هوزيا=Hosea Matthews;ماري لينتون=Mary Linton;جون=John Marston;ابنه إسحاق=Isaac Morgan/ولده/اسحاق;إليزا=Eliza/أم ولده;ميكا=Micah Bell;سيدي أدلر=Sadie Adler/سادي;تشارلز=Charles Smith;الأخت كالديرون=Sister Calderón/الراهبة;أبوه لايل=Lyle Morgan/أبوه;لينّي=Lenny Summers;توماس داونز=Thomas Downes/داونز;إيغل فلايز=Eagle Flies
+? شخصًا غريبًا (سترينجر) قابله آرثر في مهمة جانبية
+المصور ألبرت ميسون=Albert Mason/المصور;الأرملة شارلوت=Charlotte Balfour/شارلوت/الأرملة;هاميش=Hamish Sinclair/العجوز ابو رجل خشب;العالم ماركو دراغيتش=Marko Dragic/ماركو/العالم المجنون;باحثة الديناصورات ديبورا=Deborah MacGuinness/ديبورا;الصياد جيريمي غيل=Jeremy Gill;الفنان شارل شاتنيه=Charles Châtenay/الرسام;الشحاذ ميكي=Mickey;بينيلوبي وبو=Penelope and Beau/بينيلوبي;الكاتب ثيودور ليفين=Theodore Levin;ألغيرنون واسب=Algernon Wasp;إيفلين ميلر=Evelyn Miller
+? شخصية من الهنود الحمر في ريد ديد
+رينز فول=Rains Fall/الزعيم;إيغل فلايز;تشارلز;بايتا=Paytah;ناستاس=Nastas
+? شيئًا يزيد شرفك (الأونر) في ريد ديد 2
+تسلّم على الناس=Greeting people/السلام;تساعد الغرباء=Helping strangers/مساعدة الناس;ترجع السمكة للموية=Releasing fish/ترك السمك;تتبرع للمخيم=Donating to the camp/التبرع;تسامح اللي عليهم دين=Absolving debts/تسامح الديون;تشتغل في المخيم=Camp chores/شغل المخيم;تعطي الشحاذ فلوس=Giving to beggars/الصدقة;تعتني بحصانك=Caring for your horse/الحصان;تستسلم بدل ما تقتل=Sparing enemies/تعفو عن الناس
+? جريمة تخلي الشرطة تلحقك في ريد ديد 2
+القتل=Murder/قتل;سرقة بنك=Bank robbery/البنك;سرقة حصان=Horse theft/سرقة خيل;سرقة قطار=Train robbery/القطار;سرقة محل=Store robbery/المحل;ضرب الناس=Assault/الضرب/الهوشة;دهس شخص بالحصان=Trampling someone/الدهس;إطلاق نار في المدينة=Firing a weapon in town/اطلاق النار;نهب الجثث=Looting a corpse/الجثث;إزعاج وتهديد=Disturbing the peace/التهديد;سرقة عربة=Stagecoach robbery/العربة;قتل حيوانات الناس=Killing livestock/المواشي
+? شيئًا صار في آخر أيام آرثر مورغان
+اكتشف إن معه السل=Diagnosed with tuberculosis/السل/المرض;تهاوش مع ميكا=Fought Micah/ميكا;أعطى جون قبعته وأغراضه=Gave John his hat and satchel/القبعة;حصانه مات=His horse died/الحصان;ساعد جون وعائلته يهربون=Helped John's family escape/ساعد جون;داتش تخلى عنه=Dutch abandoned him/داتش;كلم الراهبة في المحطة=Talked with the nun/الراهبة;شاف شروق الشمس ومات=Watched the sunrise/الشروق/الموت;سامح ناس عليهم ديون=Absolved debts/الديون;واجه العصابة بالحقيقة=Confronted the gang about the rat/الخاين
+? شغلة تسويها في المخيم
+تكسير الحطب=Chopping wood/الحطب;شيل الموية=Carrying water/الموية;شيل التبن للخيل=Carrying hay/التبن;تتبرع بالفلوس=Donating to the camp box/الصندوق/التبرع;تعطي الطباخ صيد=Giving Pearson meat/اللحم/بيرسون;تاكل من القدر=Eating stew/الأكل/اليخنة;تجلس عند النار تسولف=Sitting by the fire/النار/السوالف;تحلق=Shaving/الحلاقة;تنام=Sleeping/النوم;تطور المخيم=Upgrading the camp/الترقية/السجل;تلعب بوكر أو دومينو=Playing poker or dominoes/بوكر/دومينو;شيل أكياس الأكل=Carrying provisions/الأكياس
+? شيئًا تجمعه أو تدور عليه في عالم ريد ديد 2
+بطاقات السجاير=Cigarette cards/البطاقات;عظام الديناصورات=Dinosaur bones/الديناصور/عظام;خرائط الكنز=Treasure maps/الكنز;صائدات الأحلام=Dreamcatchers/دريم كاتشر;نقوش الصخور=Rock carvings/النقوش;الأسماك الأسطورية=Legendary fish/السمك;أزهار الأوركيد=Orchids/الزهور/الأوركيد;الحيوانات الأسطورية=Legendary animals;الريش=Plumes/ريش;الأعشاب=Herbs/نباتات;سبائك الذهب=Gold bars/الذهب;مطلوبين للعدالة=Bounties/المطلوبين
+? قطعة ملابس أو لبس لآرثر أو جون
+القبعة=Hat/قبعة الكاوبوي;البوت=Boots/جزمة;الجاكيت=Coat/معطف/جاكت;الوشاح (باندانا)=Bandana/القناع/اللثام;القفازات=Gloves/قفاز;الحزام والجراب=Gun belt and holster/الحزام;المهماز=Spurs/سبيرز;الصديري=Vest/سديري;البنطلون=Pants/جينز;الحمالات=Suspenders;القميص=Shirt
+? حيوانًا خطيرًا يهجم عليك في ريد ديد 2
+الدب=Grizzly bear/دب;الذئب=Wolf/ذئاب;الكوغر (أسد الجبال)=Cougar/كوقر/أسد الجبال;التمساح;الثعبان=Snake/أفعى;البانثر=Panther/النمر;القيوط=Coyote/كايوتي;الموظ;البيسون=Bison/ثور
+? شخصًا عاش في مزرعة بيتشرز هوب
+جون;أبيغيل=Abigail Marston;جاك=Jack Marston;أنكل=Uncle/العم;روفوس (الكلب)=Rufus/الكلب;سيدي أدلر;تشارلز
+? عضوًا من عصابة فان دير ليند بقي حيًا بعد نهاية 1899
+جون;أبيغيل;جاك;سيدي أدلر;تشارلز;أنكل;داتش;ميكا;بيل;خافيير;بيرسون=Simon Pearson;تيلي=Tilly Jackson;ماري بيث=Mary-Beth Gaskill;سوانسون=Reverend Swanson;تريلاوني=Josiah Trelawny
+? رجل قانون أو حكومة ظهر في ريد ديد
+إدغار روس;أندرو ميلتون=Andrew Milton/ميلتون;آرتشر فوردهام=Archer Fordham;المارشال لي جونسون=Marshal Leigh Johnson;الشريف مالوي=Sheriff Malloy/شريف فالنتاين;الشريف غراي=Sheriff Gray/لي غراي;الكابتن مونرو=Captain Monroe;الكولونيل فيفرز=Colonel Favours
+? شخصًا غنيًا أو له نفوذ تعاملت معه العصابة
+كورنوال=Leviticus Cornwall/كورنول;أنجيلو برونتي=Angelo Bronte/برونتي;كاثرين بريثويت=Catherine Braithwaite/بريثويت;تافيش غراي=Tavish Gray;فوسار=Colonel Fussar;العمدة ليميو=Mayor Henri Lemieux/عمدة سان دينيس;هيكتور فيلوز=Hector Fellowes
+? وسيلة نقل في ريد ديد 2
+الحصان=Horse/خيل;القطار=Train;العربة=Wagon/عربة;القارب=Canoe/زورق/كانو;عربة الركاب=Stagecoach/ستيج كوتش;الترام=Trolley;المنطاد=Hot air balloon/البالون;السفينة=Ship/سفينة بخارية;البغل=Mule;عربة السكة اليدوية=Handcar
+? أكلًا أو علاجًا تستخدمه في ريد ديد 2
+اللحم المشوي=Cooked meat/لحم;الهيلث كيور=Health Cure/علاج الصحة;فول معلب=Baked beans/فاصوليا/معلبات;السنيك أويل=Snake Oil;القهوة=Coffee;التفاح=Apple/تفاح;البسكويت=Crackers/بسكوت;التونيك=Tonic/تونيك;الخوخ المعلب=Canned peaches;الشوكولاتة=Chocolate bar;الأعشاب;الجبن=Cheese;الجزر=Carrots
+? محلًا أو مبنى تدخله في مدن ريد ديد 2
+البنك=Bank;الصالون=Saloon;محل السلاح=Gunsmith/بائع السلاح;الإسطبل=Stable/اسطبل;الحلاق=Barber/الحلاقة;البقالة (جنرال ستور)=General store/جنرال ستور;الفندق=Hotel;العيادة (الدكتور)=Doctor's office/الدكتور/الطبيب;المسرح=Theater/السينما;مكتب الشريف=Sheriff's office/السجن;محطة القطار=Train station/المحطة;الجزار=Butcher/اللحام;الخياط=Tailor;السوق السوداء (فينس)=Fence/الفينس
+? معلمًا أو مكانًا مميزًا في خريطة ريد ديد 2
+قصر بريثويت=Braithwaite Manor;شيدي بيل=Shady Belle;وابيتي (محمية الهنود)=Wapiti Indian Reservation/محمية الهنود;سجن سيسيكا=Sisika Penitentiary;كاليغا هول=Caliga Hall/قصر غراي;فورت والاس=Fort Wallace;جزيرة غوارما=Guarma/قوارما;إيميرالد رانش=Emerald Ranch;جبل هيغن=Mount Hagen;بحيرة أوكريغز ران=O'Creagh's Run/بحيرة هاميش;مصفاة كورنوال=Cornwall Kerosene & Tar;بوتشر كريك=Butcher Creek
+? مقاتلًا مشهورًا (غن سلينغر) أو شخصًا أعطاك الكاتب تدور عليه
+بلاك بيل=Black Belle;بيلي ميدنايت=Billy Midnight;إيميت غرينجر=Emmet Granger;فلاكو هيرنانديز=Flaco Hernández;جيم «بوي» كالاواي=Jim "Boy" Calloway/كالاواي;سليم غرانت=Slim Grant
+? شيئًا تسويه لحصانك
+تأكله=Feeding/الأكل;تنظفه بالفرشة=Brushing/تنظيف/التمشيط;تربّت عليه وتهديه=Patting and calming/تهدئه/التهدئة;تسميه=Naming/الاسم;تغير السرج=Changing the saddle/السرج;تغسله في النهر=Washing in a river/الغسيل;تروضه=Taming/الترويض;تنعشه (ريفايفر)=Reviving/العلاج/الانعاش;تغير شعره وذيله=Changing mane and tail/قصة الشعر;تصفر له=Whistling/الصفير;تربطه=Hitching/الربط
+? شيئًا تتعرف فيه على ديد آي (Dead Eye) أو إطلاق النار
+الوقت يبطّي=Time slows down/تبطيء الوقت/سلو موشن;تعلّم على الأهداف=Marking targets/تحديد الأهداف;الشاشة تصير صفرا=The sepia screen/اللون الأصفر;تطلق على كذا شخص مرة وحدة=Shooting several enemies at once/عدة طلقات;يبيّن القلب والراس=Highlighting weak spots/نقاط الضعف;يخلص ويبيله تعبئة=It drains and refills/يخلص/التعبئة

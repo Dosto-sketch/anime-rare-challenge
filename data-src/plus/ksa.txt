@@ -1,0 +1,63 @@
+? مدينة أو محافظة في المنطقة الشرقية
+الدمام=Dammam;الخبر=Khobar;الأحساء=Al Ahsa/الهفوف/الحسا;الجبيل=Jubail;القطيف=Qatif;الظهران=Dhahran;حفر الباطن=Hafar Al-Batin;الخفجي=Khafji;راس تنورة=Ras Tanura;بقيق=Abqaiq;النعيرية=Nairyah;سيهات=Saihat;صفوى=Safwa
+? مدينة أو محافظة في منطقة مكة أو المدينة
+مكة=Makkah;جدة=Jeddah;الطائف=Taif;المدينة=Madinah;ينبع=Yanbu;رابغ=Rabigh;العلا=AlUla;القنفذة=Al Qunfudhah;الليث=Al Lith;بدر=Badr;خيبر=Khaybar;الخرمة=Al Khurmah;تربة=Turabah;رنية=Ranyah
+? مدينة أو محافظة في القصيم
+بريدة=Buraydah;عنيزة=Unaizah;الرس=Ar Rass;البكيرية=Al Bukayriyah;المذنب=Al Mithnab;البدائع=Al Badai;رياض الخبراء=Riyadh Al Khabra;الأسياح=Al Asyah;الشماسية=Ash Shimasiyah;عيون الجواء=Uyun Al Jiwa
+? مدينة أو محافظة في جنوب السعودية (عسير، جازان، نجران، الباحة)
+أبها=Abha;خميس مشيط=Khamis Mushait;جازان=Jazan/جيزان;نجران=Najran;الباحة=Al Bahah;بيشة=Bisha;النماص=Al Namas;محايل عسير=Muhayil Asir/محايل;صبيا=Sabya;أبو عريش=Abu Arish;رجال ألمع=Rijal Almaa;بلجرشي=Baljurashi;ظهران الجنوب=Dhahran Al Janub;صامطة=Samtah;شرورة=Sharurah;تنومة=Tanomah
+? محافظة أو مدينة تابعة لمنطقة الرياض
+الخرج=Al Kharj;الدرعية=Diriyah;المجمعة=Al Majma'ah;الدوادمي=Ad Dawadimi;الزلفي=Az Zulfi;شقراء=Shaqra;وادي الدواسر=Wadi ad-Dawasir;الأفلاج=Al Aflaj;عفيف=Afif;حوطة بني تميم=Hotat Bani Tamim;القويعية=Al Quway'iyah;المزاحمية=Al Muzahimiyah;الغاط=Al Ghat;السليل=As Sulayyil;رماح=Rumah
+? مطارًا في السعودية
+مطار الملك خالد (الرياض)=King Khalid International Airport/الرياض/الملك خالد;مطار الملك عبدالعزيز (جدة)=King Abdulaziz International Airport/جدة/الملك عبدالعزيز;مطار الملك فهد (الدمام)=King Fahd International Airport/الدمام/الملك فهد;مطار الأمير محمد بن عبدالعزيز (المدينة)=Madinah Airport/المدينة;مطار أبها=Abha Airport/أبها;مطار الطائف=Taif Airport/الطائف;مطار تبوك=Tabuk Airport/تبوك;مطار القصيم=Qassim Airport/القصيم;مطار جازان=Jazan Airport/جازان;مطار حائل=Hail Airport/حائل;مطار العلا=AlUla Airport/العلا;مطار نيوم=NEOM Bay Airport/نيوم;مطار البحر الأحمر=Red Sea Airport/البحر الأحمر;مطار نجران=Najran Airport/نجران
+? شارعًا أو طريقًا مشهورًا في الرياض أو جدة
+طريق الملك فهد=King Fahd Road/الملك فهد;شارع التحلية=Tahlia Street/التحلية;طريق الملك عبدالله=King Abdullah Road/الملك عبدالله;العليا=Olaya Street/شارع العليا;طريق الملك سلمان=King Salman Road/الملك سلمان;الدائري الشمالي=Northern Ring Road/الدائري;طريق المدينة=Madinah Road;الكورنيش=Corniche
+? مولًا أو سوقًا معروفًا في السعودية
+الرياض بارك=Riyadh Park;النخيل مول=Al Nakheel Mall;ريد سي مول=Red Sea Mall;مول العرب=Mall of Arabia;غرناطة مول=Granada Mall;الظهران مول=Mall of Dhahran;بانوراما مول=Panorama Mall;حياة مول=Hayat Mall;الراشد مول=Al Rashid Mall;المملكة=Kingdom Centre/برج المملكة;فيا رياض=VIA Riyadh;سوق الزل=Souq Al Zal;سوق البلد=Al Balad souq/البلد;سوليتير=Solitaire;السلام مول=Al Salaam Mall
+? شيئًا تشوفه في رمضان بالسعودية
+السمبوسة=Samosa/سمبوسك;الشوربة=Soup/شوربة;الفيمتو=Vimto;التمر=Dates/تمر;صلاة التراويح=Taraweeh/التراويح;مدفع الإفطار=Iftar cannon/المدفع;مسلسلات رمضان=Ramadan TV series/المسلسلات;السهر=Staying up late/السهر;القهوة والتمر=Saudi coffee/القهوة;سفرة إفطار الصايمين=Free iftar tables/سفر الإفطار;القرقيعان=Gargee'an/قرقيعان;العزايم=Gatherings/العزيمة;زحمة قبل المغرب=Pre-sunset traffic/الزحمة;الكنافة والقطايف=Kunafa and qatayef/القطايف;اللقيمات=Luqaimat;الفوانيس=Lanterns
+? شيئًا تسويه العائلة السعودية في العيد
+صلاة العيد=Eid prayer/الصلاة;العيدية=Eidiya/عيدية;لبس جديد=New clothes/الملابس الجديدة/ثوب جديد;زيارة الأقارب=Visiting relatives/الأقارب/الزيارات;الفطور الجماعي=Eid breakfast/الفطور/سفرة العيد;الحلاوة=Candy/الحلوى;الذبيحة=A lamb feast/الذبيحة/كبسة;الألعاب النارية=Fireworks/الطراطيع;المعايدة بالجوال=Eid messages/الرسائل/المعايدة;البخور والعطر=Incense/البخور;الملاهي=Theme parks/الملاهي;السفر=Travel/السفر;النوم=Sleeping
+? شيئًا موجودًا في زواج سعودي
+العرضة=Ardah/عرضة;العشاء=Dinner/الكبسة/المفطح;الزفة=The procession/الزفة;القهوة السعودية=Saudi coffee/القهوة;البشت=Bisht/بشت;الطقاقة=Female singers/الطقاقات;الكوشة=The kosha/الكوشة;المهر=Dowry;كرت الدعوة=Invitation card/الدعوات;البخور=Incense;الحلا=Sweets/الحلويات;قصر الأفراح=Wedding hall/القاعة;الفستان الأبيض=White dress/الفستان;الشيلات=Shelat/الشيلات;التصوير=Photography/المصورة
+? شيئًا تاخذه معك للبر (الكشتة)
+الحطب=Firewood/حطب;الخيمة=Tent/خيمة;الدلة=Coffee pot/القهوة;الفرشة=Mat/الزولية/السجادة;الذبيحة أو اللحم=Meat/اللحم/الشوي;الموية=Water/ماء;الكشاف=Flashlight/اللمبات;المشب=Fire pit/شبة النار/منقل;الفروة=Farwa coat/فروة;الشاي=Tea;الكراسي=Chairs/كرسي;القدر=Cooking pot/القدور;السبيكر=Speaker/السماعة;الولاعة=Lighter;ثلاجة الموية=Cooler/الآيس بوكس;الدبابات=Quad bikes/دباب;الجيب=4x4/السيارة
+? أكلة من الحجاز (مكة أو جدة أو المدينة)
+السليق=Saleeg;المندي=Mandi;الفول والتميس=Foul and tamees/التميس;المعصوب=Masoub;المطبق=Mutabbaq/مطبق;البليلة=Balila;الكباب الميرو=Meero kebab/كباب ميرو;السمبوسك=Sambusak/السمبوسة;اليغمش=Yaghmush;المنتو=Manto/منتو;الكبدة=Liver/كبدة;الدبيازة=Dibyaza;الرز البخاري=Bukhari rice/البخاري;البيك=Al Baik;الصيادية=Sayadieh/سمك صيادية;الفرموزا=Farmooza
+? أكلة من نجد أو القصيم
+الجريش=Jareesh/جريش;المرقوق=Margoog/مرقوق;القرصان=Qursan/قرصان;الكليجا=Kleija/كليجا;الحنيني=Hneini/حنيني;المطازيز=Matazeez/مطازيز;الكبسة=Kabsa/كبسة;المثلوثة=Mathlootha;القشد=Qishd/قشد;الفتيت=Fateet;الحميسة=Hamisa/حميسة;المصابيب=Masabeeb;الإقط=Iqt jameed/اقط
+? أكلة من الجنوب أو جازان
+العريكة=Areekah/عريكة;المندي;الحنيذ=Haneeth/حنيذ;العصيدة=Aseedah/عصيدة;المرسة=Marsa/مرسة;المغش=Maghash/مغش;خبز الميفا=Mifa bread/الميفا;المبثوث=Mabthooth;المشغوثة=Mashghootha;العسل والسمن=Honey and ghee/العسل;الحلبة=Hulbah;السلتة=Saltah;الحوت المالح=Salted fish/السمك المالح
+? كلمة من اللهجة السعودية ما يعرفها كل العرب
+وش=What?/ايش;أبشر=At your service/ابشر;يا رجال=Oh man/رجال;مرة=Very/مره;كفو=Well done;عز الله=By God;زين=Good;وراك=Why are you;تكفى=Please;هرج=Talk;يا واد=Boy!;دحين=Now;ذلحين=Right now/الحين;حق مين=Whose;أزين=Better;طفش=Boredom/طفشان;دافور=Nerd;فلة=Fun/فله;خوي=Friend/خويي;يا حليلك=How cute;بزر=Kid/بزران
+? لعبة شعبية أو لعبة يلعبونها السعوديين في الجلسات
+البلوت=Baloot;الأونو=Uno;الكيرم=Carrom/كيرم;الدومنة=Dominoes/دومينو;الجاكارو=Jackaroo/جاكارو;الشطرنج=Chess;أم تسع=Nine men's morris;الغميمة=Hide and seek/الاستغماية;طاق طاق طاقية=Tag tag tagiya;شد الحبل=Tug of war;البرجون=Marbles/التيل/المقاليع;السوني=PlayStation/بلايستيشن;تشارادس (بدون كلام)=Charades/بدون كلام;المافيا=Mafia
+? بنكًا سعوديًا
+الراجحي=Al Rajhi Bank;الأهلي (SNB)=Saudi National Bank/الاهلي;بنك الرياض=Riyad Bank/الرياض;الإنماء=Alinma Bank/الانماء;البلاد=Bank Albilad;الجزيرة=Bank AlJazira;العربي الوطني=Arab National Bank/العربي;الأول (ساب)=Saudi Awwal Bank/ساب;السعودي الفرنسي=Banque Saudi Fransi/الفرنسي;الاستثمار=Saudi Investment Bank/السعودي للاستثمار;إس تي سي بنك=STC Bank/اس تي سي;دي 360=D360 Bank
+? موقعًا سعوديًا مسجلًا في اليونسكو
+الحجر (مدائن صالح)=Hegra/مدائن صالح/الحجر;الدرعية (الطريف)=At-Turaif, Diriyah/الطريف/الدرعية;جدة التاريخية=Historic Jeddah/البلد;النقوش في حائل (جبة)=Rock Art in Hail/جبة/حائل;واحة الأحساء=Al-Ahsa Oasis/الأحساء;حمى في نجران=Hima/حمى;عروق بني معارض=Uruq Bani Ma'arid/عروق;الفاو=Al-Faw/قرية الفاو
+? جبلًا أو وادي معروف في السعودية
+جبل طويق=Tuwaiq/طويق;جبل أحد=Uhud/احد;جبل السودة=Al Soudah/السودة;وادي حنيفة=Wadi Hanifa/حنيفة;جبل اللوز=Jabal Al-Lawz/اللوز;جبال السروات=Sarawat/السروات;وادي الرمة=Wadi Al-Rummah/الرمة;وادي لجب=Wadi Lajab/لجب;جبل أجا=Aja/أجا وسلمى;وادي الديسة=Wadi Disah/الديسة;جبل القارة=Jabal Al-Qarah/القارة;وادي نمار=Wadi Namar/نمار;جبل فيفا=Fayfa/فيفا;جبل شدا=Shada/شدا;جبل النور=Jabal al-Nour
+? مسجدًا أو معلمًا معروفًا في مكة أو المدينة
+المسجد الحرام=Masjid al-Haram/الحرم;المسجد النبوي=Prophet's Mosque/الحرم النبوي;مسجد قباء=Quba Mosque/قباء;برج الساعة=Clock Tower/الساعة;مسجد القبلتين=Masjid al-Qiblatayn/القبلتين;عرفة=Arafat/عرفات;منى=Mina;مزدلفة=Muzdalifah;مسجد نمرة=Namirah Mosque/نمرة;جبل أحد;جبل النور;مسجد الميقات=Miqat Mosque/ذو الحليفة;مقبرة البقيع=Al-Baqi/البقيع;قطار الحرمين=Haramain train
+? مسلسلًا أو برنامجًا سعوديًا معروفًا
+طاش ما طاش=Tash Ma Tash/طاش;سيلفي=Selfie;العاصوف=Al Asouf;شباب البومب=Shabab El Bomb;رشاش=Rashash;بدون فلتر=Bedoon Filter;مخرج 7=Exit 7/مخرج سبعة;منهو ولدنا=Menho Waladna;خريف القلب=Khareef Al Qalb;شارع الأعشى=Share' Al A'sha;غشمشم=Ghashamsham;واي فاي=Wi-Fi (comedy);بيني وبينك=Bayni w Baynak
+? قصرًا أو قلعة أو بيتًا تاريخيًا في السعودية
+قصر المصمك=Masmak Fort/المصمك;قصر المربع=Murabba Palace/المربع;حي الطريف=At-Turaif/الطريف;قصر شبرا=Shubra Palace/شبرا;بيت نصيف=Naseef House/نصيف;قلعة تاروت=Tarout Castle/تاروت;قلعة مارد=Marid Castle/مارد;قصر إبراهيم=Ibrahim Palace;قلعة أعيرف=A'arif Fort/أعيرف;قصر خزام=Khuzam Palace/خزام;قلعة تبوك=Tabuk Castle;قصر سلوى=Salwa Palace/سلوى
+? شركة أو خدمة اتصالات أو توصيل أو نقل في السعودية
+إس تي سي=STC;موبايلي=Mobily;زين=Zain;سلام=Salam;سابتكو=SAPTCO;سمسا=SMSA;أرامكس=Aramex;البريد السعودي (سبل)=SPL/سبل/البريد;مترو الرياض=Riyadh Metro/المترو;قطار سار=SAR/سار;جاهز=Jahez;هنقرستيشن=HungerStation;مرسول=Mrsool;كريم=Careem;أوبر=Uber;جيني=Jeeny
+? جزيرة أو شاطئًا أو منتجعًا بحريًا سعوديًا
+فرسان=Farasan Islands;كورنيش جدة=Jeddah Corniche/الكورنيش;شاطئ نصف القمر=Half Moon Beach/نصف القمر;سندالة=Sindalah;شيبارة=Shebara;أملج=Umluj;حقل=Haql;جزيرة دارين (تاروت)=Tarout Island/دارين;شرم=Sharma;ذهبان=Dhahban;أوبحر=Obhur/ابحر;جزيرة مرجان=Murjan Island/مرجان;ينبع=Yanbu
+
+// too wide to play (no closed set of answers): the narrower questions replace them
+~ مدينة أو محافظة في السعودية
+~ شركة أو علامة تجارية سعودية مشهورة
+~ حيًا من أحياء الرياض أو جدة
+? عاصمة منطقة إدارية في السعودية
+الرياض;مكة;المدينة المنورة;الدمام;أبها;تبوك;حائل;بريدة;جازان;نجران;الباحة;عرعر;سكاكا
+? حيًا في جدة
+الحمراء=Al Hamra;الصفا=Al Safa;البلد=Al Balad;الروضة=Al Rawdah;السلامة=Al Salamah;النزهة=Al Nuzha;أبحر=Obhur;المروة=Al Marwah;الشاطئ=Al Shati;البوادي=Al Bawadi;الحمدانية=Al Hamdaniyah;الفيصلية=Al Faisaliyah;الرحاب=Al Rehab;الكندرة=Al Kandarah;السامر=Al Samer;الربوة=Al Rabwah;الخالدية=Al Khalidiyah;الزهراء=Al Zahra
+? حيًا في الرياض
+العليا=Olaya;الملقا=Al Malqa;النرجس=Al Narjis;الياسمين=Al Yasmin;النخيل=Al Nakheel;السليمانية=Al Sulaimaniyah;حطين=Hittin;الملز=Al Malaz;النسيم=Al Naseem;العقيق=Al Aqiq;البطحاء=Al Batha;الصحافة=Al Sahafah;قرطبة=Qurtubah;الربيع=Al Rabi;اليرموك=Al Yarmuk;الشفا=Al Shifa;السويدي=Al Suwaidi;غرناطة=Ghirnatah;العارض=Al Arid;إشبيلية=Ishbiliyah
+? شركة سعودية كبيرة
+أرامكو=Aramco;سابك=SABIC;إس تي سي=STC/اس تي سي;المراعي=Almarai;موبايلي=Mobily;الراجحي=Al Rajhi Bank/بنك الراجحي;البيك=Albaik;الخطوط السعودية=Saudia/السعودية;البنك الأهلي=SNB/الأهلي;جرير=Jarir;زين=Zain;الكهرباء السعودية=Saudi Electricity/الكهرباء;بن لادن=Saudi Binladin Group;طيران ناس=flynas/ناس;روشن=Roshn;معادن=Ma'aden;بنده=Panda/باندا;طيران الرياض=Riyadh Air;نادك=Nadec

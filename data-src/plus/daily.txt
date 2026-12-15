@@ -1,0 +1,14 @@
+? !لو بتسافر بكرة، وش أول شي تحطه في الشنطة؟
+ملابس=Clothes/ملابسي;الشاحن=Charger/شاحن;الجواز=Passport/جواز السفر;فرشة الأسنان=Toothbrush/فرشة ومعجون;العطر=Perfume/عطر;ملابس داخلية=Underwear/داخليات;الأدوية=Medicine/دواء/ادوية;السماعات=Headphones/سماعة;الفلوس=Money/فلوس;المنشفة=Towel/فوطة;الجزمة=Shoes/جزمة/حذاء;النظارة=Glasses/نظارة شمسية;اللابتوب=Laptop/لابتوب;بيجامة=Pajamas
+? !لو انطفت الكهرباء في البيت، وش بتسوي؟
+أشغل كشاف الجوال=Turn on the phone flashlight/كشاف/فلاش;أتصل بشركة الكهرباء=Call the electricity company/شركة الكهرباء;أشوف الطبلون=Check the breaker/الطبلون/القاطع;أنام=Sleep/نوم;أطلع برا=Go out/أطلع;أسأل الجيران=Ask the neighbors/الجيران;أنتظر=Wait/انتظر;أشغل شمعة=Light a candle/شمعة;أفتح الشبابيك=Open the windows/الشباك;أسولف مع الأهل=Chat with family/السوالف;أقعد في السيارة=Sit in the car/السيارة
+? !وش تاخذ معك لو انعزمت عند أحد؟
+حلى=Dessert/حلا/كيك;شوكولاتة=Chocolate/شوكولاته;ورد=Flowers/ورود;قهوة=Coffee/قهوة عربية;تمر=Dates;هدية=Gift;معجنات=Pastries/فطاير;بخور=Incense/عود;عصير=Juice/مشروبات;فاكهة=Fruit/فواكه;آيسكريم=Ice cream/ايسكريم;ما آخذ شي=Nothing/ولا شي
+? !لو خلص شحن جوالك وأنت برا، وش بتسوي؟
+أشحن في السيارة=Charge in the car/السيارة;أدور شاحن=Look for a charger/شاحن;باور بانك=Power bank/بطارية متنقلة;أروح كوفي وأشحن=Go to a cafe and charge/كوفي/كافيه;أستلف جوال أحد=Borrow a phone/جوال صديقي;أرجع البيت=Go home/البيت;أشتري شاحن=Buy a charger/اشتري;أعيش بدونه=Live without it/عادي/ولا شي;أنتظر لين أرجع=Wait until I'm home/انتظر
+? !وش يخليك تصحى من النوم بالليل؟
+الحمام=Bathroom/دورة المياه;عطش=Thirst/أشرب موية/العطش;كابوس=Nightmare/حلم;صوت الجوال=Phone noise/الجوال/اتصال;البرد=Cold/برد;الحر=Heat/حر;الجوع=Hunger/جوع;صوت عالي=A loud noise/إزعاج/صوت;بعوضة=A mosquito/ناموسة;صلاة الفجر=Fajr prayer/الفجر;التفكير=Overthinking/القلق/أفكر;بكاء طفل=A crying baby/طفل;ألم=Pain/وجع
+? !وش تسوي لو نسيت اسم شخص وهو قدامك؟
+أقول له يا غالي=Call him a nickname/يا غالي/حبيبي/طال عمرك;أسأله عن اسمه=Ask his name/أسأله;أصرف وما أقول اسمه=Avoid using it/أصرف/أسلك;أسأل أحد ثاني=Ask someone else/أسأل خويي;أقول وش اسمك الكامل=Ask for the full name/الاسم الكامل;أخليه يسجل رقمه=Have them save their number/رقمه;أبتسم=Smile/ابتسامة;أعتذر له=Apologize/اعتذر;أنتظر أحد يناديه=Wait for somebody/انتظر
+? !وش تسوي لو لقيت محفظة في الشارع؟
+أدور صاحبها=Find the owner/صاحبها;أسلمها للشرطة=Hand it to the police/الشرطة;أشوف الهوية=Check the ID/الهوية/البطاقة;أعطيها أقرب محل=Give it to the nearest shop/المحل/البقالة;أتركها مكانها=Leave it there/أخليها;أصورها وأنشرها=Post it online/تويتر/السناب;أتصل على صاحبها=Call the owner/أتصل;أعطيها المسجد=Give to the mosque/المسجد;أنتظر صاحبها=Wait for the owner/انتظر

@@ -1,0 +1,23 @@
+@6
+@21
+@22
+@29
+@31
+@41
+@42
+@43
+@44
+? قدرة أو عنصرًا لزانباكتو في بليتش
+الجليد=Ice/ثلج;النار=Fire/لهب;أوراق الساكورا=Cherry blossom petals/زهور الساكورا/ورد;الوهم=Illusion/الأوهام/التنويم;السم=Poison;الرياح=Wind/هواء;الظل=Shadow/الظلال;قلب الاتجاهات=Inverting directions/عكس الاتجاهات;البرق=Lightning/كهرباء;الموسيقى=Music;زيادة الوزن=Doubling weight/الوزن/الثقل;الموت بضربتين=Death in two hits/ضربتين;يطول ويمتد=Extending blade/التمدد/الطول
+? شخصًا استخدم البانكاي
+إيتشيغو;بياكويا;رينجي;هيتسوغايا;ياماموتو;كينباتشي;روكيا;كيوراكو;أونوهانا;مايوري;سوي فون;كومامورا;أوراهارا;إيكاكو;جين;توسين;شينجي;روز;كينسي
+? عضوًا في الستيرنريتر (فرسان يوهاباخ)
+هاشفالت=Jugram Haschwalth/يوغرام;باز بي=Bazz-B;أسكين=Askin Nakk Le Vaar;بامبيتا=Bambietta Basterbine;ليلي بارو=Lille Barro;جيرارد=Gerard Valkyrie;بيرنيدا=Pernida Parnkgjas;غريمي=Gremmy Thoumeaux;أس نودت=Äs Nödt/اس نوت;كاندس=Candice Catnipp;ليلتوتو=Liltotto Lamperd;جيزيل=Giselle Gewelle;مينينا=Meninas McAllon;ماسك دي ماسكولين=Mask De Masculine/ماسكولين;كانغ دو=Cang Du;كويلغي=Quilge Opie;أوريو
+? شخصًا من الفرقة 11
+كينباتشي;ياتشيرو=Yachiru Kusajishi;إيكاكو;يوميتشيكا=Yumichika Ayasegawa;أراماكي=Makizō Aramaki/ماكيزو
+? شخصًا صار قائد فرقة بعد خيانة آيزن (مو من القادة الأصليين)
+روكيا;شينجي;كينسي;روز;إيسانه=Isane Kotetsu/ايساني;إيبا=Tetsuzaemon Iba
+? مكانًا في مدينة كاراكورا
+مدرسة كاراكورا=Karakura High School/المدرسة/الثانوية;متجر أوراهارا;عيادة كوروساكي=Kurosaki Clinic/العيادة/بيت ايتشيغو;غرفة إيتشيغو=Ichigo's room/خزانة ايتشيغو/غرفته;ضفة النهر=The riverbank/النهر;المقبرة=The cemetery/قبر ماساكي;شقة أوريهيمي=Orihime's apartment/بيت اوريهيمي;سطح المدرسة=The school roof/السطح
+? شخصًا قاتل آيزن
+إيتشيغو;ياماموتو;أوراهارا;إيشين;يوروئيتشي;هيتسوغايا;كيوراكو;سوي فون;شينجي;كومامورا;جين;رينجي

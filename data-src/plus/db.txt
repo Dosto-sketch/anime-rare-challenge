@@ -1,0 +1,50 @@
+? شخصية من قوس السايانز (أول دراغون بول زد)
+غوكو=Goku/قوكو;فيجيتا=Vegeta;راديتز=Raditz;نابا=Nappa;بيكولو=Piccolo;غوهان=Gohan;كريلين=Krillin;يامتشا=Yamcha;تين شين هان=Tien Shinhan;تشاوزو=Chiaotzu;ياجيروبي=Yajirobe;كينغ كاي=King Kai/كايو
+? عضوًا في قوة جينيو
+القائد جينيو=Captain Ginyu/جينيو;ريكوم=Recoome;بيرتر=Burter;جيس=Jeice;غولدو=Guldo
+? شخصًا ظهر في قوس ناميك
+فريزا=Frieza;غوكو;فيجيتا;كريلين;غوهان;بولما=Bulma;بيكولو;زاربون=Zarbon;دودوريا=Dodoria;ديندي=Dende;نيل=Nail;القائد جينيو;ريكوم;الشيخ الأكبر غورو=Grand Elder Guru/غورو
+? شخصية من قوس سيل
+سيل=Cell;غوهان;ترانكس=Trunks;آندرويد 18=Android 18;آندرويد 17=Android 17;آندرويد 16=Android 16;الدكتور جيرو=Dr. Gero;هيركول=Mr. Satan/مستر ساتان;غوكو;فيجيتا;بيكولو;سيل جونيور=Cell Jr.
+? شخصية من قوس ماجين بو
+ماجين بو=Majin Buu/بو;فيجيتا;غوتين=Goten;ترانكس;غوهان;بابيدي=Babidi;دابورا=Dabura;هيركول;فيدل=Videl;سوبريم كاي=Supreme Kai/شين;كيبيتو=Kibito;كيد بو=Kid Buu;سوبر بو=Super Buu;غوتينكس=Gotenks;فيجيتو=Vegito
+? شكلًا من أشكال فريزا
+الشكل الأول=First Form/الاول;الشكل الثاني=Second Form/الثاني;الشكل الثالث=Third Form/الثالث;الشكل الأخير=Final Form/الرابع/النهائي;غولدن فريزا=Golden Frieza/الذهبي;بلاك فريزا=Black Frieza/الأسود;فريزا الآلي=Mecha Frieza/ميكا فريزا
+? مقاتلًا من الكون الحادي عشر أو السادس
+جيرين=Jiren;توبو=Toppo;دايسبو=Dyspo;هيت=Hit;كابا=Cabba;كيل=Kale;كوليفلا=Caulifla;فروست=Frost;بوتامو=Botamo;ماغيتا=Auta Magetta
+? شخصية من قوس غوكو بلاك
+غوكو بلاك=Goku Black;زاماسو=Zamasu;ترانكس;ماي=Mai;غواسو=Gowasu;بيروس=Beerus;ويس=Whis;زينو=Zeno;غوكو;فيجيتا
+? شخصية لها دور في دراغون بول الأصلي (غوكو الصغير)
+غوكو;بولما;يامتشا;كريلين;المعلم روشي=Master Roshi/السلحفاة العبقري;أولونغ=Oolong;بوار=Puar;تشي تشي=Chi-Chi;لانش=Launch;تين شين هان;الملك بيكولو=King Piccolo;تاو باي باي=Mercenary Tao;بيلاف=Emperor Pilaf;ياجيروبي;أوكس كينغ=Ox-King/ملك الثيران
+? شخصية من فيلم برولي أو سوبر هيرو
+برولي=Broly;باراغوس=Paragus;غوغيتا=Gogeta;تشيلاي=Cheelai;ليمو=Lemo;فريزا;غاما 1=Gamma 1/غاما ون;غاما 2=Gamma 2/غاما تو;سيل ماكس=Cell Max;بان=Pan;الدكتور هيدو=Dr. Hedo;ماجينتا=Magenta;غوهان;بيكولو
+? فردًا من عائلة فيجيتا وبولما
+فيجيتا;بولما;ترانكس;بولا=Bulla;تاربل=Tarble;الملك فيجيتا=King Vegeta;الدكتور بريف=Dr. Brief;أم بولما=Mrs. Brief
+? شيئًا تعرفه عن غوكو
+سايان=He is a Saiyan/سايانز;بدلته البرتقالية=His orange gi/البدلة/ملابسه;ياكل كثير=He eats a lot/الأكل/جوعان;كاميهاميها=Kamehameha;اسمه الأصلي كاكاروت=His real name Kakarot/كاكاروت;كان عنده ذيل=He had a tail/الذيل;طاح على رأسه وهو صغير=Hit his head as a baby/ضربة الراس;السحابة الطايرة=Flying Nimbus/السحابة/الغيمة;يحب القتال=He loves fighting/القتال;يخاف من الإبر=He is scared of needles/الإبرة;طيب وساذج=Kind and naive/طيب/بريء
+? شيئًا تعرفه عن فيجيتا
+أمير السايانز=Prince of Saiyans/الأمير;منافس غوكو=Goku's rival/غوكو;مغرور=Proud/الغرور/الكبرياء;زوج بولما=Bulma's husband/بولما;غاليك غن=Galick Gun;فاينل فلاش=Final Flash;فجّر نفسه ضد بو=Sacrificed himself against Buu/التضحية;شعره الواقف=His spiky hair/شعره;غرفة الجاذبية=Training in the gravity room/الجاذبية/التمرين;كان شرير=He started as a villain/شرير;قصير=He is short
+? نجمة أو معلومة عن كرات التنين
+عددها سبع=There are seven/سبعة/7;تطلع شينرون=They summon Shenron/شينرون/التنين;تحقق أمنية=They grant wishes/الامنية;فيها نجوم=They have stars/النجوم;لونها برتقالي=They are orange/برتقالي;تتحول حجر سنة=They turn to stone for a year/الحجر/سنة;رادار يلقاها=The radar finds them/الرادار;صنعها ناميكي=Made by a Namekian/ناميك;ذات الأربع نجوم ذكرى جد غوكو=The four-star ball/أربع نجوم/جد غوكو;تتفرق في العالم=They scatter after a wish/تتفرق
+? أمنية أو شيئًا طلبوه من التنين
+إحياء الميتين=Reviving the dead/يرجعون الموتى/إحياء;الخلود=Immortality/ما يموت;الشباب=Youth/يرجع شاب;أولونغ طلب ملابس داخلية=Oolong's underwear wish/ملابس داخلية;نقل الناس من ناميك=Teleporting everyone off Namek/ناميك;إصلاح الأرض=Restoring the Earth/الأرض;إحياء كريلين=Reviving Krillin/كريلين;حذف القنابل من الآندرويد=Removing the androids' bombs/القنبلة;زيادة قوة بيكولو=Unlocking Piccolo's potential/بيكولو
+? سلاحًا أو شيئًا تستخدمه شخصيات دراغون بول بالقتال أو التنقل
+سيف ترانكس=Trunks' sword/السيف;العصا الطويلة=Power Pole/العصا;السحابة الطايرة=Flying Nimbus/الغيمة;كبسولات بولما=Capsules/الكبسولة;سفينة الفضاء=Spaceship/السفينة;جهاز قياس القوة (السكاوتر)=Scouter/السكاوتر;آلة الزمن=Time machine;الفول السنزو=Senzu bean/سنزو;الملابس الثقيلة=Weighted clothing/الثقل;الدراجة=Motorcycle;حلق البوتارا=Potara earrings/البوتارا/الحلق
+? شخصًا تحول سوبر سايان
+غوكو;فيجيتا;غوهان;ترانكس;غوتين;غوتينكس;فيجيتو;غوغيتا;برولي;غوكو بلاك;كابا;كوليفلا;كيل;باردوك=Bardock
+? شخصًا من البشر يعرف يقاتل في دراغون بول
+كريلين;يامتشا;تين شين هان;المعلم روشي;تشاوزو;ياجيروبي;فيدل;هيركول;تشي تشي;أوب=Uub;تاو باي باي;مجرم الكركي=Master Shen/المعلم شين
+? شريرًا صار طيب أو صار مع الأبطال
+فيجيتا;بيكولو;آندرويد 18;آندرويد 17;ماجين بو;تين شين هان;يامتشا;آندرويد 16;فريزا;برولي;هيت;غاما 2
+? زوجين أو حبيبين في دراغون بول (اكتب واحد منهم)
+غوكو;تشي تشي;فيجيتا;بولما;كريلين;آندرويد 18;غوهان;فيدل;يامتشا
+? طفلًا أو مقاتلًا صغيرًا في دراغون بول
+غوهان;غوتين;ترانكس;بان;مارون=Marron;بولا;ديندي;أوب;تشاوزو
+? فردًا من طرف فريزا أو جيشه
+زاربون;دودوريا;القائد جينيو;ريكوم;بيرتر;جيس;غولدو;كينغ كولد=King Cold;كوي=Cui;فيجيتا;نابا;راديتز;كولر=Cooler;تشيلاي;ليمو;سوربيت=Sorbet
+? ناميكيًا أو كائنًا أخضر في دراغون بول
+بيكولو;ديندي;نيل;كامي=Kami;الشيخ الأكبر غورو;الملك بيكولو;سيل;سلاغ=Lord Slug;كارغو=Cargo;موري=Moori
+? لعبة أو عملًا من دراغون بول
+دراغون بول زد=Dragon Ball Z/زد;دراغون بول سوبر=Dragon Ball Super/سوبر;دراغون بول جي تي=Dragon Ball GT/جي تي;دراغون بول الأصلي=Dragon Ball/دراغون بول;دراغون بول دايما=Dragon Ball Daima/دايما;بودوكاي تينكايتشي=Budokai Tenkaichi;سباركينغ زيرو=Sparking! Zero;فايترز=Dragon Ball FighterZ;زينوفيرس=Xenoverse;كاكاروت=Dragon Ball Z: Kakarot;دوكان باتل=Dokkan Battle;ليجندز=Dragon Ball Legends;فيلم برولي=Dragon Ball Super: Broly;فيلم سوبر هيرو=Dragon Ball Super: Super Hero
+? شخصية مضحكة أو كوميدية في دراغون بول
+هيركول;المعلم روشي;أولونغ;القائد جينيو;ماجين بو;بيروس;كينغ كاي;يامتشا;بيلاف;بوار;غوكو;زينو;ياجيروبي;غريت سايامان=Great Saiyaman

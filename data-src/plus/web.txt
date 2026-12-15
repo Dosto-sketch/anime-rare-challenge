@@ -1,0 +1,83 @@
+? تطبيق سوشال ميديا
+سناب شات=Snapchat/سناب;تيك توك=TikTok;إنستقرام=Instagram/انستا;إكس (تويتر)=X (Twitter)/تويتر/اكس;فيسبوك=Facebook;ثريدز=Threads;لينكد إن=LinkedIn;بنترست=Pinterest;ريديت=Reddit;تمبلر=Tumblr;بلوسكاي=Bluesky;بي ريل=BeReal;كيو زون=Qzone;ماستودون=Mastodon;كلوب هاوس=Clubhouse
+? تطبيق محادثة أو مكالمات
+واتساب=WhatsApp/واتس;تيليجرام=Telegram;ديسكورد=Discord;آي مسج=iMessage;ماسنجر=Messenger;فيس تايم=FaceTime;زووم=Zoom;سكايب=Skype;سيجنال=Signal;فايبر=Viber;إيمو=IMO;تيمز=Microsoft Teams;لاين=LINE;وي تشات=WeChat;بوتيم=Botim;قوقل ميت=Google Meet;بي بي إم=BBM/بلاك بيري مسنجر;إم إس إن=MSN Messenger/الماسنجر القديم
+? ميزة أو شيئًا في سناب شات
+الستريك=Streak/ستريكات/النار;القصة=Story/الستوري;الفلاتر=Filters/العدسات/الفلتر;الخريطة=Snap Map/سناب ماب;الرسايل تختفي=Disappearing messages/تختفي;البتموجي=Bitmoji;الذكريات=Memories;سبوت لايت=Spotlight;السكورة=Snap Score/السكور;تنبيه السكرين شوت=Screenshot alert/سكرين شوت;سناب بلس=Snap Plus;أفضل صديق=Best friends;القروبات=Groups
+? ميزة أو شيئًا في إنستقرام
+الستوري=Stories/القصة;الريلز=Reels;اللايك=Likes;المتابعين=Followers;الدايركت=DMs/الخاص;الهايلايت=Highlights;البوست=Posts/الصور;الفلاتر;البث المباشر=Live/اللايف;الإكسبلور=Explore;الكومنت=Comments/التعليقات;البايو=Bio;التوثيق=Verification badge/العلامة الزرقاء;كلوز فريندز=Close Friends;الحفظ=Saved;الهاشتاق=Hashtag
+? شيئًا تشوفه دايم في تيك توك
+رقصات=Dances/الرقص;تحديات=Challenges/التحدي;طبخ=Cooking;لايف وهدايا=Live gifts/اللايفات/الهدايا;مقاطع مضحكة=Funny clips/ضحك;إعلانات=Ads;بي أو في=POV;أغاني ترند=Trending sounds/الأغاني;قطط=Cats/حيوانات;مراجعات منتجات=Product reviews/المنتجات;مقاطع أفلام=Movie clips/الأفلام;نصايح=Tips/معلومات;قصص ريديت=Reddit stories;مكياج=Makeup;كرة القدم=Football clips
+? شيئًا تسويه في تويتر (إكس)
+تغرد=Tweeting/التغريد;ريتويت=Retweet;لايك=Like;تقرا الأخبار=Reading news/الأخبار;تتابع ناس=Following/المتابعة;ترد على الناس=Replying/الرد;تتهاوش=Arguing/الهوشات;تسوي بلوك=Blocking/البلوك;تدخل مساحة=Spaces/المساحات;تكتب هاشتاق=Using hashtags/هاشتاق;تقتبس=Quote tweet/الاقتباس;تشوف الترند=Checking trends/الترند;تشتكي على شركة=Complaining to companies/الشكوى;استفتاء=Polls/التصويت;تحفظ في المفضلة=Bookmarks;تتابع مباراة=Following matches/المباريات
+? نوع محتوى أو فيديو على يوتيوب
+ألعاب=Gaming/قيمنق;فلوق=Vlog/فلوقات;شروحات=Tutorials/تعليم;بودكاست=Podcast;أغاني=Music videos;طبخ;تحديات;مراجعة أجهزة=Tech reviews/التقنية;وثائقي=Documentary/وثائقيات;ريأكشن=Reaction/ردة فعل;مقالب=Pranks;كرتون أطفال=Kids' cartoons/أطفال;أهداف مباريات=Football highlights/الكورة;قصص رعب=Horror stories/الرعب;رياضة وتمارين=Workouts;شورتس=Shorts;قرآن=Quran;فتح صناديق=Unboxing;أخبار=News
+? يوتيوبر أو صانع محتوى عالمي
+مستر بيست=MrBeast;سبيد=IShowSpeed/آي شو سبيد;بيو دي باي=PewDiePie;كي إس آي=KSI;لوقان بول=Logan Paul;نينجا=Ninja;دود بيرفكت=Dude Perfect;ماركيبلاير=Markiplier;مارك روبر=Mark Rober;إم كي بي إتش دي=MKBHD/ماركيز;جيك بول=Jake Paul;كاي سينات=Kai Cenat;خابي لام=Khaby Lame/خابي;جاك سبتك آي=Jacksepticeye;شراود=Shroud;زاك كينق=Zach King;سايدمن=Sidemen;كيسي نايستات=Casey Neistat;كوكوميلون=CoComelon
+? صانع محتوى أو ستريمر عربي
+أبو فلة=AboFlah;أحمد الشقيري=Ahmad Al Shugairi/الشقيري;بندريتا=BanderitaX;بدر صالح=Bader Saleh;دحومي 999=Da7oomy;فهد سال=Fahad Sal;عمر حسين=Omar Hussein;شونق بونق=Shong Bong/شونق;الدحيح=El Daheeh;أوسمز=oCMz;نور ستارز=Noor Stars;مو فلوقز=Mo Vlogs;أنس مروة=Anas & Asala/انس واصالة;سعودي ريبورترز=Saudi Reporters;مجرم قيمز=Mjrm Games
+? موقع أو منصة بث مباشر أو مشاهدة ستريم
+تويتش=Twitch;كيك=Kick;يوتيوب=YouTube;تيك توك;فيسبوك قيمنق=Facebook Gaming;تروفو=Trovo;ديسكورد;إنستقرام;نيمو=Nimo TV;إكس (تويتر)
+? منصة تتفرج فيها مسلسلات وأفلام
+نتفلكس=Netflix;شاهد=Shahid;ديزني بلس=Disney+/ديزني;أمازون برايم=Prime Video;يوتيوب;أبل تي في=Apple TV+;إتش بي أو ماكس=HBO Max;ستارز بلاي=StarzPlay;أو إس إن=OSN+;كرانشي رول=Crunchyroll;واتش إت=Watch It;تود=TOD;هولو=Hulu;باراماونت بلس=Paramount+;فيو=Viu;ثمانية=Thmanyah
+? تطبيقًا تتسوق منه
+أمازون=Amazon;نون=Noon;شي إن=Shein;تيمو=Temu;علي إكسبرس=AliExpress/علي اكسبريس;نمشي=Namshi;حراج=Haraj;جرير=Jarir;إيباي=eBay;آي هيرب=iHerb;ترنديول=Trendyol;اكسترا=eXtra;نايس ون=Nice One;ستايلي=6thStreet;سلة=Salla;مزاد=Mazad;إيكيا=IKEA;زارا=Zara
+? موقعًا أو تطبيقًا يستخدمه الطلاب
+شات جي بي تي=ChatGPT;قوقل=Google;يوتيوب;بلاك بورد=Blackboard;منصة مدرستي=Madrasati/مدرستي;ويكيبيديا=Wikipedia;تيمز;قوقل ترجمة=Google Translate;كويزلت=Quizlet;كاهوت=Kahoot;حلول=Hulul;كانفا=Canva;دولينقو=Duolingo;كورسيرا=Coursera;قوقل كلاس روم=Google Classroom;فوتو ماث=Photomath;نون أكاديمي=Noon Academy;خان أكاديمي=Khan Academy
+? شيئًا يخليك تسوي بلوك أو أنفولو لأحد
+إزعاج=Annoying messages/مزعج;كلام وصخ=Bad language/سب/قلة أدب;ينشر كثير=Posts too much/كثرة النشر;سبام وإعلانات=Spam and ads/الإعلانات;نصاب=A scammer/نصب;تخاصمنا=We fought/زعلنا;يتدخل بحياتي=Nosy/ملقوف;حرق مسلسل أو فيلم=Spoilers/الحرق;ما يرد=Never replies;حسابه وهمي=Fake account/وهمي;يتمصلح=Uses people;سلبي=Negative/سلبية;عنصري=Racist/تعصب
+? سببًا يخلي الفيديو ينتشر (ترند)
+مضحك=Funny/الضحك;غريب=Weird;أغنية ترند=Trending sound/الصوت;شخص مشهور=A celebrity/مشهور;قصير=Short;موقف محرج=An embarrassing moment/إحراج;هوشة أو خلاف=A fight/فضيحة;طفل أو حيوان=A baby or animal/قطة/طفل;مؤثر=Emotional/محزن;معلومة جديدة=New information/معلومات;تحدي=A challenge;عنوان جذاب=A catchy title/العنوان;وقت النشر=Timing/الحظ;خبر=Breaking news
+? اختصارًا أو كلمة من كلام الإنترنت
+لول=LOL;ترند=Trend;سبويلر=Spoiler/حرق;ميمز=Memes/ميم;بلوك=Block;كرنج=Cringe;بث=Stream/ستريم;نوب=Noob;جي جي=GG;إيه إف كي=AFK;فلكس=Flex;سيجما=Sigma;سكيبيدي=Skibidi;ريز=Rizz;تاق=Tag;هيتر=Hater;فيك=Fake;كلاتش=Clutch;أو إم جي=OMG;بي تي دبليو=BTW;دي إم=DM
+? إيموجي يستخدمونه الناس كثير
+وجه يضحك ويبكي=Face with tears of joy/يضحك/الضحك;قلب أحمر=Red heart/القلب/قلب;نار=Fire;جمجمة=Skull;يدين دعاء=Folded hands/دعاء/يدين;وجه يبكي=Crying face/يبكي;وجه بعيون قلوب=Heart eyes/عيون قلوب;إبهام لفوق=Thumbs up/لايك;وردة=Rose;نظارات شمسية=Sunglasses/نظارة;عيون=Eyes;قلب مكسور=Broken heart;تصفيق=Clapping;مهرج=Clown;وجه تفكير=Thinking face/يفكر;وجه معصب=Angry face/معصب;قبلة=Kiss/بوسة;وجه يذوب=Melting face
+? ميمز مشهور أو شخصية ميمز
+دوج=Doge/الكلب دوج;بيبي الضفدع=Pepe the Frog/الضفدع;القطة المعصبة=Grumpy Cat/القطة;تشاد=Chad;ووجاك=Wojak;ترول فيس=Trollface;دريك=Drake meme;الرجل يلتفت لبنت ثانية=Distracted boyfriend;ريك رول=Rickroll;هارولد=Hide the Pain Harold;سبونج بوب=SpongeBob memes;نيان كات=Nyan Cat;ذس إز فاين=This is fine;سوكسس كيد=Success Kid;قيقا تشاد=GigaChad;سكيبيدي تويلت=Skibidi Toilet;بيبي شارك=Baby Shark
+? تطبيقًا حكوميًا أو خدمي تستخدمه في السعودية
+أبشر=Absher;توكلنا=Tawakkalna;نفاذ=Nafath;صحتي=Sehhaty;ناجز=Najiz;بلدي=Balady;قوى=Qiwa;نسك=Nusuk;حساب المواطن=Citizen Account;جدارات=Jadarat;إيجار=Ejar;كلنا أمن=Kollona Amn;إحسان=Ehsan;التأمينات=GOSI;سكني=Sakani;موعد=Mawid
+? تطبيق مواصلات أو خرائط أو سفر
+أوبر=Uber;كريم=Careem;قوقل ماب=Google Maps;بولت=Bolt;جيني=Jeeny;بوكينق=Booking.com/بوكنق;المسافر=Almosafer;ويز=Waze;خرائط أبل=Apple Maps;إير بي إن بي=Airbnb;جاذر إن=Gathern/قاذر ان;ان درايف=inDrive;سكاي سكانر=Skyscanner;درب=Darb;تريب أدفايزر=Tripadvisor;أجودا=Agoda;رحلات=Rehlat
+? تطبيق توصيل أكل أو طلبات
+هنقرستيشن=HungerStation/هنقر;جاهز=Jahez;كيتا=Keeta;مرسول=Mrsool;نينجا=Ninja (delivery);ذا شيفز=The Chefz/شفز;تويو=ToYou;طلبات=Talabat;نعناع=Nana;كريم;أوبر إيتس=Uber Eats;دليفرو=Deliveroo;شقردي=Shgardi;ماكدونالدز=McDonald's app
+? لعبة جوال مشهورة
+ببجي=PUBG Mobile/ببجي موبايل;كلاش رويال=Clash Royale;كاندي كراش=Candy Crush/كاندي;كلاش أوف كلانس=Clash of Clans;سبواي سيرفرز=Subway Surfers/صب واي;براول ستارز=Brawl Stars;لودو=Ludo Star;روبلوكس=Roblox;أمونق أس=Among Us/امونق اس;تمبل رن=Temple Run;أنقري بيردز=Angry Birds/الطيور الغاضبة;يلا لودو=Yalla Ludo;فري فاير=Free Fire;فلابي بيرد=Flappy Bird;فروت نينجا=Fruit Ninja;بوكيمون قو=Pokémon GO;جواكر=Jawaker;8 بول=8 Ball Pool;إي فوتبول=eFootball/بيس;ماين كرافت=Minecraft
+? لعبة أونلاين تلعبها مع أصحابك
+فورتنايت=Fortnite;ببجي;كول أوف ديوتي=Call of Duty/وارزون/كود;فالورانت=Valorant;روكيت ليق=Rocket League;ماين كرافت;روبلوكس;فيفا (إف سي)=EA FC (FIFA)/فيفا;أوفرواتش=Overwatch;أبكس=Apex Legends;قراند أونلاين=GTA Online/قراند;ليق أوف ليجندز=League of Legends/لول;كاونتر سترايك=Counter-Strike/سي اس;رينبو سكس=Rainbow Six Siege;أمونق أس;فول قايز=Fall Guys;مارفل رايفلز=Marvel Rivals;ديد باي ديلايت=Dead by Daylight;دوتا=Dota 2;آرك=ARC Raiders
+? تطبيق بودكاست أو موسيقى أو صوتيات
+سبوتيفاي=Spotify;أنغامي=Anghami/انقامي;أبل ميوزك=Apple Music;ساوند كلاود=SoundCloud;يوتيوب ميوزك=YouTube Music;ديزر=Deezer;شازام=Shazam;ثمانية;أبل بودكاست=Apple Podcasts;أوديبل=Audible;قوقل بودكاست=Google Podcasts;مكس كلاود=Mixcloud;تايدل=Tidal;كاست بوكس=Castbox
+? بودكاست أو برنامج عربي على الإنترنت
+فنجان=Finjan;ثمانية;سوالف بزنس=Swalif Business;الدحيح;كرسي الإثنين=Monday Chair;بودكاست مربع=Mo3 podcast/المربع;جناية=Jinaya;سقراط=Socrates;خواطر=Khawatir;إيش اللي=Eysh Elly;لا يكثر=La Yekthar;ع الطاير=3al6ayer;بدون ورق=Bidoon Waraq;سين=Seen (TV show)
+? موقعًا مشهورًا تفتحه من المتصفح
+قوقل;يوتيوب;ويكيبيديا;فيسبوك;أمازون;إكس (تويتر);ريديت;إنستقرام;ياهو=Yahoo;بينج=Bing;شات جي بي تي;نتفلكس;لينكد إن;إيباي;حراج;كورة=Kooora;سبق=Sabq;آي إم دي بي=IMDb;ستاك أوفرفلو=Stack Overflow;جيت هاب=GitHub
+? موقعًا أو شيئًا كان مشهورًا في الإنترنت قديمًا
+الماسنجر (إم إس إن)=MSN/ماسنجر/MSN;المنتديات=Forums/منتدى;ياهو;ماي سبيس=MySpace;هوتميل=Hotmail;البالتوك=Paltalk/بالتوك;بلاك بيري مسنجر=BlackBerry Messenger/بلاك بيري;آسك=Ask.fm/اسك;كيك مسنجر=Kik;باث=Path;فاين=Vine;فلاش قيمز=Flash games/ألعاب فلاش;لايم واير=LimeWire;هاي فايف=hi5;الشات الكتابي=IRC chat/شات;مكتوب=Maktoob;قوقل بلس=Google Plus;تمبلر;بلوتوث=Bluetooth sharing
+? سببًا يخليك تحذف تطبيق
+ما أستخدمه=I don't use it/ما استخدمه;المساحة=Storage/ياخذ مساحة;إعلانات كثيرة=Too many ads/الإعلانات;يضيع وقتي=Wastes my time/إدمان;يعلق=It crashes/بطيء;بفلوس=Costs money/اشتراك;إشعارات كثيرة=Too many notifications/الإشعارات;ممل=Boring;لقيت أحسن=Found a better one/البديل;خصوصية=Privacy;البطارية=Drains battery;اختبارات=Exams/الدراسة;محتواه سيئ=Bad content
+? حيلة نصب مشهورة على الإنترنت
+رسالة البنك المزيفة=Fake bank message/البنك;رابط وهمي=Fake link/رابط;ربحت جائزة=You won a prize/جائزة/مبروك فزت;طلب رمز التحقق=Asking for OTP/الرمز/الكود;متجر وهمي=Fake store/موقع وهمي;شحنة معلقة=Pending parcel/سمسا/البريد;استثمار وهمي=Fake investment/التداول/عملات;وظيفة وهمية=Fake job/وظيفة;انتحال شخصية صديق=Impersonating a friend/صديقك;بيع حسابات ألعاب=Game account scams/الحسابات;تأجير شقة وهمية=Fake rental/شقة;تبرعات وهمية=Fake donations/التبرعات;دعم فني مزيف=Fake tech support
+? شيئًا يسويه مشهور السوشال عشان يكسب فلوس
+إعلانات=Ads;لايفات وهدايا=Live gifts/الهدايا/اللايف;يبيع منتجاته=Selling his products/متجر;يوتيوب;تغطيات محلات=Store coverage/التغطية;اشتراكات=Subscriptions;كود خصم=Discount code/الكود;بيع ملابس=Merch/براند;حضور فعاليات=Event appearances/الفعاليات;رعاية=Sponsorship/سبونسر;دورات=Courses;كتاب=A book;تمثيل=Acting;عمولة=Affiliate marketing/التسويق بالعمولة
+? صفة أو عادة سيئة على السوشال
+التنمر=Bullying;نشر الإشاعات=Spreading rumors/الإشاعات;الهياط=Showing off/المهايط;السب=Insults/القذف;التصوير بدون إذن=Filming without permission/التصوير;التجسس=Stalking/المراقبة;الكذب=Lying;المقارنة بالناس=Comparing yourself/المقارنة;الإدمان=Addiction/السهر;التعصب=Fanaticism;سرقة المحتوى=Stealing content/السرقة;انتحال الشخصية=Impersonation;السبام=Spam;التصوير وأنت تسوق=Filming while driving
+? شيئًا تحطه في البايو أو بروفايلك
+الاسم=Name/اسمي;العمر=Age;المدينة=City;صورة=Photo;آية أو دعاء=A verse or prayer/دعاء/اية;النادي اللي تشجعه=Your team/النادي;رابط حساب ثاني=Link;وظيفتك=Job/الشغل;اقتباس=A quote/حكمة/شعر;إيموجي=Emojis;البرج=Star sign;تاريخ الميلاد=Birthday;الجامعة أو التخصص=University or major/التخصص;هوايتك=Hobby;علم السعودية=Saudi flag/العلم;رقم التواصل=Contact info/للتواصل
+? نوع كلمة سر أو غلطة يسوونها الناس فيها
+123456=123456/الأرقام المتسلسلة;تاريخ الميلاد;رقم الجوال=Phone number;الاسم;اسم الحبيب أو الولد=A loved one's name/اسم ولدي;password=password/باسورد;نفس الرقم لكل الحسابات=Same password everywhere/نفس الباسورد;سنة الميلاد=Birth year;قصيرة=Too short;0000=0000/1234;مكتوبة بورقة=Written on paper;يعطونها لغيرهم=Sharing it
+? شيئًا يطلبه منك الموقع قبل ما تدخل
+الإيميل=Email/البريد;الرقم السري=Your password/الباسورد;رقم الجوال;رمز التحقق=Verification code/الكود;أنا لست روبوت=I'm not a robot/كابتشا;الموافقة على الكوكيز=Accept cookies/الكوكيز;الموافقة على الشروط=Terms and conditions/الشروط;الاسم;العمر;اختيار اللغة=Language;اشتراك=Subscription/الدفع;السماح بالإشعارات=Allow notifications/الإشعارات;الموقع=Location/موقعك;إغلاق مانع الإعلانات=Disable ad blocker
+? مجال أو وظيفة طلعت بسبب الإنترنت
+يوتيوبر=YouTuber;مؤثر=Influencer/مشهور سناب;ستريمر=Streamer;مبرمج تطبيقات=App developer/مبرمج;مندوب توصيل=Delivery driver/توصيل;مدير حسابات تواصل=Social media manager/سوشال ميديا;مصمم مواقع=Web designer/مصمم;مونتير=Video editor;لاعب إلكتروني محترف=Esports player/لاعب محترف;أمن سيبراني=Cybersecurity;تسويق إلكتروني=Digital marketer/مسوق;متجر إلكتروني=Online store owner/تاجر الكتروني;محلل بيانات=Data analyst;كاتب محتوى=Content writer;بودكاستر=Podcaster;متداول عملات=Crypto trader
+? حدثًا أو تحديًا انتشر في الإنترنت
+تحدي دلو الثلج=Ice Bucket Challenge/الثلج;قانقنام ستايل=Gangnam Style/قانقام;تحدي المانيكان=Mannequin Challenge/المانيكان;هارلم شيك=Harlem Shake;الفستان الأزرق والذهبي=The dress/الفستان;تحدي كيكي=Kiki Challenge/كيكي;سكويد قيم=Squid Game;صورة البيضة=World record egg/البيضة;تحدي القرفة=Cinnamon Challenge;بوكيمون قو;رقصة الونزدي=Wednesday dance/وينزدي;شوكولاتة دبي=Dubai chocolate;لابوبو=Labubu;فلتر جيبلي=Ghibli filter/جيبلي;لعبة وردل=Wordle
+? شيئًا يخص قناة يوتيوب
+مشتركين=Subscribers/سبسكرايب;مشاهدات=Views;لايك;تعليقات=Comments/كومنت;جرس التنبيهات=Notification bell/الجرس;صورة مصغرة=Thumbnail/ثمنيل;عنوان=Title;إعلانات;بث مباشر على القناة=Live stream/بث مباشر/لايف;شورتس;درع الذهب=Gold play button/الدرع;مونتاج=Editing;قائمة تشغيل=Playlist/بلاي ليست;وصف=Description/الوصف;انترو=Intro;كوبي رايت=Copyright strike/حقوق;ديسلايك=Dislike
+? شيئًا من ميزات واتساب
+الصوتيات=Voice notes/فويس/البصمة;القروبات=Groups;المكالمات=Calls;الحالة=Status/الستوري;الصح الأزرق=Blue ticks/الصحين;آخر ظهور=Last seen;الملصقات=Stickers/ستيكر;حذف الرسالة=Delete message;البلوك;مشاركة الموقع=Share location/اللوكيشن;واتساب ويب=WhatsApp Web;النسخ الاحتياطي=Backup;إرسال الصور=Sending photos/الصور;القنوات=Channels;الرسايل المختفية=Disappearing messages;مكالمة الفيديو=Video call;الأرشيف=Archive
+
+? كلمة تسمعها من الستريمرز وقت البث
+سبسكرايب=Subscribe/اشتركوا;لايك;دونيشن=Donation/تبرع/دعم;جي جي;كلاتش;لاق=Lag/لاقات;الشات=Chat/شات;قيفاواي=Giveaway/قيف اواي;نوب;تايم آوت=Timeout/تايم اوت;باند=Ban/مبند;هيدشوت=Headshot;كليب=Clip;ريد=Raid;إيموت=Emote;رانك=Rank;وراك وراك=Behind you/وراك
+? سببًا يخليك تسهر على الجوال
+سناب شات;تيك توك;سوالف مع الأصحاب=Chatting with friends/الأصدقاء/سوالف;مسلسل=A series/فيلم;لعبة=A game/ألعاب;يوتيوب;ما فيه نوم=Can't sleep/الأرق;مباراة=A match;هوشة في تويتر=Twitter drama/تويتر;أنمي=Anime;اختبار بكرة=Exam tomorrow/المذاكرة;التسوق=Shopping;خبر عاجل=Breaking news/الأخبار;مكالمة=A phone call;بودكاست=Podcast listening
+? شيئًا تسأل عنه قوقل أو الذكاء الاصطناعي دايم
+الطقس=Weather;معنى كلمة=Word meaning/معاني;ترجمة=Translating;أعراض مرض=Symptoms/مرض/وجع;نتيجة مباراة=Match score/المباريات;حل واجب=Homework answer/الواجب;وصفة طبخ=Recipe/طبخة;أقرب مطعم=Nearest restaurant/مطعم;سعر شي=Price of something/السعر;سعر الدولار=Exchange rate/العملات;مواعيد الصلاة=Prayer times/الصلاة;كم عمر مشهور=A celebrity's age/عمر الفنان;كيف أسوي شي=How to do something/كيف;موعد الإجازة=Holiday dates/الإجازة/العيد;تصليح جهاز=Fixing a device

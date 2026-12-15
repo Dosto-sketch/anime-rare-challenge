@@ -30,7 +30,7 @@ export const E = {
   "cap_n_cook": ["كابتن كوك", "Cap'n Cook", 52, ["capn cook","cap'n cook","captain cook","كابتن كوك"]],
   "saul_goodman": ["سول غودمان", "Saul Goodman", 52, ["saul goodman","سول غودمان","جيمي ماكغيل"]],
   "the_chicken_man": ["رجل الدجاج", "The Chicken Man", 42, ["chicken man","the chicken man","رجل الدجاج"]],
-  "the_disappearer": ["صاحب الاختفاء", "The Disappearer", 30, ["disappearer","the disappearer","ed","ايد","صاحب الاختفاء"]],
+  "the_disappearer": ["صاحب الاختفاء","The Disappearer", 30, ["disappearer","the disappearer","ed","ايد","صاحب الاختفاء"]],
   "los_pollos_hermanos": ["لوس بويوس هيرمانوس", "Los Pollos Hermanos", 100, ["los pollos","pollos hermanos","los pollos hermanos","لوس بويوس","مطعم الدجاج","بويوس"]],
   "the_rv": ["الكرفان", "The RV", 90, ["rv","the rv","krystal ship","الكرفان","الكرافان","كرفان"]],
   "superlab": ["المختبر تحت الأرض", "Superlab", 69, ["superlab","lab","المختبر","المعمل"]],

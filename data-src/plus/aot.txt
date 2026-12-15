@@ -1,0 +1,21 @@
+@17
+@19
++ كيث شاديس
+@23
+- بوركو
++ فلوك=Floch Forster
+@25
++ يلينا;هيتش;أنيانكوبون=Onyankopon;كيومي أزومابيتو;ريكو;كارينا براون=Karina Braun
+@30
+@49
++ كارينا براون
+@54
+@58
++ إيزابيل;فارلان
+@66
+@67
+@79
+? قدرة يملكها أحد العمالقة التسعة
+تصلب الجلد=Hardening/تصليب الجلد/التصلب;الانفجار عند التحول=Transformation blast/الانفجار;رمي الصخور=Throwing boulders/رمي الحجارة;إطلاق البخار الحارق=Releasing steam/البخار;التحكم بالعمالقة بالصرخة=Commanding Titans with a scream/الصرخة/التحكم بالعمالقة;محو الذاكرة=Erasing memories/مسح الذاكرة;رؤية المستقبل=Seeing future memories/رؤية الذكريات;صناعة أسلحة من الجسد=Creating weapons/صنع الأسلحة;السرعة والمخالب=Speed and claws/السرعة;حمل المدافع على الظهر=Carrying artillery/حمل الأسلحة;التجدد السريع=Regeneration/الشفاء/التجدد
+? شيئًا كان ممنوعًا أو مخفيًا عن سكان الأسوار
+البشر موجودين خارج الأسوار=Humanity survives outside the walls/في ناس برا/وجود بشر خارج الأسوار;البحر=The sea exists/المحيط;العمالقة أصلهم بشر=Titans are humans/العمالقة بشر;العمالقة داخل الأسوار=Titans inside the walls/الأسوار فيها عمالقة;محو ذاكرة الناس=Their memories were erased/مسح الذاكرة;الملك الحقيقي=The true royal family/العائلة المالكة الحقيقية/عائلة ريس;الأسلحة المتطورة=Advanced weapons/الأسلحة

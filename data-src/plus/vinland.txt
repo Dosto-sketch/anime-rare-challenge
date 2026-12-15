@@ -1,0 +1,56 @@
+? شخصًا كان حاضرًا يوم مات ثورز
+ثورفين=Thorfinn;أسكيلاد=Askeladd;بيورن=Bjorn;ليف إريكسون=Leif Ericson/ليف;آري=Ari;ثورز=Thors
+? رجلًا من عصابة أسكيلاد
+بيورن;ثورفين;تورغريم=Torgrim;أتلي=Atli;الأذن=Ear;أسكيلاد
+? شخصًا صار عبدًا في فترة من القصة
+ثورفين;إينار=Einar;أرنهيد=Arnheid;غاردار=Gardar;باتر=Pater;هوردالاند=Hordaland;أم أسكيلاد (ليديا)=Lydia/أم اسكيلاد
+? سلاحًا يقاتل به المحاربون في فينلاند ساغا
+الخنجر=Dagger/خنجر/الخناجر;الفأس=Axe/فأس;السيف=Sword/سيف;الرمح=Spear/رمح;القوس والسهم=Bow and arrow/القوس/السهام;قوس هيلد النشاب=Hild's crossbow/النشاب;القبضات=Fists/اليد/البوكس;الصخور=Rocks/حجر/الحجارة;الدرع الخشبي=Shield/الدرع/الترس;المنجنيق=Catapult
+? شعبًا أو قومًا ظهر في فينلاند ساغا
+الدنماركيون=Danes/الدنمارك;الإنجليز=English/الانجليز;الآيسلنديون=Icelanders/ايسلندا;الويلزيون=Welsh/ويلز;النرويجيون (النورس)=Norse/النرويج;الفرانك=Franks/فرنسا;سكان فينلاند الأصليون (لنو)=Lnu/الهنود/السكان الاصليين;الجومسفايكنغ=Jomsvikings;البيزنطيون=Byzantines/الروم
+? شغلة سواها ثورفين وإينار في المزرعة
+قطع الأشجار=Cutting down trees/الشجر/الأشجار;اقتلاع جذوع الشجر=Pulling out stumps/الجذوع;حرث الأرض=Plowing the field/الحراثة/الحرث;زراعة القمح=Sowing wheat/القمح/الزراعة;حصاد القمح=Harvesting wheat/الحصاد;نقل الموية=Carrying water/الموية/السقاية;إزالة الصخور=Clearing rocks/الصخور/الحجارة;العناية بالحصان=Looking after a horse/الحصان
+? سببًا غيّر ثورفين وخلاه يترك العنف
+موت أسكيلاد=Askeladd's death/اسكيلاد مات;كلام أبوه ثورز=His father's words/أبوه/ثورز;كوابيس الناس اللي قتلهم=Nightmares of those he killed/الكوابيس/الأحلام;صداقته مع إينار=His friendship with Einar/اينار;حياة العبودية=Life as a slave/العبودية;الشغل في الزراعة=Farming/المزرعة;موت أرنهيد=Arnheid's death/ارنهيد;الندم=Guilt/تأنيب الضمير;فقد هدف الانتقام=Losing his revenge/الانتقام
+? مشهدًا مشهورًا من فينلاند ساغا
+موت ثورز بالسهام=Thors' death/موت ثورز;أسكيلاد يقطع رأس الملك=Askeladd beheads King Sweyn/قتل الملك;ثورفين يستحمل مئة ضربة=Thorfinn takes a hundred punches/100 ضربة/مية بوكس;جملة «ما عندي أعداء»=I have no enemies/لا أعداء لي/ما عندي اعداء;ثوركل على جسر لندن=Thorkell at London Bridge/جسر لندن;كانوت يتغير بعد موت راغنار=Canute's transformation/تحول كانوت;موت أسكيلاد;ثورفين يقاتل ثوركل=Thorfinn vs Thorkell/قتال ثوركل;كابوس الجثث=The nightmare of corpses/الكابوس;موت أرنهيد
+? شخصًا كان قريبًا من الأمير كانوت أو خدمه
+راغنار=Ragnar;ثوركل=Thorkell;الراهب ويليبالد=Willibald/ويليبالد;أسكيلاد;ثورفين;وولف=Wulf;فلوكي=Floki;أسغير=Asgeir
+? شخصية من أحداث حرب البلطيق (بعد المزرعة)
+غارم=Garm;فاغن=Vagn;بالدر=Baldr;فلوكي;ثوركل;هيلد=Hild;غودريد=Gudrid;سيغورد=Sigurd;كارلي=Karli;ثورفين;إينار
+? شخصًا تزوج أو عاش قصة حب في فينلاند ساغا
+ثورفين;غودريد;سيغورد;يلفا=Ylva;أرنهيد;كيتيل=Ketil;غاردار;إينار;هيلغا=Helga;ثورز;هاتاي=Hatay
+? شيئًا معروفًا عن حياة الفايكنغ
+السفن الطويلة=Longships/السفن/القوارب;الغزو والنهب=Raiding/النهب/الغزو;بيع العبيد=Slave trading/العبيد;القتال بالفؤوس=Fighting with axes/الفأس;الإبحار لأراضي جديدة=Exploring new lands/الاستكشاف/السفر;التجارة=Trade/البيع;المبارزات=Duels/المبارزة/القتال;الموت في المعركة شرف=Dying in battle is an honor/الشرف/فالهالا;الصيد=Fishing and hunting/صيد السمك
+? شخصية في فينلاند ساغا لها أصل في التاريخ الحقيقي
+كانوت=Canute;ليف إريكسون;ثورفين;الملك سوين=King Sweyn/سوين;ثوركل;غودريد;هارالد=Harald;إدموند=Edmund Ironside;إيثيلريد=Ethelred/اثيلريد;إدريك=Eadric Streona
+? هدفًا أو قاعدة كان يبيها ثورفين في فينلاند
+أرض بلا حرب=A land without war/بدون حرب/السلام;بلا عبودية=No slavery/بدون عبيد/الحرية;بلا سيوف=No swords/بدون سلاح/ممنوع السلاح;زراعة القمح;صداقة مع السكان الأصليين=Peace with the natives/السكان الأصليين;ملجأ للناس الهاربين=A refuge for people/ملجأ/اللاجئين;الكل يشتغل ويتساوى=Everyone works as equals/المساواة
+? معلومة تعرفها عن ثوركل
+ضخم وطويل=He is a giant/ضخم/طويل/عملاق;يحب القتال=He loves fighting/القتال/الحرب;قوته مو طبيعية=Superhuman strength/القوة/قوي;ثورفين قطع أصابعه=Lost fingers to Thorfinn/أصابعه;انفقعت عينه=Lost an eye/عينه;عم أم ثورفين=Uncle of Thorfinn's mother/قريب ثورفين;يرمي رماح وصخور=Throws spears and rocks/الرمح;كان من الجومسفايكنغ=A former Jomsviking/جومسفايكنغ;يستخدم فأسين=Fights with two axes/فأسين/الفأس;انضم لكانوت=He joined Canute/كانوت
+? معلومة تعرفها عن أسكيلاد
+قتل ثورز=He killed Thors/قتل أبو ثورفين;أصله من ويلز=Half Welsh/ويلز/ويلزي;أمه كانت جارية=His mother was a slave/أمه;قتل الملك سوين=He killed King Sweyn/قتل الملك;ذكي ومخطط=A clever planner/ذكي/الذكاء;قتل أبوه=He killed his father/أبوه;يكره الدنماركيين=He hated the Danes/الدنمارك;ضحى بنفسه لكانوت=He sacrificed himself for Canute/ضحى/كانوت;اسمه الحقيقي لوسيوس أرتوريوس=Lucius Artorius Castus/ارتوريوس;يبارز ثورفين=He dueled Thorfinn/المبارزة
+? معلومة تعرفها عن الأمير كانوت
+كان خجول وما يتكلم=He was shy/خجول/هادي;شكله يشبه البنات=He looked feminine/جميل/الشعر الطويل;صار ملك إنجلترا والدنمارك=He became king/ملك;يحب الطبخ=He likes cooking/الطبخ;راغنار رباه=Raised by Ragnar/راغنار;يشوف رأس أبوه يكلمه=Sees his father's head/رأس أبوه;يبي يبني أرض سلام=Wants a paradise on earth/السلام;سمم أخوه=Poisoned his brother/أخوه/هارالد;صار قاسي بعدين=He became ruthless/قاسي;أخذ مزرعة كيتيل=Attacked Ketil's farm/المزرعة
+? معلومة تعرفها عن إينار
+صديق ثورفين=Thorfinn's best friend/ثورفين;مزارع=A farmer/الزراعة;إنجليزي=English/انجلترا;أهله انقتلوا بالغزو=His family was killed/أمه وأخته;انباع كعبد=Sold as a slave/عبد;حب أرنهيد=He loved Arnheid/ارنهيد;يكره الحرب=He hates war/الحرب;راح مع ثورفين لفينلاند=Went to Vinland/فينلاند;قوي وطويل=Big and strong/قوي
+? شخصًا عاش أو اشتغل في مزرعة كيتيل أو حولها
+كيتيل;ثورغيل=Thorgil;أولمار=Olmar;سفيركر=Sverkel/أبو كيتيل/سفيركل;أرنهيد;باتر;الثعبان=Snake/سنيك;ثورفين;إينار;الثعلب=Fox;الغرير=Badger
+? غرضًا تحتاجه عشان تبني حياة في فينلاند
+سفينة=A ship/السفن;بذور قمح=Wheat seeds/البذور/القمح;أدوات زراعة=Farming tools/المحراث/الأدوات;حيوانات=Livestock/الأبقار/الغنم/المواشي;أخشاب للبيوت=Timber/الخشب/بيوت;ماء نظيف=Fresh water/الماء;ناس تثق فيهم=People you trust/الناس/أصدقاء;أكل للشتاء=Winter food/الأكل/الطعام;فأس للشجر=An axe/الفأس;ملابس ثقيلة=Warm clothes/الملابس/الفرو
+? شخصًا يكره القتال أو يبي السلام
+ثورفين;ثورز;إينار;ليف إريكسون;الراهب ويليبالد;غودريد;باتر;أرنهيد
+? شيئًا تشوفه في قرية ثورفين بآيسلندا
+الثلج=Snow/الثلوج;السفن=Ships/السفينة;الأغنام=Sheep/الغنم/الخرفان;البحر=The sea;بيوت الخشب والعشب=Turf houses/البيوت;قصص ليف عن فينلاند=Leif's stories/القصص;صيد السمك=Fishing/السمك;عبد هارب=The runaway slave/العبد;الأولاد يلعبون حرب=Children playing war/الأطفال
+? طفلًا أو شخصية شفناها وهي صغيرة
+ثورفين;كانوت;يلفا;كارلي;بالدر;هيلد;غودريد;أسكيلاد;آري
+? أقوى مقاتل برأيك في فينلاند ساغا
+ثورز;ثوركل;ثورفين;أسكيلاد;غارم;الثعبان;فاغن;ثورغيل;بيورن;هيلد
+? مدينة أو مكانًا له اسم في فينلاند ساغا
+لندن=London/جسر لندن;يورك=York;يلينغ=Jelling/جيلينغ;غينزبورو=Gainsborough;جومسبورغ=Jomsborg;ويلز (بريكنوك)=Brycheiniog (Wales)/ويلز;القسطنطينية (ميكلاغارد)=Miklagard (Constantinople)/ميكلاغارد/القسطنطينية;فينلاند=Vinland;جزر فارو=Faroe Islands;غرينلاند=Greenland
+? معلومة تعرفها عن ثورز
+أبو ثورفين=Thorfinn's father/أبوه;أقوى محارب في الجومسفايكنغ=Strongest of the Jomsvikings/الجومسفايكنغ/أقوى محارب;لقبه ترول جوم=The Troll of Jom/ترول;ترك الحرب=He deserted the war/ترك القتال/هرب;مات بالسهام=He was killed by arrows/السهام;قال ما أحد يحتاج سيف=A true warrior needs no sword/لا تحتاج سيف/السيف;ضحى عشان ولده والقرية=He died to save his son/ضحى;زوجته هيلغا=His wife Helga/هيلغا;يهزم بيديه بدون سلاح=He fights bare-handed/بيديه
+? معلومة تعرفها عن هيلد
+ثورفين قتل أبوها=Thorfinn killed her father/أبوها;تبي تنتقم=She wants revenge/الانتقام;صيادة=She is a hunter/الصيد;معها قوس نشاب=She uses a crossbow/القوس/النشاب;مخترعة وتصلح أشياء=She is an inventor/اختراع/مهندسة;تراقب ثورفين=She watches Thorfinn/المراقبة;راحت معهم فينلاند=She joined the voyage/فينلاند;تلبس جلد دب=She wears a bear pelt/الدب/الفرو
+? غرضًا له قيمة في قصة فينلاند ساغا
+خنجر ثورز=Thors' dagger/الخنجر;تاج الملك=The king's crown/التاج;قرون النروال=Narwhal horns/القرون/وحيد القرن البحري;القمح=Wheat/بذور القمح;سفينة ليف=Leif's ship/السفينة;سيف=A sword/السيف;طوق العبد=The slave collar/الطوق;الفأس=Axe

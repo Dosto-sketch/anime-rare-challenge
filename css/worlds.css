@@ -117,6 +117,10 @@ body:has(.front) .backdrop { position: absolute; inset: 0 0 auto; height: 100vh;
 [data-world="brands"] { --sheet: #fbfaf6; --ink: #1b1b1b; --muted: #58564f; --accent: #a8330a; --accent-ink: #fff8f2; --fd: "Cairo"; --fw: 900; --fl: "Space Mono"; --tex: repeating-linear-gradient(transparent 0 30px, rgba(0, 0, 0, .06) 30px 31px); }
 [data-world="animals"] { --sheet: #e6e0c2; --ink: #27301a; --muted: #586040; --accent: #75430c; --accent-ink: #fff7e6; --fd: "Lemonada"; --fw: 700; --fl: "Special Elite"; --fs: 0.94; --tex: var(--grain); }
 [data-world="science"] { --sheet: #0c2245; --ink: #ecf5ff; --muted: #a9c3e2; --accent: #86d9ff; --accent-ink: #04182b; --fd: "Readex Pro"; --fw: 700; --fl: "Space Mono"; --tex: linear-gradient(rgba(134, 217, 255, .1) 1px, transparent 1px), linear-gradient(90deg, rgba(134, 217, 255, .1) 1px, transparent 1px); --tex-size: 30px 30px; }
+[data-world="tech"] { --sheet: #07140f; --ink: #e9fff5; --muted: #9ccbb7; --accent: #4fe3a5; --accent-ink: #03160e; --fd: "Alexandria"; --fw: 800; --fl: "JetBrains Mono"; --fs: 0.96; --tex: radial-gradient(circle, rgba(79, 227, 165, .18) 1.5px, transparent 2px); --tex-size: 24px 24px; }
+[data-world="web"] { --sheet: #fff7fa; --ink: #231826; --muted: #6b5670; --accent: #b81e5b; --accent-ink: #fff5f9; --fd: "Rubik"; --fw: 800; --fl: "Poppins"; --tex: linear-gradient(160deg, rgba(255, 111, 159, .16), rgba(126, 107, 255, .14)); }
+[data-world="hist"] { --sheet: #2b1a12; --ink: #fbeedb; --muted: #d3b998; --accent: #efc477; --accent-ink: #2a1806; --fd: "Amiri"; --fw: 700; --fl: "Cinzel"; --fs: 1.1; --tex: var(--grain); }
+[data-world="arab"] { --sheet: #f0dfb8; --ink: #33200d; --muted: #6d5230; --accent: #8a3b12; --accent-ink: #fff5e6; --fd: "Scheherazade New"; --fw: 700; --fl: "IM Fell English SC"; --fs: 1.16; --tex: var(--grain); }
 
 /* ---------- What every panel and document shares ---------- */
 .paper, .bounty {
@@ -592,6 +596,11 @@ body:has(.front) .backdrop { position: absolute; inset: 0 0 auto; height: 100vh;
 .paper[data-world="animals"], .bounty[data-world="animals"] { border-radius: 4px 12px 12px 4px; border-inline-start: 14px solid #6b4a24; }
 /* Science: a blueprint */
 .paper[data-world="science"], .bounty[data-world="science"] { border-radius: 4px; box-shadow: inset 0 0 0 2px rgba(134, 217, 255, .75), inset 0 0 0 8px #0c2245, inset 0 0 0 9px rgba(134, 217, 255, .4) !important; }
+/* a terminal window · an app screen · a carved marble slab · a manuscript page with its ruled frame */
+.paper[data-world="tech"], .bounty[data-world="tech"] { border-radius: 6px; box-shadow: inset 0 0 0 2px #4fe3a5, inset 0 0 40px rgba(79, 227, 165, .16) !important; }
+.paper[data-world="web"], .bounty[data-world="web"] { border-radius: 26px; box-shadow: inset 0 0 0 4px #231826, 0 18px 30px rgba(0, 0, 0, .45) !important; }
+.paper[data-world="hist"], .bounty[data-world="hist"] { border-radius: 2px; box-shadow: inset 0 0 0 3px #efc477, inset 0 0 0 9px #2b1a12, inset 0 0 0 10px rgba(239, 196, 119, .6) !important; }
+.paper[data-world="arab"], .bounty[data-world="arab"] { border-radius: 4px; box-shadow: inset 0 0 0 3px #8a3b12, inset 0 0 0 7px #f0dfb8, inset 0 0 0 8px rgba(27, 90, 97, .7), 0 18px 30px rgba(0, 0, 0, .5) !important; }
 /* anime: volumes on a shelf. Bound on the right as manga is, with the paper band round the foot. */
 .cat-page[data-sec="anime"] .games { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 16px; }
 .cat-page[data-sec="anime"] .obj { aspect-ratio: 5 / 7.4; border-radius: 9px 2px 2px 9px; padding-inline-start: 30px; background: var(--accent); box-shadow: -3px 3px 0 #f1ece0, -4px 4px 0 #a9a294, -6px 6px 0 #f1ece0, -7px 7px 0 #a9a294, 0 18px 26px rgba(0, 0, 0, .6); }
@@ -692,16 +701,16 @@ body:has(.front) .backdrop { position: absolute; inset: 0 0 auto; height: 100vh;
 }
 
 /* geography: postcards with a stamp edge · food: menu boards · science and nature: museum plates */
-.cat-page:is([data-sec="places"], [data-sec="food"], [data-sec="nature"]) .games { grid-template-columns: minmax(0, 1fr); gap: 26px; }
-.cat-page:is([data-sec="places"], [data-sec="food"], [data-sec="nature"]) .obj { aspect-ratio: 4 / 3; background: var(--tex) var(--sheet); background-size: var(--tex-size, auto); }
-.cat-page:is([data-sec="places"], [data-sec="food"], [data-sec="nature"]) .gc-body { flex-flow: row wrap; align-items: center; justify-content: space-between; }
-.cat-page:is([data-sec="places"], [data-sec="food"], [data-sec="nature"]) .gc-en { color: var(--accent); font-size: clamp(1rem, calc(96cqw / var(--l)), 2rem); text-align: center; padding: 10px 6px 2px; }
-.cat-page:is([data-sec="places"], [data-sec="food"], [data-sec="nature"]) .gc-body { background: none; padding: 8px 10px 4px; }
+.cat-page:is([data-sec="places"], [data-sec="food"], [data-sec="nature"], [data-sec="tech"], [data-sec="history"]) .games { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+.cat-page:is([data-sec="places"], [data-sec="food"], [data-sec="nature"], [data-sec="tech"], [data-sec="history"]) .obj { aspect-ratio: 4 / 3; background: var(--tex) var(--sheet); background-size: var(--tex-size, auto); }
+.cat-page:is([data-sec="places"], [data-sec="food"], [data-sec="nature"], [data-sec="tech"], [data-sec="history"]) .gc-body { flex-flow: row wrap; align-items: center; justify-content: space-between; }
+.cat-page:is([data-sec="places"], [data-sec="food"], [data-sec="nature"], [data-sec="tech"], [data-sec="history"]) .gc-en { color: var(--accent); font-size: clamp(1rem, calc(96cqw / var(--l)), 2rem); text-align: center; padding: 10px 6px 2px; }
+.cat-page:is([data-sec="places"], [data-sec="food"], [data-sec="nature"], [data-sec="tech"], [data-sec="history"]) .gc-body { background: none; padding: 8px 10px 4px; }
 .cat-page[data-sec="places"] .obj { padding: 14px; border-radius: 0; outline: 5px dotted #14161a; outline-offset: -3px; }
 .cat-page[data-sec="food"] .obj { padding: 16px 16px 12px; border-radius: 20px; box-shadow: inset 0 0 0 4px var(--accent), 0 18px 28px rgba(0, 0, 0, .5); }
 .cat-page[data-sec="food"] .gc-art { border-radius: 12px; }
 .cat-page[data-sec="nature"] .obj { padding: 18px; border-radius: 4px; box-shadow: 0 0 0 10px #4c3a25, 0 0 0 12px #2a1f12, 0 24px 34px rgba(0, 0, 0, .6); margin: 12px; }
-@media (min-width: 700px) { .cat-page:is([data-sec="places"], [data-sec="food"], [data-sec="nature"]) .games { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 700px) { .cat-page:is([data-sec="places"], [data-sec="food"], [data-sec="nature"], [data-sec="tech"], [data-sec="history"]) .games { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* Tall screens: the title and the reveal stand tall, so the scene rises until the face clears them. */
 @media (max-width: 999px) {

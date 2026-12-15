@@ -1,0 +1,83 @@
+? قطعة من قطع الكمبيوتر
+كرت الشاشة=Graphics card/GPU/جي بي يو;المعالج=Processor/CPU/بروسيسور;الرام=RAM/الذاكرة العشوائية;اللوحة الأم=Motherboard/المذربورد;الهارد=Hard drive/هارد ديسك;باور سبلاي=Power supply/مزود الطاقة;المروحة=Fan/مراوح;الكيس=Case/كيسة;إس إس دي=SSD;المبرد=Cooler/التبريد المائي;كرت الصوت=Sound card;كرت الشبكة=Network card/الواي فاي كارد;البطارية=Battery
+? ملحقًا توصله بالكمبيوتر
+ماوس=Mouse/فأرة;كيبورد=Keyboard/لوحة المفاتيح;شاشة=Monitor;سماعة=Headset/سماعات;مايك=Microphone/مايكروفون;كاميرا ويب=Webcam/كاميرا;طابعة=Printer;فلاش ميموري=USB flash drive/فلاشة/USB;يد تحكم=Controller/يد;ماسح ضوئي=Scanner/سكانر;سبيكر=Speakers;هارد خارجي=External drive;قاعدة الماوس=Mouse pad/ماوس باد;طاولة رسم=Drawing tablet
+? شركة تصنع كروت شاشة أو معالجات
+إنفيديا=NVIDIA;إنتل=Intel;إيه إم دي=AMD;أبل=Apple;كوالكوم=Qualcomm/سناب دراقون;ميديا تك=MediaTek;سامسونج=Samsung;تي إس إم سي=TSMC;إيه آر إم=ARM;هواوي=Huawei
+? جهاز ألعاب (كونسول) قديم أو جديد
+بلايستيشن 5=PlayStation 5/PS5/سوني 5;إكس بوكس ون=Xbox One/اكس بوكس;نينتندو سويتش=Nintendo Switch/سويتش;بلايستيشن 2=PlayStation 2/PS2/سوني 2;بلايستيشن 4=PlayStation 4/PS4/سوني 4;بلايستيشن 3=PlayStation 3/PS3/سوني 3;بلايستيشن 1=PlayStation 1/PS1/سوني 1;إكس بوكس 360=Xbox 360;إكس بوكس سيريس=Xbox Series X;وي=Wii;قيم بوي=Game Boy;بي إس بي=PSP;أتاري=Atari;سيجا=Sega/سيقا;نينتندو دي إس=Nintendo DS;ستيم ديك=Steam Deck;نينتندو 64=Nintendo 64;قيم كيوب=GameCube;دريم كاست=Dreamcast;بي إس فيتا=PS Vita
+? نظام تشغيل
+ويندوز=Windows;أندرويد=Android;آي أو إس=iOS;ماك أو إس=macOS/ماك;لينكس=Linux;أوبونتو=Ubuntu;هارموني=HarmonyOS;سيمبيان=Symbian;بلاك بيري=BlackBerry OS;كروم أو إس=ChromeOS;يونكس=Unix;دوس=MS-DOS;ويندوز فون=Windows Phone;تايزن=Tizen
+? إصدارًا من ويندوز
+ويندوز 10=Windows 10/10;ويندوز 11=Windows 11/11;ويندوز 7=Windows 7/7;إكس بي=Windows XP/ويندوز اكس بي;فيستا=Windows Vista/ويندوز فيستا;ويندوز 8=Windows 8/8;ويندوز 98=Windows 98/98;ويندوز 95=Windows 95/95;ويندوز 2000=Windows 2000/2000;ميلينيوم=Windows ME
+? لغة برمجة
+بايثون=Python;جافا=Java;جافا سكريبت=JavaScript;سي بلس بلس=C plus plus/C++/cpp;سي=C language/لغة سي;سي شارب=C sharp/C#;إتش تي إم إل=HTML;بي إتش بي=PHP;سويفت=Swift;كوتلن=Kotlin;روبي=Ruby;جو=Go;رست=Rust;إس كيو إل=SQL;سكراتش=Scratch;آر=R;فيجوال بيسك=Visual Basic;أسمبلي=Assembly;باسكال=Pascal
+? برنامجًا من مايكروسوفت
+وورد=Word;إكسل=Excel;باوربوينت=PowerPoint/بوربوينت;تيمز=Teams;آوتلوك=Outlook;ون نوت=OneNote;ون درايف=OneDrive;إيدج=Edge;أكسس=Access;الرسام=Paint/بينت;إكسبلورر=Internet Explorer/انترنت اكسبلورر;المفكرة=Notepad/نوت باد;سكايب=Skype;كوبايلت=Copilot;فيجوال ستوديو=Visual Studio
+? برنامج تصميم أو مونتاج
+فوتوشوب=Photoshop;كاب كات=CapCut/كابكات;بريمير=Premiere Pro/بريمير برو;كانفا=Canva;إليستريتور=Illustrator;أفتر إفكتس=After Effects;فيغما=Figma/فيجما;دافنشي=DaVinci Resolve;إن شوت=InShot;بلندر=Blender;لايت روم=Lightroom;فاينل كت=Final Cut Pro;كاين ماستر=KineMaster;بيكس آرت=PicsArt;أوتوكاد=AutoCAD;سوني فيغاس=Sony Vegas/فيقاس;آي موفي=iMovie;ثري دي ماكس=3ds Max
+? شيئًا ينفتح أو تسويه بالجوال غير الاتصال
+التصوير=Camera/الكاميرا/تصوير;المنبه=Alarm;الآلة الحاسبة=Calculator/الحاسبة;الكشاف=Flashlight/الفلاش;الخرائط=Maps/قوقل ماب;الألعاب=Games;الدفع=Paying/ابل باي;الرسائل=Messages;البوصلة=Compass;المذكرات=Notes/النوتة;التسجيل الصوتي=Voice recorder/التسجيل;التقويم=Calendar;المؤقت=Timer/الستوب ووتش;الراديو=Radio;الترجمة=Translation;قياس الخطوات=Step counter/الخطوات;مسح باركود=Scanning QR codes/الباركود
+? مشكلة تصير في الجوال
+البطارية تخلص بسرعة=Battery drains fast/البطارية;الشاشة تنكسر=Cracked screen/كسر الشاشة;الذاكرة ممتلئة=Storage full/التخزين/المساحة;يعلق=Freezing/التعليق;ما يشحن=Won't charge/الشاحن;الشبكة ضعيفة=Weak signal/الشبكة/النت;بطيء=Slow/البطء;يطيح بالموية=Water damage/الموية;يسخن=Overheating/الحرارة;نسيت الرمز=Forgot passcode/الباسورد;فيروس=Virus/التهكير;الصوت ما يطلع=No sound/السماعة;يضيع أو ينسرق=Lost or stolen/السرقة;يطفى فجأة=Turns off suddenly/يطفي;يحتاج تحديث=Needs an update/التحديث
+? منتجًا من أبل
+آيفون=iPhone/ايفون;آيباد=iPad/ايباد;ماك بوك=MacBook;ساعة أبل=Apple Watch/ابل واتش;إيربودز=AirPods/ايربودز;آي بود=iPod/ايبود;آيماك=iMac;إير تاق=AirTag/اير تاق;أبل تي في=Apple TV;أبل بنسل=Apple Pencil/القلم;فيجن برو=Vision Pro/نظارة ابل;هوم بود=HomePod;ماك ميني=Mac mini;ماك برو=Mac Pro
+? جوالًا قديمًا أو شركة جوالات اختفت أو قلّت
+نوكيا=Nokia;بلاك بيري=BlackBerry;إتش تي سي=HTC;سوني إريكسون=Sony Ericsson;موتورولا=Motorola;إل جي=LG;سيمنز=Siemens;آي ميت=i-mate;ألكاتيل=Alcatel;إريكسون=Ericsson;بالم=Palm;باناسونيك=Panasonic;قالكسي إس 1=Galaxy S;إن 95=Nokia N95;نوكيا 3310=Nokia 3310/3310
+? منفذًا أو كيبل أو طريقة توصيل
+يو إس بي=USB;تايب سي=USB-C/Type-C;إتش دي إم آي=HDMI;لايتننق=Lightning;بلوتوث=Bluetooth;واي فاي=Wi-Fi/وايفاي;إيثرنت=Ethernet/كيبل النت;أوكس=AUX/3.5;في جي إيه=VGA;ديسبلاي بورت=DisplayPort;إن إف سي=NFC;مايكرو يو إس بي=Micro USB;ماغ سيف=MagSafe;ثندربولت=Thunderbolt;إير دروب=AirDrop
+? امتدادًا أو نوع ملف
+بي دي إف=PDF;جي بي جي=JPG/JPEG;إم بي 3=MP3;إم بي 4=MP4;بي إن جي=PNG;وورد دوك=DOCX/doc;زيب=ZIP;إكسل إكس إل إس=XLSX;جيف=GIF;تكست=TXT;بوربوينت=PPTX;رار=RAR;إتش تي إم إل;إي إكس إي=EXE;إم كي في=MKV;آيزو=ISO;بي إس دي=PSD;واف=WAV
+? وحدة قياس تخزين أو سرعة في التقنية
+جيجابايت=Gigabyte/جيجا/قيقا;ميجابايت=Megabyte/ميجا;تيرابايت=Terabyte/تيرا;كيلوبايت=Kilobyte/كيلو;بايت=Byte;بت=Bit;بيتابايت=Petabyte;ميجابت بالثانية=Mbps/ميقابت;جيجاهرتز=Gigahertz/هرتز;فريم بالثانية=FPS/اف بي اس/فريمات;بكسل=Pixel/ميجابكسل;بنق=Ping/مللي ثانية;مللي أمبير=mAh/أمبير;واط=Watt
+? شيئًا يخلي جهازك بطيء
+برامج كثيرة شغالة=Too many programs/البرامج;فيروس;الذاكرة ممتلئة;رام قليل=Low RAM/الرام;جهاز قديم=Old device/قديم;تحديث ناقص=Pending updates/التحديثات;حرارة الجهاز=Device heat/الحر/الحرارة;تبويبات كروم=Chrome tabs/كروم;هارد قديم بدال SSD=Old HDD/الهارد;غبار=Dust;تعريفات قديمة=Outdated drivers/التعريفات;برامج تشتغل مع الإقلاع=Startup programs
+? ميزة تدور عليها لما تشتري جوال
+الكاميرا=Camera quality;البطارية;السعر=Price;المساحة=Storage/التخزين;الشاشة=Screen;المعالج;اللون=Color;الحجم=Size;النظام=Operating system/اندرويد او ايفون;سرعة الشحن=Charging speed/الشحن;الرام;الضمان=Warranty;مقاومة الموية=Water resistance;الشركة=Brand/الماركة;الوزن=Weight;5 جي=5G/الجيل الخامس;شريحتين=Dual SIM
+? جهازًا ذكيًا في البيت
+تلفزيون ذكي=Smart TV/التلفزيون;أليكسا=Alexa/سماعة أليكسا;لمبات ذكية=Smart bulbs/الإضاءة;مكنسة روبوت=Robot vacuum/روبوت التنظيف;كاميرات مراقبة=Security cameras/الكاميرات;قفل ذكي=Smart lock/الباب;مكيف ذكي=Smart AC/المكيف;ثلاجة ذكية=Smart fridge/الثلاجة;قوقل هوم=Google Home;جرس بكاميرا=Video doorbell/الجرس;غسالة ذكية=Smart washer/الغسالة;راوتر=Router/المودم;ستائر ذكية=Smart curtains/الستاير;ساعة ذكية=Smartwatch;فيش ذكي=Smart plug
+? شيئًا يسويه الذكاء الاصطناعي اليوم
+يكتب نصوص=Writing text/الكتابة;يرسم صور=Generating images/الصور;يترجم=Translating/الترجمة;يبرمج=Coding/البرمجة;يحل الواجبات=Homework/الواجبات;يسوي فيديو=Generating video/الفيديو;يسولف معك=Chatting/السوالف;يقلد الأصوات=Voice cloning/الصوت;يسوق سيارات=Driving cars/السواقة;يلخص=Summarizing/التلخيص;يبحث=Searching/البحث;يتعرف على الوجه=Face recognition/الوجه;يلعب شطرنج=Playing chess/الشطرنج;يساعد الأطباء=Helping doctors/الطب;يألف أغاني=Making music/الأغاني
+? شخصية مشهورة في عالم التقنية
+ستيف جوبز=Steve Jobs;بيل غيتس=Bill Gates/بيل جيتس;إيلون ماسك=Elon Musk/ايلون;مارك زوكربيرغ=Mark Zuckerberg/مارك;جيف بيزوس=Jeff Bezos;سام ألتمان=Sam Altman;تيم كوك=Tim Cook;جنسن هوانغ=Jensen Huang/جنسن;لاري بيج=Larry Page;سيرجي برين=Sergey Brin;ستيف وزنياك=Steve Wozniak;ساتيا ناديلا=Satya Nadella;ساندر بيتشاي=Sundar Pichai/سوندار;جاك دورسي=Jack Dorsey;آلان تورينغ=Alan Turing;لينوس تورفالدس=Linus Torvalds;بافل دوروف=Pavel Durov;جاك ما=Jack Ma;غيب نيويل=Gabe Newell
+? شيئًا اشتهر فيه إيلون ماسك أو شركة له
+تسلا=Tesla;سبيس إكس=SpaceX;تويتر (إكس)=Twitter (X)/تويتر/اكس;ستارلينك=Starlink;نيورالينك=Neuralink;باي بال=PayPal;قروك=Grok/xAI;الشركة المملة=The Boring Company/بورينق;سايبرترك=Cybertruck;ستارشيب=Starship/الصاروخ;روبوت أوبتيموس=Optimus/الروبوت;دوج كوين=Dogecoin
+? شركة تقنية من أغنى شركات العالم
+أبل;مايكروسوفت=Microsoft;قوقل=Google/جوجل/الفابت;أمازون=Amazon;إنفيديا;ميتا=Meta/فيسبوك;تسلا;سامسونج;تي إس إم سي;تينسنت=Tencent;علي بابا=Alibaba;أوراكل=Oracle;برودكوم=Broadcom;نتفلكس=Netflix;سوني=Sony;إنتل;آي بي إم=IBM
+? خدمة أو منتجًا من قوقل
+يوتيوب=YouTube;قوقل ماب=Google Maps/الخرائط;جيميل=Gmail;كروم=Chrome;قوقل درايف=Google Drive/درايف;قوقل ترجمة=Google Translate/الترجمة;بلاي ستور=Google Play/قوقل بلاي;أندرويد;قوقل صور=Google Photos;جيميناي=Gemini;قوقل إيرث=Google Earth;بكسل=Pixel;كلاس روم=Google Classroom;قوقل ميت=Google Meet;محرك البحث=Google Search/البحث;مستندات قوقل=Google Docs;ستيديا=Stadia;لنس=Google Lens
+? شيئًا كان موجود وانتهى بسبب التقنية
+شريط الكاسيت=Cassette tape/الكاسيت/الأشرطة;تلفون العملة=Payphone/تلفون الشارع;الخرايط الورقية=Paper maps/الخريطة;شريط الفيديو=VHS/الفيديو;البيجر=Pager;الفاكس=Fax;قرص مرن=Floppy disk/فلوبي;الرسايل بالبريد=Letters/البريد/الرسائل;محل تأجير الأفلام=Video rental store;الجرايد=Newspapers/الجريدة;دليل الهاتف=Phone book;الكاميرا بفيلم=Film cameras/الكاميرا القديمة;السي دي=CD/الديسكات;مقهى الإنترنت=Internet café;الهاتف الثابت=Landline;المنبه=Alarm clock;آلة كاتبة=Typewriter
+? شيئًا تسويه عشان تحمي حسابك من التهكير
+رقم سري قوي=Strong password/الباسورد;التحقق بخطوتين=Two-factor authentication/خطوتين;ما تفتح روابط غريبة=Avoid suspicious links/الروابط;ما تعطي الرمز لأحد=Never share codes/الكود;تحديث الجهاز=Updating/التحديث;برنامج حماية=Antivirus/انتي فايروس;البصمة=Fingerprint;بصمة الوجه=Face ID;تغيير الرقم السري=Changing passwords/تغير الباسورد;ما تدخل من جهاز غريب=Avoid shared devices;رقم مختلف لكل حساب=Unique passwords;تسجيل خروج=Logging out;ما تستخدم واي فاي عام=Avoid public Wi-Fi/الواي فاي العام
+? نوع روبوت أو مكان يشتغل فيه روبوت
+مصانع السيارات=Car factories/المصانع;المكنسة الذكية=Robot cleaner/مكنسة;المستشفيات=Hospitals/العمليات;المطاعم=Restaurants;الفضاء (المريخ)=Space rovers/الفضاء;الدرون=Drone/درون;كلب بوسطن ديناميكس=Boston Dynamics Spot/الكلب الروبوت;المستودعات=Warehouses/أمازون;التوصيل=Delivery robots;صوفيا=Sophia;الجيش=Military;المزارع=Farms;تحت البحر=Underwater
+? شيئًا تلبسه وهو جهاز إلكتروني
+ساعة ذكية;سماعات=Earbuds/ايربودز;نظارة ذكية=Smart glasses/نظارة ميتا;نظارة واقع افتراضي=VR headset/VR;سوار رياضي=Fitness band/السوار;خاتم ذكي=Smart ring/الخاتم;سماعة طبية=Hearing aid;كاميرا قو برو=GoPro/قوبرو
+? شيئًا موجودًا في السيارة الحديثة وما كان زمان
+كاميرا خلفية=Backup camera/الكاميرا;شاشة لمس=Touchscreen/الشاشة;حساسات=Parking sensors/الحساس;بلوتوث;أبل كار بلاي=Apple CarPlay/كار بلاي;تشغيل بدون مفتاح=Keyless start/البصمة;قيادة ذاتية=Self-driving/القيادة الذاتية;مثبت سرعة ذكي=Adaptive cruise control/مثبت السرعة;تبريد المراتب=Cooled seats/المراتب;فتحة بانوراما=Panoramic roof/بانوراما;شاحن لاسلكي=Wireless charger;محرك كهربائي=Electric motor/كهربائية;وسادات هوائية=Airbags/ايرباق;ركن تلقائي=Self-parking;كاميرا 360=360 camera
+? سلسلة أو إصدارًا من جوالات سامسونج
+إس 24=Galaxy S24;إس 25=Galaxy S25;نوت=Galaxy Note;فولد=Galaxy Z Fold;فليب=Galaxy Z Flip;إيه 54=Galaxy A54/اي 54;إس 23=Galaxy S23;إس 8=Galaxy S8;إس 10=Galaxy S10;إس 3=Galaxy S3;إس 26=Galaxy S26;إيه 14=Galaxy A14;إس 6=Galaxy S6;جراند=Galaxy Grand
+? إصدارًا من الآيفون
+آيفون 15=iPhone 15/15;آيفون 16=iPhone 16/16;آيفون 17=iPhone 17/17;آيفون 14=iPhone 14/14;آيفون 13=iPhone 13/13;آيفون 12=iPhone 12/12;آيفون 11=iPhone 11/11;آيفون إكس=iPhone X/اكس;آيفون 8=iPhone 8/8;آيفون 7=iPhone 7/7;آيفون 6=iPhone 6/6;آيفون 5=iPhone 5/5;آيفون 4=iPhone 4/4;آيفون إس إي=iPhone SE;آيفون إير=iPhone Air/اير;آيفون إكس آر=iPhone XR;آيفون 3 جي=iPhone 3G
+? شيئًا يعتمد على القمر الصناعي أو الفضاء
+جي بي إس=GPS/الملاحة;ستارلينك;القنوات الفضائية=Satellite TV/الدش;الطقس=Weather forecasting/توقع الطقس;صور الأرض=Earth imaging/قوقل ايرث;هاتف فضائي=Satellite phone/ثريا;تلسكوب هابل=Hubble;محطة الفضاء=Space Station;التجسس=Spying;الطيران=Aviation navigation
+? اختصارًا في الكيبورد أو زرًا مهمًا
+كنترول سي (نسخ)=Ctrl+C/نسخ/كنترول سي;كنترول في (لصق)=Ctrl+V/لصق/كنترول في;كنترول زد (تراجع)=Ctrl+Z/تراجع/كنترول زد;ألت تاب=Alt+Tab;كنترول ألت ديليت=Ctrl+Alt+Del/كنترول الت ديليت;إنتر=Enter;المسافة=Space bar/سبيس;شفت=Shift;إسكيب=Esc/اسكيب;كنترول إف (بحث)=Ctrl+F/بحث;كنترول إس (حفظ)=Ctrl+S/حفظ;برنت سكرين=Print Screen;كابس لوك=Caps Lock;كنترول إيه (تحديد الكل)=Ctrl+A/تحديد الكل;باك سبيس=Backspace;إف 5 (تحديث)=F5;ألت إف 4=Alt+F4;زر ويندوز=Windows key
+? متصفح إنترنت
+كروم;سفاري=Safari;فايرفوكس=Firefox;إيدج;أوبرا=Opera;إكسبلورر;بريف=Brave;تور=Tor;سامسونج إنترنت=Samsung Internet;يو سي=UC Browser;فيفالدي=Vivaldi;نتسكيب=Netscape;دك دك جو=DuckDuckGo
+? تقنية أو جهازًا تشوفه في المطار أو المستشفى أو البنك
+جهاز كشف المعادن=Metal detector;صراف آلي=ATM/الصراف;جهاز الأشعة=X-ray scanner/الأشعة;بصمة الإصبع=Fingerprint scanner;شاشة الرحلات=Flight displays/الشاشات;بوابة إلكترونية=E-gate/البوابات الذكية;سير العفش=Baggage belt/السير;الرنين المغناطيسي=MRI;كاميرات المراقبة=CCTV/الكاميرات;جهاز شبكة (الدفع)=POS terminal/مدى/جهاز الدفع;ميزان الشنط=Baggage scale;جهاز سحب الأرقام=Queue ticket machine/الأرقام;جهاز ضغط الدم=Blood pressure monitor
+? عملة رقمية أو طريقة دفع إلكتروني
+بيتكوين=Bitcoin;أبل باي=Apple Pay;إيثيريوم=Ethereum;دوج كوين;مدى=mada;باي بال;إس تي سي باي=STC Pay/اس تي سي;فيزا=Visa;ماستركارد=Mastercard;تابي=Tabby;تمارا=Tamara;سامسونج باي=Samsung Pay;تيثر=Tether/USDT;قوقل باي=Google Pay;شيبا=Shiba Inu;سولانا=Solana;بينانس كوين=BNB;إكس آر بي=XRP/ريبل
+? سببًا يخلي النت يقطع أو يبطي
+الراوتر=Router problem/المودم;ناس كثير على الشبكة=Too many users/الضغط;ما سددت الفاتورة=Unpaid bill/الفاتورة;بعيد عن الراوتر=Far from the router/البعد;عطل من الشركة=Provider outage/الشركة;انقطاع الكهرباء=Power cut/الكهرباء;خلصت الباقة=Data limit/الباقة;الجو=Weather;تحميل ملف كبير=Big download/التحميل;كيبل مقطوع=Cut cable/الكيبل;الجدران=Walls;أخوي يلعب أو يحمل=A sibling downloading/أخوي
+? نوع شاشة أو مواصفة شاشة
+أوليد=OLED;ليد=LED;4 كي=4K;إل سي دي=LCD;فل إتش دي=Full HD/1080;كيوليد=QLED;144 هرتز=144Hz/120 هرتز;منحنية=Curved/كيرف;لمس=Touch;8 كي=8K;إتش دي آر=HDR;أموليد=AMOLED;ميني ليد=Mini-LED;آي بي إس=IPS;بلازما=Plasma;ريتينا=Retina;2 كي=2K/1440
+? شيئًا يخص التصوير أو الكاميرات
+العدسة=Lens;الفلاش=Flash;حامل ثلاثي=Tripod/ترايبود;كانون=Canon;نيكون=Nikon;سوني;زوم=Zoom;فوجي=Fujifilm;قوبرو=GoPro camera;البورتريه=Portrait mode;ذاكرة=Memory card;درون;الإضاءة=Lighting;السيلفي=Selfie;بولارويد=Polaroid;فلتر=Filter;مانع اهتزاز=Stabilizer/جيمبل;كوداك=Kodak
+
+? شيئًا في سيت أب أو غرفة قيمر
+شاشة;كرسي قيمنق=Gaming chair/كرسي;كيبورد;ماوس;سماعة;إضاءة RGB=RGB lights/إضاءة/ليد;بي سي=Gaming PC/كمبيوتر;بلايستيشن=PlayStation/سوني;مايك;طاولة=Desk/مكتب;يد تحكم;كاميرا ويب;مكيف=AC;ستاند سماعات=Headset stand;مجسمات=Figures/فيقرز;بوسترات=Posters;ثلاجة صغيرة=Mini fridge;مشروب طاقة=Energy drink
+? شيئًا ينشبك بالشاحن كل يوم
+الجوال=Phone;السماعات=Earbuds/ايربودز;اللابتوب=Laptop;الساعة=Smartwatch charging;الآيباد=Tablet/ايباد;يد البلايستيشن=PS controller/يد السوني;باور بانك=Power bank;سيارة كهربائية=Electric car/السيارة;السويتش=Switch console;فرشاة أسنان كهربائية=Electric toothbrush;مكينة الحلاقة=Shaver;سبيكر بلوتوث=Bluetooth speaker;سكوتر=Electric scooter/سكوتر كهربائي;المكنسة=Cordless vacuum

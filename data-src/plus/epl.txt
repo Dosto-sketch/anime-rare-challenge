@@ -1,0 +1,64 @@
+? لاعب كان مع آرسنال في موسم اللاهزيمة 2003-04
+هنري=Thierry Henry;بيركامب;فييرا;بيريس;آشلي كول;يونغبيري;ليمان;سول كامبل;كولو توريه;جيلبرتو سيلفا;كانو;ويلتورد;لورين=Lauren;بارلور=Ray Parlour;مارتن كيون;إيدو=Edu;رييس=José Antonio Reyes;كليشي=Gaël Clichy;سيغان=Pascal Cygan
+? لاعب كان مع ليستر سيتي بطل الدوري 2016
+فاردي;محرز;كانتي;كاسبر شمايكل=Kasper Schmeichel/شمايكل;درينكووتر=Danny Drinkwater;ويس مورغان=Wes Morgan;هوث=Robert Huth;أوكازاكي=Shinji Okazaki;ألبرايتون=Marc Albrighton;فوكس=Christian Fuchs;أولوا=Leonardo Ulloa;سيمبسون=Danny Simpson;آندي كينغ=Andy King;ديماراي غراي=Demarai Gray
+? لاعب كان مع مانشستر سيتي بطل الدوري 2012
+أغويرو;دافيد سيلفا=David Silva;يايا توريه=Yaya Touré;كومباني=Vincent Kompany;بالوتيلي=Mario Balotelli;جو هارت=Joe Hart;دجيكو=Edin Džeko;تيفيز;زاباليتا=Pablo Zabaleta;نصري=Samir Nasri;ميلنر=James Milner;باري=Gareth Barry;ليسكوت=Joleon Lescott;كليشي;كولاروف=Aleksandar Kolarov;كولو توريه;دي يونغ=Nigel de Jong;ميكا ريتشاردز=Micah Richards;آدم جونسون=Adam Johnson
+? لاعب كان مع مانشستر سيتي بطل الدوري 2018 (100 نقطة)
+دي بروين=Kevin De Bruyne;أغويرو;ستيرلينغ;دافيد سيلفا;ساني=Leroy Sané;إيدرسون=Ederson;فيرناندينيو=Fernandinho;كومباني;بيرناردو سيلفا=Bernardo Silva;غابرييل جيسوس=Gabriel Jesus;ووكر=Kyle Walker;أوتاميندي=Nicolás Otamendi;غوندوغان=İlkay Gündoğan;ستونز=John Stones;فودين=Phil Foden;لابورت=Aymeric Laporte;يايا توريه;زينتشينكو=Oleksandr Zinchenko;بنجامين ميندي=Benjamin Mendy;دانيلو=Danilo;ديلف=Fabian Delph
+? لاعب كان مع ليفربول بطل الدوري 2020
+محمد صلاح;ماني;فان دايك;فيرمينو;أليسون;ألكسندر أرنولد;هندرسون;روبرتسون;فابينيو=Fabinho;فاينالدوم=Georginio Wijnaldum;أوريجي=Divock Origi;ميلنر;جو غوميز=Joe Gomez;ماتيب=Joël Matip;نابي كيتا=Naby Keïta;تشامبرلين=Alex Oxlade-Chamberlain;شاكيري=Xherdan Shaqiri;مينامينو=Takumi Minamino;لالانا=Adam Lallana;كورتيس جونز=Curtis Jones;أدريان=Adrián;لوفرين=Dejan Lovren
+? لاعب كان مع ليفربول بطل الدوري 2025
+محمد صلاح;فان دايك;أليسون;ألكسندر أرنولد;لويس دياز=Luis Díaz;غاكبو=Cody Gakpo;سوبوسلاي=Dominik Szoboszlai;ماك أليستر=Alexis Mac Allister;غرافينبيرخ=Ryan Gravenberch;داروين نونيز=Darwin Núñez;جوتا=Diogo Jota;روبرتسون;كوناتي=Ibrahima Konaté;كورتيس جونز;كييزا=Federico Chiesa;برادلي=Conor Bradley;إندو=Wataru Endō;تسيميكاس=Kostas Tsimikas;كيليهر=Caoimhín Kelleher;إليوت=Harvey Elliott;كوانساه=Jarell Quansah
+? لاعب كان مع تشيلسي بطل الدوري 2005
+لامبارد;دروغبا;تيري;تشيك;روبن;ماكيليلي;جو كول;كارفاليو;داف=Damien Duff;غوديونسن;باولو فيريرا=Paulo Ferreira;غالاس=William Gallas;كيزمان=Mateja Kežman;تياغو=Tiago Mendes;جيريمي=Geremi;واين بريدج=Wayne Bridge;كوديتشيني=Carlo Cudicini;غلين جونسون=Glen Johnson
+? لاعب كان مع تشيلسي بطل الدوري 2017
+هازارد;كانتي;دييغو كوستا;كورتوا=Thibaut Courtois;ويليان;أزبيليكويتا;ديفيد لويز;بيدرو=Pedro;غاري كاهيل;فابريغاس;ماتيتش=Nemanja Matić;ماركوس ألونسو=Marcos Alonso;موسيس=Victor Moses;تيري;باتشواي=Michy Batshuayi;زوما=Kurt Zouma;أكي=Nathan Aké
+? لاعب لعب لآرسنال موسم 2025-26
+ساكا;رايس;أوديغارد;ساليبا;غابرييل=Gabriel Magalhães/قابرييل;غيوكيريس=Viktor Gyökeres/جيوكيريس;رايا=David Raya;هافيرتز=Kai Havertz;إيزي=Eberechi Eze;زوبيميندي=Martín Zubimendi;مارتينيلي=Gabriel Martinelli;تروسارد=Leandro Trossard;ميرينو=Mikel Merino;تيمبر=Jurriën Timber;كالافيوري=Riccardo Calafiori;مادويكي=Noni Madueke;غابرييل جيسوس;وايت=Ben White;هينكابي=Piero Hincapié;لويس سكيلي=Myles Lewis-Skelly;كيبا=Kepa Arrizabalaga;موسكيرا=Cristhian Mosquera;دومان=Max Dowman
+? لاعب لعب لليفربول موسم 2025-26
+محمد صلاح;فان دايك;إيزاك=Alexander Isak;فيرتز=Florian Wirtz;إيكيتيكي=Hugo Ekitike;أليسون;غاكبو;سوبوسلاي;ماك أليستر;غرافينبيرخ;كوناتي;كيركيز=Milos Kerkez;فريمبونغ=Jeremie Frimpong;روبرتسون;كورتيس جونز;كييزا;مامارداشفيلي=Giorgi Mamardashvili;جو غوميز;برادلي;نغوموها=Rio Ngumoha;إندو
+? لاعب لعب لمانشستر يونايتد موسم 2025-26
+برونو فيرنانديز;كاسيميرو=Casemiro;ماغواير=Harry Maguire;كونيا=Matheus Cunha;مبيومو=Bryan Mbeumo;سيسكو=Benjamin Šeško;دي ليخت=Matthijs de Ligt;أماد ديالو=Amad Diallo/اماد;ماينو=Kobbie Mainoo;ليساندرو مارتينيز=Lisandro Martínez;مزراوي;دالوت=Diogo Dalot;لوك شو=Luke Shaw;لامينس=Senne Lammens;ماونت=Mason Mount;زيركزي=Joshua Zirkzee;أوغارتي=Manuel Ugarte;يورو=Leny Yoro;دورغو=Patrick Dorgu
+? لاعب لعب لمانشستر سيتي موسم 2025-26
+هالاند;فودين;رودري=Rodri;دوناروما=Gianluigi Donnarumma;مرموش;روبن دياز=Rúben Dias;بيرناردو سيلفا;دوكو=Jérémy Doku;شرقي=Rayan Cherki;غفارديول=Joško Gvardiol;رايندرز=Tijjani Reijnders;آيت نوري;سافينيو=Savinho;ستونز;أكي;كوفاسيتش=Mateo Kovačić;أورايلي=Nico O'Reilly;ماتيوس نونيز=Matheus Nunes;خوسانوف=Abdukodir Khusanov;نيكو غونزاليس=Nico González;سيمينيو=Antoine Semenyo;غويهي=Marc Guéhi
+? نادي من لندن لعب في البريميرليغ
+آرسنال;تشيلسي;توتنهام;وست هام;كريستال بالاس;فولهام;برينتفورد;كوينز بارك رينجرز=Queens Park Rangers/QPR;تشارلتون=Charlton Athletic;ويمبلدون=Wimbledon
+? نادي ما هبط من البريميرليغ أبدًا (من 1992 إلى 2026)
+آرسنال;ليفربول;مانشستر يونايتد;تشيلسي;توتنهام;إيفرتون;برينتفورد;برايتون
+? نادي هبط من البريميرليغ بين 2022 و2026
+ليستر سيتي;ليدز يونايتد;ساوثهامبتون;بيرنلي;لوتون;شيفيلد يونايتد;إيبسويتش;وست هام;ولفرهامبتون;واتفورد;نورويتش
+? نادي كان في البريميرليغ وغاب عنه سنين
+بلاكبيرن;بولتون;ويغان;ستوك سيتي;سوانزي;بورتسموث;ديربي كاونتي=Derby County/ديربي;بلاكبول=Blackpool;ريدينغ=Reading;برمنغهام=Birmingham City;كوينز بارك رينجرز;ميدلزبره;كارديف;تشارلتون;وست بروميتش;شيفيلد وينزداي=Sheffield Wednesday;هدرسفيلد=Huddersfield Town;برادفورد=Bradford City;بارنزلي=Barnsley;أولدهام=Oldham Athletic
+? مدرب فاز بلقب البريميرليغ
+فيرغسون;غوارديولا;مورينيو;فينغر;كلوب;أنشيلوتي;رانييري;كونتي;مانشيني;بيليغريني;سلوت;أرتيتا;دالغليش
+? لاعب أخذ الحذاء الذهبي (هداف الدوري الإنجليزي)
+محمد صلاح;هالاند;هاري كين;هنري;كريستيانو رونالدو;شيرر;فان بيرسي;أغويرو;دروغبا;سواريز;سون;فاردي;ماني;أوباميانغ=Pierre-Emerick Aubameyang;فان نيستلروي;تيفيز;بيرباتوف=Dimitar Berbatov;مايكل أوين;آندي كول;أنيلكا;هاسيلباينك;دوايت يورك;شيرينغهام;كيفن فيليبس=Kevin Phillips;كريس ساتون=Chris Sutton;ديون دبلن=Dion Dublin
+? حارس أخذ القفاز الذهبي في الدوري الإنجليزي
+تشيك;إيدرسون;أليسون;دي خيا;جو هارت;رايا;كورتوا;بيبي رينا;فان دير سار;تشيزني=Wojciech Szczęsny;سيلس=Matz Sels
+? لاعب أخذ جائزة أفضل لاعب في إنجلترا (PFA)
+محمد صلاح;كريستيانو رونالدو;هنري;دي بروين;هازارد;محرز;كانتي;فان دايك;هالاند;جيرارد;سواريز;بيل=Gareth Bale;فان بيرسي;روني;فودين;غيغز;تيري;كانتونا;بيركامب;شيرر;روي كين;فان نيستلروي;شيرينغهام;جينولا=David Ginola
+? مدرب درّب مانشستر يونايتد بعد فيرغسون (حتى المؤقتين)
+مورينيو;تين هاغ;سولشاير;فان خال;مويس;أموريم;رانغنيك;كاريك;غيغز;فان نيستلروي;فليتشر=Darren Fletcher
+? مدرب درّب تشيلسي من 2004 إلى 2026
+مورينيو;كونتي;توخيل;لامبارد;أنشيلوتي;دي ماتيو;ماوريتسيو ساري;بوتشيتينو;ماريسكا;بينيتيز;سكولاري;فياش بواش;هيدينك;غراهام بوتر=Graham Potter;أفرام غرانت=Avram Grant;روزينيور=Liam Rosenior
+? مدرب درّب توتنهام من 2007 إلى 2025
+بوتشيتينو;مورينيو;كونتي;بوستيكوغلو;هاري ريدناب;فياش بواش;نونو=Nuno Espírito Santo;توماس فرانك;خواندي راموس=Juande Ramos;شيروود=Tim Sherwood;ماسون=Ryan Mason;ستيليني=Cristian Stellini;مارتن يول=Martin Jol
+? لاعب لعب لليفربول وتشيلسي
+توريس;محمد صلاح;ستوريدج;جو كول;ميريليس=Raul Meireles;موسيس=Victor Moses;غلين جونسون=Glen Johnson;أنيلكا;سولانكي=Dominic Solanke
+? لاعب لعب لآرسنال وتشيلسي
+آشلي كول;تشيك;فابريغاس;جيرو=Olivier Giroud;ديفيد لويز;ويليان;هافيرتز;ستيرلينغ;جورجينيو=Jorginho;غالاس;أنيلكا;أوباميانغ;مادويكي;كيبا;بيتي=Emmanuel Petit;لاسانا ديارا=Lassana Diarra
+? لاعب فرنسي لعب في البريميرليغ
+هنري;كانتونا;كانتي;بوغبا;فييرا;بيريس;إيفرا;جيرو;ساليبا;مارسيال=Anthony Martial;فاران=Raphaël Varane;أنيلكا;لوريس=Hugo Lloris;ماكيليلي;نصري;لاكازيت=Alexandre Lacazette;بايت=Dimitri Payet;غالاس;ديسايي;ويلتورد;كوناتي;جينولا;لويس ساها=Louis Saha;سان ماكسيمان=Allan Saint-Maximin;كوسيلني;سانيا=Bacary Sagna;سيسيه=Djibril Cissé;إيكيتيكي
+? لاعب أفريقي لعب في البريميرليغ (مو عربي)
+دروغبا;ماني;يايا توريه;أوباميانغ;إيسيان;كولو توريه;أديبايور;إيتو=Samuel Eto'o;كانو;جون أوبي ميكيل;مبيومو;إدوارد ميندي=Édouard Mendy;أوكوتشا=Jay-Jay Okocha;زاها=Wilfried Zaha;بارتي=Thomas Partey;كودوس=Mohammed Kudus;كالو;أليكس سونغ=Alex Song;إيوبي=Alex Iwobi;أماد ديالو;إهيناتشو=Kelechi Iheanacho;ياكوبو=Yakubu
+? لاعب برتغالي لعب في البريميرليغ
+كريستيانو رونالدو;برونو فيرنانديز;بيرناردو سيلفا;روبن دياز;ناني;جوتا;كارفاليو;كانسيلو=João Cancelo;دالوت;روبن نيفيز=Rúben Neves;موتينيو=João Moutinho;بيدرو نيتو=Pedro Neto;بالينيا=João Palhinha;جواو فيليكس=João Félix;باولو فيريرا;ديكو=Deco;ماتيوس نونيز;نيلسون سيميدو=Nélson Semedo;بوسينغوا=José Bosingwa
+? لاعب برازيلي لعب في البريميرليغ
+فيرمينو;أليسون;كوتينيو;إيدرسون;ويليان;كاسيميرو;غابرييل جيسوس;ريتشارليسون=Richarlison;فيرناندينيو;ديفيد لويز;تياغو سيلفا;فابينيو;أوسكار=Oscar;مارتينيلي;غابرييل;برونو غيماريش=Bruno Guimarães;أنتوني=Antony;كونيا;جويلينتون=Joelinton;باكيتا=Lucas Paquetá;روبينيو=Robinho;جيلبرتو سيلفا;جواو بيدرو=João Pedro;سافينيو
+? لاعب إسباني لعب في البريميرليغ
+دي خيا;توريس;دافيد سيلفا;فابريغاس;رودري;تشابي ألونسو;خوان ماتا;أزبيليكويتا;كازورلا;بيدرو;كوكوريا=Marc Cucurella;دييغو كوستا;بيبي رينا;رايا;ميرينو;زوبيميندي;بيليرين=Héctor Bellerín;تياغو ألكانتارا=Thiago Alcântara;أندير هيريرا=Ander Herrera;ماركوس ألونسو;لويس غارسيا=Luis García;رييس
+? لاعب أرجنتيني لعب في البريميرليغ
+أغويرو;تيفيز;ماك أليستر;إنزو فيرنانديز=Enzo Fernández/انزو;إيميليانو مارتينيز=Emiliano Martínez/ديبو مارتينيز;دي ماريا=Ángel Di María;ليساندرو مارتينيز;روميرو=Cristian Romero;غارناتشو=Alejandro Garnacho;زاباليتا;ألفاريز=Julián Álvarez;أوتاميندي;ماسكيرانو=Javier Mascherano;كريسبو;فيرون=Juan Sebastián Verón;لو سيلسو=Giovani Lo Celso;كاباييرو=Willy Caballero;لاميلا=Erik Lamela
+? صفقة غالية (فوق 70 مليون يورو) لنادي إنجليزي
+بوغبا;إنزو فيرنانديز;كايسيدو=Moisés Caicedo;رايس;فيرتز;إيزاك;غريليش=Jack Grealish;لوكاكو;ماغواير;فان دايك;أنتوني;سانشو=Jadon Sancho;هافيرتز;كيبا;غفارديول;دي بروين;دي ماريا;داروين نونيز;بيبي=Nicolas Pépé;هويلوند=Rasmus Højlund;مودريك=Mykhailo Mudryk;فوفانا=Wesley Fofana;سيسكو;إيكيتيكي;سوبوسلاي

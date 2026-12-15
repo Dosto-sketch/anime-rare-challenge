@@ -1,0 +1,60 @@
+? شخصية من سايلنت هيل 4 (ذا روم)
+هنري=Henry Townshend;والتر سوليفان=Walter Sullivan/والتر;إيلين=Eileen Galvin;سينثيا=Cynthia Velasquez;فرانك سندرلاند=Frank Sunderland/فرانك;جوزيف شرايبر=Joseph Schreiber;جاسبر=Jasper Gein;أندرو=Andrew DeSalvo;ريتشارد=Richard Braintree
+? شخصية من سايلنت هيل هومكمنغ أو داونبور
+أليكس شيبرد=Alex Shepherd/اليكس;ميرفي بندلتون=Murphy Pendleton/ميرفي;آن كانينغهام=Anne Cunningham;جوش شيبرد=Josh Shepherd;إيل هولواي=Elle Holloway;القاضية هولواي=Judge Holloway;ويلر=Deputy Wheeler;هاوارد بلاكوود=Howard Blackwood/ساعي البريد;دي جي ريكس=Bobby "DJ" Ricks;بوغي مان=The Bogeyman;آدم شيبرد=Adam Shepherd
+? شخصية من سايلنت هيل إف (f)
+هيناكو=Hinako Shimizu;قناع الثعلب=Fox Mask/كيتسوني;شو=Shu Iwai;رينكو=Rinko Nishida;ساكوكو=Sakuko Igarashi;جونكو (أختها)=Junko/أختها;أبو هيناكو=Hinako's father/أبوها/كانتا;أم هيناكو=Hinako's mother/أمها/كيمي
+? شخصية من سايلنت هيل أوريجنز (البداية)
+ترافيس=Travis Grady;أليسا=Alessa Gillespie;داليا=Dahlia Gillespie;الدكتور كوفمان=Michael Kaufmann/كوفمان;ليزا غارلاند=Lisa Garland/ليزا;الجزار=The Butcher
+? مكانًا في سايلنت هيل 2
+فندق البحيرة=Lakeview Hotel/الفندق;مستشفى بروكهيفن=Brookhaven Hospital/المستشفى;شقق وود سايد=Wood Side Apartments/الشقق;شقق بلو كريك=Blue Creek Apartments;بحيرة تولوكا=Toluca Lake/البحيرة;السجن=Toluca Prison/سجن تولوكا;حديقة روزواتر=Rosewater Park/الحديقة;المتاهة=The Labyrinth;متحف سايلنت هيل=Silent Hill Historical Society/المتحف;صالة البولينغ=Pete's Bowl-O-Rama/البولنق;المقبرة=The graveyard
+? مكانًا في سايلنت هيل 1
+مدرسة ميدويتش=Midwich Elementary School/المدرسة;مستشفى ألكيميلا=Alchemilla Hospital/المستشفى;المقهى=Cafe 5to2/الكافيه;كنيسة بلقان=Balkan Church/الكنيسة;المجاري=The sewers;مدينة الملاهي=Lakeside Amusement Park/الملاهي;محل التحف=Green Lion Antiques/التحف;مركز الشرطة=Police station;المنارة=The lighthouse;قارب=The boat/القارب
+? مكانًا في سايلنت هيل 3
+المول=Central Square Shopping Center/السوق;محطة المترو=Hazel Street Station/المترو;مبنى المكاتب=Hilltop Center/المكاتب;المجاري;مستشفى بروكهيفن;مدينة الملاهي;الكنيسة=The Order's church;شقة هيذر=Heather's apartment/الشقة
+? وحشًا من سايلنت هيل 2
+بيرميد هيد=Pyramid Head;الممرضات=Bubble Head Nurse/الممرضة;المانيكان=Mannequin;لاينغ فيغر=Lying Figure/الشكل الزاحف;أبستراكت دادي=Abstract Daddy/الباب;فليش ليب=Flesh Lip;ماندارين=Mandarin;الصراصير=Creepers;ماري (الزعيم الأخير)=Mary (final boss)/ماري;إيدي (كزعيم)=Eddie (boss)/ايدي
+? وحشًا من سايلنت هيل 1
+الممرضة الدمية=Puppet Nurse/الممرضات;إير سكريمر=Air Screamer/الطائر;الطفل الرمادي=Grey Child/الأطفال;غرونر (الكلب)=Groaner/الكلاب;سبليت هيد=Split Head/السحلية;رومبر=Romper;فلوت ستينغر=Floatstinger/الفراشة;إنكيوبس=Incubus;الصراصير
+? وحشًا من سايلنت هيل 3
+دبل هيد (الكلب)=Double Head/الكلب;كلوزر=Closer;إنسين كانسر=Insane Cancer;نمب بودي=Numb Body;الممرضات;فالتيال=Valtiel;الدودة=Split Worm/سبليت ورم;بندولم=Pendulum;ميشنري=Missionary;ليونارد=Leonard Wolf (monster);غلوتون=Glutton
+? سلاحًا في ألعاب سايلنت هيل
+الماسورة=Steel pipe/انبوب حديد;المسدس=Handgun;الشوزن=Shotgun;خشبة فيها مسامير=Wooden plank with nails/الخشبة;سكين=Knife;البندقية=Hunting rifle;المطرقة=Hammer;السيف الكبير (بيرميد هيد)=Great Knife/سيف بيرميد هيد;الكاتانا=Katana;المنشار الكهربائي=Chainsaw/المنشار;الفأس=Axe/فأس;العتلة=Crowbar;الصاعق=Stun gun
+? غرضًا يساعدك في سايلنت هيل (غير السلاح)
+الكشاف=Flashlight/كشاف/النور;الراديو=Radio/راديو;الخريطة=Map/خريطة;مشروب الصحة=Health drink;علبة الإسعاف=First aid kit/اسعافات;الأمبولة=Ampoule/امبولة/حقنة;المفاتيح=Keys/مفتاح;الذخيرة=Ammo/رصاص;المربع الأحمر (الحفظ)=Red save square/الحفظ
+? علامة تدل إن العالم الآخر جا
+صوت الصفارة=The siren/الصفارة/صافرة;الصدأ على الجدران=Rust/صدأ;الضباب=Fog;الظلام=Darkness/ظلمة;الدم=Blood/دم;الراديو يشوّش=Radio static/تشويش الراديو;الجدران تتقشر=Peeling walls/الجدران;الرماد ينزل مثل الثلج=Falling ash/الرماد/الثلج;السياج والحديد=Metal grates/الحديد
+? نهاية من نهايات سايلنت هيل 1 و3
+النهاية الجيدة=Good ending/قود;النهاية السيئة=Bad ending/باد;نهاية الفضائيين (يو إف أو)=UFO ending/UFO/الفضائيين;النهاية العادية=Normal ending/نورمال;النهاية الممسوسة=Possessed ending/بوزيسد
+? شخصية من أفلام سايلنت هيل
+روز=Rose Da Silva;شارون=Sharon Da Silva;الشرطية سيبيل=Cybil Bennett/سيبيل;بيرميد هيد;كريستوفر=Christopher Da Silva;كريستابيلا=Christabella;داليا;أليسا;الممرضات;هيذر=Heather Mason;فينسنت=Vincent;الشرطي غوتشي=Officer Gucci
+? سرًا أو معلومة عن قصة جيمس
+قتل زوجته=He killed his wife/قتل ماري;خنقها بالمخدة=He smothered her with a pillow/المخدة;جته رسالة من ميتة=A letter from his dead wife/الرسالة;زوجته كانت مريضة=Mary was ill/المرض;نسى أو كذب على نفسه=He repressed the truth/النسيان/الذنب;شريط الفيديو كشف الحقيقة=The videotape revealed it/الفيديو/الشريط;بيرميد هيد عقاب له=Pyramid Head is his punishment/العقاب;ماريا تشبه ماري=Maria looks like Mary/ماريا
+? شخصية أنثى في سايلنت هيل
+هيذر;ماريا=Maria;ماري=Mary Shepherd-Sunderland;أنجيلا=Angela Orosco;لورا=Laura;الشرطية سيبيل;أليسا;داليا;ليزا غارلاند;كلوديا=Claudia Wolf;إيلين;سينثيا;هيناكو;شيريل=Cheryl Mason
+? شخصًا مات في سايلنت هيل
+ماري;ماريا;هاري=Harry Mason;إيدي=Eddie Dombrowski;ليزا غارلاند;فينسنت;كلوديا;داليا;سينثيا;أندرو;والتر سوليفان;جاسبر;الدكتور كوفمان;جوش شيبرد;أنجيلا
+? أبًا أو أمًا أو ابنًا من شخصيات سايلنت هيل
+هاري;هيذر;شيريل;أليسا;داليا;فرانك سندرلاند;جيمس=James Sunderland;ليونارد وولف=Leonard Wolf;كلوديا;أليكس شيبرد;آدم شيبرد;هيناكو
+? شيئًا مميزًا في غرفة هنري 302
+سلاسل الباب=The chains on the door/السلاسل/الباب المقفل;الفتحة في الحمام=The hole in the bathroom/الفتحة/الحفرة;صندوق الأغراض=The item box/الصندوق;ثقب يشوف منه إيلين=The peephole to Eileen's room/الثقب;النافذة=The window/الشباك;التلفون=The phone;الأشباح تطلع فيها=Hauntings/الأشباح;الثلاجة=The fridge;الدفتر الأحمر (الحفظ)=The red scrapbook/الحفظ;رسائل من تحت الباب=Notes under the door/الرسائل
+? غرضًا تلقاه أو تستخدمه في ألغاز سايلنت هيل 2
+الرسالة=Mary's letter/رسالة ماري;صورة ماري=Photo of Mary/الصورة;العملات الثلاث=The three coins/العملات/القروش;شريط الفيديو=Videotape/الفيديو;المفتاح=Key;صندوق الموسيقى=Music box;عقارب الساعة=Clock hands/الساعة;عصير الفواكه=Canned juice/العصير;الدمية=Doll;الألواح المشنوقة=The hanged man riddle/المشنقة;المجوهرات=Rings/الخاتم/الخواتم
+? مبنى أو شارعًا له اسم في بلدة سايلنت هيل
+بحيرة تولوكا;مستشفى ألكيميلا;مستشفى بروكهيفن;مدرسة ميدويتش;فندق البحيرة;حديقة روزواتر;كنيسة بلقان;شارع ناثان=Nathan Avenue;فندق جاك=Jack's Inn;شقق وود سايد
+? مهنة لأحد أبطال أو شخصيات سايلنت هيل
+كاتب=Writer/مؤلف;موظف مكتب=Clerk/موظف;شرطية=Police officer/شرطي;ممرضة=Nurse;دكتور=Doctor/طبيب;سائق شاحنة=Truck driver/سواق;سجين=Prisoner;طالبة مدرسة=Student/طالبة;جندي=Soldier/عسكري;محقق=Detective;صحفي=Journalist
+? شيئًا صار لهاري في بداية سايلنت هيل 1
+حادث السيارة=The car crash/الحادث;اختفت بنته شيريل=Cheryl disappeared/بنته اختفت;لحقها في الضباب=He followed her in the fog/الضباب;دخل زقاق مظلم=He entered a dark alley/الزقاق;هجموا عليه وحوش صغار=Attacked by small monsters/الوحوش/الأطفال;صحى في المقهى=He woke up in the cafe/الكافيه/المقهى;الشرطية أعطته مسدس=Cybil gave him a gun/المسدس/سيبيل;لقى الراديو=He found the radio/الراديو
+? شيئًا يرتبط بطائفة سايلنت هيل
+حرق أليسا=Burning Alessa/الحريق;الجنين داخل هيذر=The fetus inside Heather/الجنين/الحمل;الأغلاوفوتيس (السائل الأحمر)=Aglaophotis;ختم ميتاترون=Seal of Metatron;الفلاوروس (الهرم)=Flauros;مخدر بي تي في=PTV (White Claudia)/المخدر;داليا;كلوديا;الكنيسة;الطقوس=Rituals/طقس
+? شيئًا تتذكره من ديمو بي تي (P.T.)
+الممر اللي يتكرر=The looping corridor/الممر/الممر المتكرر;ليزا (الشبح)=Lisa (the ghost)/الشبح/ليسا;الجنين في المغسلة=The fetus in the sink/الجنين/المغسلة;الراديو;الباب في آخر الممر=The door at the end/الباب;الثلاجة المعلقة=The hanging fridge/الثلاجة;الساعة 23:59=The clock at 23:59/الساعة;التلفون يرن=The ringing phone/التلفون;الصراصير=Cockroaches/صرصور;الحمام=The bathroom;الممثل نورمان ريدوس=Norman Reedus/نورمان ريدس
+? معلومة تعرفها عن بيرميد هيد
+رأسه على شكل هرم حديد=Metal pyramid head/الهرم/راسه هرم;معه سيف كبير يجره=Drags a huge knife/السيف/السكين الكبير;معه رمح=Carries a spear/الرمح;يطارد جيمس=Hunts James/يلاحق جيمس;يرمز لذنب جيمس=Represents James's guilt/الذنب/العقاب;يطلعون اثنين في النهاية=Two appear at the end/اثنين;ينهي نفسه=Kills itself/ينتحر;ما يتكلم=It never speaks/صامت;يقتل ماريا=Kills Maria/ماريا
+? معلومة تعرفها عن هيذر
+بنت هاري بالتبني=Harry's adopted daughter/بنت هاري;اسمها الحقيقي شيريل=Her real name is Cheryl/شيريل;هي نفسها أليسا=She is Alessa reborn/اليسا;صبغت شعرها أشقر=Dyed her hair blonde/شعرها الأشقر/الشعر;بدأت في المول=Started at the mall/المول;قتلوا أبوها=Her father was killed/أبوها;تلبس سديري أبيض=Wears a white vest/السديري/الجاكيت;عمرها 17 سنة=She is 17/17
+? لعبة رعب ثانية نفس أجواء سايلنت هيل
+ريزدنت إيفل=Resident Evil/رزدنت;ذا إيفل ويذن=The Evil Within;فاتال فريم=Fatal Frame/بروجكت زيرو;ألان ويك=Alan Wake;أوتلاست=Outlast;أمنيجا=Amnesia/امنيزيا;لايرز أوف فير=Layers of Fear;ذا ميديوم=The Medium;ديد سبيس=Dead Space;سايرن=Siren/فوربيدن سايرن;فيساج=Visage;كلوك تاور=Clock Tower
+? شيئًا شافه جيمس أو مر فيه في سايلنت هيل 2
+الحمام الوسخ في البداية=The dirty restroom mirror/المراية/الحمام;الضباب في الطريق=The foggy path/الضباب;ممرضات بلا وجه=Faceless nurses/الممرضات;النط في حفر مظلمة=Jumping into dark holes/الحفر/الحفرة;موت ماريا قدامه=Watching Maria die/ماريا تموت;ركوب القارب في البحيرة=Rowing across the lake/القارب;قبور بأسمائهم=Graves with their names/القبور;لورا تقفل عليه الباب=Laura locking him in/لورا;درج النار مع أنجيلا=Angela's burning stairs/الدرج المحترق/النار;قتال إيدي في الثلاجة=Fighting Eddie in the meat locker/ايدي

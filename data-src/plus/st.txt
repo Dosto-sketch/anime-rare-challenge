@@ -1,0 +1,62 @@
+? شخصًا من عائلة بايرز أو عاش في بيتهم
+ويل=Will Byers;جويس=Joyce Byers;جوناثان=Jonathan Byers;إيلفن=Eleven;هوبر=Jim Hopper;لوني=Lonnie Byers/أبو ويل
+? شخصًا من عائلة داستن أو لوكاس أو ماكس
+لوكاس=Lucas Sinclair;داستن=Dustin Henderson;إيريكا=Erica Sinclair;ماكس=Max Mayfield;بيلي=Billy Hargrove;كلوديا (أم داستن)=Claudia Henderson/أم داستن;سو (أم لوكاس)=Sue Sinclair/أم لوكاس;تشارلز (أبو لوكاس)=Charles Sinclair/أبو لوكاس;سوزان (أم ماكس)=Susan Hargrove/أم ماكس;نيل (أبو بيلي)=Neil Hargrove/أبو بيلي
+? شيئًا أو مكانًا في مول ستاركورت
+آيسكريم سكوبس أهوي=Scoops Ahoy/الآيسكريم/سكوبس;القاعدة الروسية تحت المول=The secret Russian base/القاعدة الروسية/الروس;السينما=The movie theater/سينما;المصعد السري=The secret elevator/المصعد;محل الملابس=The Gap/الملابس;منطقة المطاعم=The food court/المطاعم;البوابة=The gate machine/المفتاح;الألعاب النارية=Fireworks/الطراطيع;النافورة=The fountain;محل جاز=JazzBerry/الرياضة
+? شخصًا كان ضحية أو هدفًا لفيكنا
+ماكس;كريسي=Chrissy Cunningham;فريد=Fred Benson;باتريك=Patrick McKinney;نانسي=Nancy Wheeler;ويل;عائلة كريل=The Creel family/كريل;إيلفن;هولي=Holly Wheeler
+? شيئًا تحبه إيلفن أو يميزها
+وافل إيغو=Eggo waffles/الوافل/ايقو;نزيف أنفها=Her nosebleed/الدم من الأنف/أنفها;شعرها القصير=Her buzz cut/الحلاقة/شعرها;الوشم 011=Her 011 tattoo/الوشم/011;الفستان الوردي=The pink dress/الفستان;مايك=Mike Wheeler;قدراتها=Her powers/القوى;العصابة على عيونها=The blindfold/تغطية العين;هوبر;التلفزيون=Watching TV
+? شيئًا ينقذك من فيكنا
+الأغنية المفضلة=Your favorite song/الأغنية/الموسيقى/كيت بوش;الذكريات السعيدة=Happy memories/الذكريات;الأصدقاء=Friends/أصحابك;إيلفن;النار=Fire/الحرق;الهروب للبوابة=Running to the portal/الهروب
+? علامة تظهر على ضحية فيكنا
+صداع=Headaches/الصداع;كوابيس=Nightmares/الأحلام;نزيف الأنف=Nosebleeds/الأنف;الساعة الكبيرة=The grandfather clock/الساعة;هلاوس=Visions/الرؤى/الهلوسة;العيون تصير بيضا=White eyes/العيون;يرتفع في الهواء=Levitating/الطيران/يطير;تتكسر عظامه=Bones snapping/العظام/الكسر
+? طريقة تواصلوا فيها الشلة أو تكلموا مع ويل
+الووكي توكي=Walkie-talkies/اللاسلكي/ووكي توكي;أنوار الكريسماس=Christmas lights/الأنوار/اللمبات;الحروف على الجدار=The alphabet wall/الحروف;التلفون=Telephone/الهاتف;راديو سيريبرو=Cerebro/سيريبرو/البرج;شفرة مورس=Morse code/مورس;إيلفن وهي مغمضة=Eleven in the void/الفراغ;راديو المدرسة=The school's ham radio/الراديو;الرسائل=Letters/رسالة
+? سلاحًا استخدموه ضد الوحوش
+مضرب ستيف بالمسامير=The nail bat/المضرب;نبلة لوكاس=Lucas's slingshot/النبلة/المقلاع;المولوتوف=Molotov cocktail/مولوتوف;مسدس=Gun/المسدس;الألعاب النارية;الفأس=Axe;الشوزن=Shotgun;الرمح والدروع=Spears and shields/الرمح;قاذف اللهب=Flamethrower/اللهب;مصيدة الدببة=Bear trap/المصيدة;السيف=Sword
+? لعبة أو هواية للأولاد في الثمانينات
+دنجنز آند دراغونز=Dungeons & Dragons/دي اند دي/دنجنز;ألعاب الأركيد=Arcade games/الأركيد;ركوب الدراجات=Riding bikes/الدراجات/السياكل;السكيتبورد=Skateboarding/سكيت;لعبة دراغونز لير=Dragon's Lair;ديغ دوغ=Dig Dug;الكومكس=Comic books/القصص;أشرطة الفيديو=VHS tapes/الأفلام/الفيديو;البولينغ والرينك=Roller skating/التزلج;قصص ستار وورز=Star Wars toys/ستار وورز
+? شخصًا له علاقة بمختبر هوكينز
+إيلفن;الدكتور برينر=Dr. Martin Brenner/برينر/بابا;فيكنا=Vecna (Henry Creel)/هنري/001;الدكتور أوينز=Dr. Sam Owens/اوينز;كالي=Kali Prasad/008;تيري آيفز=Terry Ives/أم ايلفن;كوني فريزر=Connie Frazier;بوب=Bob Newby;باربرا=Barb Holland/بارب
+? مكانًا برا هوكينز ظهر في المسلسل
+كاليفورنيا (لينورا)=Lenora Hills, California/كاليفورنيا;سجن كامتشاتكا في روسيا=Kamchatka prison/روسيا/السجن;شيكاغو=Chicago;ألاسكا=Alaska;مشروع نينا في نيفادا=The NINA Project, Nevada/نيفادا/نينا;سولت ليك سيتي=Salt Lake City, Utah/يوتا;بيت موراي=Murray's bunker/موراي
+? شيئًا تشوفه في العالم المقلوب
+نفس البلدة بس خربانة=A ruined copy of Hawkins/هوكينز;الجذور والأغصان=Vines/الأغصان/الجذور;الخفافيش=Demobats/خفافيش;الديموغورغون=Demogorgon/ديموقورقون;الرماد في الهواء=Floating ash/الغبار/الرماد;البرق الأحمر=Red lightning/البرق;الظلام=Darkness/ظلمة;المايند فلاير=Mind Flayer;البرد=Cold/برد;بيت كريل=The Creel house
+? شغلة اشتغلها ستيف أو روبن
+محل الآيسكريم=Scoops Ahoy/الآيسكريم;محل الفيديو=Family Video/الفيديو;إذاعة الراديو=WSQK radio station/الراديو;جليس أطفال=Babysitter/مربي الأطفال;فك الشفرة الروسية=Decoding the Russian message/الشفرة;سواق الشلة=The group's driver/السواق
+? موظفًا أو صاحب شغل في بلدة هوكينز
+هوبر;الأستاذ كلارك=Scott Clarke/كلارك;موراي=Murray Bauman;بوب (راديو شاك)=Bob Newby/بوب;بيني صاحب المطعم=Benny Hammond/بيني;الشرطي كالاهان=Officer Callahan;الشرطي باول=Officer Powell;كيث=Keith;العمدة كلاين=Mayor Larry Kline/العمدة;الآنسة كيلي=Ms. Kelley
+? شيئًا تعرفه عن ويل
+ضاع في العالم المقلوب=Lost in the Upside Down/العالم المقلوب/اختفى;قصة شعره=His bowl cut/شعره;يرسم=He draws/الرسم;يحس بالوحش في رقبته=Senses the monster on his neck/رقبته/الإحساس;يلعب دي آند دي=He plays D&D/دي اند دي;أمه جويس=His mother Joyce/جويس;المايند فلاير دخل فيه=Possessed by the Mind Flayer/المايند فلاير;كاسل بايرز=Castle Byers/الخيمة;لقبه ويل الحكيم=Will the Wise/ويل الحكيم;صار عنده قوى=He gains powers/القوى
+? شيئًا يميز داستن
+القبعة=His cap/الكاب/الطاقية;أسنانه=His missing teeth/الاسنان;حبيبته سوزي=His girlfriend Suzie/سوزي;صداقته مع ستيف=His friendship with Steve/ستيف;شعره الكيرلي=His curly hair/الشعر;دارت (الديمودوغ)=Dart the demodog/دارت;برج سيريبرو=Cerebro/الراديو;ذكي ويحب العلم=He loves science/العلم/ذكي;حزنه على إيدي=Mourning Eddie/ايدي;يضحك ويمزح=He is funny/المزح;بخاخ الشعر=Farrah Fawcett hairspray/البخاخ
+? شيئًا يميز هوبر
+شريف البلدة=The police chief/الشريف/الشرطة;تبنى إيلفن=He adopted Eleven/ايلفن;قميصه الهاوايي=His Hawaiian shirt/القميص;قبعته=His hat/القبعة;انسجن في روسيا=Imprisoned in Russia/روسيا/السجن;بنته سارة ماتت=His daughter Sara died/سارة/بنته;كوخه في الغابة=His cabin/الكوخ;يحب جويس=He loves Joyce/جويس;القهوة والسجاير=Coffee and cigarettes/القهوة;قاعدة الباب مفتوح 3 إنش=The "door open 3 inches" rule/الباب
+? شيئًا يميز ماكس
+سماعات الووكمان=Her Walkman/السماعات/ووكمان;أغنية كيت بوش=Running Up That Hill/كيت بوش/الأغنية;السكيتبورد=Her skateboard/السكيت;شعرها الأحمر=Her red hair/الشعر;أخوها بيلي=Her stepbrother Billy/بيلي;غيبوبتها=Her coma/الغيبوبة/الكوما;حبيبة لوكاس=Lucas's girlfriend/لوكاس;اسمها في الأركيد ماد ماكس=MADMAX/ماد ماكس;صداقتها مع إيلفن=Her friendship with Eleven/ايلفن
+? شيئًا يميز إيدي مونسون
+الجيتار=His guitar/القيتار;نادي هيلفاير=The Hellfire Club/هيلفاير;عزف ماستر أوف بابيتس=Playing Master of Puppets/ميتاليكا;شعره الطويل=His long hair/الشعر;مات مع الخفافيش=Killed by demobats/الخفافيش/مات;يلعب دي آند دي=A Dungeon Master/دي اند دي;اتهموه بقتل كريسي=Accused of killing Chrissy/كريسي/الاتهام;سلسلته وخواتمه=His rings and necklace/الخواتم;عايش في الكرفان=Lives in a trailer/الكرفان
+? شيئًا مرتبطًا بفيكنا
+الساعة;اسمه هنري كريل=He is Henry Creel/هنري;الرقم 001=He is One (001)/001/ون;بيت كريل=The Creel house;يكسر عظام ضحاياه=Breaks his victims' bones/العظام;يلعب بعقول الناس=Gets into people's minds/العقل;العناكب=Spiders/العنكبوت;إيلفن رمته في المقلوب=Eleven banished him/ايلفن;قتل عائلته=He killed his family/عائلته;مخالبه وشكله المحروق=His claws and burned look/المخالب/الشكل;يخطف الأطفال=He kidnaps children/الأطفال
+? شيئًا سوته جويس عشان ولدها ويل
+علقت أنوار الكريسماس=Hung Christmas lights/الأنوار;كتبت الحروف على الجدار=Painted the alphabet/الحروف;هدت الجدار بالفأس=Broke the wall with an axe/الفأس;دخلت العالم المقلوب=Entered the Upside Down/العالم المقلوب;ما صدقت الجثة المزيفة=Refused the fake body/الجثة;حرقته بالحرارة عشان يطلع الوحش=Burned the monster out of him/الحرارة/النار;نقلته لكاليفورنيا=Moved him to California/كاليفورنيا
+? مرحلة أو شكلًا من أشكال وحوش العالم المقلوب
+الديموغورغون;الديمودوغ=Demodog;الديموبات (الخفافيش)=Demobat;المايند فلاير;البيضة=Demogorgon egg/بيضة;الشرغوف (بولي ووغ)=Pollywog/دارت;فيكنا;وحش اللحم في المول=The Spider Monster (Meat Flayer)/وحش اللحم;المصابون (الفليد)=The Flayed/فليد
+? قدرة أو شيئًا سوته إيلفن بقواها
+تحرك الأشياء بعقلها=Telekinesis/تحريك الأشياء;تلقى الناس عن بعد=Finding people remotely/تبحث عن ناس/التجسس;قلبت الشاحنة=Flipped the van/الشاحنة/الفان;فتحت البوابة=Opened the gate/البوابة;سكرت البوابة=Closed the gate/تقفيل البوابة;كسرت رقاب الحراس=Killed the guards/قتلت الحراس;كسرت يد المتنمر=Broke Troy's arm/تروي;رفعت مايك في الهواء=Caught Mike mid-fall/أنقذت مايك;دخلت ذكريات الناس=Entering memories/الذكريات;وقفت الهليكوبتر=Brought down the helicopter/الهليكوبتر
+? سيارة أو مركبة ظهرت في المسلسل
+دراجات الأولاد=The kids' bikes/السياكل/الدراجات;سيارة ستيف (بي إم دبليو)=Steve's BMW/بي ام;سيارة هوبر (البلايزر)=Hopper's Chevrolet Blazer/الجيب;كمارو بيلي=Billy's Camaro/كمارو;فان البيتزا=Argyle's pizza van/البيتزا;كرفان مسروق=The stolen RV/الكرفان;سيارة جوناثان=Jonathan's Ford LTD;فان إيدي=Eddie's van;الهليكوبتر=Helicopter;طيارة يوري=Yuri's plane/الطيارة
+? شخصية روسية في المسلسل
+أليكسي=Alexei/الكسي;دميتري (إينزو)=Dmitri Antonov (Enzo)/انزو;يوري=Yuri Ismaylov;غريغوري=Grigori;الجنرال ستيبانوف=General Stepanov
+? شخصًا سيطر عليه المايند فلاير أو صار من «الفليد»
+بيلي;ويل;هيذر=Heather Holloway;توم هولواي=Tom Holloway/أبو هيذر;بروس=Bruce Lowe;دوريس دريسكول=Doris Driscoll/العجوز;جانيت هولواي=Janet Holloway
+? شخصًا متنمرًا أو مزعجًا في المسلسل
+بيلي;تروي=Troy Walsh;أنجيلا=Angela;جيسون=Jason Carver;لوني;تومي=Tommy H.;كارول=Carol Perkins;جيمس=James Dante;ستيف (بالبداية)=Steve Harrington/ستيف;ديريك=Derek Turnbow
+? أخًا أو أختًا في سترينجر ثينقز
+نانسي;مايك;هولي;ويل;جوناثان;لوكاس;إيريكا;ماكس;بيلي;إيلفن;كالي
+? خطة أو شيئًا استخدموه يهزمون فيه وحش
+الحرارة والنار=Heat and fire/النار/الحرارة;الألعاب النارية;إقفال البوابة=Closing the gate/البوابة;الطعم=Using bait/طعم;إيلفن تقاتله=Eleven fighting it/ايلفن;المصيدة=The bear trap/مصيدة;حفلة إيدي تلهي الخفافيش=Eddie's concert/الجيتار/ايدي;حوض السباحة والملح=The salt-water pool/المسبح/الملح;الأغنية تنقذ ماكس=Max's song/الأغنية;حرق الأنفاق=Burning the tunnels/الأنفاق
+? أكلًا ظهر في سترينجر ثينقز
+وافل إيغو;الآيسكريم=Ice cream/ايسكريم;البيتزا=Pizza/بيتزا الأناناس;البودينغ=Chocolate pudding/بودنق;البرجر والبطاطس=Burger and fries/البرجر;السلوربي=Cherry Slurpee/سلاش;الدجاج (KFC)=KFC/دجاج;حلاوة ثري ماسكيتيرز=3 Musketeers/شوكولاتة;البرينغلز=Pringles;زبدة الفول السوداني=Peanut butter;الكوكا كولا=New Coke/كولا

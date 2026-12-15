@@ -41,6 +41,8 @@ npm install && npm run test:e2e   # Playwright end-to-end tests (uses installed 
 
 Each bank is built from a source in `data-src/<id>.mjs`: entities (every possible answer, with one fame score for that show) and questions (which entities answer them). `node scripts/build-data.mjs` writes `js/data/<id>.js`, and each bank loads only when its game is opened.
 
+Questions added later live in `data-src/plus/<id>.txt`: a question line, then its answers, best known first (the format is described in `scripts/build-data.mjs`). Every game has at least 40 playable questions.
+
 Pick rates are never typed by hand: they are each answer's fame squared, shared out to 100. So an answer is cheap or valuable in the same way in every question it appears in. For anime, character fame comes from MyAnimeList favourites (`node scripts/fetch-mal.mjs`, then `node scripts/apply-mal.mjs <id>`); a line ending in `// fame by hand` keeps its hand-set value.
 
 ## Credits
