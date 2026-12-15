@@ -100,6 +100,23 @@ body:has(.front) .backdrop { position: absolute; inset: 0 0 auto; height: 100vh;
 [data-world="words"] { --sheet: #f4f1ff; --ink: #23203f; --muted: #5c5880; --accent: #4a3bc4; --accent-ink: #ffffff; --fd: "Marhey"; --fw: 700; --fl: "Marhey"; --tex: none; }
 [data-world="letters"] { --sheet: #fdfdfd; --ink: #1b2a5c; --muted: #52608c; --accent: #c4202f; --accent-ink: #ffffff; --fd: "Playpen Sans Arabic"; --fw: 700; --fl: "Playpen Sans Arabic"; --tex: linear-gradient(90deg, transparent calc(100% - 42px), rgba(214, 50, 60, .6) calc(100% - 42px) calc(100% - 40px), transparent calc(100% - 40px)), repeating-linear-gradient(transparent 0 31px, rgba(60, 110, 200, .25) 31px 32px); }
 [data-world="sync"] { --sheet: #e9dcc0; --ink: #2a2118; --muted: #68573f; --accent: #a3271f; --accent-ink: #fff4e2; --fd: "Reem Kufi"; --fw: 700; --fl: "Special Elite"; --tex: var(--grain); }
+[data-world="db"] { --sheet: #ffa53a; --ink: #2a1204; --muted: #6b3410; --accent: #17398f; --accent-ink: #fff8ea; --fd: "Baloo Bhaijaan 2"; --fw: 800; --fl: "Bungee"; --tex: radial-gradient(60% 50% at 50% 0, rgba(255, 240, 170, .75), transparent); }
+[data-world="dn"] { --sheet: #121213; --ink: #f3f0e8; --muted: #b1ada4; --accent: #ff6a62; --accent-ink: #1d0504; --fd: "Amiri"; --fw: 700; --fl: "Pirata One"; --fs: 1.12; --tex: repeating-linear-gradient(transparent 0 33px, rgba(255, 255, 255, .09) 33px 34px); }
+[data-world="ds"] { --sheet: #12332c; --ink: #effaf5; --muted: #a9cfc3; --accent: #7fe3d1; --accent-ink: #06201b; --fd: "Rakkas"; --fw: 400; --fl: "Shojumaru"; --fs: 1.24; --tex: conic-gradient(rgba(0, 0, 0, .26) 25%, transparent 0 50%, rgba(0, 0, 0, .26) 0 75%, transparent 0); --tex-size: 44px 44px; }
+[data-world="conan"] { --sheet: #f4f7ff; --ink: #101f4e; --muted: #4d5b8a; --accent: #c3142d; --accent-ink: #fff5f5; --fd: "Baloo Bhaijaan 2"; --fw: 800; --fl: "Luckiest Guy"; --tex: linear-gradient(90deg, rgba(16, 31, 78, .05) 50%, transparent 0); --tex-size: 18px 18px; }
+[data-world="pb"] { --sheet: #1d1b18; --ink: #f0e7d5; --muted: #b9ac93; --accent: #d9ad66; --accent-ink: #211603; --fd: "Aref Ruqaa"; --fw: 700; --fl: "Playfair Display"; --fs: 1.2; --tex: repeating-linear-gradient(0deg, rgba(255, 255, 255, .035) 0 2px, transparent 2px 7px), repeating-linear-gradient(90deg, rgba(255, 255, 255, .04) 0 2px, transparent 2px 7px); }
+[data-world="heist"] { --sheet: #960f19; --ink: #fff2ee; --muted: #ffc9c0; --accent: #ffe3a1; --accent-ink: #3a0508; --fd: "Cairo"; --fw: 900; --fl: "Oswald"; --tex: repeating-linear-gradient(135deg, rgba(0, 0, 0, .1) 0 22px, transparent 22px 44px); }
+[data-world="sw"] { --sheet: #06080f; --ink: #f5f2e2; --muted: #adb4c9; --accent: #ffe81f; --accent-ink: #1c1900; --fd: "Alexandria"; --fw: 800; --fl: "Michroma"; --tex: radial-gradient(circle at 20% 30%, rgba(255, 255, 255, .7) .8px, transparent 1.4px), radial-gradient(circle at 70% 65%, rgba(255, 255, 255, .45) .8px, transparent 1.4px); --tex-size: 74px 74px, 52px 52px; }
+[data-world="disney"] { --sheet: #a6dbf7; --ink: #0f2f50; --muted: #2a4d6e; --accent: #b01f17; --accent-ink: #fff7f3; --fd: "Lemonada"; --fw: 700; --fl: "Luckiest Guy"; --fs: 0.94; --tex: radial-gradient(circle at 24px 30px, rgba(255, 255, 255, .75) 13px, transparent 14px), radial-gradient(circle at 42px 24px, rgba(255, 255, 255, .75) 17px, transparent 18px), radial-gradient(circle at 60px 31px, rgba(255, 255, 255, .75) 12px, transparent 13px); --tex-size: 170px 104px; }
+[data-world="mc"] { --sheet: #c6c6c6; --ink: #1e1e1e; --muted: #454545; --accent: #29611a; --accent-ink: #f4ffe9; --fd: "Handjet"; --fw: 700; --fl: "Press Start 2P"; --fs: 1.2; --tex: none; }
+[data-world="gta"] { --sheet: #15171c; --ink: #f7f7f2; --muted: #b4b9bf; --accent: #93d873; --accent-ink: #0d1c07; --fd: "Kufam"; --fw: 800; --fl: "Anton"; --tex: linear-gradient(160deg, rgba(233, 88, 160, .22), transparent 45%, rgba(255, 150, 60, .16)); }
+[data-world="wc"] { --sheet: #4a0c25; --ink: #fff5e0; --muted: #e3bfc4; --accent: #f3cd68; --accent-ink: #2b0a12; --fd: "Tajawal"; --fw: 900; --fl: "Oswald"; --fs: 1.05; --tex: radial-gradient(80% 60% at 50% 0, rgba(243, 205, 104, .26), transparent); }
+[data-world="geo"] { --sheet: #e8d9b0; --ink: #2c2414; --muted: #655432; --accent: #1b5a61; --accent-ink: #f2fbf8; --fd: "El Messiri"; --fw: 700; --fl: "IM Fell English SC"; --fs: 1.05; --tex: var(--grain), linear-gradient(rgba(80, 60, 20, .13) 1px, transparent 1px), linear-gradient(90deg, rgba(80, 60, 20, .13) 1px, transparent 1px); --tex-size: auto, 48px 48px, 48px 48px; }
+[data-world="ksa"] { --sheet: #0a4f30; --ink: #f3fbf5; --muted: #b7dcc6; --accent: #f2d68c; --accent-ink: #1d1803; --fd: "Reem Kufi"; --fw: 700; --fl: "Oswald"; --fs: 1.08; --tex: linear-gradient(45deg, rgba(255, 255, 255, .05) 25%, transparent 0 75%, rgba(255, 255, 255, .05) 0); --tex-size: 30px 30px; }
+[data-world="food"] { --sheet: #fffaf0; --ink: #3b1c0e; --muted: #76503d; --accent: #b02f17; --accent-ink: #fff6ef; --fd: "Marhey"; --fw: 700; --fl: "Pacifico"; --tex: linear-gradient(rgba(206, 52, 30, .09) 50%, transparent 0), linear-gradient(90deg, rgba(206, 52, 30, .09) 50%, transparent 0); --tex-size: 34px 34px; }
+[data-world="brands"] { --sheet: #fbfaf6; --ink: #1b1b1b; --muted: #58564f; --accent: #a8330a; --accent-ink: #fff8f2; --fd: "Cairo"; --fw: 900; --fl: "Space Mono"; --tex: repeating-linear-gradient(transparent 0 30px, rgba(0, 0, 0, .06) 30px 31px); }
+[data-world="animals"] { --sheet: #e6e0c2; --ink: #27301a; --muted: #586040; --accent: #75430c; --accent-ink: #fff7e6; --fd: "Lemonada"; --fw: 700; --fl: "Special Elite"; --fs: 0.94; --tex: var(--grain); }
+[data-world="science"] { --sheet: #0c2245; --ink: #ecf5ff; --muted: #a9c3e2; --accent: #86d9ff; --accent-ink: #04182b; --fd: "Readex Pro"; --fw: 700; --fl: "Space Mono"; --tex: linear-gradient(rgba(134, 217, 255, .1) 1px, transparent 1px), linear-gradient(90deg, rgba(134, 217, 255, .1) 1px, transparent 1px); --tex-size: 30px 30px; }
 
 /* ---------- What every panel and document shares ---------- */
 .paper, .bounty {
@@ -538,6 +555,43 @@ body:has(.front) .backdrop { position: absolute; inset: 0 0 auto; height: 100vh;
 .obj .gc-best { color: var(--ink); background: none; border-color: color-mix(in srgb, var(--ink) 45%, transparent); border-radius: 4px; }
 .gc-en { font-family: var(--fl), var(--f-display); direction: ltr; white-space: nowrap; line-height: 1.15; }
 
+/* ---------- December 2026: seventeen more ---------- */
+/* Dragon Ball: the gi, with its blue belt */
+.paper[data-world="db"], .bounty[data-world="db"] { border-radius: 10px; border-bottom: 14px solid #17398f; }
+/* Death Note: the black cover */
+.paper[data-world="dn"], .bounty[data-world="dn"] { border-radius: 2px 12px 12px 2px; border-right: 10px solid #000; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18), 0 18px 34px rgba(0, 0, 0, .7) !important; }
+/* Demon Slayer: Tanjiro's checked haori */
+.paper[data-world="ds"], .bounty[data-world="ds"] { border-radius: 4px; border-block: 5px solid #7fe3d1; }
+/* Conan: the red bow tie's band over a case file */
+.paper[data-world="conan"], .bounty[data-world="conan"] { border-radius: 10px; border-top: 14px solid #c3142d; box-shadow: inset 0 6px 0 #101f4e, 0 18px 30px rgba(0, 0, 0, .5) !important; }
+/* Peaky Blinders: tweed with a brass edge */
+.paper[data-world="pb"], .bounty[data-world="pb"] { border-radius: 3px; box-shadow: inset 0 0 0 1px #d9ad66, inset 0 0 0 7px #1d1b18, inset 0 0 0 8px rgba(217, 173, 102, .5), 0 18px 34px rgba(0, 0, 0, .65) !important; }
+/* La casa de papel: the overalls and the zip */
+.paper[data-world="heist"], .bounty[data-world="heist"] { border-radius: 6px; border-inline-start: 12px solid #1a1a1a; }
+/* Star Wars: a holocron's thin yellow line */
+.paper[data-world="sw"], .bounty[data-world="sw"] { border-radius: 2px; box-shadow: inset 0 0 0 2px #ffe81f, 0 0 34px rgba(255, 232, 31, .18) !important; }
+/* Disney and Pixar: Andy's wallpaper */
+.paper[data-world="disney"], .bounty[data-world="disney"] { border-radius: 26px; border: 6px solid #fff; }
+/* Minecraft: the crafting window */
+.paper[data-world="mc"], .bounty[data-world="mc"] { border-radius: 0; box-shadow: inset 5px 5px 0 #fff, inset -5px -5px 0 #5b5b5b, 0 0 0 4px #000 !important; }
+.bounty[data-world="mc"] .by-head { font-size: clamp(.66rem, 2.85vw, 1rem); line-height: 1.6; white-space: nowrap; }
+.bounty[data-world="mc"] .by-mark { font-size: 1.9rem; }
+/* GTA: the panels of a cover */
+.paper[data-world="gta"], .bounty[data-world="gta"] { border-radius: 0; border: 5px solid #fff; outline: 4px solid #000; }
+/* World Cup: gold on maroon */
+.paper[data-world="wc"], .bounty[data-world="wc"] { border-radius: 18px 18px 40px 40px; border-top: 8px solid #f3cd68; }
+/* Countries: an old chart's frame */
+.paper[data-world="geo"], .bounty[data-world="geo"] { border-radius: 2px; outline: 2px solid #8a6d35; outline-offset: -9px; box-shadow: inset 0 0 44px rgba(120, 85, 25, .4), 0 18px 30px rgba(0, 0, 0, .5) !important; }
+/* Saudi Arabia: a woven sadu band along the top */
+.paper[data-world="ksa"], .bounty[data-world="ksa"] { border-radius: 8px; border-top: 16px solid; border-image: repeating-linear-gradient(90deg, #f2d68c 0 10px, #7c1d1d 10px 20px, #f3fbf5 20px 24px, #7c1d1d 24px 34px) 16; }
+/* Food: a menu on a gingham cloth */
+.paper[data-world="food"], .bounty[data-world="food"] { border-radius: 14px; box-shadow: inset 0 0 0 3px #b02f17, inset 0 0 0 8px #fffaf0, 0 18px 30px rgba(0, 0, 0, .5) !important; }
+/* Brands: a till receipt with a torn foot */
+.paper[data-world="brands"], .bounty[data-world="brands"] { border-radius: 2px 2px 0 0; -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - 10px) no-repeat, conic-gradient(from -45deg at bottom, transparent, #000 1deg 89deg, transparent 90deg) bottom / 20px 10px repeat-x; mask: linear-gradient(#000 0 0) top / 100% calc(100% - 10px) no-repeat, conic-gradient(from 135deg at top, #000 90deg, transparent 0) bottom / 20px 10px repeat-x; padding-bottom: 34px; }
+/* Animals: a page of field notes under its strap */
+.paper[data-world="animals"], .bounty[data-world="animals"] { border-radius: 4px 12px 12px 4px; border-inline-start: 14px solid #6b4a24; }
+/* Science: a blueprint */
+.paper[data-world="science"], .bounty[data-world="science"] { border-radius: 4px; box-shadow: inset 0 0 0 2px rgba(134, 217, 255, .75), inset 0 0 0 8px #0c2245, inset 0 0 0 9px rgba(134, 217, 255, .4) !important; }
 /* anime: volumes on a shelf. Bound on the right as manga is, with the paper band round the foot. */
 .cat-page[data-sec="anime"] .games { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 16px; }
 .cat-page[data-sec="anime"] .obj { aspect-ratio: 5 / 7.4; border-radius: 9px 2px 2px 9px; padding-inline-start: 30px; background: var(--accent); box-shadow: -3px 3px 0 #f1ece0, -4px 4px 0 #a9a294, -6px 6px 0 #f1ece0, -7px 7px 0 #a9a294, 0 18px 26px rgba(0, 0, 0, .6); }
@@ -571,19 +625,18 @@ body:has(.front) .backdrop { position: absolute; inset: 0 0 auto; height: 100vh;
 /* sports: collector cards, cut like the one a winner gets */
 .cat-page[data-sec="sports"] .games { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 14px; }
 .cat-page[data-sec="sports"] .obj { aspect-ratio: 5 / 7; padding: 8px; border-radius: 16px 16px 44px 44px; background: linear-gradient(135deg, color-mix(in srgb, var(--c) 55%, #fff), var(--c) 40%, color-mix(in srgb, var(--c) 60%, #000) 75%, var(--c)); }
-.cat-page[data-sec="sports"] .obj:first-child { grid-column: span 2; aspect-ratio: 10 / 7.2; }
 .cat-page[data-sec="sports"] .gc-art { border-radius: 10px 10px 0 0; }
 .cat-page[data-sec="sports"] .gc-en { order: 2; position: relative; z-index: 1; height: 38px; display: grid; place-items: end center; color: var(--accent); font-size: clamp(.9rem, calc(130cqw / var(--l)), 1.5rem); }
 .cat-page[data-sec="sports"] .gc-body { order: 3; align-items: center; text-align: center; border-radius: 0 0 36px 36px; border-top: 3px solid var(--accent); margin-top: -38px; padding: 38px 10px 18px; gap: 5px; }
 .cat-page[data-sec="sports"] .gc-tags { justify-content: center; }
 @media (min-width: 700px) {
   .cat-page[data-sec="anime"] .games { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 30px 24px; }
-  .cat-page[data-sec="series"] .games { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 22px 18px; }
-  .cat-page[data-sec="games"] .games { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; }
+  .cat-page[data-sec="series"] .games { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 22px 18px; }
+  .cat-page[data-sec="games"] .games { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 26px; }
   .cat-page[data-sec="sports"] .games { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; }
   .cat-page[data-sec="movies"] .games { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 22px; }
   .cat-page[data-sec="movies"] .obj { grid-column: span 2; aspect-ratio: 3 / 2; }
-  .cat-page[data-sec="movies"] .obj:nth-child(-n + 2) { grid-column: span 3; aspect-ratio: 16 / 9; }
+  .cat-page[data-sec="movies"] .obj:is(:nth-child(-n + 2), :nth-child(n + 6)) { grid-column: span 3; aspect-ratio: 16 / 9; }
 }
 @media (min-width: 700px) and (max-width: 999px) {
   .cat-page[data-sec="series"] .obj { aspect-ratio: 1 / 1.85; }
@@ -637,6 +690,18 @@ body:has(.front) .backdrop { position: absolute; inset: 0 0 auto; height: 100vh;
   .cat-page[data-sec="general"] .obj:last-child { grid-column: 1 / -1; }
   .cat-page[data-sec="general"] .obj:last-child .gc-art { min-height: 390px; }
 }
+
+/* geography: postcards with a stamp edge · food: menu boards · science and nature: museum plates */
+.cat-page:is([data-sec="places"], [data-sec="food"], [data-sec="nature"]) .games { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+.cat-page:is([data-sec="places"], [data-sec="food"], [data-sec="nature"]) .obj { aspect-ratio: 4 / 3; background: var(--tex) var(--sheet); background-size: var(--tex-size, auto); }
+.cat-page:is([data-sec="places"], [data-sec="food"], [data-sec="nature"]) .gc-body { flex-flow: row wrap; align-items: center; justify-content: space-between; }
+.cat-page:is([data-sec="places"], [data-sec="food"], [data-sec="nature"]) .gc-en { color: var(--accent); font-size: clamp(1rem, calc(96cqw / var(--l)), 2rem); text-align: center; padding: 10px 6px 2px; }
+.cat-page:is([data-sec="places"], [data-sec="food"], [data-sec="nature"]) .gc-body { background: none; padding: 8px 10px 4px; }
+.cat-page[data-sec="places"] .obj { padding: 14px; border-radius: 0; outline: 5px dotted #14161a; outline-offset: -3px; }
+.cat-page[data-sec="food"] .obj { padding: 16px 16px 12px; border-radius: 20px; box-shadow: inset 0 0 0 4px var(--accent), 0 18px 28px rgba(0, 0, 0, .5); }
+.cat-page[data-sec="food"] .gc-art { border-radius: 12px; }
+.cat-page[data-sec="nature"] .obj { padding: 18px; border-radius: 4px; box-shadow: 0 0 0 10px #4c3a25, 0 0 0 12px #2a1f12, 0 24px 34px rgba(0, 0, 0, .6); margin: 12px; }
+@media (min-width: 700px) { .cat-page:is([data-sec="places"], [data-sec="food"], [data-sec="nature"]) .games { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* Tall screens: the title and the reveal stand tall, so the scene rises until the face clears them. */
 @media (max-width: 999px) {

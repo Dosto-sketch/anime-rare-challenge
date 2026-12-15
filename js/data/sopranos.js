@@ -2,7 +2,7 @@
 // Each answer: [Arabic name, English name, estimated pick rate %, aliases[]]
 const E = [
 ["كريستوفر مولتيسانتي","Christopher Moltisanti",["christopher","chris","christopher moltisanti","كريستوفر","كريس"]],
-["بولي غوالتيري","Paulie Gualtieri",["paulie","paulie walnuts","paulie gualtieri","بولي","بولي والنتس"]],
+["بولي غوالتيري","Paulie Gualtieri",["paulie","paulie walnuts","paulie gualtieri","بولي","بولي والنتس","باولي والنتس"]],
 ["سيلفيو دانتي","Silvio Dante",["silvio","silvio dante","سيلفيو"]],
 ["بيغ بوسي (سال بونبينسييرو)","Salvatore 'Big Pussy' Bonpensiero",["big pussy","pussy","sal bonpensiero","بيغ بوسي","سال"]],
 ["بوبي باكالييري","Bobby Baccalieri",["bobby","bobby bacala","bobby baccalieri","بوبي"]],
@@ -79,10 +79,10 @@ const E = [
 ["ألبرت باريزي","Albert Barese",["albert barese","ألبرت باريزي"]],
 ["الرئيس (بوس)","Boss",["boss","الرئيس","بوس"]],
 ["نائب الرئيس (أندربوس)","Underboss",["underboss","نائب الرئيس"]],
-["المستشار (كونسيلييري)","Consigliere",["consigliere","المستشار"]],
+["المستشار (كونسيلييري)","Consigliere",["consigliere","المستشار","كونسيليري","مستشار"]],
 ["قائد الطاقم (كابو)","Capo",["capo","caporegime","كابو"]],
-["الجندي","Soldier",["soldier","made man","الجندي"]],
-["المرتبط (غير مُعمَّد)","Associate",["associate","مرتبط"]],
+["الجندي","Soldier",["soldier","made man","سولدير","سولدييه"]],
+["المرتبط (غير مُعمَّد)","Associate",["associate","مرتبط","أسوسييت","ايسوسييت","شريك"]],
 ["جوان مولتيسانتي","Joanne Moltisanti",["joanne moltisanti","جوان مولتيسانتي","joanne","جوان"]],
 ["ألدو «هوليوود ديك» مولتيسانتي","Hollywood Dick Moltisanti",["hollywood dick moltisanti","ألدو «هوليوود ديك» مولتيسانتي","hollywood dick","هوليوود ديك","ألدو مولتيسانتي"]],
 ["دومينيكا (نيكا)","Domenica Baccalieri",["domenica baccalieri","دومينيكا (نيكا)"]],

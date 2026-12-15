@@ -73,6 +73,23 @@ body[data-game="words"] { --accent: #ffd23f; }
 body[data-game="vinland"] { --accent: #a9d2ee; }
 body[data-game="bcs"] { --accent: #f2c230; }
 body[data-game="st"] { --accent: #ff4b55; }
+body[data-game="db"] { --accent: #ff9a3c; }
+body[data-game="dn"] { --accent: #ff6a62; }
+body[data-game="ds"] { --accent: #6fd6c4; }
+body[data-game="conan"] { --accent: #7fa8ff; }
+body[data-game="pb"] { --accent: #d9ad66; }
+body[data-game="heist"] { --accent: #ff5d5d; }
+body[data-game="sw"] { --accent: #ffe81f; }
+body[data-game="disney"] { --accent: #6ec8f5; }
+body[data-game="mc"] { --accent: #7fcf4f; }
+body[data-game="gta"] { --accent: #8fd46d; }
+body[data-game="wc"] { --accent: #f0c75e; }
+body[data-game="geo"] { --accent: #e2c27a; }
+body[data-game="ksa"] { --accent: #6fd89a; }
+body[data-game="food"] { --accent: #ff9c6b; }
+body[data-game="brands"] { --accent: #ffb13d; }
+body[data-game="animals"] { --accent: #e3b565; }
+body[data-game="science"] { --accent: #7fd6ff; }
 body[data-game="spl"] { --accent: #35cf88; }
 body[data-game="ucl"] { --accent: #7396ff; }
 body[data-game="epl"] { --accent: #2cf59a; }
@@ -84,6 +101,23 @@ body[data-game] { --accent-ink: #111214; }
 .game-card[data-id="hxh"]  { --c: #4fd685; }
 .game-card[data-id="aot"]  { --c: #c9c389; }
 .game-card[data-id="got"]  { --c: #9cc3e6; }
+.game-card[data-id="db"] { --c: #ff9a3c; }
+.game-card[data-id="dn"] { --c: #ff6a62; }
+.game-card[data-id="ds"] { --c: #6fd6c4; }
+.game-card[data-id="conan"] { --c: #7fa8ff; }
+.game-card[data-id="pb"] { --c: #d9ad66; }
+.game-card[data-id="heist"] { --c: #ff5d5d; }
+.game-card[data-id="sw"] { --c: #ffe81f; }
+.game-card[data-id="disney"] { --c: #6ec8f5; }
+.game-card[data-id="mc"] { --c: #7fcf4f; }
+.game-card[data-id="gta"] { --c: #8fd46d; }
+.game-card[data-id="wc"] { --c: #f0c75e; }
+.game-card[data-id="geo"] { --c: #e2c27a; }
+.game-card[data-id="ksa"] { --c: #6fd89a; }
+.game-card[data-id="food"] { --c: #ff9c6b; }
+.game-card[data-id="brands"] { --c: #ffb13d; }
+.game-card[data-id="animals"] { --c: #e3b565; }
+.game-card[data-id="science"] { --c: #7fd6ff; }
 .game-card[data-id="hotd"] { --c: #e8574d; }
 .game-card[data-id="bb"]   { --c: #f2c230; }
 .game-card[data-id="fb"]   { --c: #c8f04a; }
@@ -717,7 +751,7 @@ html.lenis body {
 
 /* ---------- Hub: the categories ----------
    One picture per category that says what it is, with the name on it. Seven tiles always fill their rows:
-   3 + 4 on a desktop, 1 + 2 + 2 + 2 on a phone or tablet. */
+   3 + 4 + 3 on a desktop, 1 + 2 × 4 + 1 on a phone or tablet. */
 .cat-tiles { display: grid; grid-template-columns: repeat(12, 1fr); grid-auto-rows: clamp(250px, 23vw, 300px); gap: 16px; }
 .cat-tile {
   --c: var(--accent); --at: 50% 50%;
@@ -727,12 +761,15 @@ html.lenis body {
   transition: transform .2s var(--ease), box-shadow .2s var(--ease);
   animation: card-in .5s var(--ease) both; animation-delay: calc(var(--i, 0) * 60ms);
 }
-.cat-tile:nth-child(-n + 3) { grid-column: span 4; }
+.cat-tile:is(:nth-child(-n + 3), :nth-child(n + 8)) { grid-column: span 4; }
 [data-cat="anime"]   { --c: #ff8f45; --at: 45% 10%; }
 [data-cat="series"]  { --c: #ff5a5f; --at: 34% 60%; }
 [data-cat="movies"]  { --c: #ff7a6b; --at: 47% 30%; }
 [data-cat="games"]   { --c: #8fd0f5; --at: 53% 25%; }
 [data-cat="sports"]  { --c: #c8f04a; --at: 60% 45%; }
+[data-cat="places"]  { --c: #e2c27a; --at: 78% 50%; }
+[data-cat="food"]    { --c: #ff9c6b; --at: 50% 40%; }
+[data-cat="nature"]  { --c: #7fd6ff; --at: 62% 35%; }
 [data-cat="daily"]   { --c: #ffc26b; --at: 62% 40%; }
 [data-cat="general"] { --c: #ffd84d; --at: 33% 45%; }
 .cat-tile:hover, .cat-tile:focus-visible { transform: translateY(-5px); box-shadow: 0 11px 0 color-mix(in srgb, var(--c) 45%, #000), 0 0 0 4px var(--c); }
@@ -742,6 +779,8 @@ html.lenis body {
 .cat-tile::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(8, 9, 11, .94) 0%, rgba(8, 9, 11, .8) 30%, rgba(8, 9, 11, 0) 68%); }
 .cat-tile:hover .ct-art { transform: scale(1.05); }
 [data-cat="series"] .ct-art { filter: brightness(1.3); }
+.credit { margin-top: 28px; text-align: center; font-size: .9rem; color: #b9bec6; }
+.credit a { color: inherit; text-decoration: underline; text-underline-offset: 4px; }
 .ct-body { display: flex; flex-direction: column; gap: 2px; width: 100%; padding: 16px 18px; }
 .ct-name { font-family: var(--f-display); font-weight: 800; font-size: 2rem; line-height: 1.25; }
 .ct-sub { color: #d5d9df; font-size: .92rem; line-height: 1.5; }
@@ -749,8 +788,8 @@ html.lenis body {
 .ct-count svg { width: 18px; height: 18px; }
 @media (max-width: 960px) {
   .cat-tiles { grid-template-columns: 1fr 1fr; grid-auto-rows: clamp(190px, 34vw, 280px); gap: 14px 12px; }
-  .cat-tile, .cat-tile:nth-child(-n + 3) { grid-column: auto; }
-  .cat-tile:first-child { grid-column: 1 / -1; }
+  .cat-tile, .cat-tile:is(:nth-child(-n + 3), :nth-child(n + 8)) { grid-column: auto; }
+  .cat-tile:is(:first-child, :last-child) { grid-column: 1 / -1; }
 }
 @media (max-width: 560px) {
   .ct-body { padding: 12px 14px; }

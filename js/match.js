@@ -62,6 +62,59 @@ const oneSlipFrom = (ans, x) => ans.aliases.some(n => n.length >= 6 && lev(n, x,
 // strict=true only accepts a name typed whole (or with a typo): no extra words and no "sounds like".
 // It is the second try when the first match turned out to hold two names.
 export function findAnswer(Q, input, strict = false) {
+  const i = matchAnswer(Q, input, strict);
+  if (i >= 0 || strict) return i;
+  for (const t of plainer(Q, input)) { const j = matchAnswer(Q, t, true), own = wordsOf(t).map(x => bare(norm(x)));
+    if (j >= 0 && !Q.a.some((a, k) => k !== j && [a[0], ...a[3]].some(n => own.includes(plainName(Q, n))))) return j; }
+  if (Q.free) return oneInside(Q, input);
+  return partOf(Q, input);
+}
+// Part of a name, or its words the other way round: «بوليت» for «دوغلاس بوليت». Right when every word typed is in
+// the name of exactly one answer, and what was typed is not somebody else's whole name.
+function partOf(Q, input) {
+  const split = s => wordsOf(s).map(x => bare(norm(x))).filter(Boolean);
+  const w = split(input), x = norm(input);
+  Q.words ||= new Set(split(Q.q).filter(y => y.length >= 3));
+  if (!w.length || x.length < (/[a-z]/.test(x) ? 4 : 3)) return -1;
+  const own = w.filter(y => !Q.words.has(y) && !TITLES.has(y) && !TITLES.has("ال" + y) && y.length > 2);
+  if (!own.length) return -1;
+  Q.parts ||= Q.a.map(a => [a[0], a[1], ...a[3]].map(n => new Set(split(n))));
+  const hit = Q.parts.flatMap((names, k) => names.some(n => w.every(y => n.has(y))) ? [k] : []);
+  if (hit.length !== 1) return -1;
+  const me = Q.a[hit[0]];
+  return (Q.names || []).some(o => o.ans.ent !== me.ent && bare(o.n) === bare(x)) ? -1 : hit[0];
+}
+// A name without the words its question already says: «كو هيوغا» is «كو» in a question about the Hyuga clan.
+const plainName = (Q, n) => wordsOf(n).map(x => bare(norm(x))).filter(x => !Q.words?.has(x)).join("") || bare(norm(n));
+const wordsOf = s => String(s).split(/[\s،,؛;/&+._()«»"؟?:-]+/).filter(Boolean);
+const bare = n => n.replace(/^(?:و?ال)(?=..)/, "");
+// Words people put before a name that are not part of it.
+const TITLES = new Set(["الملك", "الملكة", "الأمير", "الأميرة", "السير", "سير", "مايستر", "المايستر", "الدكتور", "دكتور", "الدكتورة", "ليدي", "لورد", "اللورد", "مستر", "السيد",
+  "مطعم", "شركة", "مدينة", "قرية", "ملعب", "قوس", "معركة", "أسلوب", "فيلم", "جزيرة", "قلعة", "قبيلة", "شعار", "الشيخ", "المحقق", "الكابتن", "كابتن", "المدرب"].map(norm));
+// The same answer said in full: «هيزاشي هيوغا» in a question about the Hyuga clan, «الملك إيريس» for «إيريس».
+function plainer(Q, input) {
+  const w = wordsOf(input); if (w.length < 2) return [];
+  Q.words ||= new Set(wordsOf(Q.q).map(x => bare(norm(x))).filter(x => x.length >= 3));
+  const out = [], a = w.filter(x => !Q.words.has(bare(norm(x))));
+  // (a left-out word that is an answer by itself makes it two guesses)
+  const cut = w.filter(x => !a.includes(x)).map(norm).join("");
+  if (a.length && cut && !Q.a.some(y => y.aliases.some(n => cut.includes(bare(n))))) out.push(a.join(" "));
+  if (TITLES.has(norm(w[0]))) out.push(w.slice(1).join(" "));
+  return out;
+}
+// Everyday answers come as a sentence («أشرب بندول»): right when exactly one answer is in it, word for word.
+function oneInside(Q, input) {
+  const w = wordsOf(input).map(norm).filter(Boolean), used = w.map(() => false), hit = new Set();
+  const names = Q.a.map(a => new Set(a.aliases.map(bare)));
+  for (let len = Math.min(4, w.length); len >= 1; len--) for (let i = 0; i + len <= w.length; i++) {
+    if (used.slice(i, i + len).some(Boolean)) continue;
+    const g = bare(w.slice(i, i + len).join("")), g2 = bare(g.replace(/^و/, "")); // «والمفتاح»
+    if (g.length < 2) continue;
+    names.forEach((n, k) => { if (n.has(g) || (g2.length > 2 && n.has(g2))) { hit.add(k); used.fill(true, i, i + len); } });
+  }
+  return hit.size === 1 ? [...hit][0] : -1;
+}
+function matchAnswer(Q, input, strict = false) {
   const x = norm(input), lx = loose(input);
   if (!x) return -1;
   let best = -1, bestScore = 0, fuzzy = null, inside = null;
@@ -69,6 +122,7 @@ export function findAnswer(Q, input, strict = false) {
   Q.a.forEach((ans, idx) => {
     for (const al of ans.aliases) {
       if (al === x) take(1000 + al.length, idx, null);
+      else if (bare(al) === bare(x)) take(900 + al.length, idx, null); // «الفلوس» is «فلوس»
       else if (!strict && al.length >= 4 && x.includes(al)) take(500 + al.length, idx, null, al);
       else if (x.length >= 4 && al.includes(x) && x.length >= al.length * 0.6) take(400 + x.length, idx, null);
       else {
@@ -86,7 +140,7 @@ export function findAnswer(Q, input, strict = false) {
   // Only a "name plus extra words" match can hide a second guess. (A whole input that is one name with a typo
   // is left alone: a typo can easily turn a word into someone else's name, like "بونو فيرنانديز".)
   if (best >= 0 && (inside || (strict && bestScore < 1000)) && !oneSlipFrom(Q.a[best], x) && otherName(Q, input, x, Q.a[best], inside)) {
-    return strict ? -1 : findAnswer(Q, input, true);
+    return strict ? -1 : matchAnswer(Q, input, true);
   }
   return best;
 }
@@ -119,12 +173,17 @@ function withSynonyms(name) {
 export function prepGame(g) {
   if (g.allNames) return;
   g.allNames = [];
-  g.questions.forEach((Q, qi) => Q.a.forEach(ans => {
-    const names = [ans[0], ans[1], ...ans[3]];
-    ans.aliases = [...new Set([...names, ...names.flatMap(withSynonyms)].map(norm).filter(Boolean))];
+  const own = a => [a[0], a[1], ...a[3]], plain = n => norm(n).replace(/^ال(?=..)/, "");
+  g.questions.forEach((Q, qi) => {
+   // «الأدغال» is no second name for «الغابة» in a question where both are answers.
+   const said = new Map(); Q.a.forEach((a, i) => own(a).forEach(n => said.set(plain(n), said.has(plain(n)) ? said.get(plain(n)) : i)));
+   Q.a.forEach((ans, ai) => {
+    const names = own(ans), extra = names.flatMap(withSynonyms).filter(n => (said.get(plain(n)) ?? ai) === ai);
+    ans.aliases = [...new Set([...names, ...extra].map(norm).filter(Boolean))];
     ans.loose = [...new Set(ans.aliases.map(loose).filter(Boolean))];
     ans.aliases.forEach(al => g.allNames.push({ n: al, l: loose(al), qi, ans }));
-  }));
+   });
+  });
   // Answers that share any alias are the same person (or thing) across questions: give them one id.
   const all = g.questions.flatMap(Q => Q.a), owner = new Map();
   all.forEach((ans, i) => { ans.ent = i; });
@@ -134,7 +193,7 @@ export function prepGame(g) {
     if (!o) owner.set(al, ans); else { const r1 = root(o), r2 = root(ans); if (r1 !== r2) r2.ent = r1.ent; }
   }
   for (const ans of all) ans.ent = root(ans).ent;
-  g.questions.forEach(Q => { Q.names = g.allNames; });
+  g.questions.forEach(Q => { Q.names = g.allNames; Q.free = !!g.free; });
 }
 
 // For the hint under the answer box: did the player type more than one name from this game?

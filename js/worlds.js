@@ -63,6 +63,24 @@ export const WORLDS = {
   words:    { at: .5, doc: "tile", move: "snap", ar: "Marhey:wght@700", hit: "ركبت القطعة", miss: "ما ركبت", mark: by("5", "4", "3", "2", "1") },
   letters:  { at: .32, up: 17, doc: "poster", move: "stick", ar: "Playpen+Sans+Arabic:wght@700", hit: by("ممتاز مع نجمة", "ممتاز", "جيد جدًا", "جيد", "لا بأس"), miss: "راجع دروسك" },
   sync:     { at: .46, doc: "poster", move: "flip", ar: "Reem+Kufi:wght@700", la: "Special+Elite", en: "CODENAMES", hit: "CODENAME", miss: "WRONG AGENT" },
+  // December 2026: seventeen more
+  db:       { en: "DRAGON BALL", at: .64, up: 4, doc: "poster", move: "rise", ar: "Baloo+Bhaijaan+2:wght@800", la: "Bungee", hit: "IT'S OVER 9000!", miss: "POWER LEVEL 5" },
+  dn:       { en: "DEATH NOTE", at: .5, up: 2, dark: 1, doc: "title", move: "drop", ar: "Amiri:wght@700", la: "Pirata+One", hit: "Written in the Note", miss: "40 seconds are up" },
+  ds:       { en: "DEMON SLAYER", at: .62, up: 4, dark: 1, doc: "poster", move: "slash", ar: "Rakkas", la: "Shojumaru", hit: "DEMON SLAIN", miss: "IT GOT AWAY" },
+  conan:    { en: "DETECTIVE CONAN", at: .5, up: 2, doc: "id", move: "scan", ar: "Baloo+Bhaijaan+2:wght@800", la: "Luckiest+Guy", hit: "CASE CLOSED", miss: "WRONG SUSPECT", mark: () => "1" },
+  pb:       { en: "PEAKY BLINDERS", at: .53, up: 4, dark: 1, doc: "poster", move: "slide", ar: "Aref+Ruqaa:wght@700", la: "Playfair+Display:wght@900", hit: "BY ORDER", miss: "NO DEAL" },
+  heist:    { en: "LA CASA DE PAPEL", at: .47, up: 6, dark: 1, doc: "poster", move: "slam", ar: "Cairo:wght@900", la: "Oswald:wght@700", hit: "BELLA CIAO", miss: "POLICÍA" },
+  sw:       { en: "STAR WARS", at: .5, up: 4, dark: 1, doc: "title", move: "fly", ar: "Alexandria:wght@800", la: "Michroma", hit: "The Force is strong", miss: "It's a trap!" },
+  disney:   { en: "DISNEY · PIXAR", at: .56, up: 4, doc: "poster", move: "fly", ar: "Lemonada:wght@700", la: "Luckiest+Guy", hit: "TO INFINITY!", miss: "FALLING WITH STYLE" },
+  mc:       { en: "MINECRAFT", at: .5, doc: "tile", move: "snap", ar: "Handjet:wght@700", la: "Press+Start+2P", hit: "ACHIEVEMENT GET!", miss: "YOU DIED!", mark: (t, a) => String(a[1]).replace(/[^A-Za-z]/g, "").slice(0, 2).toUpperCase() || "MC" },
+  gta:      { en: "GTA", at: .48, up: 3, dark: 1, doc: "poster", move: "shot", ar: "Kufam:wght@800", la: "Anton", hit: "MISSION PASSED!", miss: "WASTED" },
+  wc:       { en: "WORLD CUP", at: .45, up: 4, dark: 1, doc: "poster", move: "unroll", ar: "Tajawal:wght@900", la: "Oswald:wght@700", hit: "WORLD CHAMPIONS", miss: "FULL TIME" },
+  geo:      { en: "THE WORLD", at: .5, doc: "poster", move: "unroll", ar: "El+Messiri:wght@700", la: "IM+Fell+English+SC", hit: "Discovered", miss: "Off the map" },
+  ksa:      { en: "SAUDI ARABIA", at: .78, dark: 1, doc: "poster", move: "rise", ar: "Reem+Kufi:wght@700", la: "Oswald:wght@700", hit: "كفو عليك", miss: "ما ضبطت" },
+  food:     { en: "FOOD & DRINK", at: .5, doc: "poster", move: "stick", ar: "Marhey:wght@700", la: "Pacifico", hit: "بالعافية", miss: "انحرق الطبق" },
+  brands:   { en: "BRANDS", at: .62, doc: "poster", move: "drop", ar: "Cairo:wght@900", la: "Space+Mono:wght@700", hit: "PAID", miss: "OUT OF STOCK" },
+  animals:  { en: "WILDLIFE", at: .62, up: 3, doc: "poster", move: "slide", ar: "Lemonada:wght@700", la: "Special+Elite", hit: "SPOTTED!", miss: "IT RAN AWAY" },
+  science:  { en: "SCIENCE & SPACE", at: .38, up: 3, dark: 1, doc: "id", move: "scan", ar: "Readex+Pro:wght@700", la: "Space+Mono:wght@700", hit: "EUREKA!", miss: "HYPOTHESIS REJECTED", mark: by("\u200eA+\u200e", "A", "B", "C", "D") },
 };
 
 // The typefaces of a world, once each. Text shows in the site's own face until they arrive.

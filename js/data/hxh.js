@@ -64,7 +64,7 @@ const E = [
 ["ليبو","Lippo",["lippo","ليبو"]],
 ["بونزو","Ponzu",["ponzu","بونزو"]],
 ["بودورو","Bodoro",["bodoro","بودورو"]],
-["بيسكت","Biscuit",["biscuit","bisky","biscuit krueger","بيسكت","بيسكي","بيسكويت"]],
+["بيسكت","Biscuit",["biscuit","bisky","biscuit krueger","بيسكي","بيسكويت"]],
 ["جينثرو","Genthru",["genthru","bomber","جينثرو","البومبر","المفجر"]],
 ["تسيزغيرا","Tsezguerra",["tsezguerra","تسيزغيرا","تسيزجيرا"]],
 ["ريزر","Razor",["razor","ريزر","رازور"]],

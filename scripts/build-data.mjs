@@ -29,12 +29,16 @@ import { readdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 
 const SRC = new URL("../data-src/", import.meta.url), OUT = new URL("../js/data/", import.meta.url);
-const MAX_ANSWERS = 60;
+const MAX_ANSWERS = 75;
 // data-src/fix/<id>.json: the December 2026 review, after players said answers were missing or out of order.
 //   keep: the questions worth asking (closed sets); null keeps them all.
 //   q: question -> { q: new wording, add: [[Arabic, English, aliases, weight]], del: [English] }
 // A weight is on the same 0-100 scale as the rates it joins; the question is then shared out to 100 again.
 const review = id => { const u = new URL(`fix/${id}.json`, SRC); return existsSync(u) ? JSON.parse(readFileSync(u, "utf8")) : { keep: null, q: {} }; };
+
+// data-src/more/<id>.json: what players (real and simulated) typed that was right but not listed.
+//   al: English name -> more ways to write it.   q: question (its final wording) -> { add: [...], del: [...] } as above.
+const extra = id => { const u = new URL(`more/${id}.json`, SRC); return existsSync(u) ? JSON.parse(readFileSync(u, "utf8")) : { al: {}, q: {} }; };
 
 // Shares that add up to exactly 100, each 1..99 (largest remainder).
 export function shares(weights) {
@@ -119,6 +123,19 @@ async function build(id) {
     }
     return index.get(key);
   };
+  const more = extra(id), usedMore = new Set();
+  const addTo = (rows, r, q) => {
+    rows = rows.filter(([i]) => !(r.del || []).includes(ents[i][1]));
+    for (const [ar, en, al, w] of r.add) {
+      const k = keyByEn.get(en), i = k ? entity(k) : entity(null, [ar, en, 1, al]);
+      if (rows.some(x => x[0] === i)) throw new Error(`${id}: "${en}" is already in: ${q}`);
+      rows.push([i, w]);
+    }
+    if (rows.length > MAX_ANSWERS) throw new Error(`${id}: more than ${MAX_ANSWERS} answers: ${q}`);
+    const s = shares(rows.map(x => x[1]));
+    return rows.map((x, k) => [x[0], s[k]]).sort((a, b) => b[1] - a[1]);
+  };
+  const finish = (q, rows) => { const m = more.q[q]; if (!m) return [q, rows]; usedMore.add(q); return [q, addTo(rows, m, q)]; };
   const fix = review(id), keep = fix.keep && new Set(fix.keep), used = new Set();
   const keyByEn = new Map(Object.keys(E).map(k => [E[k][1], k]));
   const dropped = src.Q.filter(([q]) => badQuestion(q, id));
@@ -138,20 +155,15 @@ async function build(id) {
     if (fromAI) usedMeasure.ai = (usedMeasure.ai || 0) + 1;
     const pct = shares(fromAI ? picks.map(p => est[ents[p.i][1]]) : weights(picks.map(p => ({ key: keyOf[p.i], fame: ents[p.i][2], b: p.b })), real));
     const r = fix.q[q];
-    if (!r) return [q, picks.map((p, k) => [p.i, pct[k]]).sort((a, b) => b[1] - a[1])];
+    if (!r) return finish(q, picks.map((p, k) => [p.i, pct[k]]).sort((a, b) => b[1] - a[1]));
     used.add(q);
-    let rows = picks.map((p, k) => [p.i, pct[k]]).filter(([i]) => !r.del.includes(ents[i][1]));
-    for (const [ar, en, al, w] of r.add) {
-      const k = keyByEn.get(en), i = k ? entity(k) : entity(null, [ar, en, 1, al]);
-      if (rows.some(x => x[0] === i)) throw new Error(`${id}: "${en}" is already in: ${q}`);
-      rows.push([i, w]);
-    }
-    if (rows.length > MAX_ANSWERS) throw new Error(`${id}: more than ${MAX_ANSWERS} answers: ${q}`);
-    const s = shares(rows.map(x => x[1]));
-    return [r.q || q, rows.map((x, k) => [x[0], s[k]]).sort((a, b) => b[1] - a[1])];
+    return finish(r.q || q, addTo(picks.map((p, k) => [p.i, pct[k]]), r, q));
   });
   const lost = [...Object.keys(fix.q).filter(q => !used.has(q)), ...(fix.keep || []).filter(q => !src.Q.some(x => x[0] === q))];
   if (lost.length) throw new Error(`${id}: the review names questions that are not asked: ${lost.join(" | ")}`);
+  const stray = Object.keys(more.q).filter(q => !usedMore.has(q));
+  if (stray.length) throw new Error(`${id}: data-src/more names questions that are not asked: ${stray.join(" | ")}`);
+  for (const e of ents) if (more.al[e[1]]) e[3] = [...new Set([...e[3], ...more.al[e[1]]])].filter(x => x !== e[0]);
   const seen = new Set();
   for (const [q] of questions) { if (seen.has(q)) throw new Error(`${id}: question repeated: ${q}`); seen.add(q); }
   const J = v => JSON.stringify(v);
