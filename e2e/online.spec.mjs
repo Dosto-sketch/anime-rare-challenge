@@ -100,7 +100,8 @@ test("same-word game: the room scores only when everyone wrote the same word", a
   const errors = [host, guest].map(watchErrors);
   await host.goto("/");
   await openGame(host, "sync");
-  await expect(host.locator("#m-solo")).toBeDisabled();
+  await expect(host.locator("#m-solo")).toContainText("فرق"); // on one device in teams, or online
+  await host.locator("#m-on").click();
   await host.locator("#go").click();
   await host.fill("#on-name", "Host");
   await host.click("#on-create");
