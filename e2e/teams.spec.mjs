@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { pointsOf, ptsOf, question, rarest, watchErrors } from "./helpers.mjs";
+import { pointsOf, ptsOf, question, rarest, watchErrors, openGame } from "./helpers.mjs";
 
 // Team mode: board, a doubled rare answer, a lock, a miss handed over as a steal, a reload, the final order.
 test("a team game: double, lock, steal, resume after a reload, final standings", async ({ page }) => {
@@ -101,5 +101,35 @@ test("a team game with the same-word game: a match scores 100, a doubled one 200
   await expect(page.locator(".sync-groups")).toContainText("سيارة");
   await page.click("#tm-next");
   expect(await on()).toBe(first);
+  expect(errors).toEqual([]);
+});
+
+test("the same-word game in teams from its own page: words come in turn, no board, a winner at the end", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/");
+  await openGame(page, "sync");
+  await page.locator("#m-solo").click();
+  await expect(page.locator("#go")).toContainText("الفرق");
+  await page.locator("#tmr").uncheck();
+  await page.locator("#go").click();
+  await page.locator(".tm-name input").first().fill("الأبطال");
+  await page.locator("[data-r='3']").click();
+  await expect(page.locator("#tm-timer")).not.toBeChecked(); // the choice on the game's page carries over
+  await page.locator("#tm-go").click();
+  for (let i = 0; i < 6; i++) {
+    await expect(page.locator(".sync-word")).toBeVisible();
+    await expect(page.locator(".tm-board")).toHaveCount(0);
+    const words = i === 0 ? ["كتاب", "كتاب"] : ["قلم", "سيارة"];
+    for (const w of words) { await page.fill("#ans", w); await page.press("#ans", "Enter"); }
+    await expect(page.locator(".sync-verdict")).toContainText(i === 0 ? "+100" : "+0");
+    await page.click("#tm-next");
+  }
+  await expect(page.locator(".tm-rank li")).toHaveCount(2);
+  await expect(page.locator(".tm-rank li.first b")).toHaveText("100");
+  await expect(page.locator("#tm-again")).toContainText("جولة جديدة");
+  await page.locator("#tm-again").click();
+  await expect(page.locator(".tm-name input").first()).toHaveValue("الأبطال");
+  await page.locator("#nav-back").click();
+  await expect(page.locator("#go")).toBeVisible(); // back to the game's own page
   expect(errors).toEqual([]);
 });

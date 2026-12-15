@@ -368,7 +368,8 @@ const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 function home() {
   stopTimer(); leaveOnline(); S = null; applyTheme(G.id); renderHud(); screen = "home";
   toTop();
-  const online = setup.mode === "online" || isSync(); // the same-word game needs friends
+  const pairs = isSync() && setup.mode !== "online"; // the same-word game needs friends: teams on this device, or online
+  const online = setup.mode === "online";
   const me = profile();
   app.innerHTML = `
   <section class="sheet home pop">${paper(`
@@ -378,7 +379,8 @@ function home() {
     </div>
     <div class="setup">
       <div class="modes" role="group" aria-label="طريقة اللعب">
-        <button class="mode" id="m-solo" aria-pressed="${!online}" ${isSync() ? "disabled" : ""}>${ICONS.user}<span><b>لحالي</b><span>${isSync() ? "هاللعبة تنلعب مع أصحابك بس" : "اكسر أفضل نتيجة لك"}</span></span></button>
+        ${isSync() ? `<button class="mode" id="m-solo" aria-pressed="${pairs}">${ICONS.users}<span><b>فرق</b><span>على جهاز واحد، عضوين من كل فريق</span></span></button>`
+          : `<button class="mode" id="m-solo" aria-pressed="${!online}">${ICONS.user}<span><b>لحالي</b><span>اكسر أفضل نتيجة لك</span></span></button>`}
         <button class="mode" id="m-on" aria-pressed="${online}" ${db ? "" : "disabled"}>${ICONS.users}<span><b>أونلاين</b><span>${db ? "مع أصحابك، برمز غرفة" : secureOK ? "ما قدرنا نحمّل أداة الاتصال. حدّث الصفحة." : "يشتغل من رابط https فقط."}</span></span></button>
       </div>
       <div class="setup-row">
@@ -386,14 +388,14 @@ function home() {
         <label class="switch">${ICONS.clock}<span class="grow">مؤقت ${TIME_LIMIT} ثانية لكل سؤال</span><input type="checkbox" id="tmr" ${setup.timer ? "checked" : ""}><span class="track"></span></label>
       </div>
     </div>
-    <div class="actions"><button class="link-btn" id="to-hub">ألعاب القسم</button><button class="btn lg" id="go">${G.start}${ICONS.forward}</button></div>`)}
+    <div class="actions"><button class="link-btn" id="to-hub">ألعاب القسم</button><button class="btn lg" id="go">${pairs ? "جهّزوا الفرق" : G.start}${ICONS.forward}</button></div>`)}
   </section>`;
   app.querySelector("#to-hub").onclick = backToList;
   const keep = () => { setup.timer = app.querySelector("#tmr").checked; };
   app.querySelector("#home-me").onclick = () => { keep(); profileScreen(home); };
   app.querySelector("#m-solo").onclick = () => { keep(); setup.mode = "solo"; home(); };
   app.querySelector("#m-on").onclick = () => { keep(); setup.mode = "online"; home(); };
-  app.querySelector("#go").onclick = () => { keep(); if (online) onlineScreen(); else start(); };
+  app.querySelector("#go").onclick = () => { keep(); if (online) onlineScreen(); else if (pairs) openTeams({ pairs: true, timer: setup.timer, back: home }); else start(); };
 }
 
 // ---------- Online (2–5 browsers with a room code; the room creator's browser runs the room) ----------
