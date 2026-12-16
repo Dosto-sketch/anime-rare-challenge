@@ -15,7 +15,7 @@ export const TEAM_NAMES = ["الصقور", "النمور", "الذئاب", "ال
 export const TEAM_COLORS = ["#ff8f45", "#4cc4ff", "#7be06b", "#d98bff"];
 export const MIN_TEAMS = 2, MAX_TEAMS = 4;
 export const MIN_CATS = 3, MAX_CATS = 6;
-export const PER_CAT = 3;            // questions under each work on the board
+export const PER_CATS = [3, 6, 9];   // questions under each work on the board: the players pick one before starting
 export const LOCKED_TOP = 3;         // "lock" zeroes this many of the most common answers
 export const HELPERS = ["double", "lock", "hint"];
 
@@ -28,8 +28,9 @@ export function newTeams(n, names = []) {
 }
 
 // board: [{ id, cells: [{ qi, n (answers), done, by, pts }] }]; picks(id) gives that work's question indexes.
-export function newBoard(ids, picks) {
-  return ids.map(id => ({ id, cells: picks(id).slice(0, PER_CAT).map(([qi, n]) => ({ qi, n, done: false, by: -1, pts: 0, text: "" })) }));
+export const cleanPer = n => PER_CATS.includes(n) ? n : PER_CATS[0];
+export function newBoard(ids, picks, per = PER_CATS[0]) {
+  return ids.map(id => ({ id, cells: picks(id).slice(0, cleanPer(per)).map(([qi, n]) => ({ qi, n, done: false, by: -1, pts: 0, text: "" })) }));
 }
 export const cellsLeft = board => board.reduce((s, c) => s + c.cells.filter(x => !x.done).length, 0);
 
@@ -99,13 +100,13 @@ export function cleanGame(g, knownIds, qCount = () => Infinity, lobby = false) {
       score: Math.max(-1e6, Math.min(1e6, Math.round(t.score))), locked: t.locked === true,
       helpers: { double: t.helpers.double === true, lock: t.helpers.lock === true, hint: t.helpers.hint === true },
     }));
-    const board = g.board.map(c => ({ id: c.id, cells: c.cells.slice(0, PER_CAT).map(x => {
+    const board = g.board.map(c => ({ id: c.id, cells: c.cells.slice(0, PER_CATS.at(-1)).map(x => {
       if (!int(x.qi, 0, qCount(c.id) - 1)) throw 0;
       return { qi: x.qi, n: int(x.n, 0, 999) ? x.n : 0, done: x.done, by: int(x.by, -1, n - 1) ? x.by : -1,
         pts: int(x.pts, 0, 400) ? x.pts : 0, text: typeof x.text === "string" ? x.text.slice(0, 60) : "" };
     }) }));
     if (board.some(c => !c.cells.length)) return null;
     return { v: 1, mode: g.mode === "room" ? "room" : "one", code: typeof g.code === "string" ? g.code.slice(0, 8) : "",
-      teams, board, turn: g.turn, timer: g.timer !== false, voice: g.voice !== false };
+      teams, board, per: cleanPer(g.per), turn: g.turn, timer: g.timer !== false, voice: g.voice !== false };
   } catch { return null; }
 }

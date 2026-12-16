@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { newTeams, newBoard, cellsLeft, scoreAnswer, commonIdx, hintPicks, maskAnswer, standings, cleanSaved, TEAM_NAMES } from "../js/teamlogic.js";
+import { newTeams, newBoard, cellsLeft, scoreAnswer, commonIdx, hintPicks, maskAnswer, standings, cleanSaved, cleanGame, TEAM_NAMES } from "../js/teamlogic.js";
 
 const rates = [40, 30, 15, 10, 4, 1];
 test("teams: 2 to 4, default names, blank names filled", () => {
@@ -40,6 +40,15 @@ test("board and cells left", () => {
   assert.equal(cellsLeft(b), 6);
   b[0].cells[0].done = true;
   assert.equal(cellsLeft(b), 5);
+});
+test("a board can have 3, 6 or 9 questions per work, nothing else", () => {
+  const many = () => Array.from({ length: 40 }, (_, i) => [i, 7]);
+  for (const per of [3, 6, 9]) assert.equal(cellsLeft(newBoard(["op", "bb"], many, per)), per * 2);
+  assert.equal(cellsLeft(newBoard(["op"], many, 40)), 3);
+  const g = { v: 1, teams: newTeams(2), board: newBoard(["op"], many, 9), per: 9, turn: 0 };
+  assert.equal(cleanGame(g, ["op"]).board[0].cells.length, 9);
+  assert.equal(cleanGame(g, ["op"]).per, 9);
+  assert.equal(cleanGame({ ...g, per: "<b>" }, ["op"]).per, 3);
 });
 test("standings share a place on a tie", () => {
   const t = newTeams(3); t[0].score = 100; t[1].score = 250; t[2].score = 250;

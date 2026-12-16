@@ -1,6 +1,23 @@
 import { test, expect } from "@playwright/test";
 import { pointsOf, ptsOf, question, rarest, watchErrors, openGame } from "./helpers.mjs";
 
+test("a team game with 9 questions per work: chosen before the start, and kept after a reload", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/");
+  await page.locator("#hub-teams").click();
+  await expect(page.locator("[data-per='3']")).toHaveAttribute("aria-pressed", "true");
+  await page.locator("[data-per='9']").click();
+  await expect(page.locator("#tm-per")).toHaveText("9");
+  await page.locator("#tm-go").click();
+  await expect(page.locator("button.tm-cell")).toHaveCount(36);
+  await page.reload();
+  await page.locator("#hub-teams").click();
+  await page.locator("#tm-resume").click();
+  await expect(page.locator("button.tm-cell")).toHaveCount(36);
+  await expect(page.locator(".tm-board")).toHaveAttribute("data-per", "9");
+  expect(errors).toEqual([]);
+});
+
 // Team mode: board, a doubled rare answer, a lock, a miss handed over as a steal, a reload, the final order.
 test("a team game: double, lock, steal, resume after a reload, final standings", async ({ page }) => {
   const errors = watchErrors(page);

@@ -16,7 +16,7 @@ import { drawLeaderboard } from "./board.js";
 import { pointsOf, pctText } from "./rarity.js";
 import {
   newTeams, newBoard, cellsLeft, scoreAnswer, hintPicks, maskAnswer, standings, cleanGame, commonIdx,
-  MIN_TEAMS, MAX_TEAMS, MIN_CATS, MAX_CATS, PER_CAT, LOCKED_TOP, TEAM_NAMES, TEAM_COLORS,
+  MIN_TEAMS, MAX_TEAMS, MIN_CATS, MAX_CATS, PER_CATS, LOCKED_TOP, TEAM_NAMES, TEAM_COLORS,
 } from "./teamlogic.js";
 
 const TIME = 45, STEAL_TIME = 20, MIN_ANSWERS = 5, KEY = "oddo-teams-2", TV = 1;
@@ -83,7 +83,7 @@ export function teamsScreen(ctx, opts = {}) {
   pairsOpen = !!opts.pairs;
   if (pairsOpen) return pairsScreen(opts);
   C.applyTheme("teams");
-  draft ||= { mode: "one", n: 2, names: [], ids: shuffle(teamIds()).slice(0, 4), timer: true, voice: true };
+  draft ||= { mode: "one", n: 2, names: [], ids: shuffle(teamIds()).slice(0, 4), per: PER_CATS[0], timer: true, voice: true };
   if (opts.join) draft.mode = "room";
   const resume = saved();
   C.setScreen("teams-setup"); C.toTop(); C.hud.innerHTML = "";
@@ -115,6 +115,10 @@ export function teamsScreen(ctx, opts = {}) {
         <label class="tm-name" style="--team:${TEAM_COLORS[i]}"><span class="sr">اسم الفريق ${i + 1}</span>
           <input type="text" maxlength="18" data-i="${i}" value="${C.esc(draft.names[i] || "")}" placeholder="${TEAM_NAMES[i]}"></label>`).join("")}</div>
     </div>
+    <div class="tm-block">
+      <h2 class="cat-title">كم سؤال لكل عمل؟</h2>
+      <div class="tm-count tm-per" role="group" aria-label="أسئلة كل عمل">${PER_CATS.map(n => `<button type="button" class="seg" data-per="${n}" aria-pressed="${draft.per === n}">${n} أسئلة</button>`).join("")}</div>
+    </div>
     ${room ? "" : worksHTML()}
     <div class="tm-block tm-opts">
       <label class="switch">${C.ICONS.clock}<span class="grow">مؤقت ${TIME} ثانية لكل سؤال</span><input type="checkbox" id="tm-timer" ${draft.timer ? "checked" : ""}><span class="track"></span></label>
@@ -126,7 +130,13 @@ export function teamsScreen(ctx, opts = {}) {
   const redraw = () => { readNames(); teamsScreen(C); };
   if (!room) wireWorks(() => {}, redraw);
   C.app.querySelectorAll(".tm-mode .seg").forEach(b => b.onclick = () => { draft.mode = b.dataset.mode; sfx("click"); redraw(); });
-  C.app.querySelectorAll(".tm-count:not(.tm-mode) .seg").forEach(b => b.onclick = () => { draft.n = +b.dataset.n; sfx("click"); redraw(); });
+  C.app.querySelectorAll("[data-n]").forEach(b => b.onclick = () => { draft.n = +b.dataset.n; sfx("click"); redraw(); });
+  const pers = C.app.querySelectorAll("[data-per]");
+  pers.forEach(b => b.onclick = () => { // no redraw: the page stays where it is
+    draft.per = +b.dataset.per; sfx("click");
+    pers.forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    if ($("#tm-per")) $("#tm-per").textContent = draft.per;
+  });
   C.app.querySelectorAll(".tm-name input").forEach(inp => inp.oninput = readNames);
   $("#tm-timer").onchange = e => { draft.timer = e.target.checked; };
   if ($("#tm-voice")) $("#tm-voice").onchange = e => { draft.voice = e.target.checked; };
@@ -158,7 +168,7 @@ export function teamsScreen(ctx, opts = {}) {
 function worksHTML() {
   return `<div class="tm-block">
       <h2 class="cat-title">الأعمال <span class="tm-sel" id="tm-sel">${draft.ids.length} من ${MAX_CATS}</span></h2>
-      <p class="muted-line">اختاروا من ${MIN_CATS} إلى ${MAX_CATS}. كل عمل فيه ${PER_CAT} أسئلة على اللوحة.</p>
+      <p class="muted-line">اختاروا من ${MIN_CATS} إلى ${MAX_CATS}. كل عمل فيه <span id="tm-per">${draft.per}</span> أسئلة على اللوحة.</p>
       <div class="tm-quick"><button class="link-btn sm" id="tm-rand" type="button">اختيار عشوائي</button></div>
       ${CATS.map(([cat, label]) => `<div class="tm-cat"><h3>${label}</h3><div class="tm-works">${Object.values(GAMES).filter(g => g.cat === cat).map(g => `
       <button type="button" class="tm-work" data-id="${g.id}" aria-pressed="${draft.ids.includes(g.id)}" style="--accent:${g.accent}">
@@ -185,15 +195,15 @@ function ready(id) {
 }
 const loadBoard = (board = T.board) => Promise.all(board.map(c => ready(c.id)));
 
-async function makeBoard(ids) {
+async function makeBoard(ids, per) {
   await Promise.all(ids.map(ready));
   return newBoard(ids, id => {
     const Qs = GAMES[id].questions;
     const open = shuffle(Qs.map((_, i) => i)).filter(i => isPair(id) || Qs[i].a.length >= MIN_ANSWERS);
-    const { order, reset } = orderUnseen(open, i => Qs[i].q, loadSeen(id), PER_CAT);
+    const { order, reset } = orderUnseen(open, i => Qs[i].q, loadSeen(id), per);
     if (reset) clearSeen(id);
     return order.map(i => [i, Qs[i].a.length]);
-  });
+  }, per);
 }
 // ======================= the same-word game in teams, from its own page (no board, one device) =======================
 // The words come one after the other, each team in turn; the rest is the board game's same-word question.
@@ -245,8 +255,8 @@ const goBack = () => { leaveTeams(); (pBack || C.hubScreen)(); };
 
 async function start() {
   const teams = newTeams(draft.n, draft.names), room = draft.mode === "room";
-  const board = room ? [] : await makeBoard(draft.ids); // a room opens first; its works are chosen in the lobby
-  T = { v: 1, mode: draft.mode, code: "", teams, board, turn: Math.floor(Math.random() * teams.length), timer: draft.timer, voice: draft.voice };
+  const board = room ? [] : await makeBoard(draft.ids, draft.per); // a room opens first; its works are chosen in the lobby
+  T = { v: 1, mode: draft.mode, code: "", teams, board, per: draft.per, turn: Math.floor(Math.random() * teams.length), timer: draft.timer, voice: draft.voice };
   if (room) return openRoom(newCode(), null, false);
   const t = T.teams[T.turn];
   set({ part: "board", line: L("أهلًا بالجَمعة! القرعة اختارت ", T.turn, " يبدأون. اختاروا سؤال من اللوحة."), say: `أهلًا بالجمعة! القرعة اختارت ${t.name} يبدأون` });
@@ -273,7 +283,7 @@ function apply(a, who) {
       if (draft.ids.length < MIN_CATS || R.starting) return;
       const t = T.teams[T.turn], mine = R, ids = draft.ids.slice();
       R.starting = true;
-      makeBoard(ids).then(board => {
+      makeBoard(ids, T.per).then(board => {
         if (R !== mine || P.part !== "lobby") return;
         T.board = board; R.banks = bankIds();
         set({ part: "board", line: L("يلّا نبدأ! القرعة اختارت ", T.turn, " يبدأون. اختاروا سؤال."), say: `يلا نبدأ! القرعة اختارت ${t.name} يبدأون` });
@@ -470,7 +480,7 @@ function drawLobby(same) {
     <p class="muted-line tm-me">${R.team >= 0 ? `هالجهاز يلعب لـ ${teamTag(R.team)}. <button class="link-btn sm" id="tm-screen" type="button">${host ? "خلّه شاشة عرض بس" : "أتفرّج بس"}</button>` : host ? "هالجهاز شاشة عرض الحين (تلفزيون مثلًا). لو بتلعبون منه، اختاروا فريقه." : "اختاروا فريقكم من فوق، أو تفرّجوا بس."}</p>
     ${host ? worksHTML() : `<h2 class="cat-title">الأعمال</h2>
     ${ids.length ? `<div class="tm-works tm-picked">${ids.map(id => `<div class="tm-work" style="--accent:${GAMES[id].accent}"><img src="img/bg/${id}-th.jpg" alt="" decoding="async"><span>${C.esc(GAMES[id].name)}</span></div>`).join("")}</div>` : ""}
-    <p class="muted-line">صاحب الغرفة يختار الحين، وأي تغيير يطلع لكم هنا.</p>`}
+    <p class="muted-line">صاحب الغرفة يختار الحين، وأي تغيير يطلع لكم هنا. كل عمل فيه ${T.per} أسئلة.</p>`}
     ${host ? `<p class="msg" id="tm-msg" aria-live="polite"></p>` : ""}
     <div class="actions"><span class="muted-line" aria-live="polite">${host ? wait() : (R.team >= 0 ? "ننتظر صاحب الغرفة يبدأ…" : "")}</span>
       ${host ? `<button class="btn lg" id="tm-start" type="button" ${missing.length || few ? "disabled" : ""}>ابدأوا${C.ICONS.forward}</button>` : ""}</div>
@@ -498,7 +508,7 @@ function drawBoard() {
     ${lineHTML(P.line || L("دور ", T.turn, ". اختاروا سؤال."))}
     ${t.locked ? `<p class="tm-warn">${C.ICONS.lock}<span>${C.esc(t.name)}: الإجابات الشائعة مقفولة عليكم في سؤالكم هذا.</span></p>` : ""}
     ${!mine ? waitLine(T.turn) : ""}
-    <div class="tm-board" style="--cols:${T.board.length}">
+    <div class="tm-board" style="--cols:${T.board.length}" data-per="${T.per}">
       ${T.board.map((c, ci) => `
       <div class="tm-col" style="--accent:${GAMES[c.id].accent}">
         <div class="tm-head"><img src="img/bg/${c.id}-th.jpg" alt="" decoding="async"><span>${C.esc(GAMES[c.id].name)}</span></div>

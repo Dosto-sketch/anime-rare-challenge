@@ -86,6 +86,7 @@ test("jam room: the code comes first, guests watch the works being picked, and t
   await host.locator("#hub-teams").click();
   await host.locator(".tm-mode .seg[data-mode='room']").click();
   await expect(host.locator(".tm-work")).toHaveCount(0); // works are chosen inside the room
+  await host.locator("[data-per='6']").click();
   await host.locator("#tm-go").click();
   const code = (await host.locator(".code").textContent({ timeout: 30_000 })).trim();
   for (const p of [a, b]) { await p.goto(`/#tj=${code}`); await p.locator("[data-team='1']").click({ timeout: 30_000 }); }
@@ -99,6 +100,7 @@ test("jam room: the code comes first, guests watch the works being picked, and t
   await expect(host.locator(".tm-teams .dev")).toHaveCount(3, { timeout: 20_000 });
   await host.locator("#tm-start").click();
   for (const p of [host, a, b]) await expect(p.locator(".tm-board")).toBeVisible({ timeout: 20_000 });
+  for (const p of [host, a, b]) await expect(p.locator(".tm-cell")).toHaveCount(18);
 
   const cell = p => p.locator(".tm-col").nth(2).locator("button.tm-cell:not([disabled])").first();
   if (await host.locator("#hud .lb-row.on").getAttribute("data-id") === "t0") { // the host's team first: skip it

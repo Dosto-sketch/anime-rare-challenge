@@ -940,6 +940,15 @@ button.tm-cell:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 .tm-cell.done span { display: flex; flex-direction: column; align-items: center; color: #fff; font-size: .85rem; text-align: center; }
 .tm-cell.done b { font-size: 1.15rem; color: var(--team); }
 .board li.locked { opacity: .55; }
+/* 6 or 9 questions under a work: two or three in a row, so the board still fits the screen */
+.tm-board:is([data-per="6"], [data-per="9"]) .tm-col { display: grid; grid-template-columns: repeat(var(--in), minmax(0, 1fr)); align-content: start; gap: 8px; }
+.tm-board[data-per="6"] { --in: 2; } .tm-board[data-per="9"] { --in: 3; }
+@media (max-width: 1100px) { .tm-board[data-per="9"]:has(.tm-col:nth-child(5)) { --in: 1; } } /* narrow columns: one under the other */
+.tm-board:is([data-per="6"], [data-per="9"]) .tm-head { grid-column: 1 / -1; }
+.tm-board:is([data-per="6"], [data-per="9"]) .tm-cell { min-width: 0; min-height: clamp(64px, 10vh, 100px); flex-direction: column; gap: 4px; padding: 6px 4px; }
+.tm-board:is([data-per="6"], [data-per="9"]) .tm-cell b { font-size: clamp(1.4rem, 2.2vw, 2rem); }
+.tm-board:is([data-per="6"], [data-per="9"]) .tm-cell.done b { font-size: 1.1rem; white-space: nowrap; }
+.tm-board:is([data-per="6"], [data-per="9"]) .tm-cell span { max-width: 100%; font-size: .82rem; overflow-wrap: anywhere; }
 @media (max-width: 760px) {
   .tm-board { grid-template-columns: 1fr; }
   .tm-col { display: grid; grid-template-columns: 110px repeat(3, minmax(0, 1fr)); align-items: stretch; gap: 8px; }
@@ -947,6 +956,9 @@ button.tm-cell:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
   .tm-head span { padding: 18px 8px 6px; font-size: .85rem; }
   .tm-cell { min-height: 64px; flex-direction: column; gap: 2px; }
   .tm-cell b { font-size: 1.5rem; }
+  .tm-board:is([data-per="6"], [data-per="9"]) .tm-col { grid-template-columns: 96px repeat(3, minmax(0, 1fr)); }
+  .tm-board[data-per="6"] .tm-head { grid-area: 1 / 1 / span 2; }
+  .tm-board[data-per="9"] .tm-head { grid-area: 1 / 1 / span 3; }
 }
 
 .tm-rank { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
