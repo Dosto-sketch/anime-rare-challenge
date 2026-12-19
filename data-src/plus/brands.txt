@@ -1,17 +1,3 @@
-? سيارة من تويوتا
-لاندكروزر=Land Cruiser/جيب لاندكروزر;كامري=Camry;كورولا=Corolla;هايلكس=Hilux;يارس=Yaris;برادو=Prado;راف فور=RAV4;فورتشنر=Fortuner;شاص=Land Cruiser 70/الشاص;أفالون=Avalon;هايلاندر=Highlander;سوبرا=Supra;إنوفا=Innova;سيكويا=Sequoia;تندرا=Tundra;هايس=HiAce;كورولا كروس=Corolla Cross;بريوس=Prius;اف جي=FJ Cruiser;كراون=Crown
-? سيارة من نيسان أو هوندا
-باترول=Patrol;ألتيما=Altima;سيفيك=Civic;أكورد=Accord;صني=Sunny;ماكسيما=Maxima;باثفايندر=Pathfinder;سي آر في=CR-V;إكس تريل=X-Trail;بايلوت=Pilot;جي تي آر=GT-R;كيكس=Kicks;اتش آر في=HR-V;زد=Nissan Z/350 زد;سيتي=City;أوديسي=Odyssey;نافارا=Navara
-? سيارة من هيونداي أو كيا
-سوناتا=Sonata;إلنترا=Elantra;أكسنت=Accent;أزيرا=Azera;توسان=Tucson;سبورتاج=Sportage;سورينتو=Sorento;سيراتو=Cerato;كي 5=K5/اوبتيما;بيقاس=Pegas;سانتافي=Santa Fe;كريتا=Creta;تيلورايد=Telluride;باليسايد=Palisade;كادينزا=Cadenza;ستينجر=Stinger;بيكانتو=Picanto;كرنفال=Carnival;ستاريا=Staria
-? سيارة من فورد أو شيفروليه أو جي إم سي
-تاهو=Tahoe;يوكن=Yukon;موستانق=Mustang/موستنج;كمارو=Camaro;سييرا=Sierra;إكسبلورر=Explorer;سيلفرادو=Silverado;تورس=Taurus;كورفيت=Corvette;إف 150=F-150/اف 150;كابرس=Caprice;سوبربان=Suburban;إكسبدشن=Expedition;ماليبو=Malibu;أكاديا=Acadia;كابتيفا=Captiva;إيدج=Edge;برونكو=Bronco;لومينا=Lumina;ترافيرس=Traverse
-? شركة سيارات ألمانية أو إيطالية
-مرسيدس=Mercedes-Benz;بي إم دبليو=BMW;فيراري=Ferrari;لمبرجيني=Lamborghini;أودي=Audi;بورش=Porsche;فولكس واجن=Volkswagen;مازيراتي=Maserati;فيات=Fiat;ألفا روميو=Alfa Romeo;باجاني=Pagani;أوبل=Opel;مايباخ=Maybach
-? شركة سيارات يابانية أو كورية
-تويوتا=Toyota;هوندا=Honda;نيسان=Nissan;هيونداي=Hyundai;كيا=Kia;لكزس=Lexus;مازدا=Mazda;جينيسيس=Genesis;ميتسوبيشي=Mitsubishi;سوزوكي=Suzuki;إنفينيتي=Infiniti;سوبارو=Subaru;إيسوزو=Isuzu;أكيورا=Acura;دايهاتسو=Daihatsu;دايو=Daewoo;سانغ يونغ=SsangYong
-? شركة سيارات صينية أو كهربائية
-بي واي دي=BYD;تسلا=Tesla;شانجان=Changan;إم جي=MG;جيلي=Geely;شيري=Chery;لوسيد=Lucid;هافال=Haval;جيتور=Jetour;جاك=JAC;بستون=Bestune;هونشي=Hongqi;سير=CEER/سير السعودية;تانك=Tank;ريفيان=Rivian;إكسيد=Exeed;شاومي=Xiaomi
 ? وجبة أو صنف من ماكدونالدز
 بيج ماك=Big Mac;ماك تشيكن=McChicken;بطاطس=Fries;ماك ناجتس=McNuggets/ناقتس;هابي ميل=Happy Meal;تشيز برجر=Cheeseburger;ماك فلوري=McFlurry;بيج تيستي=Big Tasty;كوارتر باوندر=Quarter Pounder;فيليه أو فيش=Filet-O-Fish;آيسكريم كون=Soft serve/ايسكريم;جراند تشيكن=Grand Chicken;ماك رويال=McRoyale;فطيرة تفاح=Apple pie;ماك أربيا=McArabia
 ? وجبة أو صنف من البيك أو كنتاكي
@@ -56,3 +42,23 @@
 لويس فيتون=Louis Vuitton/لويس;غوتشي;شانيل;هيرميس=Hermès;ديور;برادا=Prada;إيف سان لوران;بالنسياغا=Balenciaga;فندي=Fendi;بوتيغا=Bottega Veneta;كوتش=Coach;مايكل كورس=Michael Kors;سيلين=Celine;بيربري=Burberry;غويارد=Goyard;فالنتينو=Valentino;لونشان=Longchamp;مونت بلانك=Montblanc;ميو ميو=Miu Miu
 ? شركة سيارات يركبونها الأغنياء
 رولز رويس=Rolls-Royce/رولز;فيراري;لمبرجيني;بنتلي=Bentley;مرسيدس;بوغاتي=Bugatti;بورش;رنج روفر=Range Rover/رنج;مايباخ;ماكلارين=McLaren;أستون مارتن=Aston Martin;مازيراتي;لكزس;بي إم دبليو;كاديلاك=Cadillac;لوسيد;تسلا;باجاني;كوينيجسيج=Koenigsegg
+
+// one car question is enough here: this game is restaurants and brands
+? مطعم برجر
+ماكدونالدز;برجر كنج;هرفي;هارديز=Hardee's;شيك شاك=Shake Shack;فايف قايز=Five Guys/فايف جايز;برجرايززر=Burgerizzr/برجريزر;حمبرقيني=Hamburgini/همبرغيني;سيكشن بي=Section-B;سولت=SALT/سالت;وينديز=Wendy's;جوني روكتس=Johnny Rockets
+? مطعم أو سلسلة بيتزا
+بيتزا هت=Pizza Hut;دومينوز=Domino's/دومينوز بيتزا;مايسترو=Maestro Pizza/مايسترو بيتزا;ليتل سيزرز=Little Caesars;بابا جونز=Papa John's;سبارو=Sbarro;كاليفورنيا بيتزا كيتشن=California Pizza Kitchen;راوند تيبل=Round Table Pizza;شاكيز=Shakey's Pizza
+? مطعم مشهور بالدجاج
+البيك;كنتاكي;الطازج=Al Tazaj;بوبايز=Popeyes;تكساس تشيكن=Texas Chicken;ناندوز=Nando's;وينج ستوب=Wingstop/وينق ستوب;دجاج تكا=Chicken Tikka/تشكن تكا;بافلو وايلد وينقز=Buffalo Wild Wings;تشيك فيل إيه=Chick-fil-A
+? محل حلى أو دونات أو آيسكريم
+دانكن;كرسبي كريم=Krispy Kreme;باسكن روبنز=Baskin-Robbins;سينابون=Cinnabon;سعد الدين=Saadeddin/سعد الدين للحلويات;أنوش=Anoosh;باتشي=Patchi;كولد ستون=Cold Stone Creamery;ماربل سلاب=Marble Slab Creamery;هاغن داز=Häagen-Dazs;تشيز كيك فاكتوري=The Cheesecake Factory;جوديفا=Godiva
+? شي تطلبه من مطعم برجر غير البرجر نفسه
+بطاطس;ناجتس=Nuggets/ناقتس;بيبسي أو كولا=Soft drink/كولا/بيبسي/مشروب غازي;حلقات بصل=Onion rings/اونيون رينقز;ميلك شيك=Milkshake;بطاطس بالجبن=Cheese fries/تشيز فرايز;آيسكريم كون;أجنحة دجاج=Chicken wings/وينقز;كول سلو;أصابع موزاريلا=Mozzarella sticks/موزاريلا;صوص زيادة=Extra sauce/صوص;سلطة=Salad;موية=Water/ماء
+? ماركة آيسكريم
+باسكن روبنز;ماغنوم=Magnum/ماجنوم;هاغن داز;كورنيتو=Cornetto;جالكسي;سنكرس;بن آند جيريز=Ben & Jerry's;لندن ديري=London Dairy;إيجلو=Igloo;كيه دي دي=KDD;موفنبيك;أوريو
+? ماركة شاي أو قهوة تشتريها للبيت
+ليبتون=Lipton;نسكافيه=Nescafé;ربيع=Rabea Tea/شاي ربيع;الكبوس=Alkbous Tea/شاي الكبوس;نسبريسو=Nespresso;باجة=Baja;ستاربكس;لافازا=Lavazza;تويننجز=Twinings;أحمد تي=Ahmad Tea/شاي احمد;الوزة=Alwazah Tea/شاي الوزة;إيلي=Illy;الكوزي=Alokozay;دولتشي قوستو=Dolce Gusto
+? ماركة كاتشب أو مايونيز أو صوص
+هاينز=Heinz;قودي=Goody;أمريكان جاردن=American Garden;هيلمانز=Hellmann's;تاباسكو=Tabasco;العلالي=Al Alali;ديل مونتي=Del Monte;لويزيانا=Louisiana Hot Sauce
+? ماركة رز أو تونة أو معلبات
+أبو كاس=Abu Kass/رز ابو كاس;قودي;الوليمة=Al Walimah/رز الوليمة;الشعلان=Al Shalan/رز الشعلان;المهيدب=Al Muhaidib;العلالي;ريو ماري=Rio Mare;كاليفورنيا جاردن=California Garden;ديل مونتي;صن وايت=SunWhite;بنده
