@@ -57,6 +57,7 @@ test("jam room: a screen and two team phones; only the team on turn can act; a t
   await second.locator("#ans").fill(commonest(Q2)[0]); await second.locator("#ans").press("Enter");
   await expect(tv.locator(".strikes i.x")).toHaveCount(1, { timeout: 20_000 });
   await expect(tv.locator(".tm-tried")).toContainText(commonest(Q2)[0]);
+  await expect(second.locator(".strikes i.x")).toHaveCount(1, { timeout: 20_000 }); // the phone is ready for the next word
   for (const [n, w] of ["ززز", "ققق"].entries()) {
     await second.locator("#ans").fill(w); await second.locator("#ans").press("Enter");
     if (n === 0) await expect(second.locator(".strikes i.x")).toHaveCount(2, { timeout: 20_000 });
