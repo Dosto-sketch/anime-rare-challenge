@@ -1,7 +1,7 @@
 import { COUNTS } from "./data/counts.js";
 
 // ---------- Games: each game brings its own question bank, look and wording ----------
-export const CATS = [["anime", "أنميات"], ["series", "مسلسلات"], ["movies", "أفلام"], ["games", "ألعاب فيديو"], ["sports", "رياضة"], ["places", "جغرافيا"], ["food", "أكل وماركات"], ["nature", "علوم وطبيعة"], ["tech", "تقنية"], ["history", "تاريخ"], ["old", "زمن الطيبين"], ["mystery", "غموض وتحقيق"], ["survive", "نجاة"], ["whatif", "ماذا لو؟"], ["ours", "سوالفنا"], ["daily", "الحياة اليومية"], ["general", "عام"]];
+export const CATS = [["anime", "أنميات"], ["series", "مسلسلات"], ["movies", "أفلام"], ["games", "ألعاب فيديو"], ["sports", "رياضة"], ["places", "جغرافيا"], ["food", "أكل وماركات"], ["nature", "علوم وطبيعة"], ["tech", "تقنية"], ["history", "تاريخ"], ["old", "زمن الطيبين"], ["mystery", "غموض وتحقيق"], ["survive", "نجاة"], ["whatif", "ماذا لو؟"], ["ours", "سوالفنا"], ["villain", "أنت الشرير"], ["daily", "الحياة اليومية"], ["general", "عام"]];
 export const GAMES = {
   op: {
     id: "op", cat: "anime", name: "ون بيس", title: "تحدي ون بيس النادر", tagline: "كل ما كانت إجابتك أندر، كانت مكافأتك أعلى",
@@ -517,7 +517,7 @@ export const GAMES = {
     how: "كل سؤال موقف: جزيرة، زومبي، زلزال، غرزت في البر. جاوب بحل يفيدك وما يخطر على غيرك.",
     id: "survive", cat: "survive", free: true, name: "نجاة", title: "تحدي النجاة النادر", tagline: "الكل بيجاوب نفس الجواب، واللي يفكر غير ينجو",
     hero: "بتنجو ولا لا؟", questions: null, store: "rare-best-survive", ph: ["سكين", "أولع نار"],
-    accent: "#4fd0c0", start: "ابدأ النجاة",
+    accent: "#ff9a4d", start: "أشعل النار",
     ranks: [[700, "أسطورة البقاء"], [550, "خبير نجاة"], [400, "كشاف شاطر"], [250, "ينجو يومين"], [100, "ينتظر الإنقاذ"], [0, "أول واحد يموت في الفيلم"]],
     crown: "أسطورة البقاء", winner: "هو الوحيد اللي نجا",
     poster: { kind: "file", t: "SURVIVOR LOG", d: "سجل ناجي", foot: "DAY 01", pre: "", mult: 1, post: " يوم", best: "أطول نجاة لك", label: "الأيام" },
@@ -539,6 +539,15 @@ export const GAMES = {
     ranks: [[700, "كبير المجلس"], [550, "راعي السوالف"], [400, "ولد حمولة"], [250, "صباب القهوة"], [100, "ضيف مستحي"], [0, "جالس على الجوال"]],
     crown: "كبير المجلس", winner: "هو كبير المجلس",
     poster: { kind: "card", t: "MAJLIS", d: "من مجلسنا", foot: "", pre: "", mult: 1, post: " فنجال", best: "أكثر فناجيل لك", label: "الفناجيل" },
+  },
+  villain: {
+    how: "انقلبت القصة: أنت الشرير. ابن وكرك، وظف مساعدينك، وخطط ضد البطل. كل ما كان جوابك أغرب، كسبت أكثر.",
+    id: "villain", cat: "villain", free: true, name: "أنت الشرير", title: "تحدي الشرير النادر", tagline: "الأبطال كلهم يفكرون مثل بعض. الشرير لا",
+    hero: "جاهز تحكم العالم؟", questions: null, store: "rare-best-villain", ph: ["جزيرة", "قطة سودا"],
+    accent: "#a6f03c", start: "ادخل الوكر",
+    ranks: [[700, "حاكم العالم"], [550, "عقل مدبر"], [400, "شرير محترف"], [250, "شرير متدرب"], [100, "مساعد الشرير"], [0, "ضغط الزر الغلط"]],
+    crown: "حاكم العالم", winner: "هو الشرير الأعظم",
+    poster: { kind: "wanted", t: "WANTED", d: "مطلوب: شرير خطير", foot: "MUAHAHA", pre: "", mult: 1000, post: " ريال", best: "أكبر مكافأة عليك", label: "المكافأة" },
   },
   arab: {
     id: "arab", cat: "history", name: "تاريخ العرب والإسلام", title: "تحدي تاريخ العرب والإسلام النادر", tagline: "قادة وشعراء وعلماء، ومين يعرف الأندر؟",
