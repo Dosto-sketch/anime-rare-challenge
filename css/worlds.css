@@ -123,6 +123,8 @@ body:has(.front) .backdrop { position: absolute; inset: 0 0 auto; height: 100vh;
 [data-world="old"] { --sheet: #f5ecd8; --ink: #221c18; --muted: #6a5c4e; --accent: #b5301c; --accent-ink: #fff4e6; --fd: "Lalezar"; --fw: 400; --fl: "VT323"; --fs: 1.08; --tex: var(--grain); --bars: linear-gradient(180deg, #e2442f 0 25%, #f08a2c 0 50%, #f4c445 0 75%, #2f9a8c 0); }
 [data-world="crime"] { --sheet: #f2efe6; --ink: #17181b; --muted: #5d5c57; --accent: #a5151d; --accent-ink: #fff3f0; --fd: "Cairo"; --fw: 800; --fl: "Special Elite"; --tex: var(--grain); --tape: repeating-linear-gradient(-45deg, #f7c51e 0 18px, #16171a 18px 36px); }
 [data-world="survive"] { --sheet: #0d2b2d; --ink: #effaf3; --muted: #a3c9c1; --accent: #ffb443; --accent-ink: #241300; --fd: "Changa"; --fw: 800; --fl: "Black Ops One"; --tex: repeating-linear-gradient(90deg, rgba(255, 255, 255, .035) 0 1px, transparent 1px 5px), repeating-linear-gradient(0deg, rgba(0, 0, 0, .12) 0 1px, transparent 1px 5px); }
+[data-world="whatif"] { --sheet: #1b1a45; --ink: #f6f2ff; --muted: #bdb5e6; --accent: #ffab73; --accent-ink: #2a1030; --fd: "Baloo Bhaijaan 2"; --fw: 800; --fl: "Righteous"; --tex: radial-gradient(circle at 12% 18%, rgba(255, 255, 255, .5) 0 1px, transparent 1.6px), radial-gradient(circle at 78% 12%, rgba(255, 255, 255, .45) 0 1px, transparent 1.6px), radial-gradient(circle at 62% 74%, rgba(255, 255, 255, .35) 0 1px, transparent 1.6px), radial-gradient(circle at 30% 88%, rgba(255, 255, 255, .35) 0 1px, transparent 1.6px), linear-gradient(160deg, rgba(120, 96, 255, .34), transparent 55%, rgba(255, 128, 84, .22)); }
+[data-world="ours"] { --sheet: #f6ead3; --ink: #2a1a14; --muted: #6f5848; --accent: #96202a; --accent-ink: #fff3e2; --fd: "El Messiri"; --fw: 700; --fl: "Cinzel"; --tex: var(--grain); --sadu: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 24'%3E%3Cpath fill='%23a3202a' d='M0 0h48v24H0z'/%3E%3Cpath fill='%231d1513' d='M0 0l12 12L0 24zM48 0L36 12l12 12z'/%3E%3Cpath fill='%23f6ead3' d='M24 4l8 8-8 8-8-8z'/%3E%3Cpath fill='%23a3202a' d='M24 8l4 4-4 4-4-4z'/%3E%3Cpath fill='%231d1513' d='M0 0h48v2H0zM0 22h48v2H0z'/%3E%3C/svg%3E"); }
 [data-world="arab"] { --sheet: #f0dfb8; --ink: #33200d; --muted: #6d5230; --accent: #8a3b12; --accent-ink: #fff5e6; --fd: "Scheherazade New"; --fw: 700; --fl: "IM Fell English SC"; --fs: 1.16; --tex: var(--grain); }
 
 /* ---------- What every panel and document shares ---------- */
@@ -608,6 +610,9 @@ body:has(.front) .backdrop { position: absolute; inset: 0 0 auto; height: 100vh;
 .paper[data-world="old"], .bounty[data-world="old"] { border-radius: 8px; border-top: 22px solid; border-image: none; border-top-color: transparent; background: var(--bars) border-box top / 100% 22px no-repeat, var(--tex) padding-box, linear-gradient(var(--sheet), var(--sheet)) padding-box !important; box-shadow: 0 0 0 3px #221c18, 0 18px 30px rgba(0, 0, 0, .5) !important; }
 .paper[data-world="crime"], .bounty[data-world="crime"] { border-radius: 3px; border-top: 18px solid transparent; background: var(--tape) border-box top / 100% 18px no-repeat, var(--tex) padding-box, linear-gradient(var(--sheet), var(--sheet)) padding-box !important; box-shadow: 0 18px 34px rgba(0, 0, 0, .6) !important; }
 .paper[data-world="survive"], .bounty[data-world="survive"] { border-radius: 16px; outline: 2px dashed rgba(255, 180, 67, .75); outline-offset: -10px; box-shadow: 0 18px 30px rgba(0, 0, 0, .5) !important; }
+/* a night sky with round corners · a sadu band over a paper the color of cardamom coffee */
+.paper[data-world="whatif"], .bounty[data-world="whatif"] { border-radius: 30px; box-shadow: inset 0 0 0 2px rgba(183, 156, 255, .55), 0 20px 40px rgba(8, 4, 40, .6) !important; }
+.paper[data-world="ours"], .bounty[data-world="ours"] { border-radius: 6px; border-top: 24px solid transparent; background: var(--sadu) border-box 0 0 / 48px 24px repeat-x, var(--tex) padding-box, linear-gradient(var(--sheet), var(--sheet)) padding-box !important; box-shadow: 0 18px 32px rgba(0, 0, 0, .55) !important; }
 /* anime: volumes on a shelf. Bound on the right as manga is, with the paper band round the foot. */
 .cat-page[data-sec="anime"] .games { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 16px; }
 .cat-page[data-sec="anime"] .obj { aspect-ratio: 5 / 7.4; border-radius: 9px 2px 2px 9px; padding-inline-start: 30px; background: var(--accent); box-shadow: -3px 3px 0 #f1ece0, -4px 4px 0 #a9a294, -6px 6px 0 #f1ece0, -7px 7px 0 #a9a294, 0 18px 26px rgba(0, 0, 0, .6); }
@@ -721,15 +726,18 @@ body:has(.front) .backdrop { position: absolute; inset: 0 0 auto; height: 100vh;
 
 /* (the game on that old screen has its own title: it steps back behind ours) */
 body:has(.cat-page[data-sec="old"]) .backdrop img { opacity: .3; }
-/* good old days, mystery and survival: one big plate each */
-.cat-page:is([data-sec="old"], [data-sec="mystery"], [data-sec="survive"]) .games { grid-template-columns: minmax(0, 780px); padding: 10px 4px 24px; }
-.cat-page:is([data-sec="old"], [data-sec="mystery"], [data-sec="survive"]) .obj { background: var(--tex), linear-gradient(var(--sheet), var(--sheet)); }
-.cat-page:is([data-sec="old"], [data-sec="mystery"], [data-sec="survive"]) .gc-body { background: none; }
+/* good old days, mystery, survival, what if and our gatherings: one big plate each */
+.cat-page:is([data-sec="old"], [data-sec="mystery"], [data-sec="survive"], [data-sec="whatif"], [data-sec="ours"]) .games { grid-template-columns: minmax(0, 780px); padding: 10px 4px 24px; }
+.cat-page:is([data-sec="old"], [data-sec="mystery"], [data-sec="survive"], [data-sec="whatif"], [data-sec="ours"]) .obj { background: var(--tex), linear-gradient(var(--sheet), var(--sheet)); }
+.cat-page:is([data-sec="old"], [data-sec="mystery"], [data-sec="survive"], [data-sec="whatif"], [data-sec="ours"]) .gc-body { background: none; }
 .cat-page[data-sec="old"] .obj { padding: 40px 16px 10px; border-radius: 12px; box-shadow: 0 0 0 4px #221c18, 0 20px 34px rgba(0, 0, 0, .55); }
 .cat-page[data-sec="old"] .obj::before { content: ""; position: absolute; inset: 0 0 auto; height: 26px; border-radius: 12px 12px 0 0; background: var(--bars); }
 .cat-page[data-sec="mystery"] .obj { padding: 38px 16px 10px; border-radius: 3px; rotate: -1deg; box-shadow: 0 22px 36px rgba(0, 0, 0, .65); }
 .cat-page[data-sec="mystery"] .obj::before { content: ""; position: absolute; inset: 0 0 auto; height: 22px; background: var(--tape); }
 .cat-page[data-sec="survive"] .obj { padding: 20px 20px 10px; border-radius: 18px; outline: 2px dashed rgba(255, 180, 67, .75); outline-offset: -9px; box-shadow: 0 20px 34px rgba(0, 0, 0, .55); }
+.cat-page[data-sec="whatif"] .obj { padding: 18px 18px 10px; border-radius: 30px; box-shadow: inset 0 0 0 2px rgba(183, 156, 255, .6), 0 22px 40px rgba(8, 4, 40, .6); }
+.cat-page[data-sec="ours"] .obj { padding: 42px 16px 10px; border-radius: 6px; box-shadow: 0 20px 34px rgba(0, 0, 0, .6); }
+.cat-page[data-sec="ours"] .obj::before { content: ""; position: absolute; inset: 0 0 auto; height: 24px; border-radius: 6px 6px 0 0; background: var(--sadu) 0 0 / 48px 24px repeat-x; }
 
 /* Tall screens: the title and the reveal stand tall, so the scene rises until the face clears them. */
 @media (max-width: 999px) {

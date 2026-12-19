@@ -87,6 +87,8 @@ export const WORLDS = {
   old:      { en: "REWIND", at: .76, up: 3, doc: "poster", move: "scan", ar: "Lalezar", la: "VT323", hit: "PLAY", miss: "NO TAPE" },
   crime:    { en: "CASE FILE", at: .6, up: 3, doc: "poster", move: "flicker", ar: "Cairo:wght@800", la: "Special+Elite", hit: "CASE CLOSED", miss: "FALSE LEAD" },
   survive:  { en: "SURVIVE", at: .5, up: 3, dark: 1, doc: "poster", move: "rise", ar: "Changa:wght@800", la: "Black+Ops+One", hit: "STILL ALIVE", miss: "GAME OVER" },
+  whatif:   { en: "WHAT IF", at: .36, up: 3, dark: 1, doc: "poster", move: "rise", ar: "Baloo+Bhaijaan+2:wght@800", la: "Righteous", hit: "DREAM BIG", miss: "WAKE UP" },
+  ours:     { en: "MAJLIS", at: .6, up: 3, doc: "poster", move: "rise", ar: "El+Messiri:wght@700", la: "Cinzel:wght@700", hit: "WELCOME", miss: "NOT TODAY" },
   arab:     { en: "ARAB HISTORY", at: .62, up: 3, doc: "poster", move: "unroll", ar: "Scheherazade+New:wght@700", la: "IM+Fell+English+SC", hit: "أحسنت", miss: "ضاع الأثر" },
 };
 

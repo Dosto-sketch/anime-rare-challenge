@@ -28,11 +28,12 @@ export const PAGES = {
     <p dir="ltr">Toei Animation · Madhouse · Wit Studio · MAPPA · Studio Pierrot · David Production · Bones · OLM · Twin Engine · HBO · AMC · Netflix · NBC · Showtime · Sony Pictures Television · Marvel Studios · Warner Bros. · DC Studios · New Line Cinema · 20th Century Studios · Capcom · Rockstar Games · Naughty Dog · FromSoftware · Konami · Santa Monica Studio · Czech Games Edition</p>
     <h2>رسومات المعجبين</h2>
     <p>عبر wallhaven: المطبخ (Omorphia)، مالينيا (WLOP)، غوكو (5002 bus)، الأفنجرز (Ryan Meinerding).</p>
-    <h2>صور الملاعب (ويكيميديا كومنز)</h2>
+    <h2>صور من ويكيميديا كومنز</h2>
     <ul>
       <li>Krzysztof Popławski (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)</li>
       <li>أولد ترافورد: Stacey MacNaught (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>)</li>
       <li>الجوهرة: saudipics (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>)</li>
+      <li>خيمة «سوالفنا»: LBM1948، مقصوصة (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>)</li>
     </ul>`,
   },
   privacy: {
