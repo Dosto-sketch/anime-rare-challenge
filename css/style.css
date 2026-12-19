@@ -94,6 +94,9 @@ body[data-game="tech"] { --accent: #4fe3a5; }
 body[data-game="web"] { --accent: #ff6f9f; }
 body[data-game="hist"] { --accent: #e6b96a; }
 body[data-game="arab"] { --accent: #f0a24a; }
+body[data-game="old"] { --accent: #ffb35c; }
+body[data-game="crime"] { --accent: #ffc24b; }
+body[data-game="survive"] { --accent: #4fd0c0; }
 body[data-game="spl"] { --accent: #35cf88; }
 body[data-game="ucl"] { --accent: #7396ff; }
 body[data-game="epl"] { --accent: #2cf59a; }
@@ -126,6 +129,9 @@ body[data-game] { --accent-ink: #111214; }
 .game-card[data-id="web"] { --c: #ff6f9f; }
 .game-card[data-id="hist"] { --c: #e6b96a; }
 .game-card[data-id="arab"] { --c: #f0a24a; }
+.game-card[data-id="old"] { --c: #ffb35c; }
+.game-card[data-id="crime"] { --c: #ffc24b; }
+.game-card[data-id="survive"] { --c: #4fd0c0; }
 .game-card[data-id="hotd"] { --c: #e8574d; }
 .game-card[data-id="bb"]   { --c: #f2c230; }
 .game-card[data-id="fb"]   { --c: #c8f04a; }
@@ -758,8 +764,8 @@ html.lenis body {
 @media (prefers-reduced-motion: reduce) { .flap-f { animation: none !important; display: none; } }
 
 /* ---------- Hub: the categories ----------
-   One picture per category that says what it is, with the name on it. Twelve tiles always fill their rows:
-   3 × 4 on a desktop, 1 + 2 × 5 + 1 on a phone or tablet. */
+   One picture per category that says what it is, with the name on it. Fifteen tiles always fill their rows:
+   3 + 4 + 4 + 4 on a desktop, 1 + 2 × 7 on a phone or tablet. */
 .cat-tiles { display: grid; grid-template-columns: repeat(12, 1fr); grid-auto-rows: clamp(250px, 23vw, 300px); gap: 16px; }
 .cat-tile {
   --c: var(--accent); --at: 50% 50%;
@@ -779,6 +785,10 @@ html.lenis body {
 [data-cat="nature"]  { --c: #7fd6ff; --at: 62% 35%; }
 [data-cat="tech"]    { --c: #c79bff; --at: 62% 45%; }
 [data-cat="history"] { --c: #e6b96a; --at: 45% 60%; }
+[data-cat="old"]     { --c: #ffb35c; --at: 50% 55%; }
+[data-cat="mystery"] { --c: #ff6b61; --at: 50% 50%; }
+[data-cat="survive"] { --c: #f49ab0; --at: 42% 50%; }
+.cat-tile:nth-child(-n + 3) { grid-column: span 4; }
 [data-cat="daily"]   { --c: #ffc26b; --at: 62% 40%; }
 [data-cat="general"] { --c: #ffd84d; --at: 33% 45%; }
 .cat-tile:hover, .cat-tile:focus-visible { transform: translateY(-5px); box-shadow: 0 11px 0 color-mix(in srgb, var(--c) 45%, #000), 0 0 0 4px var(--c); }
@@ -788,6 +798,7 @@ html.lenis body {
 .cat-tile::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(8, 9, 11, .94) 0%, rgba(8, 9, 11, .8) 30%, rgba(8, 9, 11, 0) 68%); }
 .cat-tile:hover .ct-art { transform: scale(1.05); }
 [data-cat="series"] .ct-art { filter: brightness(1.3); }
+[data-cat="mystery"] .ct-art { filter: brightness(.6); }
 .credit { margin-top: 28px; text-align: center; font-size: .9rem; color: #b9bec6; }
 .credit a { color: inherit; text-decoration: underline; text-underline-offset: 4px; }
 .ct-body { display: flex; flex-direction: column; gap: 2px; width: 100%; padding: 16px 18px; }
@@ -797,8 +808,8 @@ html.lenis body {
 .ct-count svg { width: 18px; height: 18px; }
 @media (max-width: 960px) {
   .cat-tiles { grid-template-columns: 1fr 1fr; grid-auto-rows: clamp(190px, 34vw, 280px); gap: 14px 12px; }
-  .cat-tile { grid-column: auto; }
-  .cat-tile:is(:first-child, :last-child) { grid-column: 1 / -1; }
+  .cat-tile, .cat-tile:nth-child(-n + 3) { grid-column: auto; }
+  .cat-tile:first-child { grid-column: 1 / -1; }
 }
 @media (max-width: 560px) {
   .ct-body { padding: 12px 14px; }

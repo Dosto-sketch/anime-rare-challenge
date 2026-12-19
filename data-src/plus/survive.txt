@@ -1,0 +1,85 @@
+// «نجاة»: every question is a situation. ("free": an answer may be said inside a longer sentence)
+? !طحت في جزيرة مهجورة ومعك شي واحد بس. وش تختار؟
+سكين=A knife/السكين/خنجر;ولاعة=A lighter/كبريت;موية=Water/ماء/ماي/قارورة ماء/الموية/اشرب ماي/أشرب;قارب=A boat;جوال فضائي=Satellite phone/جوال/تلفون/جوالي/الجوال;خيمة=A tent/الخيمة;أكل=Food/طعام/الأكل;صديق=A friend/خويي/صاحبي;حبل=A rope;فأس=An axe;شبكة صيد=A fishing net/شبكة;إسعافات أولية=First-aid kit/شنطة إسعافات;كشاف=A flashlight;بوصلة=A compass;كتاب=A book;بطانية=A blanket
+? !كيف تولع نار وما معك ولاعة؟
+أفرك خشب=Rub wood/فرك الخشب/خشب;حجرين=Strike two stones/حجر/أضرب حجر بحجر;عدسة=A magnifying lens/مكبرة/زجاج;كبريت=Matches/كبريتة;بطارية وسلك=Battery and wire/بطارية;النظارة=Eyeglasses/نظارة;قوس ومثقاب=Bow drill/قوس;ولاعة السيارة=The car lighter/بطارية السيارة/السيارة;عود مغنيسيوم=Fire steel/مغنيسيوم;قارورة ماء والشمس=A water bottle lens/قارورة/الشمس;بنزين=Gasoline
+? !عطشان في مكان مقطوع. وين تلقى موية؟
+نهر=A river/شلال/النهر;بير=A well/بئر;المطر=Rain/مطر;جوز الهند=Coconuts/جوز هند;بحيرة=A lake;أحفر الأرض=Dig for it/حفر/أحفر;الندى=Dew/ندى;الصبار=A cactus/صبار;أقطر ماء البحر=Distill sea water/تقطير/أغلي ماء البحر;الثلج=Snow/ثلج;وادي=A valley;النباتات=Plants/أوراق الشجر;ألحق الحيوانات=Follow animals/الحيوانات;عين ماء=A spring/عين
+? !جوعان في جزيرة. وش بتاكل؟
+سمك=Fish;جوز الهند;موز=Bananas;فواكه=Wild fruit/فاكهة/توت;سلطعون=Crab/كابوريا;طيور=Birds;بيض=Eggs/بيض طيور;حشرات=Insects/دود;محار=Oysters/أصداف;أعشاب=Herbs/ورق شجر;طحالب=Seaweed;أرانب=Rabbits/أرنب;جذور=Roots/بطاطا;غزال=A deer;روبيان=Shrimp/جمبري
+? !كيف تخلي أحد يشوفك وينقذك؟
+أولع نار=Light a fire/نار/دخان/النار/أشغل نار/أشب نار;أكتب SOS=Write SOS/اس او اس/كتابة على الرمل/SOS/أكتب على الرمل/أكتب مساعدة/أرسم على الرمل;مراية=A mirror/أعكس الشمس;أصارخ=Shout/صراخ/أصرخ/صراخ/أنادي;صافرة=A whistle/صفارة;شعلة ضوئية=A flare/قنبلة ضوئية/شعلة;ألوح بقماش=Wave a cloth/علم/قماش;رسالة في زجاجة=Message in a bottle/زجاجة;أتصل=Call/جوال/أتصل بالشرطة/اتصال;كشاف;لاسلكي=A radio;أصف حجارة كبيرة=Arrange stones/حجارة;أطلع مكان عالي=Go to high ground/جبل/مكان عالي
+? !صار فيه زومبي! وين بتروح؟
+سوبرماركت=Supermarket/هايبر/بقالة;البيت=Home/بيتي/أرجع البيت/بيتنا;قاعدة عسكرية=Military base/الجيش;جزيرة=An island;السطح=A rooftop/سطح;البر=The desert/الصحراء;الجبل=The mountains/جبال;المول=The mall/مول;مزرعة=A farm;القبو=A basement/ملجأ;سجن=A prison;سفينة=A ship/يخت/البحر;مركز شرطة=Police station/الشرطة;مستشفى=Hospital;المطار=The airport/طيارة;محل أسلحة=Gun shop
+? !وش سلاحك ضد الزومبي؟
+مسدس=A pistol;سكين;مضرب بيسبول=Baseball bat/مضرب;رشاش=Machine gun/كلاشنكوف;سيف=A sword/كاتانا;فأس;شوزن=Shotgun/بندقية;عصا=A stick/عجرا;منشار كهربائي=Chainsaw/منشار;قوس وسهم=Bow and arrow/قوس;مطرقة=A hammer/شاكوش;سيارة=A car/أدعسهم;قنبلة=A grenade;مجرفة=A shovel;مقلاة=A frying pan/قدر;أركض بس=Just running/رجولي
+? !أول شي تسويه لو شفت زومبي في الشارع؟
+أهرب=Run/أركض/أنحاش/أنحاش بسرعة/الهروب;أقفل الباب=Lock the door/أدخل البيت;أصوّر=Film it/سناب/تصوير;أتصل بأهلي=Call my family/أهلي;أدور سلاح=Find a weapon/سلاح;أركب السيارة=Get in the car/السيارة;أجمع أكل وموية=Gather food and water/أكل;أصارخ;أتصل بالشرطة=Call the police/911;أختبي=Hide/أتخبى;أضحك أحسبه مقلب=Laugh it off/مقلب/كاميرا خفية;أشوف الأخبار=Check the news/الأخبار;أعبي بنزين=Fill the tank/بنزين
+? !وش الغلطة اللي تخليك أول واحد يموت في فيلم زومبي؟
+أطلع لحالي=Going out alone/لحالي;أسوي إزعاج=Making noise/صوت عالي/إزعاج;أنقذ أحد=Saving someone/إنقاذ;أخبي العضة=Hiding a bite/العضة;أرجع عشان شي نسيته=Going back for something/أرجع;أثق بغريب=Trusting a stranger/الثقة/غريب;ما أقفل الباب=Leaving the door open/الباب;أنام=Falling asleep/النوم/النوم;ما أعرف أركض=Being slow/بطيء/لياقتي;الفضول=Curiosity/فضول;ما معي سلاح=Having no weapon/بدون سلاح;أطيح=Tripping/طحت;الجوال يرن=My phone rings/الجوال
+? !غرزت سيارتك في البر. وش بتسوي؟
+أنقص هوا الكفرات=Let air out of the tires/هوا الكفرات/أنسم الكفر;أتصل على أحد=Call someone/اتصال/خويي;أحفر قدام الكفر=Dig around the wheels/أحفر/حفر;أشغل الدبل=Use four-wheel drive/دبل;أحط خشب أو فرشة=Put wood or a mat/خشب/فرشة/الدعاسات;أرسل موقعي=Share my location/لوكيشن/الموقع;أدف السيارة=Push the car/دف;سيارة تسحبني=Get towed/سحب/ونش/حبل;أقعد عند السيارة=Stay by the car/أنتظر;أولع نار;أمشي للطريق=Walk to the road/أمشي;أوفر الموية=Save the water/موية/اشرب ماي/أشرب موية/أشرب;أتصل بالطوارئ=Call emergency services/911/فرق الإنقاذ/عون
+? !وش لازم يكون في سيارتك للطوارئ؟
+استبنة=Spare tire/كفر احتياط;عفريتة=Car jack/جاك;اشتراك=Jumper cables/اشتراك بطارية;طفاية حريق=Fire extinguisher/طفاية;موية;شنطة إسعافات=First-aid kit/إسعافات;كشاف;شاحن جوال=Phone charger/شاحن;حبل سحب=Tow rope/حبل;مثلث تحذيري=Warning triangle/مثلث;عدة=Tool kit/مفكات;منفاخ=Air pump/كمبروسر;بطانية;مناديل=Tissues;كاش=Cash/فلوس
+? !وش تحط في شنطة الإسعافات الأولية؟
+لزق جروح=Plasters/لزق/لصق جروح/لصقات/بلاستر/لصقة/ضماد;شاش=Gauze;معقم=Antiseptic/ديتول/مطهر;مقص=Scissors;بنادول=Painkillers/مسكن;قفازات=Gloves;قطن=Cotton;ملقط=Tweezers;مرهم حروق=Burn cream/مرهم;رباط ضاغط=Bandage/رباط;ميزان حرارة=Thermometer/مقياس حرارة;محلول جروح=Saline/يود;بخاخ تبريد=Cold pack/كمادات/ثلج
+? !عندك عشر دقايق تجهز شنطة وتطلع من البيت. وش تاخذ؟
+الجوال=Phone/جوالي/جوالي;موية;أكل معلب=Canned food/أكل/معلبات;الفلوس=Money/كاش/محفظة;الجواز والأوراق=Passport and papers/الأوراق الرسمية/جواز/هوية;الشاحن=Charger/باور بانك;ملابس=Clothes;أدوية=Medicine/دواء;كشاف;مفتاح السيارة=Car keys/المفاتيح;ذهب أمي=Mom's gold/الذهب;اللابتوب=Laptop/لابتوب;القطة=The cat/حيواني الأليف;صور العايلة=Family photos/صور;بطانية
+? !تمشي في الغابة. وش الحيوان اللي تخاف يطلع لك؟
+أسد=Lion;دب=Bear;ثعبان=Snake/حية;ذئب=Wolf;نمر=Tiger;تمساح=Crocodile;عنكبوت=Spider;غوريلا=Gorilla;فيل=Elephant;عقرب=Scorpion;ضبع=Hyena;فهد=Cheetah/ليوبارد;وحيد القرن=Rhino;فرس النهر=Hippo;بعوض=Mosquitoes/ناموس;أناكوندا=Anaconda
+? !طلع لك دب فجأة. وش بتسوي؟
+أركض=Run/أهرب/أنحاش/أهرب بسرعة;أسوي نفسي ميت=Play dead/ميت;أتسلق شجرة=Climb a tree/شجرة;أتجمد=Freeze/ما أتحرك;أصارخ=Shout/صراخ;أرجع بشويش=Back away slowly/أرجع على ورا;أرمي له أكل=Throw food/أكل;أكبّر نفسي=Make myself look big;أرمي عليه حجر=Throw a rock/حجر;بخاخ فلفل=Pepper spray/بخاخ;أولع نار;أركب السيارة;أدفع خويي=Push my friend/خويي;أصوره=Film it/تصوير
+? !صار زلزال وأنت في البيت. وش بتسوي؟
+أدخل تحت الطاولة=Get under a table/الطاولة/تحت السرير/تحت المكتب;أطلع برا=Go outside/برا/اطلع من البيت/أهرب/أركض برا/الشارع;أبعد عن الشبابيك=Avoid windows/الشبابيك;أحمي راسي=Cover my head/راسي/مخدة;ما أركب الأصنصير=Avoid the lift/الأصنصير/الدرج;أقفل الغاز=Turn off the gas/الغاز;أصحي أهلي=Wake the family/أهلي;أمسك شي ثابت=Hold on to something/أمسك;أبعد عن المباني=Stay clear of buildings/ساحة مفتوحة;أوقف عند العمود=Stand by a pillar/عمود/زاوية;أنتظر لين يوقف=Wait for it to stop/أنتظر;أتشهد=Say the shahada/أدعي
+? !ولعت نار في المطبخ. وش بتسوي؟
+طفاية الحريق=Use the extinguisher/طفاية/أطفي النار;أتصل بالدفاع المدني=Call the fire department/998/911/الدفاع المدني;أطلع من البيت=Leave the house/أطلع/أهرب;فوطة مبلولة=A wet towel/فوطة/قماش مبلول;أقفل الغاز;أغطي القدر=Cover the pan/الغطا/أغطيها;أنبه أهلي=Warn the family/أهلي;أقطع الكهرباء=Cut the power/الكهرباء/الطبلون;أنزل تحت الدخان=Stay low/الدخان;بطانية حريق=Fire blanket/بطانية;رمل أو ملح=Sand or salt/رمل/ملح;أقفل باب المطبخ=Close the kitchen door/الباب
+? كارثة طبيعية ما تتمنى تعيشها
+زلزال=Earthquake/هزة أرضية;بركان=Volcano;إعصار=Hurricane/تورنيدو;تسونامي=Tsunami;فيضان=Flood/سيول;حريق غابات=Wildfire/حريق;نيزك=Meteor impact;عاصفة رملية=Sandstorm/غبار;انهيار ثلجي=Avalanche;انزلاق أرضي=Landslide/انهيار جبل;جفاف=Drought;صاعقة=Lightning/صواعق;موجة حر=Heatwave;عاصفة ثلجية=Blizzard;وباء=Pandemic/فيروس
+? !علق فيك الأصنصير. وش بتسوي؟
+أضغط الجرس=Press the alarm/جرس الطوارئ/الجرس;أتصل على أحد=Call someone/اتصال/جوال;أطق الباب=Bang on the door/أدق الباب;أنتظر=Wait/أصبر;أصارخ;أضغط كل الأزرار=Press every button/الأزرار;أهدّي نفسي=Calm down/أتنفس/أهدأ;أحاول أفتح الباب=Try to open the door/أفتح الباب;أجلس=Sit down/أقعد;أسولف مع اللي معي=Chat with the others/سوالف;ألعب بالجوال=Play on my phone/ألعب;أصور سناب=Post a story/أصور/سناب;أطلع من السقف=Climb out of the roof/السقف
+? !طاحت طيارتك في مكان بعيد. وش تدور في الحطام؟
+ناجين=Survivors/أحد حي/ناس;أكل;موية;شنطة إسعافات;جوال=A phone;لاسلكي;ملابس;بطانيات=Blankets/بطانية;الصندوق الأسود=The black box;ولاعة;سترة نجاة=Life jacket/سترات;شنطتي=My bag/شنط;قطع حديد=Metal parts/حديد;كشاف;كراسي=Seats/مقاعد;مظلة=Parachute/براشوت
+? !ضعت وما فيه نت. كيف تعرف طريقك؟
+الشمس=The sun;بوصلة;النجوم=The stars/نجوم;خريطة=A map;نجم الشمال=The North Star;أتبع آثار السيارات=Follow tire tracks/آثار/الآثار;أسأل أحد=Ask someone/أسأل;أطلع مكان عالي;أتبع النهر=Follow a river/النهر/وادي;القمر=The moon;الظل=A shadow stick/ظل;برج اتصالات=A cell tower/أبراج/أنوار;أعلّم الطريق=Mark my path/علامات;جهاز GPS=A GPS device/جي بي اس/قارمن/قوقل ماب/الخرايط/خرايط قوقل;الجبال=Landmarks/معالم
+? !الليل جا وأنت في البر. وين بتنام؟
+خيمة;السيارة=The car/سيارتي;كهف=A cave/مغارة/الكهف;تحت شجرة=Under a tree/شجرة;على الأرض=On the ground/الأرض/الرمل;كيس نوم=Sleeping bag;كوخ من أغصان=A branch hut/كوخ/أغصان;فوق شجرة=Up in a tree;جنب النار=By the fire/النار;بيت مهجور=An abandoned house;أرجوحة=A hammock/هموك;ورا صخرة=Behind a rock/صخرة;ما أنام=I won't sleep/سهران;بيت شعر=A Bedouin tent
+? مهارة تنفعك لو ضعت في مكان مقطوع
+الصيد=Hunting/صيد/أعرف أصيد;السباحة=Swimming/سباحة/أعرف أسبح;إشعال النار=Making fire/النار;الإسعافات الأولية=First aid/إسعافات;الطبخ=Cooking/طبخ/أعرف أطبخ;معرفة الاتجاهات=Navigation/الاتجاهات/النجوم;التسلق=Climbing/تسلق;البناء=Building/نجارة;الدفاع عن النفس=Self-defense/ملاكمة;الركض=Running/اللياقة;ربط الحبال=Tying knots/العقد;معرفة النباتات=Knowing plants/النباتات;الصبر=Patience/الهدوء;التصليح=Fixing things/ميكانيكا;اللغات=Languages
+? شيئًا ما تقدر تعيش أسبوع بدونه
+الجوال;النت=Internet/انترنت/واي فاي;القهوة=Coffee/قهوة;أهلي=My family/الأهل;المكيف=Air conditioning/مكيف;الموية=Water;النوم=Sleep;الدش=A shower/السبوح;السيارة;أصحابي=My friends/الربع;البلايستيشن=PlayStation/الألعاب;الشاحن;الأكل=Food;المخدة=My pillow/سريري;الشاي=Tea;الصلاة=Prayer
+? !الكهرباء اختفت من العالم كله. وش أول شي بتفقده؟
+المكيف;النت;الجوال;الثلاجة=The fridge;النور=Light/الإضاءة/اللمبات;التلفزيون=TV;البلايستيشن;الغسالة=Washing machine;السخان=Water heater/ماء حار;الأصنصير=Elevators;الدفاية=Heater;المستشفيات=Hospitals;الصرافات=ATMs/البنوك/مدى;إشارات المرور=Traffic lights/الإشارات;المايكرويف=Microwave;محطات البنزين=Gas stations/البنزين
+? فيلمًا أو مسلسلًا عن النجاة
+ذا ووكينق ديد=The Walking Dead/واكينق ديد;سكويد قيم=Squid Game/لعبة الحبار;لوست=Lost;كاست أواي=Cast Away/توم هانكس;هنقر قيمز=The Hunger Games/مباريات الجوع;ذا لاست أوف أس=The Last of Us;حياة باي=Life of Pi/لايف اوف باي;المريخي=The Martian/مارشن;تيتانيك=Titanic;أليس إن بوردرلاند=Alice in Borderland;بيرد بوكس=Bird Box;مكان هادئ=A Quiet Place/كوايت بليس;127 ساعة=127 Hours;ذا ريفينانت=The Revenant/ريفننت;وورلد وور زد=World War Z;آي آم ليجند=I Am Legend;ذا 100=The 100;قرافيتي=Gravity
+? لعبة فيديو عن النجاة
+ماين كرافت=Minecraft;ببجي=PUBG;فورتنايت=Fortnite;رست=Rust;ذا فورست=The Forest/سونز اوف ذا فورست;آرك=ARK;ذا لاست أوف أس;ريزدنت إيفل=Resident Evil;سبنوتيكا=Subnautica;رافت=Raft;دونت ستارف=Don't Starve;داي زي=DayZ;داينق لايت=Dying Light;ليفت فور ديد=Left 4 Dead;تيراريا=Terraria;فالهايم=Valheim;بروجكت زومبويد=Project Zomboid;قرين هيل=Green Hell
+? !رحت تعيش على المريخ. وش أهم شي تاخذه؟
+أكسجين=Oxygen/هوا;موية;أكل;بدلة فضاء=Space suit/بدلة;وقود للرجعة=Fuel/وقود;بذور أزرعها=Seeds/بذور/بطاطس;جهاز اتصال=Radio link to Earth/اتصال/نت;ألواح شمسية=Solar panels/طاقة شمسية/كهرباء;صاروخ=A rocket/مركبة;رفيق=A companion/صديق/أهلي;بيت مقفل=A sealed habitat/بيت/خيمة;أدوية;سيارة تمشي على المريخ=A rover/روفر;ألعاب=Games/بلايستيشن;قهوة=Coffee
+? !لحالك في قارب وسط البحر. وش أكبر خطر عليك؟
+القرش=Sharks/قرش;العطش=Thirst;العاصفة=A storm/عاصفة;الغرق=Drowning/غرق;الموج=Waves/أمواج;الجوع=Hunger;الشمس=The sun/ضربة شمس;البرد=Cold;ثقب في القارب=A hole in the boat/ثقب;الوحدة=Loneliness;الضياع=Being lost/ضياع;قراصنة=Pirates;دوار البحر=Seasickness/الدوار;سفينة كبيرة تصدمك=A big ship/سفينة;حوت=A whale
+? !برد يكسر العظم وما فيه دفاية. كيف تتدفى؟
+نار=A fire/أولع نار/النار/أشب نار;بطانية;ألبس طبقات=Wear layers/ملابس/جاكيت;فروة=A fur coat;شاي حار=Hot tea/شاي/قهوة;أتحرك=Move around/رياضة/أركض;نتلاصق=Huddle together/أحضن أحد/ندفي بعض;كيس نوم;قفازات وشراب=Gloves and socks/شراب/قفازات;قربة موية حارة=Hot water bottle/قربة;السيارة والمكيف الحار=The car heater/السيارة;أنفخ في يدي=Blow on my hands/أفرك يدي;شوربة=Soup/عدس;جرايد تحت الملابس=Newspapers/جرايد
+? !ضعت في الصحراء في عز الصيف. وش بتسوي؟
+أدور ظل=Find shade/ظل/الظل/أقعد في الظل;أوفر الموية=Save my water/موية;أغطي راسي=Cover my head/شماغ/راسي;أمشي بالليل=Travel at night/الليل;أقعد عند سيارتي=Stay by my car/السيارة;أتصل بالنجدة=Call for help/اتصال/911;ما أتحرك كثير=Move little/أرتاح;ألبس فاتح وطويل=Wear light clothing/ملابس فاتحة;أسوي علامة كبيرة=Make a big sign/علامة/SOS;أدور طريق معبد=Look for a road/طريق;أحفر وأدور موية=Dig for water/أحفر;ألحق الأبل=Follow camels/البدو/الإبل;أرش على نفسي=Wet my clothes/أبلل ملابسي
+? شيئًا من المطبخ ينفعك لو رحت البر
+سكين;قدر=A pot/قدور;كبريت;ملح=Salt;ترمس=A flask/ثلاجة شاي;معلبات=Canned food/تونة;قصدير=Foil/ورق قصدير;ملاعق=Spoons/ملعقة;تمر=Dates;أكياس=Bags/كيس زبالة;زيت=Oil;قهوة ودلة=Coffee pot/دلة/قهوة;فتاحة علب=Can opener/فتاحة;كاسات=Cups/كوب;رز=Rice;دافور=Gas burner/غاز
+? !تبي واحد معك في جزيرة. وش تكون شغلته؟
+دكتور=Doctor/طبيب/ممرض;عسكري=Soldier/جندي;صياد=Fisherman/صياد سمك;طباخ=Cook/شيف;مهندس=Engineer;نجار=Carpenter;مزارع=Farmer;سباح=Swimmer/غواص;كشاف=Scout;بحار=Sailor/قبطان;ميكانيكي=Mechanic;كوميدي=Comedian/شخص يضحك;مدرب بقاء=Survival expert/خبير بقاء;طيار=Pilot;حداد=Blacksmith
+? !اختر شخصية خيالية أو مشهورة تنجو معها
+بير غريلز=Bear Grylls/بير قريلز;باتمان=Batman;سبايدرمان=Spider-Man;سوبرمان=Superman;آيرون مان=Iron Man/توني ستارك;غوكو=Goku/قوكو;لوفي=Luffy;دورايمون=Doraemon/عبقور;هاري بوتر=Harry Potter;جون ويك=John Wick;رامبو=Rambo;جاك سبارو=Jack Sparrow/القبطان جاك;كيتنيس=Katniss Everdeen;طرزان=Tarzan;ليون كينيدي=Leon Kennedy/ليون;روبنسون كروزو=Robinson Crusoe;ماوكلي=Mowgli
+? !كيف تعرف إن فيه مطر أو عاصفة جاية؟
+الغيوم السودا=Dark clouds/غيوم/سحاب/سحب/السحاب/الغيوم;البرق=Lightning;الرعد=Thunder;الهوا القوي=Strong wind/هوا/الريح;تطبيق الطقس=A weather app/الجوال/الأرصاد;ريحة المطر=The smell of rain/ريحة;السما تظلم=The sky darkens/السماء;الغبار=Dust/غبار;الجو يبرد=It gets colder/برودة;الحيوانات تتخبى=Animals hide/الحيوانات/الطيور;الرطوبة=Humidity;البحر يهيج=Rough sea/الموج;ركبة جدتي توجعها=Grandma's knee hurts/ركبة جدتي/المفاصل
+? شيئًا تقدر تصنعه من خشب الشجر
+نار;كوخ=A hut/بيت;قارب=A raft/طوف;رمح=A spear;عصا=A walking stick;قوس وسهم;كرسي=A chair/طاولة;سرير=A bed;صنارة=A fishing rod;فخ=A trap;ملعقة=A spoon/صحن;شعلة=A torch;سلم=A ladder;سياج=A fence/سور;مضرب=A bat
+? !كيف تصيد لك أكل في البرية؟
+صنارة;رمح;شبكة=A net;فخ;قوس وسهم;بندقية=A rifle/شوزن;حفرة=A pit/أحفر حفرة;سكين;بيدي=By hand/اليد;كلب صيد=A hunting dog/كلب/سلوقي;صقر=A falcon;أرمي حجر=Throw stones/حجر/نبيطة;طعم=Bait;أكمن له=Ambush it/كمين
+? !أسبوع لحالك بدون جوال. كيف تضيع الوقت؟
+أنام=Sleep/نوم;أقرأ=Read/كتاب/قراءة;أسولف مع نفسي=Talk to myself/أكلم نفسي;أستكشف المكان=Explore/أستكشف;أطبخ=Cook/طبخ;أمشي=Walk/مشي;أتمرن=Exercise/رياضة;أرسم=Draw/رسم;أراقب النجوم=Watch the stars/النجوم;أسبح=Swim/سباحة;أفكر=Think/تفكير;أبني شي=Build something/أبني;أكتب=Write/كتابة;أصلي وأقرأ قرآن=Pray and read Quran/قرآن/صلاة;أصادق حيوان=Befriend an animal/حيوان
+? !لحالك في غابة بالليل. وش أكثر شي يخوفك؟
+الظلام=The dark/ظلام;الأصوات=The noises/أصوات/صوت/صوت غريب;الحيوانات المفترسة=Wild animals/حيوانات/ذيب;الثعابين=Snakes/ثعبان/حيات/ثعابين;الوحدة;الضياع;الحشرات=Insects/عناكب;البرد;شخص غريب=A stranger/إنسان;الجوال يطفي=My phone dies/الشحن;الجوع;الضباب=Fog/ضباب;المطر
+? !وش العلامة اللي تقول لك إن فيه ناس قريبين؟
+دخان=Smoke;أنوار=Lights/نور;أصوات=Voices/صوت;طريق=A road/شارع;آثار أقدام=Footprints/آثار;بيوت=Houses/بيت;سيارات=Cars/سيارة;زبالة=Trash/قمامة;أبراج الكهرباء=Power lines/أعمدة كهرباء/أبراج;غنم أو إبل=Sheep or camels/غنم/إبل;مزرعة=A farm/زرع;نار;قارب;صوت كلب=A barking dog/كلب;أذان=The call to prayer/مسجد;إشارة الجوال=Phone signal/شبكة
+? !صحيت ولقيت نفسك آخر إنسان على الأرض. وش بتسوي؟
+أدور على ناس=Look for people/ناس;أدخل المول وآخذ اللي أبي=Loot the mall/المول;أسوق سيارة فخمة=Drive a luxury car/سيارة/فيراري/اسوق سيارات/أسوق سيارة;أرجع أنام=Go back to sleep/أنام;أسكن في قصر=Live in a palace/قصر;أبكي=Cry/بكاء/أنهار;أجمع أكل=Gather food/أكل;أسافر=Travel/سفر;أربي حيوان=Keep an animal/كلب/قطة;ألعب=Play/بلايستيشن;أزرع=Grow food/زراعة;أصلي=Pray/أدعي;أدخل الأماكن الممنوعة=Enter forbidden places/الأماكن السرية
+? !قالوا حظر شهر كامل. وش بتخزن في البيت؟
+رز=Rice;موية;معلبات;خبز=Bread/طحين;حليب=Milk;أدوية;مناديل;بيض=Eggs;قهوة=Coffee/شاي;شيبس وسناك=Snacks/شيبس/حلاوة;دجاج ولحم=Chicken and meat/دجاج/لحم;معقم;إندومي=Instant noodles/اندومي;زيت;صابون=Soap/منظفات;سكر=Sugar;اشتراك نتفلكس=A streaming subscription/نتفلكس/نت

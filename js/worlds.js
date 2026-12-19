@@ -84,6 +84,9 @@ export const WORLDS = {
   tech:     { en: "TECH", at: .45, up: 3, dark: 1, doc: "id", move: "scan", ar: "Alexandria:wght@800", la: "JetBrains+Mono:wght@700", hit: "200 OK", miss: "404 NOT FOUND" },
   web:      { en: "ONLINE", at: .55, up: 2, doc: "poster", move: "slide", ar: "Rubik:wght@800", la: "Poppins:wght@700", hit: "GONE VIRAL", miss: "NO SIGNAL" },
   hist:     { en: "WORLD HISTORY", at: .4, up: 3, dark: 1, doc: "poster", move: "unroll", ar: "Amiri:wght@700", la: "Cinzel:wght@700", hit: "VICTORIA", miss: "LOST TO TIME" },
+  old:      { en: "REWIND", at: .76, up: 3, doc: "poster", move: "scan", ar: "Lalezar", la: "VT323", hit: "PLAY", miss: "NO TAPE" },
+  crime:    { en: "CASE FILE", at: .6, up: 3, doc: "poster", move: "flicker", ar: "Cairo:wght@800", la: "Special+Elite", hit: "CASE CLOSED", miss: "FALSE LEAD" },
+  survive:  { en: "SURVIVE", at: .5, up: 3, dark: 1, doc: "poster", move: "rise", ar: "Changa:wght@800", la: "Black+Ops+One", hit: "STILL ALIVE", miss: "GAME OVER" },
   arab:     { en: "ARAB HISTORY", at: .62, up: 3, doc: "poster", move: "unroll", ar: "Scheherazade+New:wght@700", la: "IM+Fell+English+SC", hit: "أحسنت", miss: "ضاع الأثر" },
 };
 

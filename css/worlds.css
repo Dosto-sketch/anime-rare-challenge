@@ -120,6 +120,9 @@ body:has(.front) .backdrop { position: absolute; inset: 0 0 auto; height: 100vh;
 [data-world="tech"] { --sheet: #07140f; --ink: #e9fff5; --muted: #9ccbb7; --accent: #4fe3a5; --accent-ink: #03160e; --fd: "Alexandria"; --fw: 800; --fl: "JetBrains Mono"; --fs: 0.96; --tex: radial-gradient(circle, rgba(79, 227, 165, .18) 1.5px, transparent 2px); --tex-size: 24px 24px; }
 [data-world="web"] { --sheet: #fff7fa; --ink: #231826; --muted: #6b5670; --accent: #b81e5b; --accent-ink: #fff5f9; --fd: "Rubik"; --fw: 800; --fl: "Poppins"; --tex: linear-gradient(160deg, rgba(255, 111, 159, .16), rgba(126, 107, 255, .14)); }
 [data-world="hist"] { --sheet: #2b1a12; --ink: #fbeedb; --muted: #d3b998; --accent: #efc477; --accent-ink: #2a1806; --fd: "Amiri"; --fw: 700; --fl: "Cinzel"; --fs: 1.1; --tex: var(--grain); }
+[data-world="old"] { --sheet: #f5ecd8; --ink: #221c18; --muted: #6a5c4e; --accent: #b5301c; --accent-ink: #fff4e6; --fd: "Lalezar"; --fw: 400; --fl: "VT323"; --fs: 1.08; --tex: var(--grain); --bars: linear-gradient(180deg, #e2442f 0 25%, #f08a2c 0 50%, #f4c445 0 75%, #2f9a8c 0); }
+[data-world="crime"] { --sheet: #f2efe6; --ink: #17181b; --muted: #5d5c57; --accent: #a5151d; --accent-ink: #fff3f0; --fd: "Cairo"; --fw: 800; --fl: "Special Elite"; --tex: var(--grain); --tape: repeating-linear-gradient(-45deg, #f7c51e 0 18px, #16171a 18px 36px); }
+[data-world="survive"] { --sheet: #0d2b2d; --ink: #effaf3; --muted: #a3c9c1; --accent: #ffb443; --accent-ink: #241300; --fd: "Changa"; --fw: 800; --fl: "Black Ops One"; --tex: repeating-linear-gradient(90deg, rgba(255, 255, 255, .035) 0 1px, transparent 1px 5px), repeating-linear-gradient(0deg, rgba(0, 0, 0, .12) 0 1px, transparent 1px 5px); }
 [data-world="arab"] { --sheet: #f0dfb8; --ink: #33200d; --muted: #6d5230; --accent: #8a3b12; --accent-ink: #fff5e6; --fd: "Scheherazade New"; --fw: 700; --fl: "IM Fell English SC"; --fs: 1.16; --tex: var(--grain); }
 
 /* ---------- What every panel and document shares ---------- */
@@ -601,6 +604,10 @@ body:has(.front) .backdrop { position: absolute; inset: 0 0 auto; height: 100vh;
 .paper[data-world="web"], .bounty[data-world="web"] { border-radius: 26px; box-shadow: inset 0 0 0 4px #231826, 0 18px 30px rgba(0, 0, 0, .45) !important; }
 .paper[data-world="hist"], .bounty[data-world="hist"] { border-radius: 2px; box-shadow: inset 0 0 0 3px #efc477, inset 0 0 0 9px #2b1a12, inset 0 0 0 10px rgba(239, 196, 119, .6) !important; }
 .paper[data-world="arab"], .bounty[data-world="arab"] { border-radius: 4px; box-shadow: inset 0 0 0 3px #8a3b12, inset 0 0 0 7px #f0dfb8, inset 0 0 0 8px rgba(27, 90, 97, .7), 0 18px 30px rgba(0, 0, 0, .5) !important; }
+/* a video tape's label with its color bars · a case file under police tape · tent canvas with its stitches */
+.paper[data-world="old"], .bounty[data-world="old"] { border-radius: 8px; border-top: 22px solid; border-image: none; border-top-color: transparent; background: var(--bars) border-box top / 100% 22px no-repeat, var(--tex) padding-box, linear-gradient(var(--sheet), var(--sheet)) padding-box !important; box-shadow: 0 0 0 3px #221c18, 0 18px 30px rgba(0, 0, 0, .5) !important; }
+.paper[data-world="crime"], .bounty[data-world="crime"] { border-radius: 3px; border-top: 18px solid transparent; background: var(--tape) border-box top / 100% 18px no-repeat, var(--tex) padding-box, linear-gradient(var(--sheet), var(--sheet)) padding-box !important; box-shadow: 0 18px 34px rgba(0, 0, 0, .6) !important; }
+.paper[data-world="survive"], .bounty[data-world="survive"] { border-radius: 16px; outline: 2px dashed rgba(255, 180, 67, .75); outline-offset: -10px; box-shadow: 0 18px 30px rgba(0, 0, 0, .5) !important; }
 /* anime: volumes on a shelf. Bound on the right as manga is, with the paper band round the foot. */
 .cat-page[data-sec="anime"] .games { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 16px; }
 .cat-page[data-sec="anime"] .obj { aspect-ratio: 5 / 7.4; border-radius: 9px 2px 2px 9px; padding-inline-start: 30px; background: var(--accent); box-shadow: -3px 3px 0 #f1ece0, -4px 4px 0 #a9a294, -6px 6px 0 #f1ece0, -7px 7px 0 #a9a294, 0 18px 26px rgba(0, 0, 0, .6); }
@@ -711,6 +718,18 @@ body:has(.front) .backdrop { position: absolute; inset: 0 0 auto; height: 100vh;
 .cat-page[data-sec="food"] .gc-art { border-radius: 12px; }
 .cat-page[data-sec="nature"] .obj { padding: 18px; border-radius: 4px; box-shadow: 0 0 0 10px #4c3a25, 0 0 0 12px #2a1f12, 0 24px 34px rgba(0, 0, 0, .6); margin: 12px; }
 @media (min-width: 700px) { .cat-page:is([data-sec="places"], [data-sec="food"], [data-sec="nature"], [data-sec="tech"], [data-sec="history"]) .games { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* (the game on that old screen has its own title: it steps back behind ours) */
+body:has(.cat-page[data-sec="old"]) .backdrop img { opacity: .3; }
+/* good old days, mystery and survival: one big plate each */
+.cat-page:is([data-sec="old"], [data-sec="mystery"], [data-sec="survive"]) .games { grid-template-columns: minmax(0, 780px); padding: 10px 4px 24px; }
+.cat-page:is([data-sec="old"], [data-sec="mystery"], [data-sec="survive"]) .obj { background: var(--tex), linear-gradient(var(--sheet), var(--sheet)); }
+.cat-page:is([data-sec="old"], [data-sec="mystery"], [data-sec="survive"]) .gc-body { background: none; }
+.cat-page[data-sec="old"] .obj { padding: 40px 16px 10px; border-radius: 12px; box-shadow: 0 0 0 4px #221c18, 0 20px 34px rgba(0, 0, 0, .55); }
+.cat-page[data-sec="old"] .obj::before { content: ""; position: absolute; inset: 0 0 auto; height: 26px; border-radius: 12px 12px 0 0; background: var(--bars); }
+.cat-page[data-sec="mystery"] .obj { padding: 38px 16px 10px; border-radius: 3px; rotate: -1deg; box-shadow: 0 22px 36px rgba(0, 0, 0, .65); }
+.cat-page[data-sec="mystery"] .obj::before { content: ""; position: absolute; inset: 0 0 auto; height: 22px; background: var(--tape); }
+.cat-page[data-sec="survive"] .obj { padding: 20px 20px 10px; border-radius: 18px; outline: 2px dashed rgba(255, 180, 67, .75); outline-offset: -9px; box-shadow: 0 20px 34px rgba(0, 0, 0, .55); }
 
 /* Tall screens: the title and the reveal stand tall, so the scene rises until the face clears them. */
 @media (max-width: 999px) {

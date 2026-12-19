@@ -107,7 +107,7 @@ function plainer(Q, input) {
 function oneInside(Q, input) {
   const w = wordsOf(input).map(norm).filter(Boolean), used = w.map(() => false), hit = new Set();
   const names = Q.a.map(a => new Set(a.aliases.map(bare)));
-  for (let len = Math.min(4, w.length); len >= 1; len--) for (let i = 0; i + len <= w.length; i++) {
+  for (let len = Math.min(8, w.length); len >= 1; len--) for (let i = 0; i + len <= w.length; i++) {
     if (used.slice(i, i + len).some(Boolean)) continue;
     const g = bare(w.slice(i, i + len).join("")), g2 = bare(g.replace(/^و/, "")); // «والمفتاح»
     if (g.length < 2) continue;
