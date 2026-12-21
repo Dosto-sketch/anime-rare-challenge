@@ -127,7 +127,7 @@ input[type="text"]:focus { outline: none; border-color: var(--red); box-shadow: 
 .who { display: inline-flex; align-items: center; gap: 8px; background: var(--ink); color: var(--straw); border-radius: 4px; padding: 4px 10px; font-weight: 700; font-size: .9rem; align-self: flex-start; }
 
 .timer { height: 8px; background: rgba(107,82,51,.2); border-radius: 4px; overflow: hidden; }
-.timer > div { height: 100%; background: var(--straw); width: 100%; transition: width 1s linear; }
+.timer > div { height: 100%; background: var(--straw); width: 100%; transition: width .25s linear; }
 .timer.low > div { background: var(--red); }
 .msg { min-height: 1.4em; font-size: .92rem; color: var(--red); font-weight: 500; }
 
@@ -965,7 +965,6 @@ body[data-game="hub"] footer { color: #b9aee0; }
   <div class="w w3"></div>
 </div>
 
-<script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
 <script>
 // ---------- Data: 9 questions, each with many valid answers and an estimated pick rate (%) ----------
 const BB = ["blackbeard","black beard","teach","marshall d teach","تيتش","مارشال دي تيتش","مارشال تيتش","بلاك بيرد","بلاكبيرد","اللحيه السوداء","اللحية السوداء","ذو اللحية السوداء"];
@@ -2601,7 +2600,7 @@ const TIME_LIMIT = 30;
 // ---------- Matching ----------
 function norm(s) {
   return String(s).toLowerCase()
-    .replace(/[ً-ٰٟـ]/g, "")
+    .replace(/[\u064B-\u065F\u0670\u0640]/g, "") // diacritics and tatweel only; keep Arabic-Indic digits (U+0660–0669) for the next step
     .replace(/[أإآٱ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").replace(/ؤ/g, "و").replace(/ئ/g, "ي")
     .replace(/[غق]/g, "ج")
     .replace(/[٠-٩]/g, d => String(d.charCodeAt(0) - 0x660))
@@ -2635,11 +2634,30 @@ let ALL_NAMES = [];
 // How far the input is from a name, counting both spelling and sound.
 const cost = (n, l, x, lx) => Math.min(lev(n, x, 3), 4) + Math.min(lev(l, lx, 3), 4);
 // Fuzzy matches only count if no other name in the game (that isn't a right answer here) is as close.
+const rightHere = (Q, o) => Q.a.includes(o.ans) || Q.a.some(a => a.aliases.includes(o.n));
 function closerElsewhere(Q, ans, x, lx) {
   const mine = Math.min(...ans.aliases.map(al => cost(al, loose(al), x, lx)));
   for (const o of ALL_NAMES) {
-    if (Q.a.includes(o.ans) || Q.a.some(a => a.aliases.includes(o.n))) continue;
+    if (rightHere(Q, o)) continue;
     if (cost(o.n, o.l, x, lx) <= mine) return true;
+  }
+  return false;
+}
+// Partial matches only count if the input doesn't name someone else more fully
+// ("Cristiano Ronaldo" contains "ronaldo", but it's a different player).
+// Same character listed in another question: every word of the shorter English name appears in the longer one
+// ("Law" / "Trafalgar Law", "Jon Snow" / "Jon Snow / Aegon"), allowing one typo in longer words ("Charlos" / "Charloss").
+const nameWords = s => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").split(/[^a-z0-9]+/).filter(Boolean);
+function samePerson(a, b) {
+  const A = nameWords(a[1]), B = nameWords(b[1]);
+  const [s, l] = A.length <= B.length ? [A, B] : [B, A];
+  return s.length > 0 && s.every(w => l.some(v => v === w || (w.length >= 5 && lev(w, v, 1) <= 1)));
+}
+function namesSomeoneElse(Q, ans, sub, x) {
+  for (const o of ALL_NAMES) {
+    if (rightHere(Q, o) || samePerson(o.ans, ans)) continue;
+    // "in": a longer name that swallows the matched one ("cristianoronaldo" ⊃ "ronaldo"); "part": the input is exactly someone else
+    if (sub.kind === "in" ? o.n.length > sub.al.length && o.n.includes(sub.al) && x.includes(o.n) : o.n === x) return true;
   }
   return false;
 }
@@ -2651,8 +2669,8 @@ function findAnswer(Q, input) {
   Q.a.forEach((ans, idx) => {
     for (const al of ans.aliases) {
       if (al === x) take(1000 + al.length, idx, null);
-      else if (al.length >= 4 && x.includes(al)) take(500 + al.length, idx, null);
-      else if (x.length >= 4 && al.includes(x) && x.length >= al.length * 0.6) take(400 + x.length, idx, null);
+      else if (al.length >= 4 && x.includes(al)) take(500 + al.length, idx, { sub: { kind: "in", al } });
+      else if (x.length >= 4 && al.includes(x) && x.length >= al.length * 0.6) take(400 + x.length, idx, { sub: { kind: "part", al } });
       else {
         const max = typoBudget(al.length), dist = max ? lev(al, x, max) : 99;
         if (dist <= max) take(300 - dist * 10, idx, { dist, loose: false });
@@ -2664,7 +2682,8 @@ function findAnswer(Q, input) {
       if (dist <= max) take(250 - dist * 10, idx, { dist, loose: true });
     }
   });
-  if (best >= 0 && fuzzy && closerElsewhere(Q, Q.a[best], x, lx)) return -1;
+  if (best >= 0 && fuzzy?.sub && namesSomeoneElse(Q, Q.a[best], fuzzy.sub, x)) return -1;
+  if (best >= 0 && fuzzy && !fuzzy.sub && closerElsewhere(Q, Q.a[best], x, lx)) return -1;
   return best;
 }
 const pointsFor = pct => 100 - pct;
@@ -2709,7 +2728,8 @@ function prepGame(g) {
   }));
 }
 function selectGame(id) {
-  const g = GAMES[id]; if (!g) return false;
+  if (typeof id !== "string" || !Object.hasOwn(GAMES, id)) return false; // own entries only, never "__proto__" & co.
+  const g = GAMES[id];
   G = g; QUESTIONS = g.questions; prepGame(g); ALL_NAMES = g.allNames;
   applyTheme(id);
   return true;
@@ -2788,25 +2808,96 @@ function home() {
     </ul>
     <div class="modes" role="group" aria-label="طريقة اللعب">
       <button class="mode" id="m-solo" aria-pressed="${!vs && !online}"><b>لحالي</b><span>حاول تكسر أفضل نتيجة لك</span></button>
-      <button class="mode" id="m-on" aria-pressed="${online}" ${db ? "" : "disabled"}><b>أونلاين ضد صديق</b><span>${db ? "كل واحد من جهازه ومتصفحه، برمز غرفة" : "ما قدرنا نحمّل أداة الاتصال. تأكد من الإنترنت وحدّث الصفحة."}</span></button>
+      <button class="mode" id="m-on" aria-pressed="${online}" ${db ? "" : "disabled"}><b>أونلاين ضد صديق</b><span>${db ? "كل واحد من جهازه ومتصفحه، برمز غرفة" : "متصفحك ما يدعم الاتصال الآمن. افتح اللعبة من رابطها (https) أو حدّث المتصفح."}</span></button>
     </div>
     <div class="names">
       <div class="field"><label for="n1">${vs ? "اسم اللاعب الأول" : "اسمك"}</label><input type="text" id="n1" maxlength="18" placeholder="مثلًا: ${G.ph[0]}" value="${esc(setup.names[0])}"></div>
       ${vs ? `<div class="field"><label for="n2">اسم اللاعب الثاني</label><input type="text" id="n2" maxlength="18" placeholder="مثلًا: زورو" value="${esc(setup.names[1])}"></div>` : ""}
     </div>
     <label class="check"><input type="checkbox" id="tmr" ${setup.timer ? "checked" : ""}> مؤقت ${TIME_LIMIT} ثانية لكل إجابة</label>
+    <div class="msg" id="home-msg" aria-live="polite"></div>
     <div class="row end"><button class="btn ghost" id="to-hub">كل الألعاب</button><button class="btn" id="go">${G.start}</button></div>
   </section>`;
   app.querySelector("#to-hub").onclick = hubScreen;
   const keep = () => { setup.names[0] = app.querySelector("#n1").value; const n2 = app.querySelector("#n2"); if (n2) setup.names[1] = n2.value; setup.timer = app.querySelector("#tmr").checked; };
   app.querySelector("#m-solo").onclick = () => { keep(); setup.mode = "solo"; home(); };
   app.querySelector("#m-on").onclick = () => { keep(); setup.mode = "online"; home(); };
-  app.querySelector("#go").onclick = () => { keep(); if (setup.mode === "online") onlineScreen(); else start(); };
+  app.querySelector("#go").onclick = async () => {
+    keep();
+    if (setup.mode !== "online") return start();
+    const go = app.querySelector("#go"), hm = app.querySelector("#home-msg");
+    go.disabled = true; hm.innerHTML = `<span class="spin"></span>نجهّز الاتصال…`;
+    const ok = await loadMqtt();
+    if (!go.isConnected) return; // the player moved on meanwhile
+    if (ok) onlineScreen();
+    else { go.disabled = false; hm.textContent = "ما قدرنا نحمّل أداة الاتصال. تأكد من الإنترنت وجرّب مرة ثانية."; }
+  };
 }
 
 // ---------- Online (2–5 browsers via a public message relay, with a room code; the room creator's browser runs the room) ----------
-let db = typeof mqtt !== "undefined"; // online mode is available when the messaging library loaded
+// Online mode needs Web Crypto (to sign messages); the messaging library itself is loaded only when a player picks online.
+const db = !!(globalThis.crypto && crypto.subtle);
 let screen = "home";
+
+// The MQTT library comes from a CDN, so pin its exact contents (Subresource Integrity) and only load it for online play.
+const MQTT_SRC = "https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js";
+const MQTT_SRI = "sha384-u4uqeACkFcoKl57rBQJHVGDd1pqhW4w8X3WjTu1ZksPdxoLqdt34jpoNkJisE25W";
+let mqttLoading = null;
+function loadMqtt() {
+  if (typeof mqtt !== "undefined") return Promise.resolve(true);
+  return mqttLoading ||= new Promise(done => {
+    const s = document.createElement("script");
+    s.src = MQTT_SRC; s.integrity = MQTT_SRI; s.crossOrigin = "anonymous";
+    s.onload = () => done(typeof mqtt !== "undefined");
+    s.onerror = () => { mqttLoading = null; s.remove(); done(false); };
+    document.head.appendChild(s);
+  });
+}
+
+// ---------- Identity: every online message is signed ----------
+// Each browser makes a fresh ECDSA key per room. A guest's player ID is derived from its public key,
+// so nobody can speak for another player; guests pin the host's key the moment the host lets them in,
+// so nobody else can close the room or rewrite it. Nothing secret is ever broadcast.
+const ECDSA = { name: "ECDSA", namedCurve: "P-256" }, SIG = { name: "ECDSA", hash: "SHA-256" };
+const enc = new TextEncoder();
+const b64 = buf => btoa(String.fromCharCode(...new Uint8Array(buf)));
+const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const GUEST_ID = /^g[A-Za-z0-9_-]{16}$/;
+const PLAYER_ID = id => id === "host" || GUEST_ID.test(id);
+const KEYS = new Map(); // public key -> Promise<{ key, id } | null>
+function keyInfo(pub) {
+  if (typeof pub !== "string" || pub.length !== 88) return Promise.resolve(null); // raw P-256 key = 65 bytes
+  let p = KEYS.get(pub);
+  if (!p) {
+    if (KEYS.size > 300) KEYS.clear();
+    p = (async () => {
+      const raw = unb64(pub);
+      const key = await crypto.subtle.importKey("raw", raw, ECDSA, false, ["verify"]);
+      const h = await crypto.subtle.digest("SHA-256", raw);
+      return { key, id: "g" + b64(h).replace(/\+/g, "-").replace(/\//g, "_").slice(0, 16) };
+    })().catch(() => null);
+    KEYS.set(pub, p);
+  }
+  return p;
+}
+async function makeIdentity() {
+  const kp = await crypto.subtle.generateKey(ECDSA, false, ["sign", "verify"]);
+  const pub = b64(await crypto.subtle.exportKey("raw", kp.publicKey));
+  const info = await keyInfo(pub);
+  return { priv: kp.privateKey, pub, id: info.id };
+}
+async function sealMsg(me, m) {
+  const b = JSON.stringify({ ...m, k: me.pub });
+  return { b, s: b64(await crypto.subtle.sign(SIG, me.priv, enc.encode(b))) };
+}
+// -> { m, id } when the signature matches the key inside the message, else null
+async function openMsg(b, s) {
+  let m; try { m = JSON.parse(b); } catch { return null; }
+  if (!m || typeof m !== "object") return null;
+  const info = await keyInfo(m.k);
+  if (!info) return null;
+  try { return (await crypto.subtle.verify(SIG, info.key, unb64(s), enc.encode(b))) ? { m, id: info.id } : null; } catch { return null; }
+}
 const MAX_PLAYERS = 5;
 const CODE_CHARS = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 function newCode() { let c = ""; for (let i = 0; i < 4; i++) c += CODE_CHARS[Math.floor(Math.random() * CODE_CHARS.length)]; return c; }
@@ -2815,29 +2906,35 @@ const rid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(
 // Transport: every message goes through public MQTT relays over secure websockets, so it works on any network
 // (no direct device-to-device link). We use two relays at once and drop duplicates, so one being down is fine.
 const BROKERS = ["wss://broker.emqx.io:8084/mqtt", "wss://broker.hivemq.com:8884/mqtt"];
-const TOPIC = code => "op-rare-quiz/v3/" + code;
-function netOpen(code, onMsg, onReady) {
+const TOPIC = code => "op-rare-quiz/v4/" + code; // v4 = signed messages; older pages can't talk to this one
+// Envelope on the wire: { mid, b: signed JSON body, s: signature }. onMsg(dir, b, s) may be async;
+// messages are handled one at a time, in arrival order.
+function netOpen(code, me, onMsg, onReady) {
   const seen = new Set();
-  let ready = false;
+  let ready = false, inbox = Promise.resolve(), outbox = Promise.resolve();
   const clients = BROKERS.map(url => {
     const c = mqtt.connect(url, { clientId: "oprq_" + rid(), clean: true, connectTimeout: 10000, reconnectPeriod: 3000, keepalive: 30 });
     c.on("connect", () => {
       c.subscribe(TOPIC(code) + "/+", { qos: 0 }, err => { if (!err && !ready) { ready = true; onReady(); } });
     });
     c.on("message", (topic, payload) => {
-      let m; try { m = JSON.parse(payload.toString()); } catch { return; }
-      if (!m || typeof m !== "object" || typeof m.mid !== "string" || seen.has(m.mid)) return;
-      seen.add(m.mid); if (seen.size > 3000) seen.clear();
-      onMsg(topic.endsWith("/up") ? "up" : "down", m);
+      if (payload.length > 30000) return;
+      let e; try { e = JSON.parse(payload.toString()); } catch { return; }
+      if (!e || typeof e !== "object" || typeof e.mid !== "string" || typeof e.b !== "string" || typeof e.s !== "string" || seen.has(e.mid)) return;
+      seen.add(e.mid); if (seen.size > 3000) seen.clear();
+      const dir = topic.endsWith("/up") ? "up" : "down";
+      inbox = inbox.then(() => onMsg(dir, e.b, e.s)).catch(() => {});
     });
     c.on("error", () => {});
     return c;
   });
+  const publish = (dir, { b, s }) => {
+    const env = JSON.stringify({ mid: rid(), b, s });
+    for (const c of clients) if (c.connected) c.publish(TOPIC(code) + "/" + dir, env, { qos: 0 });
+  };
   return {
-    send(dir, m) {
-      const s = JSON.stringify({ ...m, mid: rid() });
-      for (const c of clients) if (c.connected) c.publish(TOPIC(code) + "/" + dir, s, { qos: 0 });
-    },
+    send(dir, m) { outbox = outbox.then(async () => publish(dir, await sealMsg(me, m))).catch(() => {}); },
+    sendSealed: publish, // for a message signed ahead of time (goodbyes must go out synchronously)
     close() { for (const c of clients) { try { c.end(true); } catch {} } },
   };
 }
@@ -2846,15 +2943,12 @@ function leaveOnline() {
   const O = S?.online; if (!O) return;
   clearTimeout(O.slowTimer);
   O.timers.forEach(clearInterval); O.timers = [];
-  if (O.net && !O.closing) {
-    if (O.isHost) O.net.send("down", { t: "closed", host: O.hostKey });
-    else O.net.send("up", { t: "bye", from: O.me });
-  }
+  if (O.net && !O.closing && O.bye) O.net.sendSealed(O.isHost ? "down" : "up", O.bye);
   O.closing = true;
   const net = O.net; O.net = null;
   if (net) setTimeout(() => net.close(), 400); // let the goodbye go out first
 }
-function fail(message) { leaveOnline(); S = null; renderHud(); onlineScreen(message); }
+function fail(message) { stopTimer(); leaveOnline(); S = null; renderHud(); onlineScreen(message); }
 addEventListener("pagehide", () => leaveOnline());
 
 function onlineScreen(err = "") {
@@ -2900,12 +2994,22 @@ function onlineScreen(err = "") {
   };
 }
 
-// Room = the shared truth. The host owns it and sends a full copy to everyone on every change.
-// { round, phase: "lobby"|"play"|"done", order, timer, players: [{id,name,left}], roster: [ids playing this round], answers: {id: {r0: answer…}} }
+// Room = the shared truth. The host owns it and sends a full, signed, numbered copy to everyone on every change.
+// { game, round, phase: "lobby"|"play"|"done", order, timer, players: [{id,name,left}], roster: [ids playing this round], answers: {id: {r0: answer…}} }
+// Player-indexed dictionaries have no prototype, so an ID like "__proto__" can never reach shared objects.
+const dict = () => Object.create(null);
 function makeState(code, isHost, myName) {
   S = {
     vs: true, timer: setup.timer, players: [], order: null, qi: 0, turn: 0, answers: [], history: [],
-    online: { code, isHost, me: isHost ? "host" : null, room: null, round: -1, net: null, timers: [], lastSeen: new Map(), hostKey: null, joined: false, lastRoom: 0, slowTimer: null, closing: false, hostGone: false },
+    online: {
+      code, isHost, me: isHost ? "host" : null, room: null, round: -1, net: null, timers: [], lastSeen: new Map(),
+      bye: null,          // our goodbye ("bye" / "closed"), signed ahead of time
+      hostPub: null,      // guest: the host's public key, pinned when the host lets us in
+      seq: 0, lastSeq: -1, // host: snapshot counter; guest: newest snapshot applied
+      pending: new Map(), // guest: answers the host hasn't confirmed yet
+      gone: new Set(),    // host: players who left (they can't come back with the same identity)
+      joined: false, lastRoom: 0, slowTimer: null, closing: false, hostGone: false,
+    },
   };
 }
 const activePlayers = R => R.players.filter(p => !p.left);
@@ -2913,10 +3017,17 @@ function ansOf(answers, qi) { return answers?.["r" + qi]; }
 function countAns(answers) { return Object.keys(answers || {}).length; }
 function isLeft(R, id) { return !!R.players.find(p => p.id === id)?.left; }
 
-// Answers from other browsers are untrusted: keep only a valid answer index and recompute points here.
-function cleanAnswer(a, r, order) {
-  const Q = QUESTIONS[order?.[r]];
-  const idx = Q && Number.isInteger(a?.idx) && a.idx >= 0 && a.idx < Q.a.length ? a.idx : -1;
+// Host (and a guest's own optimistic copy): judge an answer from its text, never from an index the sender claims.
+function judgeAnswer(a, r, order) {
+  const Q = QUESTIONS[order[r]];
+  const text = String(a?.text ?? "").slice(0, 60), timedOut = !!a?.timedOut;
+  const idx = !timedOut && text ? findAnswer(Q, text) : -1; // timeout = zero, as the rules say
+  return { idx, pts: idx >= 0 ? pointsFor(Q.a[idx][2]) : 0, text, timedOut };
+}
+// Guest: an answer as the (authenticated) host judged it; still range-checked, points recomputed here.
+function cleanAnswer(a, r, order, qs) {
+  const Q = qs[order[r]];
+  const idx = !a?.timedOut && Number.isInteger(a?.idx) && a.idx >= 0 && a.idx < Q.a.length ? a.idx : -1;
   return { idx, pts: idx >= 0 ? pointsFor(Q.a[idx][2]) : 0, text: String(a?.text ?? "").slice(0, 60), timedOut: !!a?.timedOut };
 }
 
@@ -2924,13 +3035,20 @@ function cleanAnswer(a, r, order) {
 const BEAT = 3000;          // host re-sends the room, guests ping, this often
 const GONE_AFTER = 20000;   // silence longer than this = that player (or the host) left
 
-function hostRoom(code, name) {
+async function hostRoom(code, name) {
   makeState(code, true, name);
   const O = S.online;
-  O.hostKey = rid();
-  O.room = { game: G.id, round: 0, phase: "lobby", order: null, timer: setup.timer, players: [{ id: "host", name, left: false }], roster: [], answers: {} };
   O.slowTimer = setTimeout(() => { if (screen !== "lobby" && S?.online === O) fail("ما قدرنا ننشئ الغرفة. تأكد من الإنترنت وجرّب مرة ثانية."); }, 15000);
-  O.net = netOpen(code, (dir, m) => { if (S?.online === O && dir === "up") hostOnMsg(m); }, () => {
+  let me;
+  try { me = await makeIdentity(); O.bye = await sealMsg(me, { t: "closed" }); }
+  catch { if (S?.online === O) fail("متصفحك ما يدعم الاتصال الآمن. حدّث المتصفح وجرّب مرة ثانية."); return; }
+  if (S?.online !== O) return;
+  O.room = { game: G.id, round: 0, phase: "lobby", order: null, timer: setup.timer, players: [{ id: "host", name, left: false }], roster: [], answers: dict() };
+  O.net = netOpen(code, me, async (dir, b, s) => {
+    if (dir !== "up" || S?.online !== O) return;
+    const got = await openMsg(b, s);
+    if (got && S?.online === O && !O.closing) hostOnMsg(got.m, got.id);
+  }, () => {
     if (S?.online !== O) return;
     clearTimeout(O.slowTimer);
     applyRoom();
@@ -2942,49 +3060,53 @@ function hostRoom(code, name) {
   });
 }
 
-function hostOnMsg(m) {
+// `id` comes from the sender's verified key, never from the message body.
+function hostOnMsg(m, id) {
   const O = S.online, R = O.room;
-  const id = typeof m.from === "string" ? m.from.slice(0, 40) : "";
-  if (!id || id === "host") return;
-  O.lastSeen.set(id, Date.now());
   const p = R.players.find(x => x.id === id);
   if (m.t === "hello") {
-    if (p && !p.left) return;
-    if (R.phase === "play") return O.net.send("down", { t: "reject", to: id, why: "started", host: O.hostKey });
-    if (activePlayers(R).length >= MAX_PLAYERS) return O.net.send("down", { t: "reject", to: id, why: "full", host: O.hostKey });
+    if (p || O.gone.has(id)) { if (p && !p.left) O.lastSeen.set(id, Date.now()); return; }
+    if (R.phase === "play") return O.net.send("down", { t: "reject", to: id, why: "started" });
+    if (activePlayers(R).length >= MAX_PLAYERS) return O.net.send("down", { t: "reject", to: id, why: "full" });
     const name = String(m.name ?? "").trim().slice(0, 18) || "لاعب";
-    if (p) { p.name = name; p.left = false; } else R.players.push({ id, name, left: false });
+    R.players.push({ id, name, left: false });
+    O.lastSeen.set(id, Date.now()); // only admitted players are tracked, so strangers can't grow this map
     hostChanged();
-  } else if (m.t === "answer") {
-    hostTakeAnswer(id, m.round, m.r, m.a);
-  } else if (m.t === "bye") {
-    hostDrop(id);
+    return;
   }
+  if (!p || p.left) return; // not in the room
+  O.lastSeen.set(id, Date.now());
+  if (m.t === "answer") hostTakeAnswer(id, m.round, m.r, m.a);
+  else if (m.t === "bye") hostDrop(id);
 }
 
 function hostTakeAnswer(id, round, r, a) {
   const R = S.online.room;
   if (R.phase !== "play" || round !== R.round || !R.roster.includes(id) || isLeft(R, id) || !Number.isInteger(r) || r < 0 || r >= TOTAL_Q) return;
-  const mine = (R.answers[id] ||= {});
-  if (mine["r" + r]) return;
-  mine["r" + r] = cleanAnswer(a, r, R.order);
+  if (!Object.hasOwn(R.answers, id)) R.answers[id] = dict();
+  const mine = R.answers[id];
+  if (mine["r" + r]) return; // already have it (guests resend until they see it in a snapshot)
+  mine["r" + r] = judgeAnswer(a, r, R.order);
   hostChanged();
 }
 
+function markLeft(O, p) { p.left = true; O.gone.add(p.id); O.lastSeen.delete(p.id); }
 function hostDrop(id) {
   const O = S?.online;
   if (!O || !O.isHost || O.closing) return;
   const p = O.room.players.find(p => p.id === id);
   if (!p || p.left) return;
-  p.left = true;
+  markLeft(O, p);
   hostChanged();
 }
 
-function hostBroadcast() { const O = S.online; O.net?.send("down", { t: "room", host: O.hostKey, room: O.room }); }
+function hostBroadcast() { const O = S.online; O.net?.send("down", { t: "room", seq: ++O.seq, room: O.room }); }
 
 function hostChanged() {
   const R = S.online.room;
   if (R.phase === "play" && R.roster.every(id => isLeft(R, id) || countAns(R.answers[id]) >= TOTAL_Q)) R.phase = "done";
+  // keep departed players only while this round's results still need their names; the list stays small
+  R.players = R.players.filter(p => !p.left || R.roster.includes(p.id));
   hostBroadcast();
   applyRoom();
 }
@@ -2992,28 +3114,37 @@ function hostChanged() {
 function hostStartRound() {
   const O = S.online, R = O.room, now = Date.now();
   // anyone silent for a few seconds closed their page without saying bye
-  R.players.forEach(p => { if (p.id !== "host" && now - (O.lastSeen.get(p.id) || 0) > 8000) p.left = true; });
+  R.players.forEach(p => { if (p.id !== "host" && !p.left && now - (O.lastSeen.get(p.id) || 0) > 8000) markLeft(O, p); });
   R.players = activePlayers(R);
   if (R.players.length < 2) return;
-  R.round++; R.phase = "play"; R.order = pickOrder(); R.roster = R.players.map(p => p.id); R.answers = {};
+  R.round++; R.phase = "play"; R.order = pickOrder(); R.roster = R.players.map(p => p.id); R.answers = dict();
   hostChanged();
 }
 
 // ----- guest side -----
-function joinRoom(code, name) {
+async function joinRoom(code, name) {
   makeState(code, false, name);
   const O = S.online;
-  O.me = "g" + rid();
   O.slowTimer = setTimeout(() => { if (!O.joined && S?.online === O) fail("ما لقينا غرفة بهالرمز. تأكد منه، وتأكد إن صاحب الغرفة فاتح الصفحة."); }, 15000);
-  O.net = netOpen(code, (dir, m) => { if (S?.online === O && dir === "down") guestOnMsg(m); }, () => {
+  let me;
+  try { me = await makeIdentity(); O.bye = await sealMsg(me, { t: "bye" }); }
+  catch { if (S?.online === O) fail("متصفحك ما يدعم الاتصال الآمن. حدّث المتصفح وجرّب مرة ثانية."); return; }
+  if (S?.online !== O) return;
+  O.me = me.id;
+  O.net = netOpen(code, me, async (dir, b, s) => {
+    if (dir !== "down" || S?.online !== O) return;
+    const got = await openMsg(b, s);
+    if (!got || S?.online !== O) return;
+    if (O.hostPub && got.m.k !== O.hostPub) return; // only the host that let us in
+    guestOnMsg(got.m);
+  }, () => {
     if (S?.online !== O) return;
-    O.net.send("up", { t: "hello", from: O.me, name });
+    O.net.send("up", { t: "hello", name });
     O.timers.push(setInterval(() => {
-      if (!O.joined) O.net?.send("up", { t: "hello", from: O.me, name });
-      else {
-        O.net?.send("up", { t: "ping", from: O.me });
-        if (Date.now() - O.lastRoom > GONE_AFTER) hostLeft();
-      }
+      if (!O.joined) { O.net?.send("up", { t: "hello", name }); return; }
+      O.net?.send("up", { t: "ping" });
+      for (const p of O.pending.values()) O.net?.send("up", { t: "answer", round: p.round, r: p.r, a: p.a }); // until confirmed
+      if (Date.now() - O.lastRoom > GONE_AFTER) hostLeft();
     }, BEAT));
   });
 }
@@ -3028,48 +3159,57 @@ function hostLeft() {
 
 function guestOnMsg(m) {
   const O = S.online;
-  if (O.hostKey && m.host !== O.hostKey) return; // only listen to the host we joined
-  if (m.t === "reject" && m.to === O.me) return fail(m.why === "full" ? `الغرفة مليانة (${MAX_PLAYERS} لاعبين).` : "الجولة بادية. انتظر لين تخلص وادخل بالرمز مرة ثانية.");
-  if (m.t === "closed" && O.hostKey) return hostLeft();
-  if (m.t !== "room") return;
-  if (m.room && m.room.game !== G.id && GAMES[m.room?.game]) selectGame(m.room.game);
+  if (m.t === "reject") { if (!O.joined && m.to === O.me) fail(m.why === "full" ? `الغرفة مليانة (${MAX_PLAYERS} لاعبين).` : "الجولة بادية. انتظر لين تخلص وادخل بالرمز مرة ثانية."); return; }
+  if (m.t === "closed") { if (O.hostPub) hostLeft(); return; }
+  if (m.t !== "room" || !Number.isInteger(m.seq)) return;
+  if (O.hostPub && m.seq <= O.lastSeq) return; // an older snapshot that arrived late through the other relay
   const R = cleanRoom(m.room);
-  if (!R) return fail("نسخة اللعبة عند صاحب الغرفة مختلفة. خلّوا الكل يحدّث الصفحة.");
+  if (!R) { if (O.hostPub) fail("نسخة اللعبة عند صاحب الغرفة مختلفة. خلّوا الكل يحدّث الصفحة."); return; }
   const meIn = R.players.some(p => p.id === O.me && !p.left);
   if (!meIn) {
     if (O.joined) fail("انقطع اتصالك بالغرفة. ادخل بالرمز مرة ثانية.");
     return; // not let in yet; our hello is still on its way
   }
-  if (!O.hostKey) O.hostKey = typeof m.host === "string" ? m.host : "";
+  if (!O.hostPub) O.hostPub = m.k; // the host that admitted us; from now on only its key counts
+  O.lastSeq = m.seq;
   O.joined = true;
   O.lastRoom = Date.now();
   clearTimeout(O.slowTimer);
-  // keep my own just-sent answer until the host's copy includes it
-  const mine = O.room?.answers?.[O.me];
-  if (mine && R.roster.includes(O.me) && R.round === O.room.round) R.answers[O.me] = { ...mine, ...(R.answers[O.me] || {}) };
+  if (R.game !== G.id) selectGame(R.game); // validated above against our own game list
+  // answers the host has confirmed stop being resent; the rest stay on screen as ours meanwhile
+  for (const [key, p] of O.pending) {
+    if (p.round !== R.round || !R.roster.includes(O.me) || ansOf(R.answers[O.me], p.r)) { O.pending.delete(key); continue; }
+    if (!Object.hasOwn(R.answers, O.me)) R.answers[O.me] = dict();
+    R.answers[O.me]["r" + p.r] = judgeAnswer(p.a, p.r, R.order);
+  }
   O.room = R;
   applyRoom();
 }
 
+// Everything in a snapshot is checked before any of it is used (even from the pinned host).
 function cleanRoom(R) {
   if (!R || typeof R !== "object" || !Array.isArray(R.players)) return null;
-  const order = R.order == null ? null : R.order;
-  if (order && !(Array.isArray(order) && order.length === TOTAL_Q && order.every(i => Number.isInteger(i) && i >= 0 && i < QUESTIONS.length))) return null;
-  const players = R.players.slice(0, 20).map(p => ({ id: String(p?.id ?? ""), name: String(p?.name ?? "لاعب").slice(0, 18), left: !!p?.left }));
-  const roster = Array.isArray(R.roster) ? R.roster.slice(0, MAX_PLAYERS).map(String) : [];
-  const answers = {};
+  if (typeof R.game !== "string" || !Object.hasOwn(GAMES, R.game)) return null;
+  const qs = GAMES[R.game].questions;
+  if (!["lobby", "play", "done"].includes(R.phase)) return null;
+  const okOrder = Array.isArray(R.order) && R.order.length === TOTAL_Q && R.order.every(i => Number.isInteger(i) && i >= 0 && i < qs.length);
+  if (R.order != null && !okOrder) return null;
+  if (R.phase !== "lobby" && !okOrder) return null; // a round can't run without its questions
+  const order = okOrder ? R.order : null;
+  // the host keeps at most MAX_PLAYERS active + this round's roster, so this cap never hides a real player
+  const players = R.players.filter(p => p && PLAYER_ID(String(p.id))).slice(0, 4 * MAX_PLAYERS)
+    .map(p => ({ id: String(p.id), name: String(p.name ?? "لاعب").slice(0, 18), left: !!p.left }));
+  const roster = Array.isArray(R.roster) ? R.roster.map(String).filter(PLAYER_ID).slice(0, MAX_PLAYERS) : [];
+  const answers = dict();
   if (order && R.answers && typeof R.answers === "object") for (const id of roster) {
+    if (!Object.hasOwn(R.answers, id)) continue;
     const src = R.answers[id];
     if (!src || typeof src !== "object") continue;
-    const d = {};
-    for (const k in src) { const m = /^r(\d)$/.exec(k); if (m && +m[1] < TOTAL_Q) d[k] = cleanAnswer(src[k], +m[1], order); }
+    const d = dict();
+    for (const k of Object.keys(src)) { const m = /^r(\d)$/.exec(k); if (m && +m[1] < TOTAL_Q) d[k] = cleanAnswer(src[k], +m[1], order, qs); }
     answers[id] = d;
   }
-  return {
-    round: Number.isInteger(R.round) ? R.round : 0,
-    phase: ["lobby", "play", "done"].includes(R.phase) ? R.phase : "lobby",
-    game: G.id, order, timer: !!R.timer, players, roster, answers,
-  };
+  return { round: Number.isInteger(R.round) ? R.round : 0, phase: R.phase, game: R.game, order, timer: !!R.timer, players, roster, answers };
 }
 
 // ----- both sides -----
@@ -3154,13 +3294,16 @@ function waitScreen(note = "") {
   app.querySelector("#w-back").onclick = home;
 }
 
-function onlineRecord(text, idx, pts, timedOut) {
+// Only the text goes to the host; the host decides which answer it is.
+function onlineRecord(text, timedOut) {
   const O = S.online, R = O.room;
-  const a = { idx, pts, text: text.slice(0, 60), timedOut };
+  const a = { text: text.slice(0, 60), timedOut };
   screen = "wait";
   if (O.isHost) { waitScreen(); hostTakeAnswer("host", R.round, S.qi, a); return; }
-  (R.answers[O.me] ||= {})["r" + S.qi] = cleanAnswer(a, S.qi, R.order);
-  O.net?.send("up", { t: "answer", from: O.me, round: R.round, r: S.qi, a });
+  if (!Object.hasOwn(R.answers, O.me)) R.answers[O.me] = dict();
+  R.answers[O.me]["r" + S.qi] = judgeAnswer(a, S.qi, R.order); // shown as ours until the host confirms it
+  O.pending.set(R.round + ":" + S.qi, { round: R.round, r: S.qi, a }); // resent every beat until confirmed
+  O.net?.send("up", { t: "answer", round: R.round, r: S.qi, a });
   waitScreen();
   applyRoom();
 }
@@ -3250,7 +3393,7 @@ function askScreen(p) {
     <p class="muted">فيه ${Q.a.length} إجابات صحيحة. فكّر في الأندر.</p>
     ${S.timer ? `<div class="timer" id="tbar"><div></div></div>` : ""}
     <form id="f" class="row" autocomplete="off">
-      <div class="grow"><input type="text" id="ans" aria-label="إجابتك" placeholder="اكتب إجابتك هنا"></div>
+      <div class="grow"><input type="text" id="ans" maxlength="60" aria-label="إجابتك" placeholder="اكتب إجابتك هنا"></div>
       <button class="btn" type="submit">أرسل</button>
     </form>
     <div class="msg" id="msg" aria-live="polite"></div>
@@ -3274,29 +3417,33 @@ function askScreen(p) {
   };
   input.oninput = () => { if (tries) { tries = 0; msg.textContent = ""; } };
   app.querySelector("#skip").onclick = () => record(p, "", -1);
-  if (S.timer) startTimer(() => record(p, input.value.trim(), input.value.trim() ? findAnswer(Q, input.value) : -1, true));
+  if (S.timer) startTimer(() => record(p, input.value.trim(), -1, true)); // time's up = zero, whatever was typed
 }
 
+// The deadline comes from the clock, so a throttled background tab can't stretch the time.
+let deadline = 0;
 function startTimer(onEnd) {
   stopTimer();
-  let left = TIME_LIMIT;
+  deadline = Date.now() + TIME_LIMIT * 1000;
   const bar = document.getElementById("tbar");
   const fill = bar.firstElementChild;
   fill.style.width = "100%";
   tick = setInterval(() => {
-    left--;
+    const left = Math.max(0, (deadline - Date.now()) / 1000);
     fill.style.width = (left / TIME_LIMIT * 100) + "%";
     bar.classList.toggle("low", left <= 8);
     if (left <= 0) { stopTimer(); onEnd(); }
-  }, 1000);
+  }, 250);
 }
-function stopTimer() { if (tick) { clearInterval(tick); tick = null; } }
+function stopTimer() { if (tick) { clearInterval(tick); tick = null; } deadline = 0; }
 
 function record(p, text, idx, timedOut = false) {
+  if (deadline && Date.now() > deadline) { idx = -1; timedOut = true; } // submitted after the time ran out
   stopTimer();
   const Q = currentQ();
+  if (timedOut) idx = -1;
   const pts = idx >= 0 ? pointsFor(Q.a[idx][2]) : 0;
-  if (S.online) { onlineRecord(text, idx, pts, timedOut); return; }
+  if (S.online) { onlineRecord(text, timedOut); return; }
   S.players[p].score += pts;
   S.answers.push({ p, text, idx, pts, timedOut });
   renderHud();
@@ -3319,7 +3466,7 @@ function reveal() {
       const ans = Q.a[a.idx];
       return `<div class="result-banner ok"><div>${name}<b>${esc(ans[0])}</b> صحيحة · اختارها ${ans[2]}٪${ans[2] <= 5 ? `<span class="rare">إجابة نادرة</span><span class="don sm" aria-hidden="true">ドン!</span>` : ""}</div><div class="pts">+${a.pts}</div></div>`;
     }
-    const why = a.timedOut && !a.text ? "انتهى الوقت" : a.text ? `«${esc(a.text)}» مو من الإجابات` : "تخطّى السؤال";
+    const why = a.timedOut ? "انتهى الوقت" : a.text ? `«${esc(a.text)}» مو من الإجابات` : "تخطّى السؤال";
     return `<div class="result-banner no"><div>${name}${why}</div><div class="pts">+0</div></div>`;
   }).join("");
 
