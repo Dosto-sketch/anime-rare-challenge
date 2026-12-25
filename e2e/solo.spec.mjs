@@ -69,8 +69,8 @@ test("a profile: name and picture are kept on this device and land on the winner
   await page.goto("/");
   await openMode(page, "rare");
   await page.locator("#nav-me").click();
-  await expect(page.locator("#pf-back")).toBeInViewport(); // back is at the top
-  await page.locator("#pf-back").click();
+  await expect(page.locator("#nav-back")).toBeInViewport(); // back is the arrow in the bar
+  await page.locator("#nav-back").click();
   await expect(page.locator(".door").first()).toBeVisible();
   await page.locator("#nav-me").click();
   await page.fill("#pf-name", "  Luffy   D  ");

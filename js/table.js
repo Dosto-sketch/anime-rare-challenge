@@ -101,21 +101,47 @@ export function startScreen(kind, theme, solo) {
 export function jamScreen(code = "", err = "") {
   leaveTable(); C.applyTheme("hub"); delete document.body.dataset.sec; delete document.body.dataset.in; document.body.dataset.mode = "jam"; C.hud.innerHTML = ""; C.setScreen("party"); C.toTop();
   let w = code || (canOnline() && innerWidth < 700) ? "net" : "one"; if (!canOnline()) w = "one";
-  C.app.innerHTML = `<section class="jam"><div class="jam__h"><img class="cut" src="${cover("jam")}" alt=""><div><h1>جَمعة</h1><p class="lead">اجتمعوا مرة وحدة، والعبوا اللي تبون لعبة ورا لعبة. نقاطكم تتجمع لين آخر السهرة.</p></div></div>
+  C.app.innerHTML = `<section class="jam"><div class="jam__h"><img class="cut" src="${cover("jam")}" alt=""><div><h1>جَمعة</h1><p class="lead">اجتمعوا مرة وحدة، واختاروا ألعابكم وأقسامكم. نقاطكم تتجمع لين آخر السهرة.</p></div></div>
     <div class="jam__go">${err ? `<p class="warn" role="alert">${esc(err)}</p>` : ""}${segs("where", w, [["one", "جوال واحد", "يلف عليكم"], ["net", "كل واحد بجواله", canOnline() ? "أونلاين برمز" : "يحتاج اتصال", !canOnline()]])}<div id="who"></div></div></section>`;
   const put = () => {
-    if (w === "one") { $("#who").innerHTML = `${namesHTML(2)}<div class="actions">${btn("go", "اختاروا اللعبة")}</div>`; const names = bindNames(2, 12); $("#go").onclick = () => { S = { local: true, jam: true, T: newTable(names().map((name, i) => ({ id: "p" + i, name })), true), pre: null }; shelf(); }; }
+    if (w === "one") { $("#who").innerHTML = `${namesHTML(2)}<div class="actions">${btn("go", "اختاروا الألعاب")}</div>`; const names = bindNames(2, 12); $("#go").onclick = () => { S = { local: true, jam: true, T: newTable(names().map((name, i) => ({ id: "p" + i, name })), true), pre: null }; shelf(); }; }
     else { $("#who").innerHTML = `${meHTML()}<form class="joinrow" id="join"><label><span>عندك رمز؟</span><input type="text" id="code" maxlength="${CODE_LEN + 2}" value="${esc(code)}" placeholder="ABC234" autocapitalize="characters" autocomplete="off" spellcheck="false" dir="ltr"></label><button class="btn lg" type="submit">ادخل</button></form><p class="warn" id="jmsg" aria-live="polite"></p><div class="actions">${btn("go", "افتح غرفة جديدة", "")}</div>`;
       $("#go").onclick = () => hostRoom(myName(), null, true);
       $("#join").onsubmit = e => { e.preventDefault(); const c = cleanCode($("#code").value); if (!validCode(c)) { $("#jmsg").textContent = `الرمز ${CODE_LEN} حروف وأرقام.`; return; } joinRoom(c, myName()); }; }
   };
   put(); $$("#where .seg2").forEach(b => b.onclick = () => { w = b.dataset.v; sfx("click"); $$("#where .seg2").forEach(x => x.setAttribute("aria-pressed", x === b)); put(); });
 }
+// What tonight is made of: the games, the sections their questions come from, the works inside them if anyone cares, and how many games.
+const MIX = "oddo-mix", mix = { kinds: [], cats: [], works: [], n: 5 };
+try { const m = JSON.parse(localStorage.getItem(MIX)); if (m) for (const k of ["kinds", "cats", "works"]) if (Array.isArray(m[k])) mix[k] = m[k].filter(x => (k === "kinds" ? KINDS : k === "cats" ? WORKS : Object.keys(GAMES)).includes(x)); if ([3, 5, 8].includes(m?.n)) mix.n = m.n; } catch {}
+const OTHER = { fib: { animals: "nature", hist: "history", food: "food", geo: "places", tech: "tech" }, draw: { animals: "nature", food: "food", geo: "places", disney: "movies" } };
+// The section a theme belongs to; "" for the ones that belong to none (a mafia night at the family dinner): they go with any choice.
+const catOf = (k, t) => { const c = OTHER[k] ? OTHER[k][t] : k === "pic" ? t : GAMES[t]?.cat; return WORKS.includes(c) ? c : ""; };
+export function mixThemes(k, m = mix) {
+  const at = m.works.map(w => GAMES[w].cat);
+  return themesOf(k).filter(t => { const c = catOf(k, t); return !c || (m.cats.includes(c) && (OTHER[k] || k === "pic" || !at.includes(c) || m.works.includes(t))); });
+}
+const fits = (k, n) => n >= RULES[k].min && n <= RULES[k].max;
+// The evening: every chosen game comes round before one repeats, and the chosen sections take turns.
+export function planOf(m, n, rnd = Math.random) {
+  const ks = m.kinds.filter(k => fits(k, n) && mixThemes(k, m).length), plan = [], seen = {}; let bag = [];
+  const mixed = l => l.map(x => [rnd(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+  while (ks.length && plan.length < m.n) {
+    if (!bag.length) { bag = mixed(ks); if (bag.length > 1 && bag[0] === plan.at(-1)?.kind) bag.push(bag.shift()); }
+    const kind = bag.shift(), used = t => plan.filter(p => p.theme === t).length * 9 + (seen[catOf(kind, t)] || 0) + (catOf(kind, t) ? 0 : .5);
+    const theme = mixed(mixThemes(kind, m)).sort((a, b) => used(a) - used(b))[0]; const c = catOf(kind, theme); seen[c] = (seen[c] || 0) + 1; plan.push({ kind, theme });
+  }
+  return plan;
+}
+const nextAt = () => { const n = people(S.T).length; for (let i = S.step + 1; i < S.plan.length; i++) if (fits(S.plan[i].kind, n)) return i; return -1; };
+const turnOf = () => { if (!S.plan) return null; const i = nextAt(); return [S.step + 1, S.plan.length, i < 0 ? "" : SHOW[S.plan[i].kind].name]; };
 const people = T => T.ps.filter(p => p.on);
 const medals = ps => ps.slice().sort((a, b) => b.score - a.score);
 // Between games: who is here, the score so far, and the next game.
-let cat = "anime";
+let cat = "anime", worksOpen = false;
 function shelf() {
+  if (S.jam && (S.local || S.host)) return planner();
+  if (!S.local && !S.host && !S.pre) return lobby();
   const T = S.T, guest = !S.local && !S.host, ps = guest ? S.ps : people(T), pre = S.pre || (S.pre = { kind: "mafia", theme: "ours" }), m = SHOW[pre.kind], R = RULES[pre.kind], n = ps.length, few = n < R.min, y = scrollY;
   if (S.at !== "shelf") { C.toTop(); clearInterval(clock); }
   document.body.classList.remove("held"); C.applyTheme("hub"); delete document.body.dataset.sec; delete document.body.dataset.in; document.body.dataset.mode = pre.kind; C.setScreen("party");
@@ -138,6 +164,41 @@ function shelf() {
   $$(".chipb").forEach(b => b.onclick = () => { cat = b.dataset.cat; set({ kind: pre.kind, theme: Object.values(GAMES).find(g => g.cat === cat).id }); });
   $$(".th").forEach(b => b.onclick = () => set({ kind: pre.kind, theme: b.dataset.th }));
   $("#go").onclick = () => run(S.pre.kind, S.pre.theme);
+}
+const codeHTML = () => S.local ? "" : `<div class="room-code"><span>رمز الغرفة</span><b dir="ltr" lang="en">${S.code}</b><button class="btn ghost" id="copy" type="button">${ICONS.copy}<span>انسخ الرابط</span></button></div>`;
+const seatsHTML = ps => `<ul class="seats" aria-label="اللاعبين">${medals(ps).map((p, i, a) => `<li class="${p.score && p.score === a[0].score ? "first" : ""}"><b>${esc(p.name)}</b><span>${p.score || 0}</span></li>`).join("")}</ul>`;
+const wireCopy = () => $("#copy")?.addEventListener("click", async () => { let ok = true; try { await navigator.clipboard.writeText(`${location.origin}${location.pathname}#j=${S.code}`); } catch { ok = false; } const s = $("#copy span"); if (s) s.textContent = ok ? "انتسخ" : S.code; });
+function hall() { if (S.at !== "shelf") { C.toTop(); clearInterval(clock); } document.body.classList.remove("held"); C.applyTheme("hub"); delete document.body.dataset.sec; delete document.body.dataset.in; document.body.dataset.mode = "jam"; C.setScreen("party"); }
+// A guest, while the host is choosing.
+function lobby() { hall(); C.app.innerHTML = `<section class="lounge">${codeHTML()}${seatsHTML(S.ps)}<div class="next"><img class="cut" src="${cover("jam")}" alt=""><div class="next__t"><h1>جَمعة</h1><p class="lead">المضيف يختار الألعاب والأقسام، وتبدأون سوا.</p></div></div></section>`; S.at = "shelf"; wireCopy(); }
+// The host of a gathering: which games, from which sections, and how many.
+function planner() {
+  const ps = people(S.T), n = ps.length, y = scrollY, same = S.at === "shelf"; hall();
+  const cats = CATS.filter(c => WORKS.includes(c[0])), can = KINDS.filter(k => fits(k, n)), picked = mix.kinds.filter(k => can.includes(k));
+  const empty = mix.cats.length ? picked.filter(k => !mixThemes(k).length) : [], ok = picked.length > empty.length && mix.cats.length && n > 1;
+  const say = n < 2 ? "ننتظر لاعب ثاني يدخل." : !picked.length ? "اختاروا لعبة وحدة على الأقل." : !mix.cats.length ? "اختاروا قسم واحد على الأقل." : empty.length ? `${empty.map(k => SHOW[k].name).join(" و")}: ما فيها شي من هالأقسام، فبنتخطاها.` : "";
+  const deep = cats.filter(([c]) => mix.cats.includes(c) && Object.values(GAMES).filter(g => g.cat === c).length > 1);
+  const all = (id, on) => `<button class="link-btn" id="${id}" type="button">${on ? "شيل الكل" : "اختر الكل"}</button>`;
+  C.app.innerHTML = `<section class="lounge plan">${codeHTML()}${seatsHTML(ps)}
+    <div class="plan__h"><h1>وش نلعب؟</h1><p class="lead">اختاروا الألعاب والأقسام اللي تبونها، وحنا نخلطها لكم لعبة ورا لعبة.</p></div>
+    <div class="plan__b"><div class="plan__t"><h2>الألعاب</h2>${all("all-k", can.every(k => mix.kinds.includes(k)))}</div>
+      <div class="kinds" role="group" aria-label="الألعاب">${KINDS.map(k => `<button type="button" class="kd" data-k="${k}" aria-pressed="${picked.includes(k)}"${can.includes(k) ? "" : " disabled"}><img class="cut" src="${cover(k, 1)}" alt=""><b>${SHOW[k].name}</b>${can.includes(k) ? "" : `<small>${n < RULES[k].min ? `من ${RULES[k].min} لاعبين` : `حدها ${RULES[k].max}`}</small>`}</button>`).join("")}</div></div>
+    <div class="plan__b"><div class="plan__t"><h2>الأقسام</h2>${all("all-c", cats.every(c => mix.cats.includes(c[0])))}</div>
+      <div class="picker" role="group" aria-label="الأقسام">${cats.map(([c, l]) => `<button type="button" class="th" data-c="${c}" aria-pressed="${mix.cats.includes(c)}"><img src="img/cat/${c}-sm.jpg?v=3" alt=""><b>${l}</b></button>`).join("")}</div>
+      ${deep.length ? `<details class="works"${worksOpen ? " open" : ""}><summary>تبون أعمال معينة بس؟</summary>${deep.map(([c, l]) => `<h3>${l}</h3><div class="chips" role="group" aria-label="${l}">${Object.values(GAMES).filter(g => g.cat === c).map(g => `<button type="button" class="chipb" data-w="${g.id}" aria-pressed="${mix.works.includes(g.id)}">${esc(g.name)}</button>`).join("")}</div>`).join("")}<p class="hint">القسم اللي ما تختارون منه عمل، يجي منه كله.</p></details>` : ""}</div>
+    <div class="plan__b"><h2>كم لعبة؟</h2>${segs("count", String(mix.n), [["3", "3 ألعاب", "سريعة"], ["5", "5 ألعاب", "وسط"], ["8", "8 ألعاب", "سهرة طويلة"]])}</div>
+    <div class="plan__go"><p class="hint" aria-live="polite">${say}</p><button class="btn lg" id="go" type="button"${ok ? "" : " disabled"}>ابدأوا${ICONS.forward}</button></div></section>`;
+  S.at = "shelf"; if (same) scrollTo(0, y); wireCopy();
+  const redo = sel => { mix.works = mix.works.filter(w => mix.cats.includes(GAMES[w].cat)); try { localStorage.setItem(MIX, JSON.stringify(mix)); } catch {} sfx("click"); planner(); $(sel)?.focus({ preventScroll: true }); };
+  const flip = (l, x) => { const i = l.indexOf(x); i < 0 ? l.push(x) : l.splice(i, 1); };
+  $$(".kd").forEach(b => b.onclick = () => { flip(mix.kinds, b.dataset.k); redo(`.kd[data-k=${b.dataset.k}]`); });
+  $$(".th").forEach(b => b.onclick = () => { flip(mix.cats, b.dataset.c); redo(`.th[data-c=${b.dataset.c}]`); });
+  $$(".chipb").forEach(b => b.onclick = () => { flip(mix.works, b.dataset.w); redo(`.chipb[data-w="${b.dataset.w}"]`); });
+  $("#all-k").onclick = () => { mix.kinds = can.every(k => mix.kinds.includes(k)) ? [] : [...can]; redo("#all-k"); };
+  $("#all-c").onclick = () => { mix.cats = cats.every(c => mix.cats.includes(c[0])) ? [] : cats.map(c => c[0]); redo("#all-c"); };
+  $$("#count .seg2").forEach(b => b.onclick = () => { mix.n = +b.dataset.v; redo(`#count [data-v="${b.dataset.v}"]`); });
+  $("details.works")?.addEventListener("toggle", e => { worksOpen = e.currentTarget.open; });
+  $("#go").onclick = () => { const plan = planOf(mix, people(S.T).length); if (!plan.length) return; $("#go").disabled = true; S.plan = plan; S.step = 0; run(plan[0].kind, plan[0].theme); };
 }
 // All the games in one row of things: used on the front and in the gathering.
 export const rail = cur => `<nav class="rail" aria-label="الألعاب">${KINDS.map(k => `<button type="button" class="rl" data-k="${k}" aria-pressed="${k === cur}"><img class="cut" src="${cover(k, 1)}" alt=""><span>${SHOW[k].name}</span></button>`).join("")}</nav>`;
@@ -241,14 +302,15 @@ function runClock() {
   show(); clock = setInterval(show, 250);
 }
 function endHTML(v) {
-  const guest = !S.local && !S.host, ps = guest ? S.ps : people(S.T), jam = S.jam || !S.local;
-  return `${listHTML(v.list)}${jam ? `<h3>مجموع الجَمعة</h3><ul class="seats">${medals(ps).map((p, i, a) => `<li class="${p.score && p.score === a[0].score ? "first" : ""}"><b>${esc(p.name)}</b><span>${p.score || 0}</span></li>`).join("")}</ul>` : ""}
-    <div class="actions">${guest ? `<p class="hint">المضيف يختار اللعبة الجاية.</p>` : `<button class="link-btn" id="other" type="button">${jam ? "لعبة ثانية" : "ثيم ثاني"}</button>${btn("again", "مرة ثانية")}`}</div>`;
+  const guest = !S.local && !S.host, ps = guest ? S.ps : people(S.T), jam = S.jam || !S.local, turn = guest ? S.turn : turnOf(), last = turn && !turn[2];
+  const top = medals(ps), won = top.filter(p => p.score && p.score === top[0].score).map(p => p.name);
+  return `${listHTML(v.list)}${jam ? `<h3>${last ? won.length ? `خلصت الجَمعة. ${won.length > 1 ? "الفايزين" : "الفايز"}: ${esc(won.join(" و"))}` : "خلصت الجَمعة، ومحد فاز" : turn ? `بعد اللعبة ${turn[0]} من ${turn[1]}` : "مجموع الجَمعة"}</h3>${seatsHTML(ps)}` : ""}
+    <div class="actions">${guest ? `<p class="hint">${turn?.[2] ? `الجاية: ${esc(turn[2])}. ننتظر المضيف.` : "المضيف يختار اللعبة الجاية."}</p>` : last ? btn("other", "جَمعة جديدة") : turn ? `<button class="link-btn" id="other" type="button">غيّروا الألعاب</button>${btn("again", `الجاية: ${turn[2]}`)}` : `<button class="link-btn" id="other" type="button">${jam ? "لعبة ثانية" : "ثيم ثاني"}</button>${btn("again", "مرة ثانية")}`}</div>`;
 }
 function wireEnd() {
-  const o = $("#other"), a = $("#again"); if (!a) return;
-  a.onclick = () => run(S.T.kind, S.T.theme);
-  o.onclick = () => { if (!S.jam && S.local) { leaveTable(); return C.back(); } S.T.g = null; S.sig = ""; S.last = null; shelf(); push(); };
+  const o = $("#other"), a = $("#again"); if (!o) return;
+  if (a) a.onclick = () => { a.disabled = true; o.disabled = true; /* one tap, one game */ if (!S.plan) return run(S.T.kind, S.T.theme); const i = nextAt(); if (i < 0) return o.onclick(); S.step = i; run(S.plan[i].kind, S.plan[i].theme); };
+  o.onclick = () => { if (!S.jam && S.local) { leaveTable(); return C.back(); } if (S.plan && nextAt() < 0) S.T.ps.forEach(p => { p.score = 0; }); /* that gathering is over */ S.T.g = null; S.sig = ""; S.last = null; if (S.jam) S.pre = S.plan = null; shelf(); push(); };
 }
 
 // ---------- Drawing ----------
@@ -318,7 +380,7 @@ function push() {
   const s = S; if (!s?.host) return; const T = s.T, ps = people(T).map(p => ({ name: p.name, score: p.score, id: p.id }));
   for (const [to, g] of s.guests) {
     const mine = !T.g ? null : T.g.ps.includes(g.pid) ? view(T, g.pid) : { center: true, h: "اللعبة شغّالة", text: "تدخل معهم في اللي بعدها." }, { left, ...rest } = mine || {};
-    const o = { ps, pre: s.pre, kind: T.kind, theme: T.theme, v: mine && rest, k: T.g?.k, inks: T.ink?.length || 0 }, key = JSON.stringify([o.ps, o.pre, o.kind, o.theme, o.v, o.k, g.n]);
+    const o = { ps, pre: s.pre, kind: T.kind, theme: T.theme, v: mine && rest, k: T.g?.k, inks: T.ink?.length || 0, turn: turnOf() }, key = JSON.stringify([o.turn, o.ps, o.pre, o.kind, o.theme, o.v, o.k, g.n]);
     if (key === g.was && !g.dirty) continue; if (key !== g.was) g.ver = (g.ver || 0) + 1; g.was = key; g.dirty = false;
     const pack = { ...o, left, ver: g.ver, ack: g.n, at: Date.now() };
     s.q = (s.q || Promise.resolve()).then(async () => { if (S === s) s.net.send("down", { t: "v", to, x: s.pub, c: await shut(g.key, pack) }); }).catch(() => {});
@@ -348,7 +410,8 @@ async function joinRoom(code, name) {
       if (!s.boss) { s.boss = from; clearTimeout(s.slow); sfx("correct"); } s.heard = Date.now(); s.ver = o.ver; if (s.pend && o.ack >= s.pend.n) s.pend = null;
       s.ps = o.ps.slice(0, 12).map(p => ({ name: String(p.name).slice(0, 18), score: +p.score || 0, id: String(p.id) }));
       if (o.k !== s.k || !o.v) { if (o.k !== s.k) s.ink = []; s.k = o.k; }
-      if (o.pre && okTheme(o.pre.kind, o.pre.theme)) s.pre = { kind: o.pre.kind, theme: o.pre.theme };
+      s.pre = o.pre && okTheme(o.pre.kind, o.pre.theme) ? { kind: o.pre.kind, theme: o.pre.theme } : null;
+      s.turn = Array.isArray(o.turn) ? [+o.turn[0] || 1, +o.turn[1] || 1, String(o.turn[2] || "").slice(0, 20)] : null;
       if (!o.v) { s.sig = ""; s.last = null; s.view = null; return shelf(); }
       if (!okTheme(o.kind, o.theme)) return; s.game = { kind: o.kind, theme: o.theme }; s.view = o.v; paint({ ...o.v, ...(o.left != null ? { left: Math.max(0, +o.left) } : {}) }, null); } });
 }

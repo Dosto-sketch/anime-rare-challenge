@@ -335,7 +335,7 @@ document.querySelectorAll("[data-page]").forEach(a => a.addEventListener("click"
 // Team mode lives in teams.js; it gets what it shares from here.
 function openTeams(opts = {}) {
   stopTimer(); leaveOnline(); S = null;
-  teamsScreen({ app, hud, esc, applyTheme, toTop, hubScreen, tierOf, tierChip, ICONS, setScreen: s => { screen = s; } }, opts);
+  teamsScreen({ app, hud, esc, applyTheme, toTop, hubScreen, jamScreen: () => { leaveTeams(); jamScreen(); }, tierOf, tierChip, ICONS, setScreen: s => { screen = s; } }, opts);
 }
 
 // How many came in and what they played (anonymous counts).
@@ -366,7 +366,7 @@ async function statsScreen() {
 // Ready-made pictures: the site's own sections, and under the open one its works' characters.
 const avatarCats = CATS.filter(([cat]) => Object.keys(AVATARS).some(id => GAMES[id]?.cat === cat));
 const avatarTabs = open => avatarCats.map(([cat, label]) =>
-  `<button type="button" class="av-cat" data-cat="${cat}" aria-pressed="${cat === open}"><img src="img/cat/${cat}-sm.jpg" alt=""><span>${label}</span></button>`).join("");
+  `<button type="button" class="av-cat" data-cat="${cat}" aria-pressed="${cat === open}">${label}</button>`).join("");
 const avatarGrid = cat => Object.keys(AVATARS).filter(id => GAMES[id]?.cat === cat).map(id =>
   `<div class="av-group"><h3>${esc(GAMES[id].name)}</h3><div class="av-row">${AVATARS[id].map((name, i) =>
     `<button type="button" class="av-pick" data-src="img/av/${id}-${i + 1}.jpg" aria-label="${esc(name)} من ${esc(GAMES[id].name)}" aria-pressed="false"><img src="img/av/${id}-${i + 1}.jpg" alt="" loading="lazy"><span>${esc(name)}</span></button>`).join("")}</div></div>`).join("");
@@ -374,28 +374,28 @@ const avatarGrid = cat => Object.keys(AVATARS).filter(id => GAMES[id]?.cat === c
 // ---------- Profile: name and picture, on this device ----------
 let profileBack = null;
 function profileScreen(back) {
-  stopTimer(); screen = "profile"; profileBack = back;
+  const was = document.body.dataset.game, leave = () => { if (GAMES[was]) applyTheme(was); back(); };
+  stopTimer(); screen = "profile"; profileBack = leave; applyTheme("page"); // the same page wherever it is opened from
   toTop();
   const me = profile();
   let pic = me.pic, picked = "";
   let avCat = avatarCats.some(([c]) => c === G?.cat) ? G.cat : avatarCats[0][0];
+  // You are a card, like the ones you pick from below it.
   app.innerHTML = `
-  <section class="sheet narrow pop">
+  <section class="sheet narrow pop me-page">
     <button class="link-btn top-back" id="pf-back" type="button">${ICONS.back}<span>رجوع</span></button>
-    <h2>ملفك</h2>
+    <h1>ملفك</h1>
     <p class="lead">اسمك وصورتك يطلعون على ورقة الفوز، وعند أصحابك في الأونلاين. محفوظين على هذا الجهاز بس.</p>
-    <div class="profile-edit">
-      <div class="pic-wrap">
-        <span class="avatar xl" id="pf-pic"></span>
-        <label class="btn ghost sm" for="pf-file">${ICONS.camera}<span>اختر صورة</span></label>
-        <input type="file" id="pf-file" accept="image/*" hidden>
+    <div class="me-top">
+      <div class="me-card"><span class="me-card__p" id="pf-pic"></span><b id="pf-show"></b></div>
+      <div class="field me-form"><label for="pf-name">اسمك</label><input type="text" id="pf-name" maxlength="${NAME_MAX}" placeholder="مثلًا: ${esc(G.ph[0])}" value="${esc(me.name)}" autocomplete="nickname" enterkeyhint="done"><button class="btn" id="pf-save" type="button">احفظ</button>
+        <label class="btn ghost" for="pf-file">${ICONS.camera}<span>صورة من جهازك</span></label><input type="file" id="pf-file" accept="image/*" hidden>
         <button class="link-btn sm" id="pf-clear" type="button">${ICONS.trash}<span>احذف الصورة</span></button>
-      </div>
-      <div class="field grow"><label for="pf-name">اسمك</label><input type="text" id="pf-name" maxlength="${NAME_MAX}" placeholder="مثلًا: ${esc(G.ph[0])}" value="${esc(me.name)}" autocomplete="nickname" enterkeyhint="done"><button class="btn" id="pf-save" type="button">احفظ</button><div class="msg" id="pf-msg" aria-live="polite"></div></div>
+        <div class="msg" id="pf-msg" aria-live="polite"></div></div>
     </div>
     <div class="av-picker">
-      <h3 class="av-title">أو اختر صورة جاهزة</h3>
-      <div class="av-cats">${avatarTabs(avCat)}</div>
+      <h2 class="cat-title">أو اختر شخصية</h2>
+      <div class="av-cats" role="group" aria-label="أقسام الشخصيات">${avatarTabs(avCat)}</div>
       <div class="av-list" id="av-list"></div>
     </div>
   </section>`;
@@ -403,9 +403,10 @@ function profileScreen(back) {
   const draw = () => {
     app.querySelector("#pf-pic").innerHTML = pic ? `<img src="${pic}" alt="">` : esc(initial(nameIn.value || "؟"));
     app.querySelector("#pf-clear").hidden = !pic;
+    app.querySelector("#pf-show").textContent = nameIn.value.trim() || "لاعب";
   };
   draw();
-  nameIn.oninput = () => { if (!pic) draw(); };
+  nameIn.oninput = draw;
   nameIn.onkeydown = e => { if (e.key === "Enter" && !e.isComposing) app.querySelector("#pf-save").click(); };
   app.querySelector("#pf-file").onchange = async e => {
     const f = e.target.files?.[0]; if (!f) return;
@@ -429,11 +430,11 @@ function profileScreen(back) {
     catch { msg.textContent = "ما قدرنا نحمّل الصورة. جرّب مرة ثانية."; }
     toTop();
   };
-  app.querySelector("#pf-back").onclick = back;
+  app.querySelector("#pf-back").onclick = leave;
   app.querySelector("#pf-save").onclick = () => {
     setName(nameIn.value); setPic(pic);
     setup.names[0] = profile().name;
-    showMe(); back();
+    showMe(); leave();
   };
 }
 

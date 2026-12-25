@@ -91,8 +91,8 @@ export function teamsScreen(ctx, opts = {}) {
   const room = draft.mode === "room";
   C.app.innerHTML = `
   <section class="sheet tm-setup pop">
-    <div class="home-head"><h1>جَمعة</h1><p class="lead">فرق تتنافس، واللعبة هي المقدّم. كل فريق يختار سؤاله من اللوحة بدوره ويجاوب بإجابة وحدة. الأندر يكسب.</p></div>
-    ${resume ? `<div class="tm-resume"><span>عندكم جَمعة ما خلصت: ${resume.teams.map(t => `<b>${C.esc(t.name)} ${t.score}</b>`).join(" · ")}</span>
+    <div class="home-head"><h1>لوحة الفرق</h1><p class="lead">فرق تتنافس، واللعبة هي المقدّم. كل فريق يختار سؤاله من اللوحة بدوره ويجاوب بإجابة وحدة. الأندر يكسب.</p>${C.jamScreen ? `<button class="link-btn" id="tm-jam" type="button">تبون ألعاب غير الندرة؟ افتحوا جَمعة</button>` : ""}</div>
+    ${resume ? `<div class="tm-resume"><span>عندكم لعبة ما خلصت: ${resume.teams.map(t => `<b>${C.esc(t.name)} ${t.score}</b>`).join(" · ")}</span>
       <span class="tm-resume-acts"><button class="link-btn" id="tm-forget" type="button">احذفها</button><button class="btn" id="tm-resume" type="button">كمّلوها${C.ICONS.forward}</button></span></div>` : ""}
     <div class="tm-block">
       <h2 class="cat-title">وين تلعبون؟</h2>
@@ -101,11 +101,11 @@ export function teamsScreen(ctx, opts = {}) {
         <button type="button" class="seg" data-mode="room" aria-pressed="${room}" ${online ? "" : "disabled"}><b>كل فريق بجهازه</b><small>${online ? "برمز غرفة، والدور لفريق واحد كل مرة" : "يحتاج اتصال آمن (https)"}</small></button>
       </div>
       ${room ? `<form class="tm-join" id="tm-join" autocomplete="off">
-        <label for="tm-code">انضم لجَمعة صاحبك</label>
-        <div class="row"><input type="text" id="tm-code" class="code-input" maxlength="${CODE_LEN + 2}" placeholder="${"ABC234".slice(0, CODE_LEN)}" value="${C.esc(opts.join || "")}" autocapitalize="characters" spellcheck="false" aria-label="رمز الجَمعة">
+        <label for="tm-code">ادخل غرفة صاحبك</label>
+        <div class="row"><input type="text" id="tm-code" class="code-input" maxlength="${CODE_LEN + 2}" placeholder="${"ABC234".slice(0, CODE_LEN)}" value="${C.esc(opts.join || "")}" autocapitalize="characters" spellcheck="false" aria-label="رمز الغرفة">
         <button class="btn" type="submit">ادخل${C.ICONS.forward}</button></div>
         <span class="msg" id="tm-jmsg" aria-live="polite"></span>
-        <p class="muted-line">أو جهّزوا جَمعة جديدة تحت، ويطلع لكم رمزها على طول. الأعمال تختارونها داخل الغرفة والباقي يشوفون.</p>
+        <p class="muted-line">أو جهّزوا غرفة جديدة تحت، ويطلع لكم رمزها على طول. الأعمال تختارونها داخل الغرفة والباقي يشوفون.</p>
       </form>` : ""}
     </div>
     <div class="tm-block">
@@ -124,7 +124,7 @@ export function teamsScreen(ctx, opts = {}) {
       <label class="switch">${C.ICONS.clock}<span class="grow">مؤقت ${TIME} ثانية لكل سؤال</span><input type="checkbox" id="tm-timer" ${draft.timer ? "checked" : ""}><span class="track"></span></label>
       ${"speechSynthesis" in window ? `<label class="switch">${C.ICONS.mic}<span class="grow">المقدّم يقرأ الأسئلة بصوت${voice ? "" : " (إذا جهازك فيه صوت عربي)"}</span><input type="checkbox" id="tm-voice" ${draft.voice ? "checked" : ""}><span class="track"></span></label>` : ""}
     </div>
-    <div class="actions"><span class="msg" id="tm-msg" aria-live="polite"></span><button class="btn lg" id="tm-go" type="button">${room ? "افتحوا غرفة الجَمعة" : "ابدأوا الجَمعة"}${C.ICONS.forward}</button></div>
+    <div class="actions"><span class="msg" id="tm-msg" aria-live="polite"></span><button class="btn lg" id="tm-go" type="button">${room ? "افتحوا الغرفة" : "ابدأوا"}${C.ICONS.forward}</button></div>
   </section>`;
   const readNames = () => C.app.querySelectorAll(".tm-name input").forEach(inp => { draft.names[+inp.dataset.i] = inp.value; });
   const redraw = () => { readNames(); teamsScreen(C); };
@@ -146,6 +146,7 @@ export function teamsScreen(ctx, opts = {}) {
     if (!validCode(code)) { $("#tm-jmsg").textContent = `الرمز ${CODE_LEN} حروف وأرقام.`; return; }
     joinRoom(code);
   };
+  if ($("#tm-jam")) $("#tm-jam").onclick = C.jamScreen;
   if (resume) {
     $("#tm-resume").onclick = async () => {
       T = resume;
@@ -259,7 +260,7 @@ async function start() {
   T = { v: 1, mode: draft.mode, code: "", teams, board, per: draft.per, turn: Math.floor(Math.random() * teams.length), timer: draft.timer, voice: draft.voice };
   if (room) return openRoom(newCode(), null, false);
   const t = T.teams[T.turn];
-  set({ part: "board", line: L("أهلًا بالجَمعة! القرعة اختارت ", T.turn, " يبدأون. اختاروا سؤال من اللوحة."), say: `أهلًا بالجمعة! القرعة اختارت ${t.name} يبدأون` });
+  set({ part: "board", line: L("يا هلا! القرعة اختارت ", T.turn, " يبدأون. اختاروا سؤال من اللوحة."), say: `أهلًا بالجمعة! القرعة اختارت ${t.name} يبدأون` });
 }
 
 // ======================= the game: actions, checked and played by the authority =======================
@@ -394,7 +395,7 @@ function resolve(text, timedOut) {
   let say, snd;
   if (r.why === "ok") {
     const rare = pts0 >= 82;
-    say = rare ? pick(["يا سلام! إجابة نادرة.", "ما توقعناها! نادرة فعلًا.", "هذي ما يقولها إلا العارفين."]) : pts0 < 40 ? pick(["صحيحة… بس نص الجَمعة كانت بتقولها.", "صح، بس شائعة."]) : pick(["صحيحة!", "إجابة حلوة."]);
+    say = rare ? pick(["يا سلام! إجابة نادرة.", "ما توقعناها! نادرة فعلًا.", "هذي ما يقولها إلا العارفين."]) : pts0 < 40 ? pick(["صحيحة… بس نص الناس كانت بتقولها.", "صح، بس شائعة."]) : pick(["صحيحة!", "إجابة حلوة."]);
     snd = rare ? "rare" : "correct";
   } else if (r.why === "locked") { say = "صحيحة، بس مقفولة! من أشهر الإجابات، فتعطي صفر."; snd = "wrong"; }
   else if (r.why === "taken") { say = "هذي قالها الفريق اللي قبلكم! ما تنحسب."; snd = "wrong"; }
@@ -428,12 +429,12 @@ const TAUNTS = [
   "{W} يقولون لـ{L}: تعالوا بعد ما تذاكرون.",
   "{L}: الإجابات النادرة كانت قدامكم، وما شفتوها.",
   "رسالة من {W} إلى {L}: «Calculated.»",
-  "{L} لعبوا على الآمن طول الجَمعة… والآمن ما يكسب هنا.",
+  "{L} لعبوا على الآمن طول اللعبة… والآمن ما يكسب هنا.",
 ];
 const CHATS = ["What a save!", "Calculated.", "Nice shot!", "Wow!", "Close one!", "Thanks!", "OMG!", "No problem.", "Great pass!", "$#@%!"];
 function brag(st) {
   const top = st.filter(s => s.place === 1);
-  if (top.length > 1) return { tie: true, verdict: "تعادل", taunt: "حتى الفوز ما قدرتوا تحسمونه. جَمعة ثانية؟", chats: [] };
+  if (top.length > 1) return { tie: true, verdict: "تعادل", taunt: "حتى الفوز ما قدرتوا تحسمونه. جولة ثانية؟", chats: [] };
   const w = T.teams[st[0].i], l = T.teams[st[st.length - 1].i], gap = w.score - l.score;
   const verdict = gap >= 300 ? "مسح فيهم الأرض" : gap >= 120 ? "فوز مستحق" : gap >= 40 ? "فوز نظيف" : "فوز على الحافة";
   const h = w.score * 7 + l.score * 13;
@@ -470,8 +471,8 @@ function drawLobby(same) {
   const html = `
   <section class="sheet narrow tm-lobby">
     ${lineHTML(P.line || L(host ? "الغرفة جاهزة! أرسلوا الرمز للكل، واختاروا الأعمال وهم يشوفون." : "دخلتوا! اختاروا فريقكم."))}
-    <div class="code-wrap"><div class="code" aria-label="رمز الجَمعة" dir="ltr">${C.esc(R.code)}</div><button class="icon-btn copy" id="tm-copy" type="button" aria-label="انسخ رابط الدخول" title="انسخ رابط الدخول">${C.ICONS.copy}</button></div>
-    <p class="muted-line tm-center">من «جَمعة» ← «كل فريق بجهازه» ← اكتبوا الرمز. أو افتحوا الرابط المنسوخ.</p>
+    <div class="code-wrap"><div class="code" aria-label="رمز الغرفة" dir="ltr">${C.esc(R.code)}</div><button class="icon-btn copy" id="tm-copy" type="button" aria-label="انسخ رابط الدخول" title="انسخ رابط الدخول">${C.ICONS.copy}</button></div>
+    <p class="muted-line tm-center">من «الندرة» ← «لوحة الفرق» ← «كل فريق بجهازه» ← اكتبوا الرمز. أو افتحوا الرابط المنسوخ.</p>
     <h2 class="cat-title">الفرق</h2>
     <ul class="tm-teams">${T.teams.map((t, i) => `
       <li style="--team:${TEAM_COLORS[i]}"><span class="nm">${C.esc(t.name)}</span>
@@ -517,10 +518,10 @@ function drawBoard() {
           : `<button type="button" class="tm-cell" data-c="${ci}" data-k="${k}" ${mine ? "" : "disabled"} aria-label="${C.esc(GAMES[c.id].name)}: ${isPair(c.id) ? `كلمة بـ${SYNC_PTS} نقطة` : `سؤال فيه ${x.n} إجابة`}">${isPair(c.id) ? `<b>${SYNC_PTS}</b><span>نقطة</span>` : `<b>${x.n}</b><span>إجابة</span>`}</button>`).join("")}
       </div>`).join("")}
     </div>
-    <div class="actions">${authority() ? `<button class="link-btn" id="tm-end" type="button">إنهاء الجَمعة</button>` : "<span></span>"}<span class="muted-line">الرقم = كم إجابة صحيحة في السؤال. أكثر = فرصة أكبر للنادرة.</span></div>
+    <div class="actions">${authority() ? `<button class="link-btn" id="tm-end" type="button">إنهاء اللعبة</button>` : "<span></span>"}<span class="muted-line">الرقم = كم إجابة صحيحة في السؤال. أكثر = فرصة أكبر للنادرة.</span></div>
   </section>`;
   C.app.querySelectorAll("button.tm-cell").forEach(b => b.onclick = () => { sfx("click"); act({ type: "pick", c: +b.dataset.c, k: +b.dataset.k }); });
-  if ($("#tm-end")) $("#tm-end").onclick = () => { if (confirm("تنهون الجَمعة الحين؟ النتيجة تُحسب على اللي لعبتوه.")) act({ type: "end" }); };
+  if ($("#tm-end")) $("#tm-end").onclick = () => { if (confirm("تنهون اللعبة الحين؟ النتيجة تُحسب على اللي لعبتوه.")) act({ type: "end" }); };
 }
 
 // The hint: two answers with half their letters, and what each is worth.
@@ -728,7 +729,7 @@ function drawFinal(same) {
     <p class="roast" style="--team:${TEAM_COLORS[b.l]}"><span class="roast-mark" aria-hidden="true">${C.ICONS.mic}</span><span>${C.esc(b.taunt)}</span></p>`}
     <ol class="tm-rank">${st.map(({ i, place }) => `
       <li class="${place === 1 ? "first" : ""} ${!b.tie && i === last.i && st.length > 1 ? "last" : ""}" style="--team:${TEAM_COLORS[i]}"><span class="place">${place}</span><span class="nm">${C.esc(T.teams[i].name)}${!b.tie && i === last.i ? `<small>${C.esc(lastStat(i))}</small>` : ""}</span><b>${T.teams[i].score}</b></li>`).join("")}</ol>
-    <div class="actions"><button class="link-btn" id="tm-home" type="button">الرئيسية</button><button class="btn lg" id="tm-again" type="button">${T.quick ? "جولة جديدة" : "جَمعة جديدة"}${C.ICONS.replay}</button></div>
+    <div class="actions"><button class="link-btn" id="tm-home" type="button">الرئيسية</button><button class="btn lg" id="tm-again" type="button">${T.quick ? "جولة جديدة" : "لعبة جديدة"}${C.ICONS.replay}</button></div>
   </section>`;
   $("#tm-again").onclick = () => T?.quick ? teamsScreen(C, { pairs: true }) : teamsScreen(C);
   $("#tm-home").onclick = () => { leaveTeams(); C.hubScreen(); };
@@ -797,7 +798,7 @@ const hello = (need = false) => R?.conn.send("up", { t: "hello", name: profile()
 
 async function joinRoom(code) {
   closeRoom();
-  const jmsg = $("#tm-jmsg"); if (jmsg) jmsg.textContent = "ندوّر على الجَمعة…";
+  const jmsg = $("#tm-jmsg"); if (jmsg) jmsg.textContent = "ندوّر على الغرفة…";
   const [secrets, ident] = await Promise.all([secretsFor(code), newIdentity()]);
   let devs = [];
   R = { host: false, code, team: -1, ident, hostId: "", seen: 0, flapped: false, devices: () => devs };
@@ -805,7 +806,7 @@ async function joinRoom(code) {
   R.conn = connect({ ...secrets, ident, listen: "down", onReady: () => hello(true), onMsg: async (from, m) => {
     if (R !== mine || !m || typeof m !== "object") return;
     if (R.hostId && from !== R.hostId && Date.now() - R.seen < 10000) return; // a new host only once the old one is gone
-    if (m.t === "bye") { if (from === R.hostId) return ended("صاحب الغرفة طلع من الجَمعة."); return; }
+    if (m.t === "bye") { if (from === R.hostId) return ended("صاحب الغرفة طلع من اللعبة."); return; }
     if (m.t !== "state" || m.tv !== TV) return;
     const g = cleanGame(m.T, Object.keys(GAMES), undefined, m.P?.part === "lobby");
     if (!g) return;
@@ -830,7 +831,7 @@ async function joinRoom(code) {
     if (R.hostId && Date.now() - R.seen > 12000 && !R.lost) { R.lost = true; const s = $(".sheet"); if (s && !$(".tm-lost")) s.insertAdjacentHTML("afterbegin", `<p class="tm-warn tm-lost">${C.ICONS.x}<span>انقطع الاتصال بصاحب الغرفة. ننتظره يرجع…</span></p>`); }
     if (R.seen && Date.now() - R.seen < 12000) R.lost = false;
   }, 3000);
-  setTimeout(() => { if (R === mine && !R.hostId) { closeRoom(); const j = $("#tm-jmsg"); if (j) j.textContent = "ما لقينا جَمعة بهالرمز. تأكدوا منه، أو إن صاحبها فاتح الغرفة."; } }, 15000);
+  setTimeout(() => { if (R === mine && !R.hostId) { closeRoom(); const j = $("#tm-jmsg"); if (j) j.textContent = "ما لقينا غرفة بهالرمز. تأكدوا منه، أو إن صاحبها فاتح الغرفة."; } }, 15000);
 }
 
 // The state a host sent: checked field by field against the game it came with.
@@ -869,7 +870,7 @@ function ended(text) {
   closeRoom(); T = null; P = null; C.hud.innerHTML = "";
   C.setScreen("teams-final");
   C.app.innerHTML = `<section class="sheet narrow pop">${`<p class="host"><span class="host-mark" aria-hidden="true">${C.ICONS.mic}</span><span>${C.esc(text)}</span></p>`}
-    <div class="actions"><button class="link-btn" id="tm-home" type="button">الرئيسية</button><button class="btn lg" id="tm-again" type="button">جَمعة${C.ICONS.forward}</button></div></section>`;
+    <div class="actions"><button class="link-btn" id="tm-home" type="button">الرئيسية</button><button class="btn lg" id="tm-again" type="button">لوحة الفرق${C.ICONS.forward}</button></div></section>`;
   $("#tm-again").onclick = () => teamsScreen(C);
   $("#tm-home").onclick = () => C.hubScreen();
 }
@@ -890,11 +891,11 @@ export function teamsBack() {
   if (T?.quick) { if (part === "final" || confirm("تطلعون من اللعبة؟ النتيجة ما تنحفظ.")) goBack(); return; }
   if (part === "setup" || part === "final" || !T) { leaveTeams(); C.hubScreen(); return; }
   if (R) {
-    const msg = R.host ? "تطلعون من الجَمعة؟ الغرفة تنقفل عند الكل، والجَمعة تنحفظ عندكم وتقدرون تكملونها." : "تطلعون من الجَمعة؟ تقدرون ترجعون بنفس الرمز.";
+    const msg = R.host ? "تطلعون من اللعبة؟ الغرفة تنقفل عند الكل، واللعبة تنحفظ عندكم وتقدرون تكملونها." : "تطلعون من اللعبة؟ تقدرون ترجعون بنفس الرمز.";
     if (confirm(msg)) { leaveTeams(); C.hubScreen(); }
     return;
   }
-  if (part === "board") { if (confirm("تطلعون من الجَمعة؟ تنحفظ، وتقدرون تكملونها من «جَمعة».")) { leaveTeams(); C.hubScreen(); } return; }
+  if (part === "board") { if (confirm("تطلعون من اللعبة؟ تنحفظ، وتقدرون تكملونها من «لوحة الفرق».")) { leaveTeams(); C.hubScreen(); } return; }
   // one screen, in a question: back to the board; the question stays on it
   if (part === "ask" && confirm("ترجعون للوحة؟ السؤال يبقى عليها.")) set({ part: "board", line: L("دور ", T.turn, ". اختاروا سؤال.") });
   if (part === "result") apply({ type: "next" }, { host: true, team: ANY });

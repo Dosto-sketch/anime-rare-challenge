@@ -44,21 +44,32 @@ test("drawing on one phone: the word is hidden from the others and shows only wh
 });
 
 test("a gathering on one phone: names once, a game to its end, and the points stay for the next game", async ({ page }) => {
+  test.setTimeout(100_000); // two whole games
   const errors = watchErrors(page);
   await page.goto("/");
   await page.locator("#st-jam").click();
   await page.locator("#where [data-v=one]").click();
   await page.locator("#names input").nth(0).fill("سعد"); await page.locator("#names input").nth(1).fill("نورة");
   await page.locator("#go").click();
-  await expect(page.locator(".rl")).toHaveCount(KINDS.length); // every game is on offer, not only rarity
-  await page.locator(".rl[data-k=pic]").click();
-  await page.locator(".lounge #go").click();
-  await expect(async () => {
+  await expect(page.locator(".kd")).toHaveCount(KINDS.length); // every game is on offer, not only rarity
+  await expect(page.locator(".kd[data-k=mafia]")).toBeDisabled(); // two players are too few for it
+  await expect(page.locator(".plan #go")).toBeDisabled(); // nothing chosen yet
+  for (const k of ["pic", "fame"]) await page.locator(`.kd[data-k=${k}]`).click();
+  await page.locator(".th[data-c=anime]").click(); await page.locator("#count [data-v='3']").click();
+  await page.locator(".plan #go").click();
+  const playOut = () => expect(async () => {
     if (await page.locator("#other").count()) return;
-    const b = page.locator(".pick:not([disabled]), #next:not([disabled])").first();
+    const b = page.locator(".pick:not([disabled]), .vs:not([disabled]), #next:not([disabled])").first();
     await b.click({ timeout: 500 }); expect(await page.locator("#other").count()).toBe(1);
   }).toPass({ timeout: 40_000, intervals: [100] });
-  await page.locator("#other").click();
+  await playOut();
+  await expect(page.locator(".paper h3")).toHaveText("بعد اللعبة 1 من 3");
+  await expect(page.locator("#again")).toContainText(/الجاية: (من قريب|مين الأشهر؟)/); // the two take turns
+  await page.locator("#again").click(); await expect(page.locator("#other")).toHaveCount(0);
+  await playOut(); await page.locator("#other").click(); // change the games halfway: the points stay
+  await expect(page.locator(".kd").first()).toBeVisible();
+  expect((await page.locator(".seats li span").allTextContents()).reduce((a, x) => a + +x, 0)).toBeGreaterThan(0);
+  await expect(page.locator(".kd[data-k=fame]")).toHaveAttribute("aria-pressed", "true"); // the choice is remembered
   await expect(page.locator(".seats li")).toHaveCount(2);
   await expect(page.locator(".seats")).toContainText("سعد");
   expect(errors).toEqual([]);
@@ -77,7 +88,8 @@ test("online room: a guest joins by link, both play a game to the end, and the h
   await guest.locator("#where [data-v=net]").click();
   await guest.fill("#my", "نورة"); await guest.locator("#join button").click();
   await expect(host.locator(".seats")).toContainText("نورة", { timeout: 30_000 });
-  await host.locator(".rl[data-k=fame]").click();
+  await host.locator(".kd[data-k=fame]").click(); await host.locator(".th[data-c=food]").click();
+  await expect(guest.locator(".lounge .lead")).toContainText("المضيف يختار");
   await host.locator("#go").click();
   for (let i = 0; i < 8; i++) {
     for (const p of [host, guest]) await p.locator(".vs:not([disabled])").first().click({ timeout: 15_000 });
