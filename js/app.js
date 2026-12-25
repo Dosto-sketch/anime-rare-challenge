@@ -17,6 +17,7 @@ import { setupParty, partyLive, stopParty, fameStart, picStart, PIC_CATS } from 
 import { THEMES } from "./mafia-themes.js";
 import { setupTable, tableLive, isJam, leaveTable, startScreen, jamScreen, rail, bindRail, SHOW, KINDS, themesOf, themeName } from "./table.js";
 import { AVATARS } from "./avatars.js";
+import { SECTION, WORK } from "./doors.js";
 import { WORLDS, loadFaces, loadCardFaces, cardAt, framing } from "./worlds.js";
 import { PROTOCOL, CODE_LEN, secureOK, newCode, cleanCode, validCode, roomSecrets, newIdentity, connect, bankId } from "./net.js";
 
@@ -74,7 +75,7 @@ function setScene(back, id) {
 }
 function applyTheme(id) {
   document.body.dataset.game = id;
-  if (id !== "hub") delete document.body.dataset.sec;
+  if (id !== "hub") delete document.body.dataset.sec; delete document.body.dataset.in;
   const g = GAMES[id];
   const back = document.getElementById("backdrop");
   if (g) { setScene(back, id); loadFaces(WORLDS[id]); document.body.dataset.side = framing(id).side; }
@@ -144,7 +145,7 @@ function loadSectionFaces() {
   if (sectionFaces) return; sectionFaces = true;
   const faces = ["Lalezar", "Amiri:wght@700", "Cairo:wght@700", "Kufam:wght@700", "Tajawal:wght@700", "El+Messiri:wght@700", "Marhey:wght@700", "Lemonada:wght@700", "Readex+Pro:wght@700", "Aref+Ruqaa:wght@700", "IBM+Plex+Sans+Arabic:wght@700", "Baloo+Bhaijaan+2:wght@700", "Playpen+Sans+Arabic:wght@700"];
   const l = document.createElement("link");
-  l.rel = "stylesheet"; l.href = `https://fonts.googleapis.com/css2?${faces.map(f => "family=" + f).join("&")}&text=${encodeURIComponent([...new Set(CATS.map(c => c[1]).join(""))].join(""))}&display=swap`;
+  l.rel = "stylesheet"; l.href = `https://fonts.googleapis.com/css2?${faces.map(f => "family=" + f).join("&")}&text=${encodeURIComponent([...new Set(CATS.map(c => c[1]).join("") + Object.values(GAMES).map(g => g.name).join("") + "جريدة الصدق أخبار أكيدة والله العظيم")].join(""))}&display=swap`;
   document.head.append(l);
 }
 // Three real answers, drawn by the same function that draws yours.
@@ -177,7 +178,7 @@ const stopAll = () => { stopTimer(); leaveOnline(); leaveTeams(); stopParty(); l
 let onStage = "mafia";
 function launchScreen() {
   stopAll(); screen = "launch"; lastCat = null; MODE = "rare";
-  toTop(); applyTheme("hub"); hud.innerHTML = ""; delete document.body.dataset.sec;
+  toTop(); applyTheme("hub"); hud.innerHTML = ""; delete document.body.dataset.sec; delete document.body.dataset.in;
   app.innerHTML = `<div class="launch"><div class="stage" id="stage"></div>${rail(onStage)}</div>`;
   const stage = app.querySelector("#stage");
   const put = (k, dir = 0) => {
@@ -202,7 +203,7 @@ const heroHTML = (m, go) => `<section class="hub-hero front"><div class="front__
 function gamePage() {
   const m = MODES[MODE], all = Object.values(GAMES), byCat = !["mafia", "fib", "draw"].includes(MODE);
   const cards = byCat ? `<div class="cat-tiles">${CATS.filter(c => catsOf(MODE).includes(c[0])).map((c, i) => tileHTML(c, i, all)).join("")}</div>`
-    : `<div class="cat-tiles">${themesOf(MODE).map((id, i) => { const t = MODE === "mafia" && THEMES.find(x => x.id === id); return doorHTML(`img/bg/${id}-th.jpg`, t ? t.ask : themeName(MODE, id), t ? t.name : "", i, `data-id="${id}"`); }).join("")}</div>`;
+    : `<div class="cat-tiles">${themesOf(MODE).map((id, i) => { const t = MODE === "mafia" && THEMES.find(x => x.id === id); return doorHTML(shot(SECTION[MODE]?.[id], `img/bg/${id}-md.jpg`), t ? t.ask : themeName(MODE, id), t ? t.name : "", i, `data-id="${id}"`); }).join("")}</div>`;
   app.innerHTML = `<div class="hub">${heroHTML(m, `<button class="btn lg" id="hub-play" type="button"><span>أي ثيم، يلا<small>${m.who}</small></span>${ICONS.forward}</button>`)}
     <section class="cat"><h2 class="cat-title">${byCat ? "اختر القسم" : "اختر الثيم"}</h2>${cards}</section>
     ${installHTML()}</div>`;
@@ -217,13 +218,18 @@ function openPlay(id) {
   startScreen(MODE, id, MODE === "fame" ? () => fameStart(id) : MODE === "pic" ? () => picStart(id) : null);
 }
 // A way into a section or a theme, made of the game's own material (house.css, .door): a stone, a role card, a sticky note...
-const doorHTML = (img, name, small, i, data) => `
-      <button class="door" ${data} style="--i:${i}" type="button"><span class="door__p"><img src="${img}" alt=""${i > 9 ? ` loading="lazy"` : ""}></span><span class="door__b"><b>${name}</b>${small ? `<small>${small}</small>` : ""}</span></button>`;
-const tileHTML = ([cat, label], i, all) => doorHTML(`img/cat/${cat}.jpg?v=3`, label, MODE === "pic" ? "7 صور" : themes(all.filter(g => g.cat === cat).length), i, `data-cat="${cat}"`);
+// Its picture is this game's own (doors.js); without one, the usual picture.
+const shot = (p, usual) => { const [f, x] = (p || "").split("@"); return f ? { src: `img/door/${f}.webp`, x } : { src: usual, x: 50 }; };
+const WITH_WORKS = ["out", "who", "bomb", "bid", "fame"];
+const workShot = id => { const l = WORK[id] || [], n = WITH_WORKS.indexOf(MODE); return shot(l.length > n ? l[n] : n % 2 ? l[n % l.length] : null, `img/bg/${id}-md.jpg`); };
+const secShot = id => shot(SECTION[MODE]?.[id], `img/cat/${id}.jpg?v=3`);
+const doorHTML = ({ src, x }, name, small, i, data) => `
+      <button class="door" ${data} style="--i:${i}" type="button"><span class="door__p"><img src="${src}" style="object-position:${x}% 50%" alt=""${i > 9 ? ` loading="lazy"` : ""}></span><span class="door__b"><b>${name}</b>${small ? `<small>${small}</small>` : ""}</span></button>`;
+const tileHTML = ([cat, label], i, all) => doorHTML(secShot(cat), label, MODE === "pic" ? "7 صور" : themes(all.filter(g => g.cat === cat).length), i, `data-cat="${cat}"`);
 function hubScreen() {
   stopTimer(); leaveOnline(); leaveTeams(); S = null; screen = "hub"; lastCat = null;
   toTop();
-  applyTheme("hub"); hud.innerHTML = ""; delete document.body.dataset.sec;
+  applyTheme("hub"); hud.innerHTML = ""; delete document.body.dataset.sec; delete document.body.dataset.in;
   document.body.dataset.mode = MODE; stopParty(); leaveTable();
   if (MODE !== "rare") return gamePage();
   const all = Object.values(GAMES);
@@ -260,11 +266,22 @@ function hubScreen() {
 
 // One category: its works, each with its own picture.
 function catScreen(cat) {
-  stopTimer(); leaveOnline(); S = null; screen = "cat"; lastCat = cat; document.body.dataset.sec = cat; loadSectionFaces();
+  stopTimer(); leaveOnline(); S = null; screen = "cat"; lastCat = cat; loadSectionFaces();
   toTop();
   applyTheme("hub"); hud.innerHTML = "";
   const label = (CATS.find(c => c[0] === cat) || [, ""])[1];
   const list = Object.values(GAMES).filter(g => g.cat === cat);
+  // Every game but rarity: the section in this game's own look. Rarity has a look for each section.
+  if (WITH_WORKS.includes(MODE)) {
+    delete document.body.dataset.sec; document.body.dataset.in = cat; const p = secShot(cat);
+    app.innerHTML = `<div class="hub"><button class="sec-back" id="to-cats" type="button">${ICONS.back}<span>كل الأقسام</span></button>
+      <header class="sec-top" data-cat="${cat}"><img src="${p.src}" style="object-position:${p.x}% 35%" alt=""><div class="sec-top__b"><h1 class="sec-top__h">${label}</h1><p>اختر الثيم اللي تبيه</p></div></header>
+      <div class="cat-tiles">${list.map((g, i) => doorHTML(workShot(g.id), esc(g.name), MODE === "out" ? "سرّي" : "", i, `data-id="${g.id}"`)).join("")}</div></div>`;
+    app.querySelector("#to-cats").onclick = hubScreen;
+    app.querySelectorAll(".door").forEach(b => b.onclick = e => enter(e, () => openPlay(b.dataset.id)));
+    return;
+  }
+  document.body.dataset.sec = cat;
   app.innerHTML = `
   <div class="hub cat-page" data-sec="${cat}">
     <section class="hub-hero cat-head pop">
@@ -303,7 +320,7 @@ function catScreen(cat) {
 const backToList = () => catScreen(G.cat);
 // The plain pages (about, privacy), linked from the footer.
 function pageScreen(kind) {
-  const pg = PAGES[kind]; if (!pg) return launchScreen(); stopParty(); leaveTable(); document.body.dataset.mode = "rare"; delete document.body.dataset.sec;
+  const pg = PAGES[kind]; if (!pg) return launchScreen(); stopParty(); leaveTable(); document.body.dataset.mode = "rare"; delete document.body.dataset.sec; delete document.body.dataset.in;
   stopTimer(); leaveOnline(); leaveTeams(); S = null; screen = "page";
   applyTheme("page"); hud.innerHTML = ""; toTop();
   app.innerHTML = `<article class="sheet narrow page pop"><h1>${pg.title}</h1>${pg.body}

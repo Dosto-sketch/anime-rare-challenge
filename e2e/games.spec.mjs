@@ -89,3 +89,20 @@ test("online room: a guest joins by link, both play a game to the end, and the h
   await expect(guest.locator(".jam .warn")).toContainText("سكّر", { timeout: 15_000 });
   expect(errors.flat()).toEqual([]);
 });
+
+test("every game shows its sections, and the works inside them, with pictures of its own", async ({ page }) => {
+  const outside = {}, src = () => page.locator(".door img").evaluateAll(l => l.map(i => i.getAttribute("src")));
+  for (const k of ["rare", "out", "who", "bomb", "bid", "fame", "pic"]) {
+    await page.goto("/");
+    await openMode(page, k);
+    outside[k] = await src();
+    if (["rare", "pic"].includes(k)) continue;
+    await page.click(".door[data-cat=anime]");
+    await expect(page.locator(".sec-top h1")).toHaveText("أنميات");
+    await expect(page.locator(".door[data-id]")).toHaveCount(15);
+    outside[k + " inside"] = [(await src())[0]];
+    expect(await page.locator(".door img").first().evaluate(async i => { await i.decode(); return i.naturalWidth; })).toBeGreaterThan(1000);
+  }
+  const all = Object.values(outside).flat();
+  expect(all.filter((s, i) => all.indexOf(s) !== i)).toEqual([]);
+});

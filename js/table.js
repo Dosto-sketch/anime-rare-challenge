@@ -99,7 +99,7 @@ export function startScreen(kind, theme, solo) {
 
 // ---------- The gathering ----------
 export function jamScreen(code = "", err = "") {
-  leaveTable(); C.applyTheme("hub"); delete document.body.dataset.sec; document.body.dataset.mode = "jam"; C.hud.innerHTML = ""; C.setScreen("party"); C.toTop();
+  leaveTable(); C.applyTheme("hub"); delete document.body.dataset.sec; delete document.body.dataset.in; document.body.dataset.mode = "jam"; C.hud.innerHTML = ""; C.setScreen("party"); C.toTop();
   let w = code || (canOnline() && innerWidth < 700) ? "net" : "one"; if (!canOnline()) w = "one";
   C.app.innerHTML = `<section class="jam"><div class="jam__h"><img class="cut" src="${cover("jam")}" alt=""><div><h1>جَمعة</h1><p class="lead">اجتمعوا مرة وحدة، والعبوا اللي تبون لعبة ورا لعبة. نقاطكم تتجمع لين آخر السهرة.</p></div></div>
     <div class="jam__go">${err ? `<p class="warn" role="alert">${esc(err)}</p>` : ""}${segs("where", w, [["one", "جوال واحد", "يلف عليكم"], ["net", "كل واحد بجواله", canOnline() ? "أونلاين برمز" : "يحتاج اتصال", !canOnline()]])}<div id="who"></div></div></section>`;
@@ -118,7 +118,7 @@ let cat = "anime";
 function shelf() {
   const T = S.T, guest = !S.local && !S.host, ps = guest ? S.ps : people(T), pre = S.pre || (S.pre = { kind: "mafia", theme: "ours" }), m = SHOW[pre.kind], R = RULES[pre.kind], n = ps.length, few = n < R.min, y = scrollY;
   if (S.at !== "shelf") { C.toTop(); clearInterval(clock); }
-  document.body.classList.remove("held"); C.applyTheme("hub"); delete document.body.dataset.sec; document.body.dataset.mode = pre.kind; C.setScreen("party");
+  document.body.classList.remove("held"); C.applyTheme("hub"); delete document.body.dataset.sec; delete document.body.dataset.in; document.body.dataset.mode = pre.kind; C.setScreen("party");
   const cats = CATS.filter(c => WORKS.includes(c[0])), byWork = !["mafia", "fib", "draw", "pic"].includes(pre.kind); if (byWork && GAMES[pre.theme]) cat = GAMES[pre.theme].cat;
   const list = byWork ? Object.values(GAMES).filter(g => g.cat === cat).map(g => g.id) : themesOf(pre.kind);
   C.app.innerHTML = `<section class="lounge">
