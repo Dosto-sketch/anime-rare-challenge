@@ -7,29 +7,25 @@ const b64 = f => fs.readFileSync(new URL(`../${f}`, import.meta.url)).toString("
 const logo = fs.readFileSync(new URL("../img/logo.svg", import.meta.url), "utf8")
   .replace(/<rect[^>]*\/>/, "").replace('viewBox="-20 -20 432 140"', 'viewBox="0 0 392 100"');
 
+const o = k => `data:image/webp;base64,${b64(`img/cover/${k}.webp`)}`;
 const html = `<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Changa:wght@200..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;800&display=swap">
 <style>
 *{box-sizing:border-box;margin:0}
-body{width:1200px;height:630px;overflow:hidden;position:relative;background:#07080a;color:#fff;font-family:Changa}
-.bg{position:absolute;top:-8px;left:70px;width:1200px;-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.2) 25%,rgba(0,0,0,.26) 47%,#000 62%)}
-.t{position:absolute;left:64px;top:0;width:600px;height:630px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
-svg{height:66px;display:block}
-h1{font-size:112px;font-weight:800;line-height:1.2;color:#f2b84b;white-space:nowrap;margin:24px 0 18px}
-p{font-size:36px;font-weight:600;margin-bottom:18px}
-.a{display:flex;gap:16px;width:100%}
-.a div{flex:1;display:flex;justify-content:space-between;align-items:center;background:#0b0c0f;border:3px solid #34373d;border-radius:14px;padding:8px 22px;font-size:42px;font-weight:800}
-.a b{direction:ltr;color:#c3c8cf}
-.a .r{border-color:#f2b84b}.a .r b{color:#f2b84b}
+body{width:1200px;height:630px;overflow:hidden;position:relative;background:#dfbfa8;color:#431713;font-family:Alexandria}
+.t{position:absolute;right:64px;top:0;width:560px;height:630px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+svg{height:62px;display:block}svg [fill="#fff"],svg [fill="#ffffff"]{fill:#431713}svg [stroke="#fff"],svg [stroke="#ffffff"]{stroke:#431713}
+h1{font-size:92px;font-weight:800;line-height:1.3;margin:22px 0 14px}
+p{font-size:33px;font-weight:600;line-height:1.6}
+img{position:absolute;object-fit:contain}
 </style>
-<img class="bg" src="data:image/jpeg;base64,${b64("img/bg/op-xl.jpg")}">
-<div class="t">${logo}<h1>الأندر يكسب</h1><p>اذكر عضو في طاقم قبعة القش</p>
-<div class="a"><div>لوفي<b>+10</b></div><div class="r">فرانكي<b>+86</b></div></div></div></html>`;
+<img src="${o("mafia")}" style="left:70px;top:24px;width:420px;height:372px"><img src="${o("bomb")}" style="left:46px;top:400px;width:150px;height:200px"><img src="${o("fib")}" style="left:200px;top:425px;width:170px;height:180px"><img src="${o("who")}" style="left:390px;top:410px;width:140px;height:195px">
+<div class="t">${logo}<h1>ألعاب لجَمعتكم</h1><p>المافيا، القنبلة، الدخيل، ارسمها وغيرها. على جوال واحد أو أونلاين.</p></div></html>`;
 
 const b = await chromium.launch({ channel: "msedge" });
 const p = await b.newPage({ viewport: { width: 1200, height: 630 } });
 await p.setContent(html, { waitUntil: "networkidle" });
-if (!await p.evaluate(async () => { await document.fonts.ready; return (await document.fonts.load("800 80px Changa", "الأندر")).length; })) throw new Error("Changa did not load");
+if (!await p.evaluate(async () => { await document.fonts.ready; return (await document.fonts.load("800 80px Alexandria", "الأندر")).length; })) throw new Error("Alexandria did not load");
 await p.screenshot({ path: "img/share.jpg", type: "jpeg", quality: 86 });
 await b.close();
 console.log("img/share.jpg", Math.round(fs.statSync("img/share.jpg").size / 1024), "KB");

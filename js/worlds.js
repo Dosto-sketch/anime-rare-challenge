@@ -29,7 +29,7 @@ export const WORLDS = {
   bleach:   { en: "BLEACH", at: .5, up: 9, doc: "poster", move: "slash", ar: "Alexandria:wght@800", la: "Anton", hit: "BANKAI", miss: "HOLLOW" },
   vinland:  { en: "VINLAND SAGA", at: .35, dark: 1, doc: "poster", move: "slide", ar: "Scheherazade+New:wght@700", la: "Metamorphous", hit: "SAGA", miss: "LOST AT SEA" },
   // series
-  got:      { en: "GAME OF THRONES", at: .62, up: 8, doc: "poster", move: "unroll", ar: "Aref+Ruqaa:wght@700", la: "Cinzel:wght@800", hit: "بأمر الملك", miss: "منفي إلى الجدار" },
+  got:      { en: "GAME OF THRONES", at: .62, up: 8, doc: "poster", move: "unroll", ar: "Aref+Ruqaa:wght@700", la: "Cinzel:wght@800", hit: "وصل الغراب", miss: "منفي إلى الجدار" },
   hotd:     { en: "HOUSE OF THE DRAGON", at: .48, dark: 1, doc: "poster", move: "ember", ar: "Aref+Ruqaa:wght@700", la: "Cinzel:wght@800", hit: "النار والدم", miss: "احترقت" },
   bb:       { en: "BREAKING BAD", at: .475, dark: 1, doc: "tile", move: "flip", ar: "Cairo:wght@900", la: "Anton", hit: "ELEMENT", miss: "NOT PURE", mark: (t, a) => { const w = String(a[1]).replace(/[^A-Za-z]/g, ""); return w ? w[0].toUpperCase() + (w[1] || "").toLowerCase() : "Br"; } },
   office:   { en: "THE OFFICE", at: .385, up: 20, doc: "poster", move: "drop", ar: "Cairo:wght@900", la: "Playfair+Display:wght@900", hit: "THE DUNDIE GOES TO", miss: "NO DUNDIE" },

@@ -1,6 +1,6 @@
 // A jam with a device per team, through the real public relays, so it needs internet. Skip with SKIP_ONLINE=1.
 import { test, expect } from "@playwright/test";
-import { pointsOf, ptsOf, question, rarest, commonest, watchErrors } from "./helpers.mjs";
+import { pointsOf, ptsOf, question, rarest, commonest, watchErrors, openMode } from "./helpers.mjs";
 
 test.skip(!!process.env.SKIP_ONLINE, "online test skipped");
 
@@ -11,6 +11,7 @@ test("jam room: a screen and two team phones; only the team on turn can act; a t
 
   // the screen opens the room and plays for no team
   await tv.goto("/");
+  await openMode(tv, "rare");
   await tv.locator("#hub-teams").click();
   await tv.locator(".tm-mode .seg[data-mode='room']").click();
   await tv.locator("#tm-timer").uncheck();
@@ -84,6 +85,7 @@ test("jam room: the code comes first, guests watch the works being picked, and t
   const [host, a, b] = await Promise.all([0, 1, 2].map(async () => (await browser.newContext()).newPage()));
   const errors = [host, a, b].map(watchErrors);
   await host.goto("/");
+  await openMode(host, "rare");
   await host.locator("#hub-teams").click();
   await host.locator(".tm-mode .seg[data-mode='room']").click();
   await expect(host.locator(".tm-work")).toHaveCount(0); // works are chosen inside the room

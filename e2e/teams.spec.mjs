@@ -1,9 +1,10 @@
 import { test, expect } from "@playwright/test";
-import { pointsOf, ptsOf, question, rarest, watchErrors, openGame } from "./helpers.mjs";
+import { pointsOf, ptsOf, question, rarest, watchErrors, openGame, openMode } from "./helpers.mjs";
 
 test("a team game with 9 questions per work: chosen before the start, and kept after a reload", async ({ page }) => {
   const errors = watchErrors(page);
   await page.goto("/");
+  await openMode(page, "rare");
   await page.locator("#hub-teams").click();
   await expect(page.locator("[data-per='3']")).toHaveAttribute("aria-pressed", "true");
   await page.locator("[data-per='9']").click();
@@ -11,6 +12,7 @@ test("a team game with 9 questions per work: chosen before the start, and kept a
   await page.locator("#tm-go").click();
   await expect(page.locator("button.tm-cell")).toHaveCount(36);
   await page.reload();
+  await openMode(page, "rare");
   await page.locator("#hub-teams").click();
   await page.locator("#tm-resume").click();
   await expect(page.locator("button.tm-cell")).toHaveCount(36);
@@ -22,6 +24,7 @@ test("a team game with 9 questions per work: chosen before the start, and kept a
 test("a team game: double, lock, steal, resume after a reload, final standings", async ({ page }) => {
   const errors = watchErrors(page);
   await page.goto("/");
+  await openMode(page, "rare");
   await page.locator("#hub-teams").click();
   await page.locator(".tm-count .seg[data-n='3']").click();
   await page.locator(".tm-name input").first().fill("الأبطال");
@@ -59,6 +62,7 @@ test("a team game: double, lock, steal, resume after a reload, final standings",
 
   // the game survives a reload
   await page.reload();
+  await openMode(page, "rare");
   await page.locator("#hub-teams").click();
   await page.locator("#tm-resume").click();
   await expect(page.locator(".tm-cell.done")).toHaveCount(2);
@@ -90,6 +94,7 @@ test("a team game: double, lock, steal, resume after a reload, final standings",
 test("a team game with the same-word game: a match scores 100, a doubled one 200, a mismatch 0 and no steal", async ({ page }) => {
   const errors = watchErrors(page);
   await page.goto("/");
+  await openMode(page, "rare");
   await page.locator("#hub-teams").click();
   while (await page.locator(".tm-work[aria-pressed=true]").count() > 2) await page.locator(".tm-work[aria-pressed=true]").first().click();
   await page.locator(".tm-work[data-id=sync]").click();

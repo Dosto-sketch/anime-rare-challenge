@@ -29,8 +29,14 @@ export function watchErrors(page) {
   return errors;
 }
 
-// The home lists categories; a game card sits inside its category.
+// The front shows one game at a time: pick it, then open its own page.
+export async function openMode(page, k) {
+  await page.locator(`.rl[data-k=${k}]`).click();
+  await page.locator("#st-play").click();
+}
+// The rarity game lists categories; a work's card sits inside its category.
 export async function openGame(page, id) {
+  if (await page.locator(".launch").count()) await openMode(page, "rare");
   await page.locator(`.cat-tile[data-cat=${GAMES[id].cat}]`).click();
   await page.locator(`.game-card[data-id=${id}]`).click();
 }

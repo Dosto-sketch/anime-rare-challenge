@@ -13,6 +13,9 @@ import { loadSeen, clearSeen, markSeen, orderUnseen } from "./seen.js";
 import { shareResult } from "./share.js";
 import { teamsScreen, teamsBack, leaveTeams } from "./teams.js";
 import { PAGES } from "./pages.js";
+import { setupParty, partyLive, stopParty, fameStart, picStart, PIC_CATS } from "./party.js";
+import { THEMES } from "./mafia-themes.js";
+import { setupTable, tableLive, isJam, leaveTable, startScreen, jamScreen, rail, bindRail, SHOW, KINDS, themesOf, themeName } from "./table.js";
 import { AVATARS } from "./avatars.js";
 import { WORLDS, loadFaces, loadCardFaces, cardAt, framing } from "./worlds.js";
 import { PROTOCOL, CODE_LEN, secureOK, newCode, cleanCode, validCode, roomSecrets, newIdentity, connect, bankId } from "./net.js";
@@ -71,17 +74,20 @@ function setScene(back, id) {
 }
 function applyTheme(id) {
   document.body.dataset.game = id;
+  if (id !== "hub") delete document.body.dataset.sec;
   const g = GAMES[id];
   const back = document.getElementById("backdrop");
   if (g) { setScene(back, id); loadFaces(WORLDS[id]); document.body.dataset.side = framing(id).side; }
   back.classList.toggle("on", !!g);
   document.getElementById("emblem").innerHTML = LOGO;
   document.getElementById("brand").innerHTML = g ? esc(g.name) : "";
-  document.title = g ? `${g.title} · ODDO` : "ODDO · أودو: الأندر يكسب";
+  document.title = g ? `${g.title} · ODDO` : "ODDO · أودو: ألعاب الجَمعات";
   showMe();
 }
 // Hub only: put a game's scene behind the game list while it is pointed at or focused.
 function showScene(id) {
+  if (id) return; // the new outside has no scene behind it: a scene belongs to its game
+
   const back = document.getElementById("backdrop");
   setScene(back, id);
   back.classList.add("on");
@@ -124,61 +130,132 @@ const CAT_INFO = {
   general: { sub: "كلمات مرتبطة، اسم حيوان جماد، كود نيمز" },
 };
 let lastCat = null;
+// ---------- The outside ----------
+// The page opens from the thing you pressed.
+function enter(e, go) {
+  if (!document.startViewTransition || still()) return go();
+  const b = e.currentTarget.getBoundingClientRect(), root = document.documentElement.style;
+  root.setProperty("--ex", `${b.left + b.width / 2}px`); root.setProperty("--ey", `${b.top + b.height / 2}px`);
+  document.startViewTransition(go);
+}
+// Each section's name in its own lettering: one request with only the letters used.
+let sectionFaces = false;
+function loadSectionFaces() {
+  if (sectionFaces) return; sectionFaces = true;
+  const faces = ["Lalezar", "Amiri:wght@700", "Cairo:wght@700", "Kufam:wght@700", "Tajawal:wght@700", "El+Messiri:wght@700", "Marhey:wght@700", "Lemonada:wght@700", "Readex+Pro:wght@700", "Aref+Ruqaa:wght@700", "IBM+Plex+Sans+Arabic:wght@700", "Baloo+Bhaijaan+2:wght@700", "Playpen+Sans+Arabic:wght@700"];
+  const l = document.createElement("link");
+  l.rel = "stylesheet"; l.href = `https://fonts.googleapis.com/css2?${faces.map(f => "family=" + f).join("&")}&text=${encodeURIComponent([...new Set(CATS.map(c => c[1]).join(""))].join(""))}&display=swap`;
+  document.head.append(l);
+}
+// Three real answers, drawn by the same function that draws yours.
+async function showDocs(list = [["animals", "يعيش في الصحراء", "فنك"], ["op", "طاقم قبعة القش", "جينبي"], ["hxh", "زولديك", "كيكيو"]]) {
+  await Promise.all(list.map(([id]) => loadGame(id)));
+  const box = document.getElementById("docs"); if (!box) return;
+  const now = G;
+  box.innerHTML = list.map(([id, part, ans]) => {
+    G = GAMES[id]; loadFaces(WORLDS[id]);
+    const Q = G.questions.find(q => q.q.includes(part)), idx = Math.max(Q.a.findIndex(a => a[0] === ans), Q.a.findIndex(a => a[2] < 3 && !Q.a.some(x => x[0] === ans))), rates = Q.a.map(a => a[2]);
+    return answerDoc({ idx, text: ans, pts: pointsFor(rates[idx], rates) }, Q, rates, "");
+  }).join("");
+  G = now;
+}
 // "Play now" opens the game played last on this device, or One Piece the first time.
 const LAST = "oddo-last";
 function quickGame() { let id; try { id = localStorage.getItem(LAST); } catch {} const g = GAMES[id]; return g && g.mode !== "sync" ? g : GAMES.op; }
 // ":2": points became relative to each question in December 2026; older bests were on another scale.
 const bestKey = g => g.store + ":2";
 const bestOf = g => { try { return +localStorage.getItem(bestKey(g)) || 0; } catch { return 0; } };
+// ---------- The house: every game is a room with its own colour ----------
+// solo / group says who can play it; cats: which sections it has questions for.
+const WORKS = ["anime", "series", "movies", "games", "sports", "places", "food", "nature", "tech", "history"];
+const MODES = SHOW; // name, one line, who can play, how it goes (table.js)
+const catsOf = k => k === "pic" ? PIC_CATS : WORKS;
+let MODE = "rare";
+const themes = n => n === 1 ? "ثيم واحد" : n === 2 ? "ثيمين" : n <= 10 ? `${n} ثيمات` : `${n} ثيم`;
+const stopAll = () => { stopTimer(); leaveOnline(); leaveTeams(); stopParty(); leaveTable(); S = null; };
+// The front: one game on stage at a time, in its own colour, and all of them in a row under it.
+let onStage = "mafia";
+function launchScreen() {
+  stopAll(); screen = "launch"; lastCat = null; MODE = "rare";
+  toTop(); applyTheme("hub"); hud.innerHTML = ""; delete document.body.dataset.sec;
+  app.innerHTML = `<div class="launch"><div class="stage" id="stage"></div>${rail(onStage)}</div>`;
+  const stage = app.querySelector("#stage");
+  const put = (k, dir = 0) => {
+    onStage = k; document.body.dataset.mode = k; const m = MODES[k];
+    stage.innerHTML = `<div class="stage__o"><img class="cut" src="img/cover/${k}.webp" alt=""></div>
+      <div class="stage__t"><h1>${m.name}</h1><p class="lead">${m.line}</p><p class="stage__w">${m.who}</p>
+      <div class="stage__go"><button class="btn lg" id="st-play" type="button">العبها${ICONS.forward}</button><button class="btn ghost lg" id="st-jam" type="button">${ICONS.users}<span>افتحوا جَمعة</span></button></div></div>`;
+    stage.style.setProperty("--dir", dir); stage.classList.remove("in"); void stage.offsetWidth; stage.classList.add("in");
+    app.querySelectorAll(".rl").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === k));
+    stage.querySelector("#st-play").onclick = e => enter(e, () => { MODE = k; hubScreen(); });
+    stage.querySelector("#st-jam").onclick = e => enter(e, () => jamScreen());
+  };
+  const step = d => { const i = KINDS.indexOf(onStage); put(KINDS[(i + d + KINDS.length) % KINDS.length], d); };
+  put(onStage); bindRail(k => { if (k !== onStage) { sfx("click"); put(k, KINDS.indexOf(k) > KINDS.indexOf(onStage) ? 1 : -1); } });
+  app.querySelector(".rail").onkeydown = e => { const d = { ArrowLeft: 1, ArrowRight: -1 }[e.key]; if (d) { e.preventDefault(); step(d); app.querySelector('.rl[aria-pressed="true"]').focus(); } };
+  let x0 = null; stage.onpointerdown = e => { x0 = e.pointerType === "mouse" ? null : e.clientX; }; stage.onpointerup = e => { if (x0 != null && Math.abs(e.clientX - x0) > 50) step(e.clientX > x0 ? 1 : -1); x0 = null; };
+  const small = () => KINDS.forEach(k => { new Image().src = `img/cover/${k}.webp`; }); if (globalThis.requestIdleCallback) requestIdleCallback(small); else setTimeout(small, 600);
+}
+const heroHTML = (m, go) => `<section class="hub-hero front"><div class="front__txt"><h1>${m.name}</h1><ol class="steps">${m.steps.map(s => `<li>${s}</li>`).join("")}</ol><div class="front-go">${go}</div></div>
+      <img class="cut front__o" src="img/cover/${MODE}.webp" alt=""></section>`;
+// A game's own page: how it goes, a quick start, then its themes.
+const worldCard = (id, i, name, big, how) => `
+      <button class="game-card obj mf-card" data-id="${id}" data-world="${id}" style="--i:${i};--at:${cardAt(id)}%" type="button">
+        <img class="gc-art" src="img/bg/${id}-th.jpg" srcset="img/bg/${id}-th.jpg 720w, img/bg/${id}-md.jpg 1280w" sizes="(min-width: 1000px) 420px, 100vw" alt=""${i > 5 ? ` loading="lazy"` : ""}>
+        <span class="gc-body">${name ? `<span class="gc-tags"><span class="gc-meta">${name}</span></span>` : ""}<span class="gc-name">${big}</span>${how ? `<span class="gc-how">${how}</span>` : ""}</span>
+      </button>`;
+function gamePage() {
+  const m = MODES[MODE], all = Object.values(GAMES), byCat = !["mafia", "fib", "draw"].includes(MODE);
+  const cards = byCat ? `<div class="cat-tiles">${CATS.filter(c => catsOf(MODE).includes(c[0])).map((c, i) => tileHTML(c, i, all)).join("")}</div>`
+    : `<div class="games mf">${MODE === "mafia" ? THEMES.map((t, i) => worldCard(t.id, i, t.name, t.ask, t.how)).join("") : themesOf(MODE).map((id, i) => worldCard(id, i, "", themeName(MODE, id), "")).join("")}</div>`;
+  app.innerHTML = `<div class="hub">${heroHTML(m, `<button class="btn lg" id="hub-play" type="button"><span>أي ثيم، يلا<small>${m.who}</small></span>${ICONS.forward}</button>`)}
+    <section class="cat"><h2 class="cat-title">${byCat ? "اختر القسم" : "اختر الثيم"}</h2>${cards}</section>
+    ${installHTML()}</div>`;
+  bindInstall(app);
+  loadSectionFaces();
+  app.querySelector("#hub-play").onclick = e => enter(e, () => { const t = themesOf(MODE); openPlay(t[Math.floor(Math.random() * t.length)]); });
+  if (!byCat) loadCardFaces(themesOf(MODE).map(id => ({ id, name: MODE === "mafia" ? THEMES.find(t => t.id === id).ask : themeName(MODE, id) })));
+  app.querySelectorAll(".mf-card").forEach(b => b.onclick = e => enter(e, () => openPlay(b.dataset.id)));
+  app.querySelectorAll(".cat-tile").forEach(b => b.onclick = e => enter(e, () => MODE === "pic" ? openPlay(b.dataset.cat) : catScreen(b.dataset.cat)));
+}
+function openPlay(id) {
+  lastCat = ["mafia", "fib", "draw", "pic"].includes(MODE) ? null : GAMES[id].cat; loadSectionFaces();
+  startScreen(MODE, id, MODE === "fame" ? () => fameStart(id) : MODE === "pic" ? () => picStart(id) : null);
+}
+const tileHTML = ([cat, label], i, all) => `
+      <button class="cat-tile" data-cat="${cat}" style="--i:${i}" type="button">
+        <img class="ct-art" src="img/cat/${cat}.jpg?v=3" alt="">
+        <span class="ct-body"><span class="ct-name">${label}</span><span class="ct-count">${MODE === "pic" ? "7 صور" : themes(all.filter(g => g.cat === cat).length)}</span></span>
+      </button>`;
 function hubScreen() {
   stopTimer(); leaveOnline(); leaveTeams(); S = null; screen = "hub"; lastCat = null;
   toTop();
-  applyTheme("hub"); hud.innerHTML = "";
+  applyTheme("hub"); hud.innerHTML = ""; delete document.body.dataset.sec;
+  document.body.dataset.mode = MODE; stopParty(); leaveTable();
+  if (MODE !== "rare") return gamePage();
   const all = Object.values(GAMES);
   const me = profile(), quick = quickGame();
-  const tile = ([cat, label], i) => {
-    const list = all.filter(g => g.cat === cat);
-    return `
-      <button class="cat-tile" data-cat="${cat}" style="--i:${i}" type="button">
-        <img class="ct-art" src="img/cat/${cat}.jpg?v=3" alt="">
-        <span class="ct-body">
-          <span class="ct-name">${label}</span>
-          <span class="ct-sub">${CAT_INFO[cat]?.sub || ""}</span>
-          <span class="ct-count">${list.length === 1 ? "لعبة وحدة" : list.length === 2 ? "لعبتين" : `${list.length} ألعاب`}${ICONS.forward}</span>
-        </span>
-      </button>`;
-  };
   app.innerHTML = `
   <div class="hub">
-    <section class="hub-hero front pop">
-      <h1><em>الأندر يكسب.</em></h1>
-      <p class="lead">جاوب صح، بس بشي ما يخطر على بال الكل.</p>
-      <div class="how-eg" role="note" aria-label="مثال على طريقة اللعب">
-        <span class="q">اذكر عضو في طاقم قبعة القش</span>
-        <span class="eg">لوفي <small>الكل يقولها</small><b>+10</b></span>
-        <span class="eg rare">فرانكي <small>قليل يتذكره</small><b>+86</b></span>
-      </div>
-      <div class="front-go">
-        <button class="btn lg" id="hub-play" type="button"><span>العب الحين<small>${esc(quick.name)}</small></span>${ICONS.forward}</button>
-        <button class="btn ghost lg" id="hub-teams" type="button">${ICONS.users}<span>جَمعة<small>لعب بالفرق</small></span></button>
-      </div>
-    </section>
+    ${heroHTML(MODES.rare, `<button class="btn lg" id="hub-play" type="button"><span>العب الحين<small>${esc(quick.name)}</small></span>${ICONS.forward}</button>
+      <button class="btn ghost lg" id="hub-teams" type="button">${ICONS.users}<span>لوحة الفرق<small>فريقين إلى أربعة</small></span></button>`)}
     <section class="cat">
       <h2 class="cat-title">اختر القسم</h2>
-      <div class="cat-tiles">${CATS.map(tile).join("")}</div>
+      <div class="cat-tiles">${CATS.map((c, i) => tileHTML(c, i, all)).join("")}</div>
     </section>
     <section class="hub-extra">
       <button class="me-chip" id="hub-me" type="button">${avatar(me)}<span>${me.name ? `تلعب باسم <b>${esc(me.name)}</b>` : "سوّ ملفك: اسمك وصورتك"}</span>${ICONS.edit}</button>
       ${installHTML()}
     </section>
   </div>`;
+  loadSectionFaces();
   app.querySelector("#hub-teams").onclick = () => openTeams();
   app.querySelector("#hub-play").onclick = async e => {
     e.currentTarget.disabled = true; // the questions may take a moment to load
     await selectGame(quick.id); setup.mode = "solo"; start();
   };
   app.querySelectorAll(".cat-tile").forEach(b => {
-    b.onclick = () => catScreen(b.dataset.cat);
+    b.onclick = e => enter(e, () => catScreen(b.dataset.cat));
     const first = all.find(g => g.cat === b.dataset.cat);
     const show = () => first && showScene(first.id);
     b.addEventListener("pointerenter", show); b.addEventListener("focus", show);
@@ -190,7 +267,7 @@ function hubScreen() {
 
 // One category: its works, each with its own picture.
 function catScreen(cat) {
-  stopTimer(); leaveOnline(); S = null; screen = "cat"; lastCat = cat;
+  stopTimer(); leaveOnline(); S = null; screen = "cat"; lastCat = cat; document.body.dataset.sec = cat; loadSectionFaces();
   toTop();
   applyTheme("hub"); hud.innerHTML = "";
   const label = (CATS.find(c => c[0] === cat) || [, ""])[1];
@@ -199,8 +276,8 @@ function catScreen(cat) {
   <div class="hub cat-page" data-sec="${cat}">
     <section class="hub-hero cat-head pop">
       <button class="link-btn" id="to-cats" type="button">${ICONS.back}<span>كل الأقسام</span></button>
-      <h1 data-cat="${cat}">${label}</h1>
-      <p class="lead">${["general", "daily", "places", "food", "nature", "tech", "history", "old", "mystery", "survive", "whatif", "ours", "villain"].includes(cat) ? "اختر اللعبة اللي تعجبك." : "اختر العمل اللي تعرفه زين."}</p>
+      <h1 class="cat-name">${label}</h1>
+      <p class="lead">${["general", "daily", "places", "food", "nature", "tech", "history", "old", "mystery", "survive", "whatif", "ours", "villain"].includes(cat) ? "اختر الثيم اللي يعجبك." : "اختر العمل اللي تعرفه زين."}</p>
     </section>
     <div class="games">${list.map((g, i) => `
         <button class="game-card${g.how ? " has-how" : ""} obj" data-id="${g.id}" data-world="${g.id}" style="--i:${i};--at:${cardAt(g.id)}%;--l:${WORLDS[g.id]?.en?.length ?? 1}">
@@ -209,7 +286,7 @@ function catScreen(cat) {
           <span class="gc-body">
             <span class="gc-name">${esc(g.name)}</span>
             ${g.how ? `<span class="gc-how">${g.how}</span>` : ""}
-            <span class="gc-tags"><span class="gc-meta">${g.count} ${g.mode === "sync" ? "كلمة" : "سؤال"}</span>${bestOf(g) ? `<span class="gc-best">أفضل نتيجة لك <b>${bestOf(g)}</b></span>` : ""}</span>
+            <span class="gc-tags"><span class="gc-meta">${MODE === "rare" ? `${g.count} ${g.mode === "sync" ? "كلمة" : "سؤال"}` : MODES[MODE].name}</span>${MODE === "rare" && bestOf(g) ? `<span class="gc-best">أفضل نتيجة لك <b>${bestOf(g)}</b></span>` : ""}</span>
           </span>
         </button>`).join("")}</div>
     ${cat === "places" ? `<p class="credit">صورة الرياض: <a href="https://commons.wikimedia.org/wiki/File:Riyadh_Skyline.jpg" target="_blank" rel="noopener">B.alotaby</a>، رخصة <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>، بعد القص</p>` : ""}
@@ -224,7 +301,7 @@ function catScreen(cat) {
     if (el) el.textContent = `${g.count} سؤال`;
   });
   app.querySelectorAll(".game-card[data-id]").forEach(b => {
-    b.onclick = async () => { await selectGame(b.dataset.id); home(); };
+    b.onclick = e => enter(e, async () => { if (MODE !== "rare") return openPlay(b.dataset.id); await selectGame(b.dataset.id); home(); });
     const show = () => showScene(b.dataset.id);
     b.addEventListener("pointerenter", show); b.addEventListener("focus", show);
   });
@@ -233,12 +310,12 @@ function catScreen(cat) {
 const backToList = () => catScreen(G.cat);
 // The plain pages (about, privacy), linked from the footer.
 function pageScreen(kind) {
-  const pg = PAGES[kind]; if (!pg) return hubScreen();
+  const pg = PAGES[kind]; if (!pg) return launchScreen(); stopParty(); leaveTable(); document.body.dataset.mode = "rare"; delete document.body.dataset.sec;
   stopTimer(); leaveOnline(); leaveTeams(); S = null; screen = "page";
   applyTheme("page"); hud.innerHTML = ""; toTop();
   app.innerHTML = `<article class="sheet narrow page pop"><h1>${pg.title}</h1>${pg.body}
     <div class="actions"><button class="link-btn" id="pg-home" type="button">الرئيسية</button></div></article>`;
-  app.querySelector("#pg-home").onclick = hubScreen;
+  app.querySelector("#pg-home").onclick = launchScreen;
 }
 document.querySelectorAll("[data-page]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); pageScreen(a.dataset.page); }));
 // Team mode lives in teams.js; it gets what it shares from here.
@@ -400,7 +477,7 @@ function home() {
         <label class="switch">${ICONS.clock}<span class="grow">مؤقت ${TIME_LIMIT} ثانية لكل سؤال</span><input type="checkbox" id="tmr" ${setup.timer ? "checked" : ""}><span class="track"></span></label>
       </div>
     </div>
-    <div class="actions"><button class="link-btn" id="to-hub">ألعاب القسم</button><button class="btn lg" id="go">${pairs ? "جهّزوا الفرق" : G.start}${ICONS.forward}</button></div>`)}
+    <div class="actions"><button class="link-btn" id="to-hub">رجوع للقسم</button><button class="btn lg" id="go">${pairs ? "جهّزوا الفرق" : G.start}${ICONS.forward}</button></div>`)}
   </section>`;
   app.querySelector("#to-hub").onclick = backToList;
   const keep = () => { setup.timer = app.querySelector("#tmr").checked; };
@@ -1406,11 +1483,16 @@ async function shareMine() {
   msg.textContent = { shared: "", cancel: "", copied: "نزّلنا الصورة ونسخنا الرابط، الصقه لربعك.", downloaded: "نزّلنا الصورة، أرسلها لربعك." }[r] || "";
 }
 
+const partyBack = () => { const jam = isJam() || document.body.dataset.mode === "jam" || app.querySelector(".jam, .lounge"); leaveTable(); return jam ? launchScreen() : lastCat ? catScreen(lastCat) : hubScreen(); };
+setupParty({ app, hud, applyTheme, toTop, setScreen: s => { screen = s; }, back: () => { stopParty(); partyBack(); } });
+setupTable({ app, hud, applyTheme, toTop, setScreen: s => { screen = s; }, back: () => { stopParty(); partyBack(); } });
 // Back: in a round (solo or online) ask first, then go to this game's menu; from a game's menu go to the game list.
 document.getElementById("nav-back").onclick = () => {
-  if (screen === "hub") return;
+  if (screen === "launch") return;
+  if (screen === "hub") return launchScreen();
+  if (screen === "party") { if ((partyLive() || tableLive()) && !confirm("تبون توقفون اللعبة؟ بتضيع الجلسة.")) return; stopParty(); return partyBack(); }
   if (screen.startsWith("teams")) return teamsBack();
-  if (screen === "page") return hubScreen();
+  if (screen === "page") return launchScreen();
   if (screen === "cat") return hubScreen();
   if (screen === "profile") return profileBack();
   if (S && screen !== "finish") {
@@ -1422,7 +1504,8 @@ document.getElementById("nav-back").onclick = () => {
 document.getElementById("nav-me").onclick = () => {
   if (S && screen !== "finish") return; // not in the middle of a round
   if (screen.startsWith("teams") && screen !== "teams-setup") return;
-  profileScreen(screen === "hub" || screen === "page" ? hubScreen : screen === "teams-setup" ? openTeams : screen === "cat" ? () => (lastCat ? catScreen(lastCat) : hubScreen()) : home);
+  if (screen === "party") return;
+  profileScreen(screen === "launch" || screen === "page" ? launchScreen : screen === "hub" || screen === "page" ? hubScreen : screen === "teams-setup" ? openTeams : screen === "cat" ? () => (lastCat ? catScreen(lastCat) : hubScreen()) : home);
 };
 const soundBtn = document.getElementById("nav-sound");
 document.getElementById("nav-back").innerHTML = ICONS.back;
@@ -1432,9 +1515,9 @@ showSound();
 smoothScroll();
 countVisit();
 sendReports(); // any report that could not be sent last time
-if (location.hash === "#stats") statsScreen(); else if (location.hash === "#teams") openTeams(); else if (location.hash.startsWith("#tj=")) openTeams({ join: location.hash.slice(4) }); else if (PAGES[location.hash.slice(1)]) pageScreen(location.hash.slice(1)); else hubScreen();
+if (location.hash === "#stats") statsScreen(); else if (location.hash === "#teams") openTeams(); else if (location.hash.startsWith("#j=")) jamScreen(cleanCode(location.hash.slice(3)).slice(0, CODE_LEN)); else if (location.hash.startsWith("#tj=")) openTeams({ join: location.hash.slice(4) }); else if (PAGES[location.hash.slice(1)]) pageScreen(location.hash.slice(1)); else launchScreen();
 // A link to #about, #privacy or #teams from inside the site (no reload).
-addEventListener("hashchange", () => { const h = location.hash.slice(1); if (PAGES[h]) pageScreen(h); else if (h === "teams") openTeams(); else if (h.startsWith("tj=")) openTeams({ join: h.slice(3) }); });
+addEventListener("hashchange", () => { const h = location.hash.slice(1); if (PAGES[h]) pageScreen(h); else if (h === "teams") openTeams(); else if (h.startsWith("j=")) jamScreen(cleanCode(h.slice(2)).slice(0, CODE_LEN)); else if (h.startsWith("tj=")) openTeams({ join: h.slice(3) }); });
 
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
   const reg = () => navigator.serviceWorker.register("sw.js").catch(() => {});

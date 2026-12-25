@@ -1,9 +1,10 @@
 import { test, expect } from "@playwright/test";
-import { pointsOf, ptsOf, GAMES, CATS, openGame, question, twoAnswers, rarest, watchErrors } from "./helpers.mjs";
+import { pointsOf, ptsOf, GAMES, CATS, openGame, question, twoAnswers, rarest, watchErrors, openMode } from "./helpers.mjs";
 
 test("the game list shows every game, with a clean console", async ({ page }) => {
   const errors = watchErrors(page);
   await page.goto("/");
+  await openMode(page, "rare");
   await expect(page.locator(".cat-tile")).toHaveCount(CATS.length);
   for (const [cat] of CATS) {
     await page.locator(`.cat-tile[data-cat=${cat}]`).click();
@@ -66,6 +67,7 @@ const DOT = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
 test("a profile: name and picture are kept on this device and land on the winner's poster", async ({ page }) => {
   const errors = watchErrors(page);
   await page.goto("/");
+  await openMode(page, "rare");
   await page.locator("#nav-me").click();
   await expect(page.locator("#pf-back")).toBeInViewport(); // back is at the top
   await page.locator("#pf-back").click();
@@ -99,6 +101,7 @@ test("a profile: name and picture are kept on this device and land on the winner
 test("play now: straight into a round, and it remembers the last game", async ({ page }) => {
   const errors = watchErrors(page);
   await page.goto("/");
+  await openMode(page, "rare");
   await expect(page.locator("#hub-play")).toBeInViewport(); // the first thing to do, without scrolling
   await expect(page.locator("#hub-play")).toContainText("ون بيس");
   await page.click("#hub-play");
@@ -114,6 +117,7 @@ test("play now: straight into a round, and it remembers the last game", async ({
   await openGame(page, "aot");
   await page.click("#go");
   await page.goto("/");
+  await openMode(page, "rare");
   await expect(page.locator("#hub-play")).toContainText(GAMES.aot.name);
   expect(errors).toEqual([]);
 });

@@ -1,12 +1,8 @@
 # ODDO · أودو
 
-لعبة أسئلة بثلاث فئات:
-- **أنميات:** ون بيس، هجوم العمالقة، هنتر × هنتر
-- **مسلسلات:** صراع العروش، آل التنين، بريكنغ باد
-- **رياضة:** كرة القدم
+عشر ألعاب بثيمات أنمي ومسلسلات وأفلام وألعاب: الندرة، المافيا، الدخيل، مين أنا؟، القنبلة، الكذبة، المزاد، ارسمها، مين الأشهر؟، من قريب.
 
-كل سؤال له إجابات صحيحة كثيرة، وكل ما كانت إجابتك أندر أخذت نقاط أكثر.
-العب لحالك، أو أونلاين مع أصحابك برمز غرفة. سوّ ملفك (اسم وصورة) ويطلع على ورقة الفوز: ملصق مطلوب، رخصة هنتر، مرسوم ملكي...
+كلها على جوال واحد أو أونلاين برمز غرفة، وتقدر تجمعها في جَمعة وحدة. سوّ ملفك (اسم وصورة) ويطلع على ورقة الفوز: ملصق مطلوب، رخصة هنتر، مرسوم ملكي...
 
 لعبة معجبين غير رسمية. النسب تقديرية.
 
@@ -27,6 +23,10 @@ npm install && npm run test:e2e   # Playwright end-to-end tests (uses installed 
 | `index.html` | page markup |
 | `css/style.css` | styles |
 | `js/data/<game>.js` | question bank per game: `[Arabic name, English name, pick rate %, aliases]` |
+| `js/play.js` | rules of the group games (no DOM): state machines and what each player may see |
+| `js/table.js` | one phone, online rooms, the gathering, and the screens of the group games |
+| `js/content.js`, `js/mafia-themes.js`, `js/pics.js` | facts and drawing words, mafia themes, close-up pictures |
+| `css/skin.css`, `css/house.css` | sections' materials; the front, game pages and group games |
 | `js/games.js` | game settings, ranks, and the winner's document (`poster.kind`: wanted, license, file, decree, case, card) |
 | `js/profile.js` | the player's name and picture, kept in localStorage; the picture travels in online rooms as a small JPEG |
 | `js/match.js` | turns typed text into an answer (typos OK, several names not) |

@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 import { decode } from "../js/report.js";
 import { h } from "../js/stats.js";
-import { openGame, watchErrors, question } from "./helpers.mjs";
+import { openGame, watchErrors, question, openMode } from "./helpers.mjs";
 
 async function skipRound(page) {
   const asked = [];
@@ -81,6 +81,7 @@ test("install as an app: the button opens pictures of the steps for this device"
     const ctx = await browser.newContext(ua ? { userAgent: ua, viewport: { width: 390, height: 844 } } : {});
     const page = await ctx.newPage(), errors = watchErrors(page);
     await page.goto("/");
+    await openMode(page, "rare");
     await page.getByRole("button", { name: "تبي تحمله كتطبيق؟" }).click();
     await expect(page.locator("dialog.inst .seg[aria-pressed=true]")).toHaveText(name);
     await expect(page.locator(".inst-steps .shot")).toHaveCount(steps);
