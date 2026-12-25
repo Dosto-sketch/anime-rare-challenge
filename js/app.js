@@ -63,7 +63,7 @@ async function selectGame(id) {
 // Each game is its own world: its scene behind everything, its colours and material on the panels (see style.css).
 const art = (id, small) => `img/bg/${id}${small ? "-sm" : ""}.jpg`;
 // Scenes that exist in real 4K (never upscaled): a 3840px file for big or sharp screens.
-const XL = new Set(["op", "hxh", "aot", "got", "hotd", "bb", "fb", "monster", "sopranos", "dexter", "dark", "aksk", "lotr", "words", "naruto", "jjk", "jojo", "bleach", "mcu", "dc", "re", "rdr", "tlou", "souls", "sh", "gow", "daily", "homealone", "vinland", "bcs", "st", "spl", "ucl", "epl", "clasico", "db", "ds", "conan", "pb", "heist", "disney", "mc", "geo", "ksa", "animals", "science", "brands", "tech", "web", "hist", "arab", "old", "crime", "survive", "whatif", "ours", "villain"]);
+const XL = new Set(["op", "hxh", "aot", "got", "hotd", "bb", "fb", "monster", "sopranos", "dexter", "dark", "aksk", "lotr", "words", "naruto", "jjk", "jojo", "bleach", "mcu", "dc", "re", "rdr", "tlou", "souls", "sh", "gow", "daily", "homealone", "vinland", "bcs", "st", "spl", "ucl", "epl", "clasico", "db", "ds", "conan", "pb", "heist", "disney", "mc", "geo", "ksa", "animals", "science", "brands", "tech", "web", "hist", "arab", "old", "crime", "survive", "whatif", "ours", "villain", "cars"]);
 const artXL = id => XL.has(id) ? `img/bg/${id}-xl.jpg` : art(id);
 // A real picture element, not a CSS background: browsers' night modes repaint backgrounds and would wipe the scene.
 function setScene(back, id) {
@@ -121,6 +121,8 @@ const CAT_INFO = {
   nature: { sub: "حيوانات، فضاء، علماء واختراعات" },
   tech: { sub: "أجهزة، برمجة، تطبيقات، سوشال ميديا" },
   history: { sub: "حضارات، حروب، خلفاء، شعراء" },
+  cars: { sub: "شركات، موديلات، فورمولا، ومواقف كل سواق" },
+  travel: { sub: "مطارات، فنادق، وجهات، وشنطة ضايعة" },
   old: { sub: "سبيستون، المقصف، الماسنجر، وبيت الجدة" },
   mystery: { sub: "كل سؤال قضية، وأنت اللي تحلها" },
   survive: { sub: "جزيرة، زومبي، غرزت في البر. بتنجو؟" },
@@ -143,9 +145,9 @@ function enter(e, go) {
 let sectionFaces = false;
 function loadSectionFaces() {
   if (sectionFaces) return; sectionFaces = true;
-  const faces = ["Lalezar", "Amiri:wght@700", "Cairo:wght@700", "Kufam:wght@700", "Tajawal:wght@700", "El+Messiri:wght@700", "Marhey:wght@700", "Lemonada:wght@700", "Readex+Pro:wght@700", "Aref+Ruqaa:wght@700", "IBM+Plex+Sans+Arabic:wght@700", "Baloo+Bhaijaan+2:wght@700", "Playpen+Sans+Arabic:wght@700"];
+  const faces = ["Lalezar", "Amiri:wght@700", "Cairo:wght@700", "Kufam:wght@700", "Tajawal:wght@700", "El+Messiri:wght@700", "Changa:wght@700", "Rubik:wght@700", "Marhey:wght@700", "Lemonada:wght@700", "Readex+Pro:wght@700", "Aref+Ruqaa:wght@700", "IBM+Plex+Sans+Arabic:wght@700", "Baloo+Bhaijaan+2:wght@700", "Playpen+Sans+Arabic:wght@700"];
   const l = document.createElement("link");
-  l.rel = "stylesheet"; l.href = `https://fonts.googleapis.com/css2?${faces.map(f => "family=" + f).join("&")}&text=${encodeURIComponent([...new Set(CATS.map(c => c[1]).join("") + Object.values(GAMES).map(g => g.name).join("") + "جريدة الصدق أخبار أكيدة والله العظيم")].join(""))}&display=swap`;
+  l.rel = "stylesheet"; l.href = `https://fonts.googleapis.com/css2?${faces.map(f => "family=" + f).join("&")}&text=${encodeURIComponent([...new Set(CATS.map(c => c[1]).join("") + Object.values(GAMES).map(g => g.name).join(""))].join(""))}&display=swap`;
   document.head.append(l);
 }
 // Three real answers, drawn by the same function that draws yours.
@@ -168,7 +170,7 @@ const bestKey = g => g.store + ":2";
 const bestOf = g => { try { return +localStorage.getItem(bestKey(g)) || 0; } catch { return 0; } };
 // ---------- The house: every game is a room with its own colour ----------
 // solo / group says who can play it; cats: which sections it has questions for.
-const WORKS = ["anime", "series", "movies", "games", "sports", "places", "food", "nature", "tech", "history"];
+const WORKS = ["anime", "series", "movies", "games", "sports", "places", "food", "nature", "tech", "history", "cars", "travel"];
 const MODES = SHOW; // name, one line, who can play, how it goes (table.js)
 const catsOf = k => k === "pic" ? PIC_CATS : WORKS;
 let MODE = "rare";
@@ -214,12 +216,13 @@ function gamePage() {
   app.querySelectorAll(".door[data-cat]").forEach(b => b.onclick = e => enter(e, () => MODE === "pic" ? openPlay(b.dataset.cat) : catScreen(b.dataset.cat)));
 }
 function openPlay(id) {
-  lastCat = ["mafia", "fib", "draw", "pic"].includes(MODE) ? null : GAMES[id].cat; loadSectionFaces();
+  lastCat = ["mafia", "fib", "draw", "pic"].includes(MODE) || worksIn(GAMES[id].cat).length < 2 ? null : GAMES[id].cat; loadSectionFaces(); // back goes to the works of the section, or to the sections
   startScreen(MODE, id, MODE === "fame" ? () => fameStart(id) : MODE === "pic" ? () => picStart(id) : null);
 }
 // A way into a section or a theme, made of the game's own material (house.css, .door): a stone, a role card, a sticky note...
 // Its picture is this game's own (doors.js); without one, the usual picture.
 const shot = (p, usual) => { const [f, x] = (p || "").split("@"); return f ? { src: `img/door/${f}.webp`, x } : { src: usual, x: 50 }; };
+const worksIn = cat => Object.values(GAMES).filter(g => g.cat === cat);
 const WITH_WORKS = ["out", "who", "bomb", "bid", "fame"];
 const workShot = id => { const l = WORK[id] || [], n = WITH_WORKS.indexOf(MODE); return shot(l.length > n ? l[n] : n % 2 ? l[n % l.length] : null, `img/bg/${id}-md.jpg`); };
 const secShot = id => shot(SECTION[MODE]?.[id], `img/cat/${id}.jpg?v=3`);
@@ -266,6 +269,7 @@ function hubScreen() {
 
 // One category: its works, each with its own picture.
 function catScreen(cat) {
+  if (WITH_WORKS.includes(MODE) && worksIn(cat).length === 1) return openPlay(worksIn(cat)[0].id); // nothing to choose from
   stopTimer(); leaveOnline(); S = null; screen = "cat"; lastCat = cat; loadSectionFaces();
   toTop();
   applyTheme("hub"); hud.innerHTML = "";
@@ -275,7 +279,7 @@ function catScreen(cat) {
   if (WITH_WORKS.includes(MODE)) {
     delete document.body.dataset.sec; document.body.dataset.in = cat; const p = secShot(cat);
     app.innerHTML = `<div class="hub"><button class="sec-back" id="to-cats" type="button">${ICONS.back}<span>كل الأقسام</span></button>
-      <header class="sec-top" data-cat="${cat}"><img src="${p.src}" style="object-position:${p.x}% 35%" alt=""><div class="sec-top__b"><h1 class="sec-top__h">${label}</h1><p>اختر الثيم اللي تبيه</p></div></header>
+      <header class="sec-top" data-cat="${cat}"><img src="${p.src}" width="1280" height="720" alt=""><div class="sec-top__b"><h1 class="sec-top__h">${label}</h1><p>اختر الثيم اللي تبيه</p></div></header>
       <div class="cat-tiles">${list.map((g, i) => doorHTML(workShot(g.id), esc(g.name), MODE === "out" ? "سرّي" : "", i, `data-id="${g.id}"`)).join("")}</div></div>`;
     app.querySelector("#to-cats").onclick = hubScreen;
     app.querySelectorAll(".door").forEach(b => b.onclick = e => enter(e, () => openPlay(b.dataset.id)));
@@ -287,7 +291,7 @@ function catScreen(cat) {
     <section class="hub-hero cat-head pop">
       <button class="link-btn" id="to-cats" type="button">${ICONS.back}<span>كل الأقسام</span></button>
       <h1 class="cat-name">${label}</h1>
-      <p class="lead">${["general", "daily", "places", "food", "nature", "tech", "history", "old", "mystery", "survive", "whatif", "ours", "villain"].includes(cat) ? "اختر الثيم اللي يعجبك." : "اختر العمل اللي تعرفه زين."}</p>
+      <p class="lead">${["general", "daily", "places", "food", "nature", "tech", "history", "old", "mystery", "survive", "whatif", "ours", "villain", "cars", "travel"].includes(cat) ? "اختر الثيم اللي يعجبك." : "اختر العمل اللي تعرفه زين."}</p>
     </section>
     <div class="games">${list.map((g, i) => `
         <button class="game-card${g.how ? " has-how" : ""} obj" data-id="${g.id}" data-world="${g.id}" style="--i:${i};--at:${cardAt(g.id)}%;--l:${WORLDS[g.id]?.en?.length ?? 1}">

@@ -100,7 +100,7 @@ function plainer(Q, input) {
   // (a left-out word that is an answer by itself makes it two guesses)
   const cut = w.filter(x => !a.includes(x)).map(norm).join("");
   if (a.length && cut && !Q.a.some(y => y.aliases.some(n => cut.includes(bare(n))))) out.push(a.join(" "));
-  if (TITLES.has(norm(w[0]))) out.push(w.slice(1).join(" "));
+  if (TITLES.has(norm(w[0])) && !Q.a.some(y => y.aliases.includes(norm(w[0])))) out.push(w.slice(1).join(" "));
   return out;
 }
 // Everyday answers come as a sentence («أشرب بندول»): right when exactly one answer is in it, word for word.

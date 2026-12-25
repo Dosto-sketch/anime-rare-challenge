@@ -106,3 +106,17 @@ test("every game shows its sections, and the works inside them, with pictures of
   const all = Object.values(outside).flat();
   expect(all.filter((s, i) => all.indexOf(s) !== i)).toEqual([]);
 });
+
+test("a section's picture is shown whole, and a section with one theme opens it at once", async ({ page }) => {
+  await page.goto("/"); await page.click(".rl[data-k=out]"); await page.click("#st-play");
+  await page.click(".door[data-cat=sports]");
+  const img = page.locator(".sec-top img"); await expect(img).toBeVisible();
+  await expect.poll(() => img.evaluate(i => i.naturalWidth && Math.abs(i.clientWidth / i.clientHeight - i.naturalWidth / i.naturalHeight))).toBeLessThan(0.03);
+  await page.click("#to-cats");
+  for (const [cat, name] of [["cars", "عالم السيارات"], ["travel", "سفر ومطارات"]]) {
+    await page.click(`.door[data-cat=${cat}]`);
+    await expect(page.locator("h1, h2").filter({ hasText: name }).first()).toBeVisible();
+    await page.click("#p-back"); // back to the sections, not in a circle
+    await expect(page.locator(".door[data-cat=anime]")).toBeVisible();
+  }
+});

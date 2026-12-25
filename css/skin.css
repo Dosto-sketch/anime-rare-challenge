@@ -13,6 +13,8 @@
 [data-cat="nature"], [data-sec="nature"] { --m: #bcc6a7; --t: #2b3820; --k: #51603f; --f: "Lemonada"; --s: .9; --x: radial-gradient(70% 50% at 100% 0, rgba(70, 92, 48, .2), transparent 70%); }
 [data-cat="tech"], [data-sec="tech"] { --m: #2c3a38; --t: #dcebe3; --k: #9dbfb1; --f: "Readex Pro"; --x: radial-gradient(circle, rgba(157, 191, 177, .2) 1.3px, transparent 1.8px); --xs: 22px 22px; }
 [data-cat="history"], [data-sec="history"] { --m: #c6ab84; --t: #3a2614; --k: #64482b; --f: "Aref Ruqaa"; --s: 1.16; --x: var(--grain); }
+[data-cat="cars"], [data-sec="cars"] { --m: #39424c; --t: #eef2f5; --k: #b3c0cc; --f: "Changa"; --x: linear-gradient(160deg, rgba(255, 255, 255, .08), transparent 45%); }
+[data-cat="travel"], [data-sec="travel"] { --m: #bccdd6; --t: #1f3442; --k: #47606f; --f: "Rubik"; --x: linear-gradient(200deg, rgba(255, 255, 255, .35), transparent 45%); }
 [data-cat="old"], [data-sec="old"] { --m: #ddccac; --t: #3a2b20; --k: #75604a; --f: "Lalezar"; --s: 1.16; --x: repeating-linear-gradient(rgba(58, 43, 32, .05) 0 1px, transparent 1px 4px); --bars: linear-gradient(180deg, #a9553f 0 25%, #c08650 0 50%, #cfb06a 0 75%, #5d8a80 0); }
 [data-cat="mystery"], [data-sec="mystery"] { --m: #cdb98c; --t: #2a241a; --k: #665638; --f: "IBM Plex Sans Arabic"; --x: var(--grain); }
 [data-cat="survive"], [data-sec="survive"] { --m: #44505e; --t: #eef2f6; --k: #b7c4d1; --f: "Alexandria"; --x: linear-gradient(180deg, rgba(220, 232, 245, .14), transparent 46%); }

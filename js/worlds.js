@@ -3,6 +3,7 @@
 //   en    its name in its own lettering, for the cards on the section pages
 //   at    where the scene's subject stands, 0 (left) to 1 (right): phones centre on it, wide screens put the
 //         panel on the other side of it
+//   push  how far wide screens move the scene aside (a share of its width), when "at" alone leaves part of the subject behind the panel
 //   up    how far (% of the screen's height) the scene rises on phones when the panel is tall, so the face clears it
 //   dark  the material is dark, with light ink
 //   ar/la the Arabic and Latin typefaces (Google Fonts), loaded when the game opens
@@ -90,6 +91,8 @@ export const WORLDS = {
   whatif:   { en: "WHAT IF", at: .36, up: 3, dark: 1, doc: "poster", move: "rise", ar: "Baloo+Bhaijaan+2:wght@800", la: "Righteous", hit: "DREAM BIG", miss: "WAKE UP" },
   ours:     { en: "MAJLIS", at: .6, up: 3, doc: "poster", move: "rise", ar: "El+Messiri:wght@700", la: "Cinzel:wght@700", hit: "WELCOME", miss: "NOT TODAY" },
   villain:  { en: "THE LAIR", at: .5, up: 3, dark: 1, doc: "poster", move: "flicker", ar: "Changa:wght@800", la: "Creepster", hit: "MUAHAHA", miss: "FOILED" },
+  cars:     { en: "FULL THROTTLE", at: .54, push: .29, up: 3, dark: 1, doc: "poster", move: "slide", ar: "Changa:wght@800", la: "Racing+Sans+One", hit: "POLE POSITION", miss: "STALLED" },
+  travel:   { en: "BOARDING PASS", at: .46, up: 3, doc: "poster", move: "slide", ar: "Rubik:wght@800", la: "Space+Mono:wght@700", hit: "CLEARED FOR TAKEOFF", miss: "FLIGHT DELAYED" },
   arab:     { en: "ARAB HISTORY", at: .62, up: 3, doc: "poster", move: "unroll", ar: "Scheherazade+New:wght@700", la: "IM+Fell+English+SC", hit: "أحسنت", miss: "ضاع الأثر" },
 };
 
@@ -124,6 +127,6 @@ export const cardAt = id => Math.round(Math.min(1, Math.max(0, ((WORLDS[id]?.at 
 export function framing(id) {
   const at = WORLDS[id]?.at ?? .5, side = at < .44 ? "right" : "left";
   const pos = Math.round(Math.min(1, Math.max(0, (at * 1500 - 195) / 1110)) * 100);
-  const shift = side === "left" ? Math.max(0, .73 - at) : Math.min(0, .27 - at);
+  const shift = WORLDS[id]?.push ?? (side === "left" ? Math.max(0, .73 - at) : Math.min(0, .27 - at));
   return { pos, side, shift: Math.round(shift * 100), up: -(WORLDS[id]?.up ?? 0) };
 }

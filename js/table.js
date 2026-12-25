@@ -22,7 +22,7 @@ const $ = s => C.app.querySelector(s), $$ = s => [...C.app.querySelectorAll(s)];
 const attr = id => `data-world="${id}"${WORLDS[id]?.dark ? " data-dark" : ""}`;
 const btn = (id, label, cls = "") => `<button class="btn lg ${cls}" id="${id}" type="button">${label}${cls.includes("ghost") ? "" : ICONS.forward}</button>`;
 export const canOnline = () => secureOK && !!globalThis.mqtt;
-const WORKS = ["anime", "series", "movies", "games", "sports", "places", "food", "nature", "tech", "history"];
+const WORKS = ["anime", "series", "movies", "games", "sports", "places", "food", "nature", "tech", "history", "cars", "travel"];
 
 // ---------- The games ----------
 export const SHOW = {

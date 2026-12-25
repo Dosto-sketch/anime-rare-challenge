@@ -98,6 +98,8 @@ body[data-game="old"] { --accent: #ffb35c; }
 body[data-game="crime"] { --accent: #ffc24b; }
 body[data-game="survive"] { --accent: #ff9a4d; }
 body[data-game="villain"] { --accent: #a6f03c; }
+body[data-game="cars"] { --accent: #8fb8ff; }
+body[data-game="travel"] { --accent: #ffb27a; }
 body[data-game="whatif"] { --accent: #b79cff; }
 body[data-game="ours"] { --accent: #e8c07a; }
 body[data-game="spl"] { --accent: #35cf88; }
@@ -136,6 +138,8 @@ body[data-game] { --accent-ink: #111214; }
 .game-card[data-id="crime"] { --c: #ffc24b; }
 .game-card[data-id="survive"] { --c: #ff9a4d; }
 .game-card[data-id="villain"] { --c: #a6f03c; }
+.game-card[data-id="cars"] { --c: #8fb8ff; }
+.game-card[data-id="travel"] { --c: #ffb27a; }
 .game-card[data-id="whatif"] { --c: #b79cff; }
 .game-card[data-id="ours"] { --c: #e8c07a; }
 .game-card[data-id="hotd"] { --c: #e8574d; }
@@ -795,6 +799,8 @@ html.lenis body {
 [data-cat="mystery"] { --c: #ff6b61; --at: 50% 50%; }
 [data-cat="survive"] { --c: #ff9a4d; --at: 76% 60%; }
 [data-cat="villain"] { --c: #a6f03c; --at: 12% 40%; }
+[data-cat="cars"]    { --c: #8fb8ff; --at: 50% 50%; }
+[data-cat="travel"]  { --c: #ffb27a; --at: 45% 50%; }
 [data-cat="whatif"]  { --c: #a9d4ff; --at: 66% 30%; }
 [data-cat="ours"]    { --c: #ffbd80; --at: 42% 50%; }
 .cat-tile:nth-child(-n + 6) { grid-column: span 4; }
