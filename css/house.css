@@ -29,7 +29,6 @@ body:is([data-game="hub"], [data-game="teams"], [data-game="page"]) :is(.icon-bt
 body[data-game="teams"] .sheet .host.host { background: var(--block); }
 body[data-game="teams"] .tm-cell b { color: color-mix(in srgb, var(--accent) 50%, #fff); }
 .hub .cat-tile:focus-visible, .hub .game-card:focus-visible { outline-color: var(--ink); }
-.hub .cat-tile[data-cat="places"] { outline-color: var(--g); }
 .hub .front h1 { font-family: var(--gf), var(--f-display); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 body[data-game] #nav-back.icon-btn { display: grid; visibility: visible; }
@@ -95,13 +94,6 @@ body:has(.launch) footer { margin: 0; padding: 6px 0 14px; border: 0; }
 .steps { list-style: none; counter-reset: s; margin: 6px 0 4px; padding: 0; display: grid; gap: 9px; }
 .steps li { counter-increment: s; display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 11px; align-items: center; font-size: 1.08rem; line-height: 1.55; }
 .steps li::before { content: counter(s); width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-weight: 700; font-size: .95rem; }
-.hub .cat-tiles:not(:has(> :nth-child(11))) { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-.hub .games.mf { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
-.hub .mf-card.mf-card { aspect-ratio: auto; border-radius: 10px; overflow: hidden; }
-.mf-card .gc-art.gc-art { flex: none; height: auto; aspect-ratio: 16 / 9; }
-.mf-card .gc-body.gc-body { flex: 1; padding: 14px 16px 18px; justify-content: flex-start; gap: 8px; }
-.mf-card .gc-name { font-size: calc(var(--fs, 1) * 1.5rem); -webkit-line-clamp: 3; }
-.mf-card .gc-how { font-size: .95rem; line-height: 1.6; }
 
 /* ---------- Playing: on the world's own paper ---------- */
 .party h1 { font-size: calc(var(--fs, 1) * clamp(1.8rem, 5vw, 2.8rem)) !important; line-height: 1.45; overflow-wrap: break-word; }
@@ -193,8 +185,6 @@ body.held :is(footer) { display: none; }
 
 @media (prefers-reduced-motion: reduce) { .stage__o img, .stage__t, .rl img, .lens img, .vs-bar i, .fuse img { animation: none !important; transition: none; } }
 @media (max-width: 1100px) {
-  .hub .games.mf { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .hub .cat-tiles:not(:has(> :nth-child(11))) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 900px) {
   .stage { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; gap: 6px; } .stage__o { order: 0; height: min(38dvh, 440px); } .stage__o img { max-height: min(38dvh, 440px); }
@@ -204,8 +194,6 @@ body.held :is(footer) { display: none; }
 }
 @media (max-width: 560px) {
   .rl { font-size: .84rem; } .rl img { width: 48px; height: 48px; } .stage__t .lead { font-size: 1.02rem; } .stage__go .btn { padding-inline: 18px; }
-  .hub .games.mf { grid-template-columns: minmax(0, 1fr); }
-  .hub .cat-tiles:not(:has(> :nth-child(11))) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .names__in { grid-template-columns: 1fr 1fr; } .segs { grid-auto-flow: row; } .segs:not(:has(> :nth-child(3))) { grid-auto-flow: column; }
   .next { grid-template-columns: 118px minmax(0, 1fr); } .next .cut { height: 130px; } .picker { grid-template-columns: 1fr 1fr; gap: 10px; }
   .chips { flex-wrap: nowrap; overflow-x: auto; margin-inline: -16px; padding-inline: 16px; scrollbar-width: none; } .chipb { flex: none; }
@@ -229,3 +217,53 @@ body[data-game="teams"] .sheet .tm-cell b { color: color-mix(in srgb, var(--acce
 .plainp.plainp .paper .pick.on, .plainp.plainp .paper .pick[aria-pressed="true"] { background: var(--t); color: var(--m); }
 .peek { white-space: nowrap; justify-self: center; min-height: 46px; padding: 8px 16px; border: 0; border-radius: 10px; background: var(--block); color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .peek.on { background: var(--accent); color: var(--accent-ink); font-weight: 800; } .peek:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+/* ---------- The ways in: every game makes its sections of its own stuff. A work's own look starts once you enter it. ---------- */
+.hub .cat-tiles.cat-tiles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 34px 24px; }
+.hub .cat-tiles:has(> :nth-child(16)) { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.hub .cat-tiles:has(> :nth-child(6):last-child) { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.door { position: relative; display: flex; flex-direction: column; align-items: center; gap: 12px; min-width: 0; padding: 0; border: 0; background: none; color: var(--gi); font: inherit; text-align: center; cursor: pointer; transition: transform .28s cubic-bezier(.2, .8, .2, 1); }
+.door__p { position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; } .door__p img { width: 100%; height: 100%; display: block; object-fit: cover; }
+.door__b { position: relative; display: grid; gap: 2px; min-width: 0; max-width: 100%; } .door b { font-size: clamp(1.08rem, 1.5vw, 1.32rem); font-weight: 800; line-height: 1.45; text-wrap: balance; } .door small { font-size: .92rem; font-weight: 600; }
+.door:active { transform: scale(.97); } .door:focus-visible { outline: 3px solid var(--gi); outline-offset: 6px; border-radius: 12px; }
+@media (hover: hover) { .door:hover { transform: translateY(-6px); } }
+/* rarity: river stones, and the one you reach for lights up like the gem */
+[data-mode="rare"] .door__p { aspect-ratio: 1.18; border-radius: 47% 53% 56% 44% / 56% 48% 52% 44%; overflow: hidden; box-shadow: inset 0 0 0 7px #7d857f, 0 14px 18px -6px rgba(34, 48, 28, .5); background: #7d857f; padding: 7px; box-sizing: border-box; transition: box-shadow .3s, background-color .3s; }
+[data-mode="rare"] .door__p img { border-radius: inherit; } [data-mode="rare"] .door:nth-child(3n + 2) .door__p { border-radius: 55% 45% 46% 54% / 47% 57% 43% 53%; background: #6d7570; box-shadow: inset 0 0 0 7px #6d7570, 0 14px 18px -6px rgba(34, 48, 28, .5); } [data-mode="rare"] .door:nth-child(3n) .door__p { border-radius: 50% 50% 42% 58% / 58% 50% 50% 42%; background: #8b918b; box-shadow: inset 0 0 0 7px #8b918b, 0 14px 18px -6px rgba(34, 48, 28, .5); }
+[data-mode="rare"] .door:is(:hover, :focus-visible) .door__p { background: #d98f1f; box-shadow: inset 0 0 0 7px #d98f1f, 0 14px 22px -6px rgba(120, 70, 5, .6); }
+/* mafia: secret role cards */
+[data-mode="mafia"] .door { gap: 0; padding: 11px; border-radius: 14px; background: #4d1713; color: #f6e2d3; box-shadow: inset 0 0 0 5px #4d1713, inset 0 0 0 6.5px rgba(246, 226, 211, .45), 0 14px 22px -6px rgba(67, 23, 19, .55); }
+[data-mode="mafia"] .door__p { aspect-ratio: 1.05; } [data-mode="mafia"] .door__p img { border-radius: 7px 7px 0 0; filter: saturate(.8); } [data-mode="mafia"] .door__b { flex: 1; align-content: center; padding: 14px 6px 10px; } [data-mode="mafia"] .door small { order: -1; color: #e9b8a0; }
+[data-mode="mafia"] .door:nth-child(odd) { rotate: -1.2deg; } [data-mode="mafia"] .door:nth-child(even) { rotate: 1deg; } [data-mode="mafia"] .door:is(:hover, :focus-visible) { background: #9c1b22; box-shadow: inset 0 0 0 5px #9c1b22, inset 0 0 0 6.5px rgba(246, 226, 211, .6), 0 20px 26px -6px rgba(67, 23, 19, .6); }
+/* the outsider: all of them the same white coat, until one turns out to be a duck */
+[data-mode="out"] .door { gap: 0; padding: 10px 10px 16px; border-radius: 50% 50% 26px 26px / 37% 37% 26px 26px; background: #f5f7fb; box-shadow: inset 0 0 0 5px #24314b, 0 14px 20px -6px rgba(30, 44, 69, .4); }
+[data-mode="out"] .door__p { aspect-ratio: .98; } [data-mode="out"] .door__p img { border-radius: 50% 50% 14px 14px / 49% 49% 14px 14px; } [data-mode="out"] .door__b { padding: 12px 6px 4px; }
+[data-mode="out"] .door:is(:hover, :focus-visible) { background: #dcb98a; box-shadow: inset 0 0 0 5px #5d3f22, 0 20px 24px -6px rgba(30, 44, 69, .45); color: #38230f; }
+/* who am I: the note on your forehead */
+[data-mode="who"] .door { gap: 0; padding: 14px 14px 18px; background: linear-gradient(178deg, #ecd569, #f5e384 22%, #f1dc74); color: #3d3108; border-radius: 2px 2px 26px 2px / 2px 2px 12px 2px; box-shadow: 0 16px 18px -10px rgba(29, 53, 48, .55); }
+[data-mode="who"] .door__p img { border-radius: 2px; } [data-mode="who"] .door__b { padding-top: 13px; } [data-mode="who"] .door b { font-family: "Playpen Sans Arabic", "Alexandria"; }
+[data-mode="who"] .door:nth-child(3n + 1) { rotate: -1.8deg; } [data-mode="who"] .door:nth-child(3n) { rotate: 1.6deg; } [data-mode="who"] .door:nth-child(4n) { background: linear-gradient(178deg, #e9b98c, #f3caa1 22%, #eec196); }
+/* the bomb: round, black, with a fuse that catches when you reach for it */
+[data-mode="bomb"] .door { padding-top: 26px; } [data-mode="bomb"] .door__p { aspect-ratio: 1; width: 94%; border-radius: 50%; padding: 13px; box-sizing: border-box; background: radial-gradient(circle at 32% 24%, #6a6664, #262322 42%, #0f0d0d); box-shadow: 0 18px 18px -8px rgba(59, 28, 12, .6); } [data-mode="bomb"] .door__p img { border-radius: 50%; }
+[data-mode="bomb"] .door__p::before { content: ""; position: absolute; z-index: -1; left: 50%; top: -9px; width: 40px; height: 22px; margin-left: -20px; border-radius: 6px 6px 0 0; background: linear-gradient(90deg, #0f0d0d, #4d4846 35%, #161313); }
+[data-mode="bomb"] .door__p::after { content: ""; position: absolute; left: 50%; top: -27px; width: 26px; height: 22px; border: solid #8a6238; border-width: 6px 0 0 6px; border-radius: 26px 0 0 0; box-sizing: border-box; } [data-mode="bomb"] .door::after { content: ""; position: absolute; top: -8px; left: calc(50% + 16px); width: 24px; height: 24px; border-radius: 50%; background: radial-gradient(circle, #fff3c4 0 22%, #ffb52e 42%, rgba(226, 84, 12, .75) 62%, transparent 72%); opacity: 0; transform: scale(.3); transition: opacity .2s, transform .3s; } [data-mode="bomb"] .door:is(:hover, :focus-visible)::after { opacity: 1; transform: none; }
+/* the lie: the puppet's wood */
+[data-mode="fib"] .door { gap: 0; padding: 14px 14px 12px; border-radius: 10px; color: #3a230c; background: repeating-linear-gradient(2deg, rgba(120, 74, 28, .16) 0 2px, transparent 2px 9px, rgba(120, 74, 28, .1) 9px 10px, transparent 10px 17px), linear-gradient(#dfb27a, #cf9c5f); box-shadow: inset 0 2px 0 rgba(255, 240, 210, .6), inset 0 -5px 0 #a87339, 0 16px 20px -8px rgba(53, 48, 15, .55); }
+[data-mode="fib"] .door__p { aspect-ratio: 16 / 11; } [data-mode="fib"] .door__p img { border-radius: 5px; box-shadow: 0 0 0 3px #8d5d2b; } [data-mode="fib"] .door__b { padding: 12px 4px 8px; }
+[data-mode="fib"] .door:is(:hover, :focus-visible) { box-shadow: inset 0 2px 0 rgba(255, 240, 210, .6), inset 0 -5px 0 #2f6a34, 0 22px 26px -8px rgba(53, 48, 15, .6); }
+/* the auction: lots in gilded frames, each with its plate */
+[data-mode="bid"] .door { gap: 16px; } [data-mode="bid"] .door__p { aspect-ratio: 1.12; padding: 15px; box-sizing: border-box; background: linear-gradient(135deg, #e6c878, #a87a2c 30%, #e2c270 52%, #94681f 78%, #d9b862); box-shadow: inset 0 0 0 2px #8a6120, inset 0 0 0 11px rgba(255, 240, 190, .16), inset 0 0 0 13px #7b551b, 0 18px 22px -8px rgba(54, 32, 15, .6); }
+[data-mode="bid"] .door__b { padding: 8px 18px; min-width: 62%; box-sizing: border-box; border-radius: 4px; background: linear-gradient(#e9cf8b, #c9a453); color: #36200f; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), 0 4px 7px rgba(54, 32, 15, .35); }
+/* draw it: sheets from the sketchbook; the pencil turns to colour as you reach */
+[data-mode="draw"] .door { gap: 0; padding: 30px 14px 16px; background: radial-gradient(circle at 50% 13px, #7a5f86 0 4.5px, transparent 5.5px) 50% 0 / 25px 100% repeat-x, #fbf7ec; border-radius: 3px; color: #2c2630; box-shadow: 0 16px 20px -9px rgba(55, 32, 63, .5); } [data-mode="draw"] .door__p { aspect-ratio: 1.15; } [data-mode="draw"] .door__p img { filter: grayscale(1) contrast(1.12) brightness(1.08); border: 2.5px solid #3b3440; border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px; box-sizing: border-box; transition: filter .35s; }
+[data-mode="draw"] .door:is(:hover, :focus-visible) .door__p img { filter: none; } [data-mode="draw"] .door__b { padding-top: 13px; } [data-mode="draw"] .door b { font-family: "Playpen Sans Arabic", "Alexandria"; } [data-mode="draw"] .door:nth-child(even) { rotate: 1.2deg; } [data-mode="draw"] .door:nth-child(odd) { rotate: -1deg; }
+/* who is more famous: a pan of the scale, hung by its chains; it sinks when you put your hand on it */
+[data-mode="fame"] .door__p { aspect-ratio: 1; padding-top: 34%; box-sizing: border-box; } [data-mode="fame"] .door__p::before { content: ""; position: absolute; inset: 0 3% 62%; background: linear-gradient(to top left, transparent calc(50% - 1.6px), #94702c calc(50% - 1.6px) calc(50% + 1.6px), transparent calc(50% + 1.6px)) 0 0 / 50% 100% no-repeat, linear-gradient(to top right, transparent calc(50% - 1.6px), #94702c calc(50% - 1.6px) calc(50% + 1.6px), transparent calc(50% + 1.6px)) 100% 0 / 50% 100% no-repeat; }
+[data-mode="fame"] .door__p::after { content: ""; position: absolute; top: -7px; left: 50%; width: 15px; height: 15px; margin-left: -7.5px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #f4dfa0, #94702c); } [data-mode="fame"] .door__p img { border-radius: 10px 10px 50% 50% / 10px 10px 78% 78%; border: 6px solid #b48b3a; border-top-width: 9px; box-sizing: border-box; box-shadow: 0 16px 16px -8px rgba(23, 50, 60, .5); }
+@media (hover: hover) { [data-mode="fame"] .door:hover { transform: translateY(9px); } }
+/* close-up: a magnifier over each; it backs off as you reach */
+[data-mode="pic"] .door__p { aspect-ratio: 1; width: 74%; } [data-mode="pic"] .door__p::before { content: ""; position: absolute; z-index: -1; width: 17%; height: 34%; right: 1%; bottom: -7%; border-radius: 8px 8px 14px 14px; background: linear-gradient(90deg, #2b120a, #7a3d22 40%, #35170d); transform: rotate(-45deg); transform-origin: 50% 0; }
+[data-mode="pic"] .door__p { border-radius: 50%; } [data-mode="pic"] .door__p img { border-radius: 50%; border: 11px solid #4b2114; box-sizing: border-box; box-shadow: 0 16px 20px -8px rgba(42, 48, 18, .6); transition: object-view-box .5s cubic-bezier(.2, .8, .2, 1); object-view-box: inset(30% 32% 30% 32%); } [data-mode="pic"] .door:is(:hover, :focus-visible) .door__p img { object-view-box: inset(0); } [data-mode="pic"] .door__b { margin-top: 8px; }
+@media (max-width: 1100px) { .hub .cat-tiles.cat-tiles, .hub .cat-tiles:is(:has(> :nth-child(16)), :has(> :nth-child(6):last-child)) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .hub .cat-tiles.cat-tiles, .hub .cat-tiles:is(:has(> :nth-child(16)), :has(> :nth-child(6):last-child)) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; } .door b { font-size: 1.06rem; } [data-mode="mafia"] .door { padding: 9px; } [data-mode="bid"] .door__b { padding: 7px 10px; min-width: 76%; } }
+@media (prefers-reduced-motion: reduce) { .door, .door * { transition: none !important; } }

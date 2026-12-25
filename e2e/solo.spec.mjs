@@ -5,9 +5,9 @@ test("the game list shows every game, with a clean console", async ({ page }) =>
   const errors = watchErrors(page);
   await page.goto("/");
   await openMode(page, "rare");
-  await expect(page.locator(".cat-tile")).toHaveCount(CATS.length);
+  await expect(page.locator(".door")).toHaveCount(CATS.length);
   for (const [cat] of CATS) {
-    await page.locator(`.cat-tile[data-cat=${cat}]`).click();
+    await page.locator(`.door[data-cat=${cat}]`).click();
     const games = Object.values(GAMES).filter(g => g.cat === cat);
     await expect(page.locator(".game-card")).toHaveCount(games.length);
     for (const g of games) await expect(page.locator(`.game-card[data-id=${g.id}]`)).toContainText(g.name);
@@ -71,14 +71,14 @@ test("a profile: name and picture are kept on this device and land on the winner
   await page.locator("#nav-me").click();
   await expect(page.locator("#pf-back")).toBeInViewport(); // back is at the top
   await page.locator("#pf-back").click();
-  await expect(page.locator(".cat-tile").first()).toBeVisible();
+  await expect(page.locator(".door").first()).toBeVisible();
   await page.locator("#nav-me").click();
   await page.fill("#pf-name", "  Luffy   D  ");
   await page.setInputFiles("#pf-file", { name: "me.png", mimeType: "image/png", buffer: DOT });
   await expect(page.locator("#pf-pic img")).toHaveAttribute("src", /^data:image\/jpeg;base64,/);
   await expect(page.locator("#pf-save")).toBeInViewport(); // right under the name: no scrolling to save
   await page.locator("#pf-save").click();
-  await expect(page.locator(".cat-tile").first()).toBeVisible();
+  await expect(page.locator(".door").first()).toBeVisible();
 
   await page.reload();
   await expect(page.locator("#nav-me")).toHaveAttribute("title", /Luffy D$/);

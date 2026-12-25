@@ -26,7 +26,7 @@ test("drawing on one phone: the word is hidden from the others and shows only wh
   const errors = watchErrors(page);
   await page.goto("/");
   await openMode(page, "draw");
-  await page.locator(".mf-card").first().click();
+  await page.locator(".door").first().click();
   await page.locator("#where [data-v=one]").click();
   await page.locator("#go").click();
   await page.locator("#mine").click();

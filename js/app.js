@@ -199,34 +199,27 @@ function launchScreen() {
 const heroHTML = (m, go) => `<section class="hub-hero front"><div class="front__txt"><h1>${m.name}</h1><ol class="steps">${m.steps.map(s => `<li>${s}</li>`).join("")}</ol><div class="front-go">${go}</div></div>
       <img class="cut front__o" src="img/cover/${MODE}.webp" alt=""></section>`;
 // A game's own page: how it goes, a quick start, then its themes.
-const worldCard = (id, i, name, big, how) => `
-      <button class="game-card obj mf-card" data-id="${id}" data-world="${id}" style="--i:${i};--at:${cardAt(id)}%" type="button">
-        <img class="gc-art" src="img/bg/${id}-th.jpg" srcset="img/bg/${id}-th.jpg 720w, img/bg/${id}-md.jpg 1280w" sizes="(min-width: 1000px) 420px, 100vw" alt=""${i > 5 ? ` loading="lazy"` : ""}>
-        <span class="gc-body">${name ? `<span class="gc-tags"><span class="gc-meta">${name}</span></span>` : ""}<span class="gc-name">${big}</span>${how ? `<span class="gc-how">${how}</span>` : ""}</span>
-      </button>`;
 function gamePage() {
   const m = MODES[MODE], all = Object.values(GAMES), byCat = !["mafia", "fib", "draw"].includes(MODE);
   const cards = byCat ? `<div class="cat-tiles">${CATS.filter(c => catsOf(MODE).includes(c[0])).map((c, i) => tileHTML(c, i, all)).join("")}</div>`
-    : `<div class="games mf">${MODE === "mafia" ? THEMES.map((t, i) => worldCard(t.id, i, t.name, t.ask, t.how)).join("") : themesOf(MODE).map((id, i) => worldCard(id, i, "", themeName(MODE, id), "")).join("")}</div>`;
+    : `<div class="cat-tiles">${themesOf(MODE).map((id, i) => { const t = MODE === "mafia" && THEMES.find(x => x.id === id); return doorHTML(`img/bg/${id}-th.jpg`, t ? t.ask : themeName(MODE, id), t ? t.name : "", i, `data-id="${id}"`); }).join("")}</div>`;
   app.innerHTML = `<div class="hub">${heroHTML(m, `<button class="btn lg" id="hub-play" type="button"><span>أي ثيم، يلا<small>${m.who}</small></span>${ICONS.forward}</button>`)}
     <section class="cat"><h2 class="cat-title">${byCat ? "اختر القسم" : "اختر الثيم"}</h2>${cards}</section>
     ${installHTML()}</div>`;
   bindInstall(app);
   loadSectionFaces();
   app.querySelector("#hub-play").onclick = e => enter(e, () => { const t = themesOf(MODE); openPlay(t[Math.floor(Math.random() * t.length)]); });
-  if (!byCat) loadCardFaces(themesOf(MODE).map(id => ({ id, name: MODE === "mafia" ? THEMES.find(t => t.id === id).ask : themeName(MODE, id) })));
-  app.querySelectorAll(".mf-card").forEach(b => b.onclick = e => enter(e, () => openPlay(b.dataset.id)));
-  app.querySelectorAll(".cat-tile").forEach(b => b.onclick = e => enter(e, () => MODE === "pic" ? openPlay(b.dataset.cat) : catScreen(b.dataset.cat)));
+  app.querySelectorAll(".door[data-id]").forEach(b => b.onclick = e => enter(e, () => openPlay(b.dataset.id)));
+  app.querySelectorAll(".door[data-cat]").forEach(b => b.onclick = e => enter(e, () => MODE === "pic" ? openPlay(b.dataset.cat) : catScreen(b.dataset.cat)));
 }
 function openPlay(id) {
   lastCat = ["mafia", "fib", "draw", "pic"].includes(MODE) ? null : GAMES[id].cat; loadSectionFaces();
   startScreen(MODE, id, MODE === "fame" ? () => fameStart(id) : MODE === "pic" ? () => picStart(id) : null);
 }
-const tileHTML = ([cat, label], i, all) => `
-      <button class="cat-tile" data-cat="${cat}" style="--i:${i}" type="button">
-        <img class="ct-art" src="img/cat/${cat}.jpg?v=3" alt="">
-        <span class="ct-body"><span class="ct-name">${label}</span><span class="ct-count">${MODE === "pic" ? "7 صور" : themes(all.filter(g => g.cat === cat).length)}</span></span>
-      </button>`;
+// A way into a section or a theme, made of the game's own material (house.css, .door): a stone, a role card, a sticky note...
+const doorHTML = (img, name, small, i, data) => `
+      <button class="door" ${data} style="--i:${i}" type="button"><span class="door__p"><img src="${img}" alt=""${i > 9 ? ` loading="lazy"` : ""}></span><span class="door__b"><b>${name}</b>${small ? `<small>${small}</small>` : ""}</span></button>`;
+const tileHTML = ([cat, label], i, all) => doorHTML(`img/cat/${cat}.jpg?v=3`, label, MODE === "pic" ? "7 صور" : themes(all.filter(g => g.cat === cat).length), i, `data-cat="${cat}"`);
 function hubScreen() {
   stopTimer(); leaveOnline(); leaveTeams(); S = null; screen = "hub"; lastCat = null;
   toTop();
@@ -254,7 +247,7 @@ function hubScreen() {
     e.currentTarget.disabled = true; // the questions may take a moment to load
     await selectGame(quick.id); setup.mode = "solo"; start();
   };
-  app.querySelectorAll(".cat-tile").forEach(b => {
+  app.querySelectorAll(".door[data-cat]").forEach(b => {
     b.onclick = e => enter(e, () => catScreen(b.dataset.cat));
     const first = all.find(g => g.cat === b.dataset.cat);
     const show = () => first && showScene(first.id);
