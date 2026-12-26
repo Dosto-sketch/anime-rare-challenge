@@ -41,7 +41,28 @@ const qKey = (gameId, q) => `q-${gameId}-${h(q)}`;
 const aKey = (gameId, q, ans) => `a-${gameId}-${h(q)}-${h(ans)}`;
 let pending = Promise.resolve(); // the last answer being counted: read after it lands, so it shows
 export const ANS_NS = DEV ? "oddo-quiz-dev" : NS; // testing from a dev machine never touches the real counts
-const info = key => fetch(`${API}/info/${ANS_NS}/${key}`, { mode: "cors" }).then(r => r.ok ? r.json() : null).then(j => Math.max(0, +(j && j.value) || 0)).catch(() => null);
+// The service allows about 30 requests in 3 seconds from one address, and a gathering shares one. So a question costs a single
+// request until enough people have played it to matter, and once the service says "too many" we leave it alone for a while.
+export const ENOUGH = 15, MOST = 60, REST = 60000; // plays before the picks are read; answers worth reading; pause after a refusal (ms)
+let restUntil = 0;
+const info = async key => {
+  if (Date.now() < restUntil) return null;
+  try {
+    const r = await fetch(`${API}/info/${ANS_NS}/${key}`, { mode: "cors" });
+    if (r.status === 429) restUntil = Date.now() + REST;
+    return r.ok ? Math.max(0, +(await r.json())?.value || 0) : null;
+  } catch { return null; }
+};
+// Every key's number, a few at a time; null as soon as one is refused (a half-read list would be wrong).
+async function readAll(keys) {
+  const vals = [];
+  for (let i = 0; i < keys.length; i += 4) {
+    if (i) await new Promise(r => setTimeout(r, 500));
+    vals.push(...await Promise.all(keys.slice(i, i + 4).map(info)));
+    if (vals.includes(null)) return null;
+  }
+  return vals;
+}
 
 // One player answered a question: count the answer they gave (or only the question, for a miss or a skip).
 export function countAnswer(gameId, q, ans) {
@@ -49,26 +70,19 @@ export function countAnswer(gameId, q, ans) {
   const hitA = key => fetch(`${API}/hit/${ANS_NS}/${key}`, { mode: "cors", keepalive: true }).catch(() => {});
   pending = Promise.all([hitA(qKey(gameId, q)), ans && hitA(aKey(gameId, q, ans))]);
 }
-// The counts for a question: { total, per: Map(answer -> count) }; null when unavailable.
+// The counts for a question: { total, per: Map(answer -> count), or null while too few have played it }; null when unavailable.
 export async function readAnswers(gameId, q, answers) {
   if (!live()) return null;
   await Promise.race([pending, new Promise(r => setTimeout(r, 3000))]);
-  const keys = [qKey(gameId, q), ...answers.map(a => aKey(gameId, q, a))], vals = [];
-  for (let i = 0; i < keys.length; i += 4) {
-    vals.push(...await Promise.all(keys.slice(i, i + 4).map(info)));
-    if (i + 4 < keys.length) await new Promise(r => setTimeout(r, 200));
-  }
-  if (vals[0] === null) return null;
-  return { total: vals[0], per: new Map(answers.map((a, i) => [a, vals[i + 1] ?? 0])) };
+  const total = await info(qKey(gameId, q));
+  if (total === null) return null;
+  const vals = total >= ENOUGH && answers.length <= MOST ? await readAll(answers.map(a => aKey(gameId, q, a))) : null;
+  return { total, per: vals && new Map(answers.map((a, i) => [a, vals[i]])) };
 }
 
-// Real picks per answer right now, for scoring (no waiting on this player's own answer); null when unavailable.
+// Real picks per answer right now, for scoring (no waiting on this player's own answer); null when unavailable or too few to matter.
 export async function readCounts(gameId, q, answers) {
-  if (!live()) return null;
-  const keys = answers.map(a => aKey(gameId, q, a)), vals = [];
-  for (let i = 0; i < keys.length; i += 4) {
-    vals.push(...await Promise.all(keys.slice(i, i + 4).map(info)));
-    if (i + 4 < keys.length) await new Promise(r => setTimeout(r, 200));
-  }
-  return vals.some(v => v === null) ? null : vals;
+  if (!live() || answers.length > MOST) return null;
+  const total = await info(qKey(gameId, q));
+  return total >= ENOUGH ? readAll(answers.map(a => aKey(gameId, q, a))) : null;
 }

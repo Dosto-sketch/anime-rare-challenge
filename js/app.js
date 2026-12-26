@@ -1300,9 +1300,9 @@ async function showRealPicks(Q) {
   const res = await readAnswers(G.id, Q.q, Q.a.map(a => a[1]));
   if (!res || !board?.isConnected) return;
   const head = app.querySelector("#real-total");
-  head.innerHTML = res.total ? `جاوب على هالسؤال <b>${numAr(res.total)}</b> لاعب في الموقع. كم واحد اختار كل إجابة:` : "أنت أول من يجاوب على هالسؤال في الموقع.";
+  head.innerHTML = res.total ? `جاوب على هالسؤال <b>${numAr(res.total)}</b> لاعب في الموقع${res.per ? ". كم واحد اختار كل إجابة:" : "."}` : "أنت أول من يجاوب على هالسؤال في الموقع.";
   head.hidden = false;
-  if (!res.total) return;
+  if (!res.total || !res.per) return;
   board.querySelectorAll(".real[data-a]").forEach(el => {
     const n = res.per.get(el.dataset.a) || 0;
     el.textContent = n ? `اختارها ${numAr(n)}` : "ما أحد اختارها";
