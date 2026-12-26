@@ -29,3 +29,21 @@
 أليسنت;كورليس;لاينور;لاينا;إيما=Aemma Arryn/ايما ارين;ريا رويس=Lady Rhea Royce/ليدي ريا/رويس
 ? شخصًا مات في «آل التنين» قبل معركة روكس ريست
 فيسيريس;لوسيريس;لاينا;إيما;الأمير جاهايريس (ابن إيغون);هاروين=Ser Harwin Strong/هاروين سترونغ/هاروين سترونق;لايونيل;فيموند=Vaemond Velaryon/فيموند فيلاريون;اللورد لايمان بيزبري;الأخوان كارغيل;ريا رويس;جوفري لونماوث=Ser Joffrey Lonmouth/لونماوث;ملك الستيبستونز (مطعم السرطانات)=Craghas Drahar (the Crabfeeder)/كرابفيدر/كراب فيدر
+
+// 27 December: broad questions anyone who watched it can answer
+? شيئًا تعرفه عن رينيرا
+وريثة العرش=Heir to the throne/العرش/الوريثة/ملكة;تركب سيراكس=Rides Syrax/سيراكس/تنين;بنت فيسيريس=Viserys' daughter/أبوها فيسيريس;متزوجة ديمون=Married to Daemon/ديمون/زوجها عمها;قائدة السود=Leads the Blacks/السود;شعرها أبيض=White hair/شعر أبيض;كانت صديقة أليسنت=Was Alicent's friend/أليسنت;ابنها لوسيريس مات=Lost Lucerys/لوسيريس/مات ولدها;عيالها شعرهم أسود=Dark-haired sons/عيالها;تزوجت لينور=Married Laenor/لينور;من دراغونستون=From Dragonstone/دراغونستون;قوية=A strong woman/عنيدة;حاربت أخوها=Fought her brother/إيغون
+? شيئًا تعرفه عن أيموند
+عين وحدة=One eye/أعور/فقد عينه;يركب فاغار=Rides Vhagar/فاغار/فيغار/أكبر تنين;قتل لوسيريس=Killed Lucerys/لوسيريس;رقعة على عينه=An eye patch/الرقعة;أخو إيغون=Aegon's brother/إيغون;ولد أليسنت=Alicent's son/أليسنت;شعره طويل=Long hair/شعر أبيض;قاتل ماهر=A skilled fighter/قوي/سياف;حجر أزرق في عينه=A sapphire eye/زفير/ياقوت/حجر;حرق أخوه=Burned his brother;مخيف=Scary/شرير;صار وصي العرش=Became regent/الوصي;من الخضر=One of the Greens/الخضر
+? شيئًا تعرفه عن ديمون
+أخو الملك فيسيريس=Viserys' brother/أخو الملك/فيسيريس;يركب كراكسيس=Rides Caraxes/كراكسيس/تنين;متزوج رينيرا=Married to Rhaenyra/رينيرا;متهور=Reckless/مجنون/عصبي;مقاتل=A great fighter/قوي/محارب;الأمير المارق=The rogue prince/مارق;سيفه دارك سيستر=Dark Sister/السيف;قطع راس فيموند=Beheaded Vaemond/فيموند;حارب في الستيبستونز=Won the Stepstones/الستيبستونز;راح هارنهال=Went to Harrenhal/هارنهال;قائد حرس المدينة=City Watch commander/الحرس/المعاطف الذهبية;شعره أبيض=Silver hair;عم رينيرا=Rhaenyra's uncle/عمها
+? ابنًا أو ابنة لرينيرا أو أليسنت
+Aemond;Aegon II;Jacaerys;Lucerys;Helaena;Joffrey;Aegon III;Viserys II;Daeron;فيسينيا الصغيرة=Visenya (stillborn)/فيسينيا
+? شخصًا جلس في المجلس الصغير أو نصح الحاكم
+Otto;Corlys;Larys;Alicent;Lyonel;Criston Cole;Tyland Lannister;Lyman Beesbury;المايستر أورويل=Maester Orwyle/أورويل;المايستر ميلوس=Maester Mellos/ميلوس;Rhaenys;Mysaria;Daemon
+? مشهدًا أو شيئًا ما تنساه من آل التنين
+Death of Lucerys;Blood and Cheese;قطع راس فيموند=Vaemond's beheading/فيموند;آخر عشاء للملك=The last supper/العشاء/عشاء فيسيريس;دخول فيسيريس القاعة=Viserys walks to the throne/مشية فيسيريس/فيسيريس;أيموند يفقد عينه=Aemond loses his eye/عين أيموند;قتال التنانين=Dragon fights/التنانين/تنين;Aegon's coronation;رينيس تطلع بالتنين=Rhaenys bursts out/رينيس;وفاة أم رينيرا=Aemma's death/الولادة/إيما;زواج رينيرا وديمون=Rhaenyra weds Daemon/الزواج;ترويض التنانين=Claiming the dragons/ترويض فيرميثور;موت رينيس=Death of Rhaenys
+? فارسًا أو مقاتلًا في آل التنين
+Daemon;Criston Cole;Aemond;Harwin;Arryk & Erryk Cargyll;Corlys;Gwayne;Harrold Westerling;Joffrey Lonmouth;Steffon Darklyn;Willis Fell;Rickard Thorne;Lorent Marbrand;Cregan Stark
+? كلمة توصف فيها آل التنين
+تنانين=Dragons/تنين;حرب=War;خيانة=Betrayal/خيانات;دموي=Bloody/دم;سياسة=Politics/سياسي;عائلي=Family/عائلة;بطيء=Slow;فخم=Grand/ملحمي/أسطوري;صراع=Conflict/العرش;حزين=Sad/مأساوي;مؤامرات=Plots/مؤامرة;متوتر=Tense/توتر;خيالي=Fantasy;نار=Fire

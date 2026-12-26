@@ -21,3 +21,11 @@
 مدرسة كاراكورا=Karakura High School/المدرسة/الثانوية;متجر أوراهارا;عيادة كوروساكي=Kurosaki Clinic/العيادة/بيت ايتشيغو;غرفة إيتشيغو=Ichigo's room/خزانة ايتشيغو/غرفته;ضفة النهر=The riverbank/النهر;المقبرة=The cemetery/قبر ماساكي;شقة أوريهيمي=Orihime's apartment/بيت اوريهيمي;سطح المدرسة=The school roof/السطح
 ? شخصًا قاتل آيزن
 إيتشيغو;ياماموتو;أوراهارا;إيشين;يوروئيتشي;هيتسوغايا;كيوراكو;سوي فون;شينجي;كومامورا;جين;رينجي
+
+// 27 December: broad questions anyone who watched it can answer
+? شيئًا تعرفه عن إيتشيغو
+شعره برتقالي=Orange hair/برتقالي/شعره;شينيغامي بديل=Substitute soul reaper/شينيغامي;سيفه كبير=A huge sword/زانغيتسو/السيف;يشوف الأرواح=Sees ghosts/الأشباح/الأرواح;داخله هولو=A hollow inside/هولو;يحمي أصحابه=Protects his friends/أصحابه;طالب ثانوي=A high school student/طالب;أمه ماتت=Lost his mother/أمه;غيتسوغا تينشو=His getsuga/غيتسوغا;أبوه إيشين=Isshin's son/إيشين/أبوه;تزوج أوريهيمي=Married Orihime/أوريهيمي;مكشر=Always frowning/عبوس/عصبي;عنده دم كوينسي=Part Quincy/كوينسي;رقم 15=The number 15/15;قناع=His mask/القناع
+? شيئًا تعرفه عن روكيا
+شينيغامي=A soul reaper/شينيقامي;قصيرة=Short/قصر;أخت بياكويا=Byakuya's sister/بياكويا;قوتها الثلج=Ice power/الثلج/ثلج;عطت إيتشيغو قوتها=Gave Ichigo her power/إيتشيغو;رسمها سيئ=Draws badly/الرسم/رسمها;تحب الأرانب=Loves rabbits/أرنب/الأرانب;انحكم عليها بالإعدام=Sentenced to death/الإعدام;تزوجت رينجي=Married Renji/رينجي;شعرها أسود=Black hair/شعر أسود;سيفها أبيض=A white sword/السيف الأبيض;عاشت في دولاب إيتشيغو=Lived in Ichigo's closet/الدولاب;صارت قائدة=Became a captain/قائدة;قتلت كاين=Killed Kaien/كاين
+? شيئًا تعرفه عن كينباتشي زاراكي
+يحب القتال=Loves fighting/القتال;رقعة على عينه=An eye patch/الرقعة/عينه;قوي=Strong/قوته;أجراس في شعره=Bells in his hair/الأجراس/أجراس;ياتشيرو على كتفه=Carries Yachiru/ياتشيرو;ضخم=Huge/طويل;مجنون=Crazy/وحش;قائد الفرقة 11=Captain of squad 11/الفرقة 11/قائد;سيفه مكسر=A chipped sword/سيفه;شعره مرفوع=Spiky hair/شعره;قاتل إيتشيغو=Fought Ichigo/إيتشيغو;يضيع طريقه=Always lost/يضيع;ندبة في وجهه=A scar/الندبة;يضحك وهو يقاتل=Laughs in battle/ضحكته;هزم أونوهانا=Killed Unohana/أونوهانا

@@ -29,10 +29,9 @@ export function watchErrors(page) {
   return errors;
 }
 
-// The front shows one game at a time: pick it, then open its own page.
+// The front lists all ten games: a tap opens the game's own page.
 export async function openMode(page, k) {
-  await page.locator(`.rl[data-k=${k}]`).click();
-  await page.locator("#st-play").click();
+  await page.locator(`.gt[data-k=${k}]`).click();
 }
 // The rarity game lists categories; a work's card sits inside its category.
 export async function openGame(page, id) {

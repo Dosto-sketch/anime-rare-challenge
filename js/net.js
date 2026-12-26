@@ -79,10 +79,14 @@ export async function unseal(key, text) {
   } catch { return null; }
 }
 
+// The messaging library, kept with the site and fetched the first time a room is opened (330 KB nobody else should wait for).
+let lib = null;
+export const library = () => globalThis.mqtt ? Promise.resolve() : lib ||= new Promise((ok, no) => { const s = document.createElement("script"); s.src = new URL("./vendor/mqtt.min.js", import.meta.url).href; s.onload = ok; s.onerror = () => { lib = null; s.remove(); no(new Error("mqtt")); }; document.head.append(s); });
+
 // Connect to every relay at once (any one being down is fine). `listen` is "up" (host: messages from players)
 // or "down" (players: messages from the host). onMsg(from, body) gets each new message once, in order.
 export function connect({ topic, key, ident, listen, onMsg, onReady }) {
-  let ready = false, inbox = Promise.resolve(), outbox = Promise.resolve();
+  let ready = false, over = false, clients = [], inbox = Promise.resolve(), outbox = Promise.resolve();
   const last = new Map(); // sender → last message number seen
   const take = payload => {
     inbox = inbox.then(async () => {
@@ -93,13 +97,14 @@ export function connect({ topic, key, ident, listen, onMsg, onReady }) {
       onMsg(m.from, m.body);
     });
   };
-  const clients = BROKERS.map(url => {
+  const open = () => { if (!over) clients = BROKERS.map(url => {
     const c = globalThis.mqtt.connect(url, { clientId: "rq_" + Math.random().toString(36).slice(2, 12), clean: true, connectTimeout: 10000, reconnectPeriod: 3000, keepalive: 30 });
     c.on("connect", () => c.subscribe(`${topic}/${listen}`, { qos: 0 }, err => { if (!err && !ready) { ready = true; onReady(); } }));
     c.on("message", (_t, payload) => take(payload.toString()));
     c.on("error", () => {});
     return c;
-  });
+  }); };
+  if (globalThis.mqtt) open(); else library().then(open, () => {}); // without it the room's own "could not connect" shows
   return {
     send(dir, body) {
       outbox = outbox.then(async () => {
@@ -107,7 +112,7 @@ export function connect({ topic, key, ident, listen, onMsg, onReady }) {
         for (const c of clients) if (c.connected) c.publish(`${topic}/${dir}`, text, { qos: 0 });
       }).catch(() => {});
     },
-    close() { for (const c of clients) { try { c.end(true); } catch {} } },
+    close() { over = true; for (const c of clients) { try { c.end(true); } catch {} } },
   };
 }
 

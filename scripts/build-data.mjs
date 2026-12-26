@@ -28,6 +28,8 @@
 import { readdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { norm, findAnswer, prepGame } from "../js/match.js";
+import { GAMES } from "../js/games.js";
+const CAT = Object.fromEntries(Object.values(GAMES).map(g => [g.id, g.cat]));
 
 const SRC = new URL("../data-src/", import.meta.url), OUT = new URL("../js/data/", import.meta.url);
 const MAX_ANSWERS = 75;
@@ -92,6 +94,14 @@ function readPlus(id) {
   return { ask, back, stop, errors };
 }
 
+// data-src/wide/<id>.txt: more right answers for the open questions («وش بتسوي لو...»), where nearly any sensible answer
+// should count. One line per question: a piece of its text | answer/other ways to say it ; answer ; ...
+// What the question already understands is skipped; the rest join its lower half, above the rarest.
+function readWide(id) {
+  const u = new URL(`wide/${id}.txt`, SRC);
+  return existsSync(u) ? readFileSync(u, "utf8").split(/\r?\n/).filter(l => l.includes("|")).map(l => { const at = l.indexOf("|"); return [l.slice(0, at).trim(), splitAns(l.slice(at + 1))]; }) : [];
+}
+
 const MEASURES = [["w", n => Math.pow(n, 1.5)], ["p", n => Math.pow(n, 0.75)]];
 export const usedMeasure = { w: 0, p: 0, fame: 0, ai: 0 };
 // Weights for one question's answers [{key, fame, b}] (b: the question's boost for that answer).
@@ -140,6 +150,17 @@ export function weights(ans, real) {
   const share = w => { const t = w.reduce((x, y) => x + y, 0); return w.map(x => x / t); };
   const r = share(realW), f = share(ans.map(fameW));
   return r.map((x, i) => Math.sqrt(x * f[i]));
+}
+
+// Which questions a round starts with. 2: too few answers for a rare one to exist, or a detail only a devoted fan keeps
+// («someone who met ...»). 1: nearly the same answers as a fuller question of this bank. 0: the rest.
+const TRIVIA = /^اذكر (?:شخصًا|شخصية|امرأة|طفلًا|رجلًا|أحدًا) (?:له |لها |لديه|لديها|عنده|عندها|تزوج|التقى|التقت|فقد|أراد|يعرف |تعرف |شارك في|شاركت في|جاء من|شكّ|حضر|حضرت|زار|زارت|اعتنى|اعتنت|تظاهر|تخفّى|انتحل|سُجن|حوكم)/;
+export function levels(qs, work) {
+  const d = qs.map(([q, a]) => a.length < 8 || (work && a.length < 12 && TRIVIA.test(q)) ? 2 : 0), kept = [];
+  qs.map((_, i) => i).filter(i => !d[i]).sort((x, y) => qs[y][1].length - qs[x][1].length).forEach(i => {
+    const A = new Set(qs[i][1]); if (kept.some(k => { const n = qs[k][1].filter(x => A.has(x)).length; return n / (A.size + qs[k][1].length - n) > .7; })) d[i] = 1; else kept.push(i);
+  });
+  return d;
 }
 
 async function build(id) {
@@ -214,6 +235,10 @@ async function build(id) {
   // With "Arabic=English" only a full name counts as the same answer (an alias such as «باتمان» for Bruce Wayne does not).
   Object.keys(E).forEach(k => [E[k][1], E[k][0]].forEach(n => { if (!full.has(norm(n))) full.set(norm(n), () => entity(k)); }));
   ents.forEach((e, i) => [e[1], e[0]].forEach(n => { if (!full.has(norm(n))) full.set(norm(n), () => i); }));
+  // In the general banks a merge keeps the words this question used: the thing is one («Camera»), but it is written
+  // «الكاميرا» here and «التصوير» there. (In a work a person has one name everywhere.)
+  const own = /^(anime|series|movies|games|sports)$/.test(CAT[id]) ? null : new Map();
+  const wrote = (q, i, ar) => { if (own && norm(ents[i][0]) !== norm(ar)) { if (!own.has(q)) own.set(q, new Map()); own.get(q).set(i, ar); } };
   const named = (s, q) => {
     const at = s.indexOf("=");
     if (at < 0) { const f = byName.get(norm(s)); if (!f) { bad.push(`${id}: unknown «${s}» | ${q}`); return -1; } return f(); }
@@ -224,6 +249,7 @@ async function build(id) {
     if (f && process.env.MERGE && norm(ents[i][0]) !== norm(ar)) console.log(`  ${ar}=${en} → ${ents[i][0]}=${ents[i][1]} | ${q.slice(0, 60)}`);
     if (f) ents[i][3] = [...new Set([...ents[i][3], ar, ...al])].filter(x => x !== ents[i][0]);
     put(ar, () => i); al.forEach(a => put(a, () => i));
+    if (f) wrote(q, i, ar);
     return i;
   };
   for (const b of plus.back) {
@@ -244,12 +270,36 @@ async function build(id) {
     questions.push([q, settle(q, rows.map(([i, w]) => [i, w / t * 100]))]);
   }
   for (const s of plus.stop) { const k = questions.findIndex(([q]) => q.replace("اذكر ", "").startsWith(s)); if (k < 0) bad.push(`${id}: nothing to stop: ${s}`); else questions.splice(k, 1); }
+  for (const [start, list] of readWide(id)) {
+    const hits = questions.filter(([q]) => q.includes(start));
+    if (hits.length !== 1) { bad.push(`${id}: ${hits.length} questions have «${start}»`); continue; }
+    const Q = hits[0], [q, rows] = Q, g = { free: true, questions: [{ q, a: rows.map(([i, p]) => [own?.get(q)?.get(i) || ents[i][0], ents[i][1], p, [ents[i][0], ...(ents[i][3] || [])]]) }] };
+    prepGame(g);
+    const fresh = [], said = new Set();
+    for (const x of list) {
+      const [ar, ...al] = x.split("/").map(y => y.trim()).filter(Boolean);
+      if (said.has(norm(ar)) || [ar, ...al].some(n => findAnswer(g.questions[0], n) >= 0)) continue;
+      [ar, ...al].forEach(n => said.add(norm(n)));
+      const same = ents.findIndex(e => norm(e[0]) === norm(ar)), i = same >= 0 ? same : entity(null, [ar, ar, 1, al]);
+      if (rows.some(r => r[0] === i) || fresh.includes(i)) continue;
+      if (same >= 0) ents[i][3] = [...new Set([...ents[i][3], ...al])].filter(n => n !== ents[i][0]);
+      fresh.push(i);
+    }
+    const take = fresh.slice(0, MAX_ANSWERS - rows.length), p = rows.map(r => r[1]).sort((a, b) => b - a), hi = p[p.length >> 1], lo = Math.min(hi, p.at(-1) * 1.15);
+    let all = [...rows, ...take.map((i, k) => [i, hi - (hi - lo) * k / Math.max(1, take.length)])];
+    // A longer list flattens: pull it open again, so that its rarest answer is a twentieth of its commonest.
+    const top = Math.max(...all.map(r => r[1])), end = Math.min(...all.map(r => r[1])), pull = end / top > .05 && end < top ? Math.log(.05) / Math.log(end / top) : 1;
+    all = all.map(([i, w]) => [i, top * Math.pow(w / top, pull)]);
+    Q[1] = settle(q, all);
+    if (process.env.WIDE) console.log(`  ${rows.length} + ${take.length} | ${q}`);
+  }
   if (bad.length) { console.log(bad.join("\n")); process.exitCode = 1; }
   // Nothing about tribes or clans, in any bank (the owner's rule): no question about them, no answer that is one.
   const TRIBE = /قبيل|قبائل|عشير|عشائر/;
   for (let k = questions.length - 1; k >= 0; k--) if (TRIBE.test(questions[k][0])) questions.splice(k, 1);
   for (const e of ents) { e[0] = e[0].replace(/^(?:عشيرة|قبيلة) (?=.)/, ""); e[3] = e[3].filter(x => !TRIBE.test(x)); }
   for (const Q of questions) { const n = Q[1].length; Q[1] = Q[1].filter(([i]) => !TRIBE.test(ents[i][0])); if (Q[1].length < n) { const w = shares(Q[1].map(x => x[1])); Q[1].forEach((x, k) => { x[1] = w[k]; }); } }
+  const shown = (q, i) => own?.get(q)?.get(i);
   const seen = new Set();
   for (const [q] of questions) { if (seen.has(q)) throw new Error(`${id}: question repeated: ${q}`); seen.add(q); }
   // A second name two answers of one question share («المستشفى» for both hospitals) stays with the one whose real
@@ -257,7 +307,7 @@ async function build(id) {
   const clash = new Set();
   for (let again = true, round = 0; again && round < 6; round++) {
     again = false; clash.clear();
-    const g = { questions: questions.map(([q, a]) => ({ q, rows: a, a: a.map(([i, p, no = []]) => [ents[i][0], ents[i][1], p, (ents[i][3] || []).filter(n => !no.includes(n))]) })) };
+    const g = { questions: questions.map(([q, a]) => ({ q, rows: a, a: a.map(([i, p, no = []]) => [shown(q, i) || ents[i][0], ents[i][1], p, [...(shown(q, i) ? [ents[i][0]] : []), ...(ents[i][3] || []).filter(n => norm(n) !== norm(shown(q, i) || ""))].filter(n => !no.includes(n))]) })) };
     prepGame(g);
     for (const Q of g.questions) Q.a.forEach((a, k) => [a[0], a[1], ...a[3]].forEach((w, n) => {
       const got = findAnswer(Q, w), rival = got >= 0 && got !== k ? Q.a[got][3].filter(x => norm(x) === norm(w)) : [];
@@ -270,12 +320,14 @@ async function build(id) {
     }));
   }
   if (clash.size) { console.log([...clash].join("\n")); process.exitCode = 1; }
-  const J = v => JSON.stringify(v);
+  const J = v => JSON.stringify(v), lv = levels(questions.map(([q, a]) => [q, a.map(x => x[0])]), !own);
   const text = `// Generated by scripts/build-data.mjs from data-src/${id}.mjs. Edit that file, not this one.\n` +
     `// Each answer: [Arabic name, English name, estimated pick rate %, aliases[]]\n` +
     `const E = [\n${ents.map(([ar, en, , al]) => J([ar, en, al])).join(",\n")}\n];\n` +
-    `const Q = [\n${questions.map(J).join(",\n")}\n];\n` +
-    `export const QUESTIONS = Q.map(([q, a]) => ({ q, a: a.map(([i, p, no]) => [E[i][0], E[i][1], p, no ? E[i][2].filter(n => !no.includes(n)) : E[i][2]]) }));\n`;
+    `const Q = [\n${questions.map(([q, a], k) => J([q, a.map(([i, p, no]) => { const w = shown(q, i); return w ? [i, p, no || 0, w] : no ? [i, p, no] : [i, p]; }), ...(lv[k] ? [lv[k]] : [])])).join(",\n")}\n];\n` +
+    `const L = (e, no, w) => no || w ? (w ? [e[0], ...e[2].filter(n => n !== w)] : e[2]).filter(n => !(no || []).includes(n)) : e[2];\n` +
+    `// d: 0 asked first, 1 much like another question here, 2 narrow or for experts\n` +
+    `export const QUESTIONS = Q.map(([q, a, d = 0]) => ({ q, d, a: a.map(([i, p, no, w]) => [w || E[i][0], E[i][1], p, L(E[i], no, w)]) }));\n`;
   writeFileSync(new URL(`${id}.js`, OUT), text);
   return questions.filter(([, a]) => a.length >= 5).length; // playable: the game only asks questions with 5+ answers
 }

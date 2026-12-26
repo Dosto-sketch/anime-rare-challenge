@@ -21,3 +21,13 @@
 ميكي (كلب زولديك)=Mike/مايك/كلب زولديك;دب الثعلب=Foxbear/فوكس بير;الكيريكو=Kiriko/كيريكو;سيد المستنقع (السمكة)=Master of the Swamp/سمكة غون;النسر العنكبوتي=Spider Eagle;القرد بوجه إنسان=Man-Faced Ape/القرد;الضفدع العملاق=Frog-in-Waiting/الضفدع;التنين=Zeno's dragon/تنين زينو
 ? بطاقة سحرية أو غرض من لعبة جزيرة الجشع
 أكومباني (السفر الجماعي)=Accompany/اكومباني;القوة المغناطيسية=Magnetic Force/ماغنتيك فورس;نفس الملاك=Breath of Archangel/الملاك الشافي;الكوكب الأزرق=Blue Planet;قطعة من الشاطئ=Patch of Shore/الشاطئ;السارق=Thief/السرقة;العودة=Return/ريترن;الرحيل=Leave/الخروج
+
+// 27 December: broad questions anyone who watched it can answer
+? شيئًا تعرفه عن غون
+يدور أبوه=Looks for his father/أبوه/جين/البحث عن أبوه;صديق كيلوا=Killua's friend/كيلوا;شعره مرفوع=Spiky hair/شعره/شعر أسود;صنارة=A fishing rod/صنارة صيد/السنارة;يلبس أخضر=Wears green/أخضر;طيب=Kind/بريء;جاجانكن=Jajanken move/حجر ورقة مقص;عنيد=Stubborn;من جزيرة الحوت=From Whale Island/جزيرة الحوت;حاسة شمه قوية=A strong nose/الشم/يشم;عمره 12=Twelve years old/12/طفل/صغير;تحوله قدام بيتو=His transformation/تحول/صار كبير;خالته ميتو=Raised by Mito/ميتو;يحب الحيوانات=Loves animals/الحيوانات;فقد النين=Lost his Nen/النين
+? شيئًا تعرفه عن كيلوا
+قاتل=An assassin/قاتل محترف;صديق غون=Gon's friend/غون;شعره أبيض=White hair/شعر أبيض;الكهرباء=Electricity/كهرباء/البرق;من عائلة زولديك=A Zoldyck/زولديك/عائلته;سكيتبورد=A skateboard/لوح;يحب الشوكولاتة=Loves chocolate/شوكولاتة/الحلا;سريع=Fast/السرعة;أخته ألوكا=Alluka's brother/ألوكا;يويو=Yo-yos/اليويو;أخوه إيلومي=Illumi's brother/إيلومي;يخفي نواياه=Hides his feelings/ذكي;مقاوم للسم=Immune to poison/السم;غني=Rich/أهله أغنياء;يطلع مخالب=Sharp nails/مخالب/أظافر
+? شيئًا تعرفه عن هيسوكا
+مهرج=A clown/جوكر/شكله مهرج;أوراق اللعب=Playing cards/الورق/كوتشينة;العلكة المطاطة=Bungee gum/بانجي غم/العلكة/المطاط;يحب القتال=Loves fighting/القتال/يبي خصم قوي;مجنون=Crazy/مختل/غريب;شعره أحمر=Red hair/شعره;قوي=Strong;وجهه مرسوم=Face paint/نجمة ودمعة/المكياج;ينتظر غون يكبر=Waits for Gon to grow/غون;كذاب=A liar/خداع;دخل العناكب=Joined the Spiders/العناكب;قاتل كرولو=Fought Chrollo/كرولو;ساحر=A magician/خفة يد;فقد ذراعه=Lost an arm/ذراعه;مخيف=Creepy/مخيف وغامض
+? شيئًا تعرفه عن كورابيكا
+عيونه حمرا=Scarlet eyes/العيون الحمراء/عيونه;السلاسل=Chains/سلسلة/سلاسل;ينتقم من العناكب=Wants revenge on the Spiders/العناكب/الانتقام;آخر الكورتا=The last of his people/الكورتا/أهله ماتوا;أشقر=Blond/شعر أصفر;يدور عيون أهله=Collects the eyes/يجمع العيون;ذكي=Smart;صديق ليوريو=Leorio's friend/ليوريو;قتل يوفوغين=Killed Uvogin/يوفوغين/أوفوغين;حارس نيون=Neon's bodyguard/نيون/حارس;إمبراطور تايم=Emperor time ability/وقت الإمبراطور;هادي=Calm/جدي;يقصر عمره=Shortens his life/عمره;يلبس ثوب أزرق=Blue robe/ملابسه

@@ -31,3 +31,23 @@
 محلل بقع دم=Blood spatter analyst/خبير دم/محلل دم;محقق جرائم=Homicide detective/محقق/شرطي/ضابط;عميل فيدرالي=FBI agent/اف بي اي;صحفية=Journalist/صحفي;طبيبة نفسية=Psychiatrist/دكتورة نفسية/طبيب نفسي;مدعي عام=Prosecutor/مدعي/محامي;مدرس=Teacher/معلم;متحدث تحفيزي=Motivational speaker/محفز;مربية أطفال=Nanny/مربية;بائعة زهور=Florist/زهور/صاحبة مشتل;محقق خاص=Private investigator/تحري خاص
 ? مكانًا يتكرر في مسلسل دكستر
 شقة دكستر=Dexter's apartment/الشقة/بيت دكستر;مركز شرطة ميامي=Miami Metro station/مركز الشرطة/القسم;القارب «سلايس أوف لايف»;مختبر الدم=The blood lab/المختبر/اللاب;بيت ريتا=Rita's house;المرسى=The marina/الميناء;غرفة القتل;بيت الثالوث=Trinity's house/بيت ميتشل;المستنقعات (إيفرغليدز);مطعم أنجيل=Angel's restaurant/المطعم
+
+// 27 December: broad questions anyone who watched it can answer
+? شيئًا تعرفه عن دكستر مورغان
+قاتل متسلسل=A serial killer/قاتل/سفاح;خبير دم=A blood analyst/محلل دم/الدم/خبير بقع الدم;يقتل المجرمين=Kills criminals/المجرمين;أخته ديبرا=Debra's brother/ديبرا;يشتغل مع الشرطة=Works with the police/الشرطة;يرمي الجثث في البحر=Dumps bodies at sea/البحر;عنده قارب=Has a boat/القارب;قانون هاري=Harry's code/القانون/الكود;ولده هاريسون=Harrison's father/هاريسون;هادي=Calm/بارد;ياخذ عينة دم=Keeps blood slides/عينات الدم;يجيب دونات=Brings donuts/دونات;بلا مشاعر=Feels nothing/ما يحس;زوجته ريتا=Married Rita/ريتا;صار حطاب=Became a lumberjack/حطاب;أمه انقتلت قدامه=Saw his mother die/أمه
+? شيئًا تعرفه عن ديبرا مورغان
+أخت دكستر=Dexter's sister/دكستر;تسب كثير=Swears a lot/تسب/لسانها;شرطية=A cop/محققة/ضابطة;ماتت في النهاية=Dies at the end/ماتت;عصبية=Hot-headed;بنت هاري=Harry's daughter/هاري;خطيبها كان القاتل=Dated the killer/قاتل الثلاجة/برايان;عرفت سر أخوها=Learned the secret/عرفت السر;قتلت لاغويرتا=Shot LaGuerta/لاغويرتا;صارت ملازم=Became lieutenant/ترقت;تحب لوندي=Loved Lundy/لوندي;شجاعة=Brave/قوية;نحيفة=Thin;طموحة=Ambitious/مجتهدة
+? شيئًا يسويه دكستر كثير
+يقتل=Kills/القتل;ياخذ عينة دم=Takes a blood sample/عينة دم;يراقب الضحية=Stalks the victim/يراقب;يكذب=Lies/الكذب;يرمي الأكياس في البحر=Dumps the bags/يرمي الجثث;يكلم أبوه الميت=Talks to his dead father/يكلم أبوه/هاري;يجيب دونات=Brings donuts/دونات;يتكلم مع نفسه=Narrates to himself/يكلم نفسه;يحلل الدم=Analyses blood/يشتغل;يركب القارب=Takes the boat out/القارب;يخدر ضحاياه=Drugs his victims/الإبرة;يتظاهر إنه طبيعي=Pretends to be normal/يمثل/يبتسم;ياكل=Eats/يفطر/الأكل;يفتح أقفال=Picks locks/يدخل البيوت;يهتم بولده=Cares for his son/هاريسون
+? شيئًا أو شخصًا ممكن يكشف دكستر
+الشرطي دواكس=Doakes' suspicion/دواكس;أخته=His sister/ديبرا;عينات الدم=The blood slides/الدم;الجثث في البحر=The bodies in the bay/الجثث;كاميرات=Cameras/الكاميرا;بصمات=Fingerprints/بصمة;لاغويرتا=LaGuerta's search;ولده=His son/هاريسون;شاهد=A witness/شهود;القارب=The boat;قاتل ثاني=Another killer/ثالوث;كذبه=His lies/الكذب;زوجته=His wife/ريتا;الدي إن إيه=DNA/حمض نووي;غيابه عن الشغل=Missing work/غيابه;كوين=Quinn's doubts;أنجيلا=Angela's search
+? امرأة في دكستر
+Debra Morgan;Rita Bennett;Maria LaGuerta;Hannah McKay;Lila West;Lumen Pierce;Angela Bishop;Evelyn Vogel;Astor Bennett;Jamie Batista;Audrey Bishop;Molly Park;Camilla Figg;Mia LaPierre;Esmee Pascal;Christine Hill;Doris Morgan;Angie Miller
+? رجلًا في دكستر (غير دكستر نفسه)
+Harry Morgan;James Doakes;Angel Batista;Vince Masuka;Brian Moser;Arthur Mitchell;Joey Quinn;Miguel Prado;Harrison Morgan;Frank Lundy;Kurt Caldwell;Tom Matthews;Travis Marshall;Jordan Chase;Oliver Saxon;Isaak Sirko;Louis Greene;Stan Liddy;Mike Anderson;Leon Prater
+? شيئًا تشوفه في ميامي بالمسلسل
+بحر=Sea/المحيط;شاطئ=Beach/البيتش;قوارب=Boats/قارب/يخت;نخل=Palm trees/نخيل/شجر;شمس=Sun/حر;قمصان ملونة=Colourful shirts/قميص مشجر;شرطة=Police;أكل كوبي=Cuban food/ساندويتش كوبي;جريمة=Crime scenes/جثث/مسرح جريمة;دم=Blood;مستنقع=Swamp/إيفرغليدز;تمساح=Alligator/تماسيح;مرسى=Marina/الميناء;سيارات=Cars;أبراج=Towers/عماير;نوادي=Nightclubs;كبري=Bridge
+? ثنائي (حبيبين أو زوجين) في دكستر
+دكستر وريتا=Dexter and Rita/ريتا ودكستر;دكستر وهانا=Dexter and Hannah/هانا ودكستر;أنجل ولاغويرتا=Angel and LaGuerta/لاغويرتا وانجل;ديبرا وكوين=Debra and Quinn/كوين وديبرا;دكستر ولايلا=Dexter and Lila/ليلا ودكستر/دكستر وليلا;ديبرا وبرايان=Debra and Brian/برايان وديبرا;ديبرا ولوندي=Debra and Lundy/لوندي وديبرا;دكستر ولومن=Dexter and Lumen/لومن ودكستر;دكستر وأنجيلا=Dexter and Angela/انجيلا ودكستر;كوين وجيمي=Quinn and Jamie/جيمي وكوين;هاريسون وأودري=Harrison and Audrey/اودري وهاريسون;هاري ودوريس=Harry and Doris/دوريس وهاري
+? كلمة توصف فيها دكستر
+دموي=Bloody/دم;مشوق=Thrilling/تشويق/حماس;غامض=Mysterious/غموض;نفسي=Psychological;جريمة=Crime/قتل/بوليسي;مظلم=Dark/سوداوي;ذكي=Smart;مخيف=Scary/رعب;نهايته سيئة=A bad ending/النهاية;إدمان=Addictive/ما توقف;ساخر=Ironic/ساخرة;طويل=Long;متوتر=Tense/توتر;مختلف=Different/غريب

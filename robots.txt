@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dosto-sketch.github.io/anime-rare-challenge/sitemap.xml

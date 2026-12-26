@@ -222,7 +222,7 @@ export const Q = [
   ["اذكر هومنكولوس (إنسانًا اصطناعيًا)", "envy greed lust gluttony sloth bradley selim father"],
   ["اذكر خطيئة من الخطايا السبع (أسماء الهومنكولوس)", "sin_pride sin_lust sin_gluttony sin_envy sin_greed sin_sloth sin_wrath"],
   ["اذكر خيميائيًا رسميًا للدولة", "edward roy alex_armstrong kimblee tucker marcoh basque mcdougal"],
-  ["اذكر خيميريا (إنسانًا مدموجًا بحيوان)", "zampano jerso darius heinkel roa dorochet martel bido nina"],
+  ["اذكر كيميرا (إنسانًا مدموجًا بحيوان)", "zampano jerso darius heinkel roa dorochet martel bido nina"],
   ["اذكر شخصًا مات في القصة", "hughes nina trisha lust gluttony envy greed bradley father sloth kimblee fu buccaneer hohenheim"],
   ["اذكر شخصًا يقاتل بالأسلحة النارية", "riza havoc ross breda brosh"],
   ["اذكر شخصًا يملك جسدًا خالدًا أو حجر فلاسفة داخله", "envy greed lust gluttony sloth selim father hohenheim"],

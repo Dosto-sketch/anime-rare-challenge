@@ -9,6 +9,7 @@ import { findAnswer, prepGame, severalNames, syncScore, SYNC_PTS } from "./match
 import { sfx } from "./sound.js";
 import { countAnswer } from "./stats.js";
 import { loadSeen, clearSeen, markSeen, orderUnseen } from "./seen.js";
+import { pickRound } from "./pick.js";
 import { profile, cleanName } from "./profile.js";
 import { CODE_LEN, secureOK, newCode, cleanCode, validCode, roomSecrets, newIdentity, connect, bankId } from "./net.js";
 import { splitFlap } from "./fx.js";
@@ -87,7 +88,7 @@ export function teamsScreen(ctx, opts = {}) {
   if (opts.join) draft.mode = "room";
   const resume = saved();
   C.setScreen("teams-setup"); C.toTop(); C.hud.innerHTML = "";
-  const online = secureOK && !!globalThis.mqtt;
+  const online = secureOK;
   const room = draft.mode === "room";
   C.app.innerHTML = `
   <section class="sheet tm-setup pop">
@@ -200,8 +201,7 @@ async function makeBoard(ids, per) {
   await Promise.all(ids.map(ready));
   return newBoard(ids, id => {
     const Qs = GAMES[id].questions;
-    const open = shuffle(Qs.map((_, i) => i)).filter(i => isPair(id) || Qs[i].a.length >= MIN_ANSWERS);
-    const { order, reset } = orderUnseen(open, i => Qs[i].q, loadSeen(id), per);
+    const { order, reset } = isPair(id) ? orderUnseen(shuffle(Qs.map((_, i) => i)), i => Qs[i].q, loadSeen(id), per) : pickRound(Qs, per, { seen: loadSeen(id), min: MIN_ANSWERS });
     if (reset) clearSeen(id);
     return order.map(i => [i, Qs[i].a.length]);
   }, per);

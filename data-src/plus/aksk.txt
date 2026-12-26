@@ -19,3 +19,13 @@
 حصان=A horse/خيل/فرس;درع حديد=Armor/درع/دروع;رمح=Lance;سيف=A sword;خوذة=A helmet;ترس عليه شعاره=A painted shield/ترس/شعار;مرافق=A squire/سكواير/مساعد;شخص يشهد إنه فارس=Someone to vouch for him/شاهد/كفيل;فلوس=Money/مال;سرج=A saddle
 ? رتبة أو دورًا لشخص في وستروس
 ملك=King;يد الملك=Hand of the King;فارس=Knight;أمير=Prince;لورد=Lord;مايستر=Maester;سبتون=Septon/رجل دين;حارس ملكي=Kingsguard/الحرس الملكي;مرافق=Squire;فارس سياج=Hedge knight;سيد الهمسات=Master of Whisperers;حارس الليل=Night's Watch brother/الحرس الليلي
+
+// 27 December: broad questions anyone who watched it can answer
+? شيئًا تعرفه عن دنك (السير دنكان)
+طويل=Tall/ضخم/كبير;فارس جوّال=A hedge knight/فارس متجول/فارس;فقير=Poor/ما عنده فلوس;خادمه إيغ=Egg is his squire/إيغ;طيب=Kind/قلبه طيب;قوي=Strong;ساذج=Naive/مو ذكي/غبي شوي;معلمه السير آرلان=Served Ser Arlan/آرلان;من قاع البراغيث=From Flea Bottom/فلي بوتم/كينغز لاندنغ;على درعه شجرة=An elm on his shield/شجرة/الدرع;يحمي الضعيف=Protects the weak/شهم;ضرب أمير=Hit a prince/ضرب إيريون;حصانه=His horse/ثاندر;صار قائد الحرس الملكي=Led the Kingsguard/الحرس الملكي;يحب تانسيل=Likes Tanselle/تانسيل
+? شيئًا تعرفه عن إيغ
+أصلع=Bald/حالق شعره/صلعة;أمير متخفي=A prince in disguise/أمير/متخفي;خادم دنك=Dunk's squire/دنك;صغير=Young/طفل;من تارغاريان=A Targaryen/تارغاريان;صار ملك=Became king/ملك;ذكي=Smart;لسانه طويل=Cheeky/جريء/يرد;الجزمة فيها خاتم=A ring in his boot/الخاتم/الجزمة;عنيد=Stubborn;أبوه مايكار=Maekar's son/مايكار;يعرف الفرسان وشعاراتهم=Knows every sigil/الشعارات;أخوه إيريون=Aerion's brother/إيريون;قبعة قش=A straw hat/القبعة;أخوه في الحرس الليلي=Aemon's brother/إيمون
+? شيئًا تشوفه في بطولة الفرسان
+حصان=Horses/خيل/أحصنة;رمح=Lances/رماح;درع=Armour/دروع/درع حديد;خيمة=Tents/خيام;جمهور=The crowd/ناس;علم=Banners/أعلام/رايات;سيف=Swords/سيوف;فارس=Knights/فرسان;خوذة=Helmets/خوذ;ترس=Shields/ترس مرسوم;أمير=Princes/ملك/أمراء;دم=Blood;أكل=Food stalls/أكل وشرب;عرايس متحركة=Puppets/مسرح العرايس;طين=Mud/تراب;جايزة=The prize/جوائز;منادي=The herald
+? فرقًا بين «فارس الممالك السبع» و«صراع العروش»
+ما فيه تنانين=No dragons/بدون تنانين/التنانين;أقصر=Shorter/قصير/حلقاته قليلة;أخف وأضحك=Funnier/كوميدي/مضحك/أخف;شخصيات أقل=Fewer characters/الشخصيات;بطلين بس=Just two heroes/بطلين;قصة وحدة=One storyline/القصة;الزمن قبله=Set earlier/قبله بتسعين سنة/الزمن;ما فيه موتى=No White Walkers/بدون أموات/الموتى;أقل دموية=Less blood/أقل عنف;ما فيه حرب=No war/بدون حرب;عن الناس العاديين=About ordinary people/ناس عاديين;ما فيه سحر=No magic/بدون سحر;سياسة أقل=Less politics/السياسة

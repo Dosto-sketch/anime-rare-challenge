@@ -23,3 +23,25 @@
 @82
 @89
 @100
+
+// 27 December: broad questions anyone who watched it can answer
+? شيئًا أو مشهدًا تتذكره من الخيميائي المعدني الكامل
+الذراع الآلية=Automail arm/ذراع إد/أوتوميل/الاوتوميل;الدرع=Al's armor/درع آل/درع الفونس;نينا والكلب=Nina's chimera/نينا/نينا وكلبها/تحويل نينا;Philosopher's Stone;Transmutation Circle;Gate of Truth;التصفيق بالكفين=Clapping hands/التصفيق/يصفق;جنازة هيوز=Hughes' funeral/موت هيوز/هيوز;المعطف الأحمر=Red coat/معطف إد;فرقعة أصابع موستانغ=Finger snap/فرقعة الأصابع/قفازات موستانغ/النار;وشم الأفعى=Ouroboros tattoo/الأوروبوروس/وشم الاوروبوروس;ساعة الجيب الفضية=Silver pocket watch/الساعة/ساعة الجيب;ختم الدم=Blood seal/الختم;حرق البيت=Burning the house/حرقوا بيتهم;موت الأم=The mother's death/أمهم/إحياء الأم
+? شيئًا خسره أحد أبطال الخيميائي المعدني الكامل
+ذراع إدوارد=Ed's arm/الذراع/ذراعه/يد إد;رجل إدوارد=Ed's leg/الرجل/الساق/رجله;جسم ألفونس=Al's body/الجسم/جسمه/جسد آل;الأم=Their mother/أمهم/تريشا;نظر موستانغ=Mustang's sight/النظر/البصر/عيونه;بيتهم=Their home/البيت;رجلين هافوك=Havoc's legs/هافوك/المشي;ذراع لان فان=Lan Fan's arm/لان فان;أعضاء إيزومي=Izumi's organs/أعضاء داخلية/أعضاء;هيوز=Hughes' life/صديق موستانغ;خيمياء إدوارد=Ed's alchemy/قدرته على الخيمياء/الخيمياء
+? شخصًا قريبًا من إدوارد (أهل أو صاحب أو معلم)
+Alphonse Elric;Winry Rockbell;Trisha Elric;Izumi Curtis;Van Hohenheim;Pinako Rockbell;Roy Mustang;Maes Hughes;Alex Louis Armstrong;Ling Yao;سيغ كورتيس=Sig Curtis/سيغ;Riza Hawkeye;May Chang;Rosé Thomas;Den
+? شيئًا تعرفه عن إدوارد إلريك
+قصير=Short/القصر/قصير القامة;ذراعه آلية=Metal arm/ذراع آلية/ذراع حديد/يد حديد;أخو ألفونس=Al's brother/عنده أخ/أخوه;أشقر=Blond/شعر أصفر/شعره ذهبي;خيميائي=An alchemist/خيميائي رسمي;معطفه أحمر=Wears a red coat/معطف أحمر/لبسه أحمر;ضفيرة=Braid/شعره ضفيرة/شعر طويل;يكره الحليب=Hates milk/الحليب;عصبي=Hot-tempered/يعصب بسرعة;أصغر خيميائي رسمي=Youngest state alchemist/أصغر واحد;ذكي=Smart/عبقري;يحب وينري=Loves Winry/وينري;فقد أمه=Lost his mother/أمه ماتت;رجله آلية=Metal leg;عنيد=Stubborn
+? شيئًا تعرفه عن ألفونس إلريك
+روحه في درع=Soul in armor/درع/في درع/جسمه درع;أخو إدوارد=Ed's brother/أخو إد/الأخ الصغير;طيب=Kind/حنون;يحب القطط=Loves cats/القطط;ما ياكل=Can't eat/ما ياكل ولا ينام;ما ينام=Can't sleep;طويل=Tall/ضخم;ختم دم=A blood seal/الختم;يقاتل زين=Fights well/قوي/قتال باليد;فاضي من داخل=Hollow inside/فاضي/مجوف;صوته طفل=A child's voice/صوته صغير;صديق مي تشانغ=May's friend/مي;رجع جسمه=Got his body back/رجع لجسمه;هادي=Calm
+? شيئًا تعرفه عن روي موستانغ
+يتحكم بالنار=Controls fire/النار/نار/اللهب;القفازات=Gloves/قفازات;يفرقع أصابعه=Snaps his fingers/فرقعة;عقيد=A colonel/كولونيل;يبي يصير فوهرر=Wants to be Führer/فوهرر/الحكم;صديق هيوز=Hughes' friend/هيوز;ما ينفع في المطر=Useless in rain/المطر/الموية;رايزا مساعدته=Riza is his aide/رايزا/هوك آي;حارب في إشفال=Fought in Ishval/إشفال;فقد نظره=Lost his sight/أعمى/انعمى;يحب البنات=A flirt/مغازلجي;قتل لاست=Killed Lust/لاست;شعر أسود=Black hair;وسيم=Handsome;كسول في الورق=Hates paperwork/كسول
+? شخصية وقفت ضد الأبطال أو كانت شريرة
+Father;Envy;Lust;Shou Tucker;King Bradley;Gluttony;Solf J. Kimblee;Greed;Selim Bradley;Scar;Sloth;Barry the Chopper;General Raven;Slicer Brothers;الدكتور أبو سن ذهب=Gold-Toothed Doctor/صاحب السن الذهبي;Yoki
+? مادة من المواد اللي جمعها الأخوان إلريك لتحويل الإنسان
+ماء=Water/موية;كربون=Carbon;حديد=Iron;ملح=Salt;فوسفور=Phosphorus/فسفور;كبريت=Sulfur;أمونيا=Ammonia;جير=Lime/كلس/كالسيوم;سيليكون=Silicon;فلور=Fluorine/فلورين;ملح البارود=Saltpeter/نترات;دم=Their blood/دمهم
+? شخصًا وقف مع روي موستانغ
+Riza Hawkeye;Maes Hughes;Jean Havoc;Alex Louis Armstrong;Kain Fuery;Heymans Breda;Vato Falman;Edward Elric;Maria Ross;Olivier Mira Armstrong;Denny Brosh;Grumman;Madame Christmas;Tim Marcoh
+? كلمة توصف فيها أنمي الخيميائي المعدني الكامل
+حزين=Sad/محزن;أسطوري=Legendary/تاريخي;متكامل=Perfect/كامل/مثالي;مؤثر=Touching/يبكي;عميق=Deep;مغامرة=Adventure/مغامرات;مشوق=Thrilling/تشويق/حماس;ذكي=Clever;مضحك=Funny;قصير=Short/ما يطول;فلسفي=Philosophical/فلسفة;مرتب=Well written/قصته قوية/القصة;دموي=Bloody;أخوة=Brotherhood/عائلي

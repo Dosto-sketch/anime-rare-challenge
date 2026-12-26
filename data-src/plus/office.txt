@@ -24,3 +24,23 @@
 @76
 + ستانلي هدسون;كيفن مالون;ميريديث بالمر;رايان هوارد;داريل فيلبين
 @82
+
+// 27 December: broad questions anyone who watched it can answer
+? شيئًا تعرفه عن مايكل سكوت
+مدير الفرع=The boss/مدير/المدير;محرج=Awkward/يحرج/إحراج;يكره توبي=Hates Toby/توبي;كوب أفضل مدير=World's Best Boss mug/الكوب/أفضل مدير;مضحك=Funny/نكات/ينكت;نكتته الدايمة=That's what she said/ذاتس وات شي سيد;طفولي=Childish/طفل;تزوج هولي=Married Holly/هولي;طيب=Kind/قلبه طيب;حرق رجله=Burned his foot/رجله/الشواية;يحب يصير محبوب=Wants to be loved/يحب الاهتمام/الاهتمام;سوى شركة ورق=Started a paper company/شركة ورق;غبي=Foolish/أهبل;ما يشتغل=Avoids work/كسول;دهس ميريديث=Hit Meredith with a car/ميريديث;كاتب فيلم=Wrote a spy film/فيلم
+? شيئًا تعرفه عن دوايت شروت
+مزرعة شمندر=A beet farm/شمندر/مزرعة/بنجر;مساعد المدير=Assistant manager/مساعد;نظارات=Glasses/نظارة;ضحية مقالب جيم=Victim of Jim's pranks/مقالب/جيم;يحب آنجيلا=Loves Angela/آنجيلا;ابن عمه موس=Cousin Mose/موس;كاراتيه=Karate/فنون قتال;قميصه أصفر=A mustard shirt/قميص أصفر;بايع شاطر=A top salesman/مبيعات/بائع;غريب=Weird/غريب أطوار;عنده أسلحة=Hides weapons/أسلحة/سكاكين;صار مدير=Became manager;جدي=Serious/ملتزم/يحب القوانين;دببة=Bears/الدب;شرطي متطوع=Volunteer sheriff/شرطي
+? شيئًا تعرفه عن جيم هالبرت
+مقالبه في دوايت=Pranks on Dwight/مقالب/مقلب/دوايت;تزوج بام=Married Pam/بام/يحب بام;يطالع الكاميرا=Looks at the camera/الكاميرا/نظراته;بايع=A salesman/مبيعات/بائع;طويل=Tall/طوله;مضحك=Funny;راح ستامفورد=Moved to Stamford/ستامفورد;شعره=His hair;كسول=Lazy/ما يحب شغله;أثليد=Started Athlead/شركة رياضية/شركة;طيب=Nice;عنده عيال=Has kids/سيسي;يلعب سلة=Plays basketball/كرة سلة;كارين=Dated Karen
+? مقلبًا سواه جيم في دوايت
+Stapler in Jell-O;Jim as Dwight;Gift-wrapped Desk;Desk in Bathroom;Vending Machine Prank;Faxes from Future Dwight;جيم الآسيوي=Asian Jim prank/آسيوي;عملات في السماعة=Coins in the phone/السماعة/التلفون;النعناع مع صوت الكمبيوتر=The mint experiment/النعناع/الحلاوة;شفرة مورس=Morse code/مورس;رسايل من المخابرات=Letters from the CIA/المخابرات;رجل الثلج=The snowmen/رجال الثلج/كور الثلج;أقلام بدل المكتب=Pencil fence/أقلام;مكتب أصغر=Shrinking desk
+? شيئًا تلقاه في مكتب داندر ميفلين
+ورق=Paper/أوراق;طابعة=Printer/مكينة تصوير;كمبيوتر=Computer/لابتوب;مكتب=Desk/طاولة;كرسي=Chair/كراسي;تلفون=Phone/هاتف;دباسة=Stapler/الدباسة;غرفة اجتماعات=Conference room/الاجتماعات;قهوة=Coffee/مكينة قهوة;كاميرا=Camera/مصورين;كوب=Mug/كوب مايكل;مكينة سناك=Vending machine/سناك;قلم=Pen/أقلام;نبتة=Plant/زرع;ملفات=Files/ملف;مطبخ=Kitchen/ثلاجة;لوحة بام=Pam's painting/لوحة;وعاء حلاوة=Candy bowl/حلاوة
+? شخصية تضحكك في ذا أوفيس
+Michael Scott;Dwight Schrute;Kevin Malone;Creed Bratton;Jim Halpert;Andy Bernard;Stanley Hudson;Erin Hannon;Kelly Kapoor;Meredith Palmer;Angela Martin;Mose Schrute;Todd Packer;Robert California;Toby Flenderson;Gabe Lewis
+? ثنائي (حبيبين أو زوجين) في ذا أوفيس
+جيم وبام=Jim and Pam/بام وجيم;دوايت وآنجيلا=Dwight and Angela/انجيلا ودوايت;مايكل وهولي=Michael and Holly/هولي ومايكل;مايكل وجان=Michael and Jan/جان ومايكل;رايان وكيلي=Ryan and Kelly/كيلي ورايان;آندي وإيرين=Andy and Erin/ايرين واندي;فيليس وبوب=Phyllis and Bob Vance/بوب فانس وفيليس;آندي وآنجيلا=Andy and Angela/انجيلا واندي;جيم وكارين=Jim and Karen/كارين وجيم;بام وروي=Pam and Roy/روي وبام;بيت وإيرين=Pete and Erin/ايرين وبيت;داريل وكيلي=Darryl and Kelly/كيلي وداريل;غيب وإيرين=Gabe and Erin/ايرين وغيب;مايكل ودونا=Michael and Donna
+? حفلة أو مناسبة أو نشاطًا صار في ذا أوفيس
+حفل الدنديز=The Dundies/دنديز/الجوائز;زواج جيم وبام=Jim and Pam's wedding/زواج جيم/العرس;حفلة الكريسماس=Christmas party/الكريسماس;عشاء مايكل=The dinner party/العشاء;أولمبياد المكتب=Office Olympics/الأولمبياد;مباراة السلة=The basketball game/السلة;ليلة الكازينو=Casino night/الكازينو;السباق الخيري=The fun run/السباق/الجري;تدريب الحريق=The fire drill/الحريق/حريق دوايت;الرحلة البحرية=The booze cruise/السفينة;يوم الشاطئ=Beach games/الشاطئ;يوم التنوع=Diversity day;زواج دوايت=Dwight's wedding;وداع مايكل=Michael's goodbye/الوداع;هالوين=Halloween;الشواء=Cookout
+? كلمة توصف فيها ذا أوفيس
+مضحك=Funny/كوميدي/يضحك;محرج=Cringe/إحراج/كرنج;خفيف=Light/بسيط;واقعي=Realistic/زي الواقع;دوام=Work/مكتب/شغل;مريح=Comforting/يونس/دافي;عبقري=Genius/أسطوري;غبي=Silly/سخيف;رومانسي=Romantic;وثائقي=Mockumentary/كأنه وثائقي;ساخر=Sarcastic/سخرية;ما ينمل=Rewatchable/يتعاد;عائلي=Like a family/عائلة

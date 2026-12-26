@@ -8,15 +8,18 @@ import { profile, setName, setPic, picFromFile, cleanName, cleanPic, initial, NA
 import { smoothScroll, toTop, rollNumbers, tilt, splitFlap } from "./fx.js";
 import { countVisit, countPlay, readStats, countAnswer, readAnswers, readCounts } from "./stats.js";
 import { report, sendReports } from "./report.js";
+import { dailyScreen, dailyState, dailyLive, stopDaily, dayOf } from "./daily.js";
+import { RULES } from "./play.js";
 import { blend, cleanRates, pctText } from "./rarity.js";
 import { loadSeen, clearSeen, markSeen, orderUnseen } from "./seen.js";
+import { pickRound } from "./pick.js";
 import { shareResult } from "./share.js";
 import { teamsScreen, teamsBack, leaveTeams } from "./teams.js";
 import { PAGES } from "./pages.js";
 import { setupParty, partyLive, stopParty, fameStart, picStart, PIC_CATS } from "./party.js";
 import { THEMES } from "./mafia-themes.js";
 import { PICS } from "./pics.js";
-import { setupTable, tableLive, isJam, leaveTable, startScreen, jamScreen, rail, bindRail, SHOW, KINDS, WORKS, themesOf, themeName } from "./table.js";
+import { setupTable, tableLive, isJam, leaveTable, startScreen, playAs, jamScreen, SHOW, KINDS, WORKS, themesOf, themeName } from "./table.js";
 import { AVATARS } from "./avatars.js";
 import { SECTION, WORK } from "./doors.js";
 import { WORLDS, loadFaces, loadCardFaces, cardAt, framing } from "./worlds.js";
@@ -30,8 +33,8 @@ const TOTAL_Q = 9; // questions per game, drawn at random from the bank
 const MIN_ANSWERS = 5; // a question needs room for rare answers: fewer than five is never asked
 // Questions you have not played yet come first; when they run out, a new cycle starts.
 function pickOrder() {
-  const open = shuffle(QUESTIONS.map((_, i) => i)).filter(i => isSync() || QUESTIONS[i].a.length >= MIN_ANSWERS);
-  const { order, reset } = orderUnseen(open, i => QUESTIONS[i].q, loadSeen(G.id), TOTAL_Q);
+  const seen = loadSeen(G.id);
+  const { order, reset } = isSync() ? orderUnseen(shuffle(QUESTIONS.map((_, i) => i)), i => QUESTIONS[i].q, seen, TOTAL_Q) : pickRound(QUESTIONS, TOTAL_Q, { seen, min: MIN_ANSWERS });
   if (reset) clearSeen(G.id);
   return order;
 }
@@ -96,7 +99,7 @@ function showScene(id) {
 }
 // The profile button in the top bar.
 function avatar(p, cls = "avatar") {
-  return `<span class="${cls}">${p.pic ? `<img src="${p.pic}" alt="">` : esc(initial(p.name || "؟"))}</span>`;
+  return `<span class="${cls}">${p.pic ? `<img src="${p.pic}" alt="">` : p.name ? esc(initial(p.name)) : ICONS.user}</span>`;
 }
 function showMe() {
   const me = profile(), b = document.getElementById("nav-me");
@@ -175,30 +178,51 @@ const MODES = SHOW; // name, one line, who can play, how it goes (table.js)
 const catsOf = k => k === "pic" ? PIC_CATS : WORKS.filter(c => themesOf(k).some(id => GAMES[id]?.cat === c));
 let MODE = "rare";
 const themes = n => n === 1 ? "ثيم واحد" : n === 2 ? "ثيمين" : n <= 10 ? `${n} ثيمات` : `${n} ثيم`;
-const stopAll = () => { stopTimer(); leaveOnline(); leaveTeams(); stopParty(); leaveTable(); S = null; };
-// The front: one game on stage at a time, in its own colour, and all of them in a row under it.
-let onStage = "mafia";
+const stopAll = () => { stopTimer(); leaveOnline(); leaveTeams(); stopParty(); stopDaily(); leaveTable(); S = null; };
+// The front: how many are you, one game on stage, today's challenge and a friend's code, then all ten games.
+let onStage = "";
+const SOLO = ["rare", "fame", "pic"], CROWD = [[1, "لحالي"], [2, "اثنين"], [3, "3 أو 4"], [5, "5 وأكثر"]], HOW_MANY = "oddo-many", LAST_GAME = "oddo-last-game";
+const howMany = () => { try { return +localStorage.getItem(HOW_MANY) || 0; } catch { return 0; } };
+const suits = (k, n) => !n || (n === 1 ? SOLO.includes(k) : RULES[k].min <= n);
+const lastGame = () => { try { const [k, t] = localStorage.getItem(LAST_GAME).split(":"); return KINDS.includes(k) && themesOf(k).includes(t) ? [k, t] : null; } catch { return null; } };
 function launchScreen() {
   stopAll(); screen = "launch"; lastCat = null; MODE = "rare";
   toTop(); applyTheme("hub"); hud.innerHTML = ""; delete document.body.dataset.sec; delete document.body.dataset.in;
-  app.innerHTML = `<div class="launch"><div class="stage" id="stage"></div>${rail(onStage)}</div>`;
-  const stage = app.querySelector("#stage");
+  let n = howMany(); const last = lastGame(), day = dailyState();
+  const line = () => KINDS.filter(k => suits(k, n));
+  if (!onStage) onStage = last?.[0] || ["out", "bomb", "fib", "bid", "who", "draw"][dayOf() % 6]; // somebody new meets a different game each day
+  if (!suits(onStage, n)) onStage = line()[0];
+  app.innerHTML = `<div class="launch">
+    <div class="intro"><p>عشر ألعاب لك ولربعك، على جوال واحد أو كل واحد بجواله.</p><div class="many" role="group" aria-labelledby="many-q"><span id="many-q">كم أنتم؟</span>${CROWD.map(([v, t]) => `<button type="button" data-n="${v}" aria-pressed="${v === n}">${t}</button>`).join("")}</div></div>
+    <div class="stage" id="stage"></div>
+    <div class="quick"><button class="plate" id="q-today" type="button"><img class="cut" src="img/cover/rare-s.webp" alt=""><span><b>تحدي اليوم</b><small>${day.done ? `جبت ${day.score} من 500${day.streak > 1 ? `، وسلسلتك ${day.streak}` : ""}` : day.started ? "كمّل من وين وقفت" : day.streak ? `لا تقطع سلسلتك: ${day.streak}` : "5 أسئلة، نفسها لكل الناس"}</small></span>${ICONS.forward}</button>
+      <form class="plate join" id="q-join"><label for="q-code">عندك رمز غرفة؟</label><input type="text" id="q-code" maxlength="${CODE_LEN + 2}" placeholder="ABC234" autocapitalize="characters" autocomplete="off" spellcheck="false" dir="ltr"><button class="btn" type="submit">ادخل</button><span class="join__m" id="q-msg" role="status" aria-live="polite"></span></form></div>
+    <section class="all" aria-labelledby="all-h"><h2 id="all-h">كل الألعاب</h2><div class="gts" id="gts"></div></section></div>`;
+  const stage = app.querySelector("#stage"), gts = app.querySelector("#gts");
+  const open = k => { MODE = k; playAs(n); hubScreen(); };
   const put = (k, dir = 0) => {
-    onStage = k; document.body.dataset.mode = k; const m = MODES[k];
+    onStage = k; document.body.dataset.mode = k; const m = MODES[k], again = last?.[0] === k ? last[1] : "";
     stage.innerHTML = `<div class="stage__o"><img class="cut" src="img/cover/${k}.webp" alt=""></div>
       <div class="stage__t"><h1>${m.name}</h1><p class="lead">${m.line}</p><p class="stage__w">${m.who}</p>
-      <div class="stage__go"><button class="btn lg" id="st-play" type="button">العبها${ICONS.forward}</button><button class="btn ghost lg" id="st-jam" type="button">${ICONS.users}<span>افتحوا جَمعة</span></button></div></div>`;
+      <div class="stage__go"><button class="btn lg" id="st-play" type="button">العبها${ICONS.forward}</button>${n === 1 ? "" : `<button class="btn ghost lg" id="st-jam" type="button">${ICONS.users}<span>افتحوا جَمعة</span></button>`}</div>
+      <div class="stage__x">${again ? `<button class="link-btn" id="st-again" type="button">نفس آخر مرة: ${esc(k === "mafia" ? THEMES.find(t => t.id === again).name : themeName(k, again))}</button>` : ""}<button class="link-btn" id="st-next" type="button">غيّر اللعبة</button></div></div>`;
     stage.style.setProperty("--dir", dir); stage.classList.remove("in"); void stage.offsetWidth; stage.classList.add("in");
-    app.querySelectorAll(".rl").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === k));
-    stage.querySelector("#st-play").onclick = e => enter(e, () => { MODE = k; hubScreen(); });
-    stage.querySelector("#st-jam").onclick = e => enter(e, () => jamScreen());
+    stage.querySelector("#st-play").onclick = e => enter(e, () => open(k));
+    stage.querySelector("#st-jam")?.addEventListener("click", e => enter(e, () => jamScreen()));
+    stage.querySelector("#st-again")?.addEventListener("click", e => enter(e, () => { MODE = k; playAs(n); openPlay(again); }));
+    stage.querySelector("#st-next").onclick = () => { sfx("click"); step(1); stage.querySelector("#st-next").focus({ preventScroll: true }); };
   };
-  const step = d => { const i = KINDS.indexOf(onStage); put(KINDS[(i + d + KINDS.length) % KINDS.length], d); };
-  put(onStage); bindRail(k => { if (k !== onStage) { sfx("click"); put(k, KINDS.indexOf(k) > KINDS.indexOf(onStage) ? 1 : -1); } });
-  app.querySelector(".rail").onkeydown = e => { const d = { ArrowLeft: 1, ArrowRight: -1 }[e.key]; if (d) { e.preventDefault(); step(d); app.querySelector('.rl[aria-pressed="true"]').focus(); } };
+  const step = d => { const l = line(), i = l.indexOf(onStage); put(l[(i + d + l.length) % l.length], d); };
+  const tiles = () => { gts.innerHTML = [...line(), ...KINDS.filter(k => !suits(k, n))].map(k => `<button type="button" class="gt" data-k="${k}" data-mode="${k}"${suits(k, n) ? "" : " data-off"}><img class="cut" src="img/cover/${k}-s.webp" alt="" loading="lazy" width="160" height="160"><span class="gt__t"><b>${MODES[k].name}</b><span>${MODES[k].line}</span><small>${MODES[k].who}</small></span></button>`).join("");
+    gts.querySelectorAll(".gt").forEach(b => b.onclick = e => enter(e, () => open(b.dataset.k))); };
+  put(onStage); tiles();
+  app.querySelectorAll(".many button").forEach(b => b.onclick = () => { const v = +b.dataset.n; n = n === v ? 0 : v; try { localStorage.setItem(HOW_MANY, n); } catch {} sfx("click"); app.querySelectorAll(".many button").forEach(x => x.setAttribute("aria-pressed", +x.dataset.n === n)); put(suits(onStage, n) ? onStage : line()[0]); tiles(); });
+  app.querySelector("#q-today").onclick = e => enter(e, todayScreen);
+  const code = app.querySelector("#q-code"), note = app.querySelector("#q-msg"); code.oninput = () => { note.textContent = ""; };
+  app.querySelector("#q-join").onsubmit = e => { e.preventDefault(); const c = cleanCode(code.value); if (!validCode(c)) { note.textContent = c ? `الرمز ${CODE_LEN} حروف وأرقام.` : "اكتب الرمز اللي عند المضيف."; code.focus(); return; } jamScreen(c); };
   let x0 = null; stage.onpointerdown = e => { x0 = e.pointerType === "mouse" ? null : e.clientX; }; stage.onpointerup = e => { if (x0 != null && Math.abs(e.clientX - x0) > 50) step(e.clientX > x0 ? 1 : -1); x0 = null; };
-  const small = () => KINDS.forEach(k => { new Image().src = `img/cover/${k}.webp`; }); if (globalThis.requestIdleCallback) requestIdleCallback(small); else setTimeout(small, 600);
 }
+const todayScreen = () => { stopAll(); dailyScreen({ app, hud, applyTheme, toTop, setScreen: s => { screen = s; }, back: launchScreen }).catch(oops); };
 const heroHTML = (m, go) => `<section class="hub-hero front"><div class="front__txt"><h1>${m.name}</h1><ol class="steps">${m.steps.map(s => `<li>${s}</li>`).join("")}</ol><div class="front-go">${go}</div></div>
       <img class="cut front__o" src="img/cover/${MODE}.webp" alt=""></section>`;
 // A game's own page: how it goes, a quick start, then its themes.
@@ -485,7 +509,7 @@ function home() {
       <div class="modes" role="group" aria-label="طريقة اللعب">
         ${isSync() ? `<button class="mode" id="m-solo" aria-pressed="${pairs}">${ICONS.users}<span><b>فرق</b><span>على جهاز واحد، عضوين من كل فريق</span></span></button>`
           : `<button class="mode" id="m-solo" aria-pressed="${!online}">${ICONS.user}<span><b>لحالي</b><span>اكسر أفضل نتيجة لك</span></span></button>`}
-        <button class="mode" id="m-on" aria-pressed="${online}" ${db ? "" : "disabled"}>${ICONS.users}<span><b>أونلاين</b><span>${db ? "مع أصحابك، برمز غرفة" : secureOK ? "ما قدرنا نحمّل أداة الاتصال. حدّث الصفحة." : "يشتغل من رابط https فقط."}</span></span></button>
+        <button class="mode" id="m-on" aria-pressed="${online}" ${db ? "" : "disabled"}>${ICONS.users}<span><b>أونلاين</b><span>${db ? "مع أصحابك، برمز غرفة" : "يشتغل من رابط https فقط."}</span></span></button>
       </div>
       <div class="setup-row">
         <button class="me-chip" id="home-me" type="button">${avatar(me)}<span>${me.name ? `تلعب باسم <b>${esc(me.name)}</b>` : "سوّ ملفك: اسمك وصورتك"}</span>${ICONS.edit}</button>
@@ -507,7 +531,7 @@ function home() {
 // for everyone, keeps the clock, and checks every answer itself from the text the player typed.
 // A player's browser never says "my answer is number N": it can't pick the rarest answer, or answer late.
 // Messages are encrypted and signed (see net.js).
-let db = typeof globalThis.mqtt !== "undefined" && secureOK; // online play needs the messaging library and https
+const db = secureOK; // online play needs https
 let screen = "home";
 const MAX_PLAYERS = 5;
 const BEAT = 3000;          // host re-sends the room, players ping, this often
@@ -1001,7 +1025,7 @@ function finishRoomInfo() {
 }
 
 function start() {
-  toTop();
+  toTop(); screen = "home"; // wherever it was started from: leaving asks first, then goes to the game's page
   const vs = setup.mode === "vs";
   const names = vs
     ? [setup.names[0].trim() || "اللاعب ١", setup.names[1].trim() || "اللاعب ٢"]
@@ -1064,14 +1088,18 @@ function askScreen(p) {
       <button class="btn" type="submit" aria-label="أرسل"><span>أرسل</span>${ICONS.send}</button>
     </form>
     <div class="ask-foot">${strikesHTML(0)}<button class="link-btn" id="skip" type="button">ما أعرف، تخطَّ</button></div>
-    <div class="msg" id="msg" aria-live="polite"></div>`)}
+    <div class="msg" id="msg" aria-live="polite"></div>
+    <button class="link-btn claim" id="claim" type="button" hidden>متأكد إنها صح؟ بلّغنا وخذ محاولتك</button>`)}
   </section>`;
-  const input = app.querySelector("#ans");
+  const input = app.querySelector("#ans"), claim = app.querySelector("#claim");
   input.focus();
   const msg = app.querySelector("#msg");
   // Three tries: a wrong answer marks an X and you go again; the third X ends the question with 0.
   let strikes = 0;
   const tried = new Set();
+  // Sure of it? The answer goes to us for review and the try comes back, once in a question.
+  let claimed = false, wrong = "";
+  claim.onclick = () => { claimed = true; claim.hidden = true; strikes--; markStrikes(strikes); S.misses[S.qi] = S.misses[S.qi].filter(x => x !== wrong); report(G.id, Q.q, [wrong]).catch(() => {}); msg.textContent = `وصلتنا «${wrong}» ونراجعها. رجعت لك المحاولة.`; input.focus(); };
   app.querySelector("#f").onsubmit = e => {
     e.preventDefault();
     const v = input.value.trim();
@@ -1088,9 +1116,11 @@ function askScreen(p) {
     if (tried.has(key)) { msg.textContent = "جرّبت هذي قبل. اكتب غيرها."; return; }
     tried.add(key); strikes++;
     ((S.misses ||= [])[S.qi] ||= []).push(key); // for "my answer is right" on the result
+    claim.hidden = true;
     if (strikes >= MAX_STRIKES) return record(p, v, -1);
     sfx("wrong"); markStrikes(strikes);
     msg.textContent = `«${v}» مو من الإجابات. باقي لك ${MAX_STRIKES - strikes === 1 ? "محاولة وحدة" : "محاولتين"}.`;
+    wrong = key; claim.hidden = claimed;
     input.select();
   };
   input.oninput = () => { msg.textContent = ""; };
@@ -1136,6 +1166,13 @@ function bannerHTML(a, Q, rates, name) {
   if (isSync()) return `<div class="result-banner ok"><span class="rb-icon">${ICONS.edit}</span><div class="rb-main">${name}<span class="ans">${a.text ? esc(a.text) : "ما كتب شي"}</span><span class="sub">الكلمة اللي كتبتها</span></div></div>`;
   return answerDoc(a, Q, rates, name);
 }
+// Something would not load: say so, and offer the way on.
+function oops() {
+  if (document.getElementById("oops")) return; const d = document.createElement("div"); d.id = "oops"; d.setAttribute("role", "alert");
+  d.innerHTML = `<p>${navigator.onLine === false ? "انقطع النت عندك. أول ما يرجع كمّل لعبك." : "شي ما تحمّل زين. جرّب مرة ثانية."}</p><button class="btn" type="button">حدّث الصفحة</button><button class="link-btn" type="button">خلاص</button>`;
+  const [a, b] = d.querySelectorAll("button"); a.onclick = () => location.reload(); b.onclick = () => d.remove(); document.body.append(d);
+}
+addEventListener("unhandledrejection", e => { if (/import|module|fetch|load/i.test(String(e.reason?.message || e.reason))) oops(); });
 const missText = a => a.timedOut && !a.text ? "انتهى الوقت" : a.text ? `«${esc(a.text)}» مو من الإجابات` : "تخطّى السؤال";
 // The answer as a document of the game's world: a WANTED poster, a license, an element, a newspaper…
 function answerDoc(a, Q, rates, name) {
@@ -1183,7 +1220,7 @@ function reveal() {
         ${sorted.map(({ a, i, pct }, n) => `
           <li class="${pickedBy[i] ? "picked" : ""}" data-tier="${tierOf(pct, rates).id}" style="--i:${Math.min(n, 20)}">
             <span class="dot" title="${tierOf(pct, rates).name}"></span>
-            <span class="name">${esc(a[0])}<small>${esc(a[1])}</small><span class="real" data-a="${esc(a[1])}"></span>${pickedBy[i] ? pickedBy[i].map(n => `<span class="tag">${S.vs ? esc(n) : "اخترتها"}</span>`).join("") : ""}</span>
+            <span class="name">${esc(a[0])}${a[1] === a[0] ? "" : `<small>${esc(a[1])}</small>`}<span class="real" data-a="${esc(a[1])}"></span>${pickedBy[i] ? pickedBy[i].map(n => `<span class="tag">${S.vs ? esc(n) : "اخترتها"}</span>`).join("") : ""}</span>
             <span class="pct" dir="ltr">${pctText(pct).replace("أقل من ", "&lt;")}</span>
             <span class="p">${pointsFor(pct, rates)}</span>
             <span class="bar" style="width:calc((100% - 28px) * ${(pct / maxPct).toFixed(3)})"></span>
@@ -1292,7 +1329,7 @@ function rankFor(s) { return G.ranks.find(([min]) => s >= min)[1]; }
 
 // The winner's document, in the show's own world: WANTED poster, hunter license, royal decree, case file…
 function money(n) {
-  const P = G.poster, num = (n * P.mult).toLocaleString("en-US");
+  if (!n) return "0"; const P = G.poster, num = (n * P.mult).toLocaleString("en-US");
   return P.pre === "฿" ? `<span class="berry">B</span>${num}${P.post}` : `${esc(P.pre)}${num}${esc(P.post)}`;
 }
 const photoHTML = p => p.pic ? `<img src="${p.pic}" alt="">` : `<span>${esc(initial(p.name))}</span>`;
@@ -1506,6 +1543,8 @@ setupTable({ app, hud, applyTheme, toTop, setScreen: s => { screen = s; }, back:
 document.getElementById("nav-back").onclick = () => {
   if (screen === "launch") return;
   if (screen === "hub") return launchScreen();
+  if (screen === "daily") return launchScreen();
+  if (screen === "party" && dailyLive()) return launchScreen(); // every answer is kept: it goes on from there
   if (screen === "party") { if ((partyLive() || tableLive()) && !confirm("تبون توقفون اللعبة؟ بتضيع الجلسة.")) return; stopParty(); return partyBack(); }
   if (screen.startsWith("teams")) return teamsBack();
   if (screen === "page") return launchScreen();
@@ -1531,9 +1570,9 @@ showSound();
 smoothScroll();
 countVisit();
 sendReports(); // any report that could not be sent last time
-if (location.hash === "#stats") statsScreen(); else if (location.hash === "#teams") openTeams(); else if (location.hash.startsWith("#j=")) jamScreen(cleanCode(location.hash.slice(3)).slice(0, CODE_LEN)); else if (location.hash.startsWith("#tj=")) openTeams({ join: location.hash.slice(4) }); else if (PAGES[location.hash.slice(1)]) pageScreen(location.hash.slice(1)); else launchScreen();
+if (location.hash === "#stats") statsScreen(); else if (location.hash === "#today") todayScreen(); else if (location.hash === "#teams") openTeams(); else if (location.hash.startsWith("#j=")) jamScreen(cleanCode(location.hash.slice(3)).slice(0, CODE_LEN)); else if (location.hash.startsWith("#tj=")) openTeams({ join: location.hash.slice(4) }); else if (PAGES[location.hash.slice(1)]) pageScreen(location.hash.slice(1)); else launchScreen();
 // A link to #about, #privacy or #teams from inside the site (no reload).
-addEventListener("hashchange", () => { const h = location.hash.slice(1); if (PAGES[h]) pageScreen(h); else if (h === "teams") openTeams(); else if (h.startsWith("j=")) jamScreen(cleanCode(h.slice(2)).slice(0, CODE_LEN)); else if (h.startsWith("tj=")) openTeams({ join: h.slice(3) }); });
+addEventListener("hashchange", () => { const h = location.hash.slice(1); if (PAGES[h]) pageScreen(h); else if (h === "teams") openTeams(); else if (h === "today") todayScreen(); else if (h.startsWith("j=")) jamScreen(cleanCode(h.slice(2)).slice(0, CODE_LEN)); else if (h.startsWith("tj=")) openTeams({ join: h.slice(3) }); });
 
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
   const reg = () => navigator.serviceWorker.register("sw.js").catch(() => {});
@@ -1546,3 +1585,14 @@ document.addEventListener("visibilitychange", () => {
   if (document.visibilityState !== "visible" || !O || O.closing) return;
   if (O.isHost) { if (O.room) hostBroadcast(); } else O.hello?.();
 });
+
+// ---------- The phone's own back button ----------
+// Any screen past the front keeps one step in the browser's history, so "back" is the arrow at the top and never leaves
+// the site in the middle of a game. (One step is enough: the arrow knows where each screen came from.)
+let going = false;
+const inside = () => screen !== "launch";
+const keepStep = () => { if (inside() && !history.state?.oddo) history.pushState({ oddo: 1 }, ""); else if (!inside() && history.state?.oddo && !going) { going = true; history.back(); } };
+addEventListener("popstate", () => { if (going) { going = false; return; } if (!inside()) return; document.getElementById("nav-back").click(); keepStep(); });
+new MutationObserver(keepStep).observe(app, { childList: true }); keepStep();
+// Refreshing or closing the page in the middle of a game loses it (a room closes on everyone): the browser asks first.
+addEventListener("beforeunload", e => { if (tableLive() || partyLive() || (S && screen !== "finish" && screen !== "launch" && !dailyLive())) e.preventDefault(); });

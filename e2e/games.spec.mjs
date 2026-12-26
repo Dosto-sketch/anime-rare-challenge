@@ -4,16 +4,15 @@ import { openMode, watchErrors } from "./helpers.mjs";
 
 const KINDS = ["rare", "mafia", "out", "who", "bomb", "fib", "bid", "draw", "fame", "pic"];
 
-for (const [width, height] of [[390, 844], [834, 1112], [1440, 900]]) test(`the front at ${width}: every game takes the stage in its own colour and opens its own page`, async ({ page }) => {
+for (const [width, height] of [[390, 844], [834, 1112], [1440, 900]]) test(`the front at ${width}: ten games in sight, each opens its own page in its own colour`, async ({ page }) => {
   const errors = watchErrors(page);
   await page.setViewportSize({ width, height });
   await page.goto("/");
-  await expect(page.locator(".rl")).toHaveCount(KINDS.length);
+  await expect(page.locator(".gt")).toHaveCount(KINDS.length);
+  await expect(page.locator("#st-play")).toBeInViewport();
   for (const k of KINDS) {
-    await page.locator(`.rl[data-k=${k}]`).click();
+    await page.locator(`.gt[data-k=${k}]`).click();
     await expect(page.locator("body")).toHaveAttribute("data-mode", k);
-    await expect(page.locator("#st-play")).toBeInViewport();
-    await page.locator("#st-play").click();
     await expect(page.locator(".steps li").first()).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), k).toBeLessThanOrEqual(0);
     await page.locator("#nav-back").click();
@@ -66,7 +65,7 @@ test("a gathering on one phone: names once, a game to its end, and the points st
   await expect(page.locator(".plan__go .hint")).toHaveCount(0);
   await playOut();
   await expect(page.locator(".paper h3")).toHaveText("بعد اللعبة 1 من 3");
-  await expect(page.locator("#again")).toContainText(/الجاية: (من قريب|مين الأشهر؟)/); // the two take turns
+  await expect(page.locator("#again")).toContainText(/الجاية(من قريب|مين الأشهر؟)/); // the two take turns
   await page.locator("#again").click(); await expect(page.locator("#other")).toHaveCount(0);
   await playOut(); await page.locator("#other").click(); // change the games halfway: the points stay
   await expect(page.locator(".kd").first()).toBeVisible();
@@ -122,7 +121,7 @@ test("every game shows its sections, and the works inside them, with pictures of
 });
 
 test("a section's picture is shown whole, and a section with one theme opens it at once", async ({ page }) => {
-  await page.goto("/"); await page.click(".rl[data-k=out]"); await page.click("#st-play");
+  await page.goto("/"); await openMode(page, "out");
   await page.click(".door[data-cat=sports]");
   const img = page.locator(".sec-top img"); await expect(img).toBeVisible();
   await expect.poll(() => img.evaluate(i => i.naturalWidth && Math.abs(i.clientWidth / i.clientHeight - i.naturalWidth / i.naturalHeight))).toBeLessThan(0.03);

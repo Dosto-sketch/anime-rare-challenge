@@ -10,6 +10,7 @@ import { THEMES } from "./mafia-themes.js";
 import { FIB_NAMES, DRAW_NAMES } from "./content.js";
 import { RULES, newTable, begin, act, tick, gone, view, need, secret, any, pts } from "./play.js";
 import { PICS } from "./pics.js";
+import { report } from "./report.js";
 import { CODE_LEN, secureOK, newCode, cleanCode, validCode, roomSecrets, newIdentity, connect } from "./net.js";
 
 let C = null;       // from app.js
@@ -21,7 +22,7 @@ export const isJam = () => !!S?.jam;
 const $ = s => C.app.querySelector(s), $$ = s => [...C.app.querySelectorAll(s)];
 const attr = id => `data-world="${id}"${WORLDS[id]?.dark ? " data-dark" : ""}`;
 const btn = (id, label, cls = "") => `<button class="btn lg ${cls}" id="${id}" type="button">${label}${cls.includes("ghost") ? "" : ICONS.forward}</button>`;
-export const canOnline = () => secureOK && !!globalThis.mqtt;
+export const canOnline = () => secureOK;
 // The sections with real answers to argue about (the "what if" ones are for the rarity game alone).
 export const WORKS = ["anime", "series", "movies", "games", "sports", "places", "food", "nature", "tech", "history", "cars", "travel", "old", "ours", "daily", "mystery", "survive"];
 
@@ -78,6 +79,8 @@ function myName() { const n = cleanName($("#my")?.value || "").slice(0, 14); if 
 
 // ---------- One game, from its page: where do you play? ----------
 let where = "one";
+export const playAs = n => { if (n) where = n === 1 ? "solo" : where === "solo" ? "one" : where; }; // what the front was told
+const LAST_GAME = "oddo-last-game";
 export function startScreen(kind, theme, solo) {
   leaveTable(); const R = RULES[kind], m = SHOW[kind], M = kind === "mafia" ? THEMES.find(t => t.id === theme) : null, w = worldOf(kind, theme);
   if (w) { C.applyTheme(w); loadFaces(WORLDS[w]); } else { C.applyTheme("hub"); document.body.dataset.sec = theme; }
@@ -94,6 +97,7 @@ export function startScreen(kind, theme, solo) {
   $$("#where .seg2").forEach(b => b.onclick = () => { where = b.dataset.v; sfx("click"); $$("#where .seg2").forEach(x => x.setAttribute("aria-pressed", x === b)); put(); });
   $("#p-back").onclick = C.back;
   $("#go").onclick = () => {
+    try { localStorage.setItem(LAST_GAME, `${kind}:${theme}`); } catch {}
     if (where === "solo") return solo();
     if (where === "net") return hostRoom(myName(), { kind, theme }, false);
     S = { local: true, jam: false, T: newTable(names().map((name, i) => ({ id: "p" + i, name })), true) }; run(kind, theme);
@@ -219,7 +223,9 @@ async function run(kind, theme) {
   sfx("horn"); clearInterval(beat); beat = setInterval(() => { if (!S) return clearInterval(beat); if (S.host) sweep(); if (tick(S.T)) after(); }, 400);
   S.at = "game"; after();
 }
-function after() { if (!S) return; S.local ? localStep() : (push(), paint(view(S.T, S.me))); }
+// Answers the table agreed on, though the bank does not have them: kept for review.
+const pass = T => { for (const [th, q, w] of T?.flags?.splice(0) || []) report(th, q, [w]).catch(() => {}); };
+function after() { if (!S) return; if (S.T) pass(S.T); S.local ? localStep() : (push(), paint(view(S.T, S.me))); }
 const VOTE = "دورك تصوّت. صوتك سري.";
 const noteOf = T => (T.kind === "mafia" && T.g.phase === "day") || (T.kind === "out" && T.g.phase === "vote") ? VOTE : T.kind === "fib" && T.g.phase === "pick" ? "دورك تختار الصدق." : NOTE[T.kind];
 const NOTE = { mafia: "لا أحد يطالع معك.", out: "لا أحد يطالع معك.", who: "حطه على جبهتك، والشاشة عليهم. الوقت يبدأ من ضغطتك.", fib: "لا أحد يطالع معك.", draw: "أنت اللي ترسم. اختر كلمتك لحالك، وبعدها تختفي ويشوفون الرسمة بس." };
@@ -315,7 +321,7 @@ function endHTML(v) {
   const guest = !S.local && !S.host, ps = guest ? S.ps : people(S.T), jam = S.jam || !S.local, turn = guest ? S.turn : turnOf(), last = turn && !turn[2];
   const top = medals(ps), won = top.filter(p => p.score && p.score === top[0].score).map(p => p.name);
   return `${listHTML(v.list)}${jam ? `<h3>${last ? won.length ? `خلصت الجَمعة. ${won.length > 1 ? "الفايزين" : "الفايز"}: ${esc(won.join(" و"))}` : "خلصت الجَمعة، ومحد فاز" : turn ? `بعد اللعبة ${turn[0]} من ${turn[1]}` : "مجموع الجَمعة"}</h3>${seatsHTML(ps)}` : ""}
-    <div class="actions">${guest ? `<p class="hint">${turn?.[2] ? `الجاية: ${esc(turn[2])}. ننتظر المضيف.` : "المضيف يختار اللعبة الجاية."}</p>` : last ? btn("other", "جَمعة جديدة") : turn ? `<button class="link-btn" id="other" type="button">غيّروا الألعاب</button>${btn("again", `الجاية: ${turn[2]}`)}` : `<button class="link-btn" id="other" type="button">${jam ? "لعبة ثانية" : "ثيم ثاني"}</button>${btn("again", "مرة ثانية")}`}</div>`;
+    <div class="actions">${guest ? `<p class="hint">${turn?.[2] ? `الجاية: ${esc(turn[2])}. ننتظر المضيف.` : "المضيف يختار اللعبة الجاية."}</p>` : last ? btn("other", "جَمعة جديدة") : turn ? `<button class="link-btn" id="other" type="button">غيّروا الألعاب</button>${btn("again", `<span>الجاية<small>${esc(turn[2])}</small></span>`)}` : `<button class="link-btn" id="other" type="button">${jam ? "لعبة ثانية" : "ثيم ثاني"}</button>${btn("again", "مرة ثانية")}`}</div>`;
 }
 function wireEnd() {
   const o = $("#other"), a = $("#again"); if (!o) return;
@@ -405,7 +411,7 @@ async function joinRoom(code, name) {
   leaveTable(); const s = S = { host: false, jam: true, code, ps: [], ink: [], n: 0, ver: 0 }; hold("ندخلك الغرفة");
   let D; try { D = await door(code); } catch { if (S === s) jamScreen(code, "متصفحك ما يدعم اللعب أونلاين. جرّب متصفح ثاني."); return; }
   if (S !== s) return; Object.assign(s, D); let tok; const K = "oddo-seat-" + code; try { tok = sessionStorage.getItem(K); } catch {} tok ||= b64(crypto.getRandomValues(new Uint8Array(12))); try { sessionStorage.setItem(K, tok); } catch {}
-  s.slow = setTimeout(() => { if (S === s && !s.boss) jamScreen(code, "ما لقينا غرفة بهالرمز. تأكد منه، وإن المضيف فاتح الصفحة."); }, 15000);
+  s.slow = setTimeout(() => { if (S === s && !s.boss) jamScreen(code, "ما لقينا غرفة بهالرمز. تأكد منه، وإن المضيف فاتح الصفحة. ولو هي غرفة «ندرة» أو «لوحة الفرق»، ادخلها من صفحة الندرة."); }, 15000);
   const hello = () => s.net.send("up", { t: "hello", v: 1, name, x: D.pub, tok });
   s.net = connect({ ...D.sec, ident: D.ident, listen: "down", onReady: () => { if (S !== s || s.up) return; s.up = true; hello(); s.last = Date.now();
     beat = setInterval(() => { if (S !== s) return; if (!s.boss) return hello(); s.net.send("up", { t: "ping", seen: s.ver, ink: s.ink.length }); if (s.pend) s.net.send("up", s.pend); if (Date.now() - s.heard > 12000) hello(); if (Date.now() - s.heard > QUIET) jamScreen(code, "انقطع الاتصال بالمضيف. جرّب تدخل مرة ثانية، ومكانك محفوظ."); }, 2000); },

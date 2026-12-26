@@ -25,3 +25,23 @@
 ممر الكهف=The cave passage/الكهف/الباب في الكهف/النفق;حقيبة السفر عبر الزمن=The suitcase time machine/آلة الزمن/الحقيبة/الجهاز;جسيم الإله;غرفة الملجأ والكرسي=The bunker chair/الكرسي/الملجأ/القبو;كرة إيفا الذهبية=Eva's golden orb/الكرة/الكرة الذهبية
 ? علامة غريبة تظهر في فيندن أو شيئًا يتكرر فيها
 طيور ميتة تطيح من السماء=Dead birds/الطيور الميتة/الطيور;الأنوار ترعش=Flickering lights/الكهرباء/انقطاع الكهرباء;أغنام ميتة=Dead sheep/الأغنام/الخرفان;أطفال يختفون=Missing children/اختفاء الأطفال;جثث بعيون محروقة=Bodies with burned eyes/الجثث/عيون محروقة;المطر=Rain/مطر;صوت من الكهف=Noise from the cave/أصوات الكهف;كل 33 سنة
+
+// 27 December: broad questions anyone who watched it can answer
+? شيئًا تعرفه عن يوناس
+معطفه أصفر=A yellow coat/المعطف الأصفر/جاكيت أصفر/معطف أصفر;يسافر عبر الزمن=Travels in time/السفر/الزمن;يحب مارثا=Loves Martha/مارثا;أبوه ميكل=His father is Mikkel/ميكل/ميخائيل;أبوه انتحر=Lost his father/مات أبوه;يصير آدم=Becomes Adam/آدم;يصير الغريب=Becomes the Stranger/الغريب;أمه هانا=Hannah's son/هانا;البطل=The main character/بطل المسلسل;شعره أشقر=Blond hair/أشقر;حزين=Sad/مكتئب;طالب=A student/مراهق;مارثا خالته=Martha is his aunt/عمته/خالته;يحاول يصلح كل شي=Tries to fix it all/ينقذ الناس;يدخل الكهف=Goes into the cave/الكهف
+? شيئًا تعرفه عن أولريش نيلسن
+شرطي=A policeman/ضابط/محقق;يدور ولده=Looks for his son/ميكل/ولده المفقود;انحبس في الماضي=Stuck in the past/انسجن/علق في الماضي;خاين زوجته=Cheated on his wife/خيانة/هانا;زوج كاتارينا=Katharina's husband/كاتارينا;أخوه اختفى=His brother vanished/مادس/أخوه;ضرب هيلغه=Attacked Helge/هيلغه;دخل مصحة=In an asylum/المصحة/مستشفى المجانين;أبو مارثا=Martha's father/مارثا;عصبي=Angry/متهور;شعره طويل=Long hair;أبو ماغنوس=Magnus' father/ماغنوس
+? شخصية غامضة أو شريرة في دارك
+Adam;Noah;Eva;The Unknown;Claudia Tiedemann;The Stranger;Helge Doppler;Hannah Kahnwald;Aleksander Tiedemann;Agnes Nielsen;H.G. Tannhaus;Clausen;Bernd Doppler;Silja
+? أبًا أو أمًا في دارك
+Ulrich Nielsen;Hannah Kahnwald;Katharina Nielsen;Charlotte Doppler;Claudia Tiedemann;Regina Tiedemann;Peter Doppler;Mikkel Nielsen;Aleksander Tiedemann;Jana Nielsen;Tronte Nielsen;Egon Tiedemann;Ines Kahnwald;Noah;Doris Tiedemann;Greta Doppler;Bernd Doppler;Agnes Nielsen;Elisabeth Doppler;Helge Doppler
+? شخصية شفنا لها أكثر من عمر (صغيرة وكبيرة)
+Jonas Kahnwald;Claudia Tiedemann;Helge Doppler;Ulrich Nielsen;Martha Nielsen;Noah;Mikkel Nielsen;Charlotte Doppler;Egon Tiedemann;Hannah Kahnwald;Katharina Nielsen;Elisabeth Doppler;Regina Tiedemann;Bartosz Tiedemann;Magnus Nielsen;Franziska Doppler;Tronte Nielsen;Jana Nielsen;Peter Doppler;Ines Kahnwald
+? شيئًا يخليك تضيع وأنت تشوف دارك
+كثرة الشخصيات=So many characters/الشخصيات/كثر الشخصيات;شجرة العائلة=The family tree/العائلات/القرابة/مين ولد مين;السفر عبر الزمن=The time travel/الزمن;كل شخص له أكثر من نسخة=Many versions of a person/النسخ/النسخ الكبيرة;السنوات=The years/التواريخ/السنين;الأسماء=The names/الأسماء الألمانية;العالم الثاني=The second world/العوالم/العالم الموازي;النهاية=The ending;الوجوه تتشابه=Look-alike faces/التشابه;التنقل بين الأزمنة=Jumping between eras/التنقل;اللغة=The language/الألمانية/الترجمة;التفاصيل=The details;المصطلحات العلمية=The science talk/الفيزياء
+? شيئًا يحمله أو يستخدمه أحد في دارك
+Time Machine;كشاف=Flashlight/لمبة/نور;Yellow Raincoat;رسالة=Letter/رسالة ميكل/رسالة الأب;ساعة=Watch;دفتر=Notebook/مذكرات;قلادة=Pendant/السلسلة/سلسلة;كتاب=Book/كتاب تانهاوس;مسدس=Gun/سلاح;شنطة ظهر=Backpack/شنطة;خريطة الكهف=Cave map/خريطة;جوال=Phone;حبل أحمر=Red thread/خيط أحمر/الخيط;سيزيوم=Caesium/المادة;حجر=Stone
+? ثنائي (حبيبين أو زوجين) في دارك
+يوناس ومارثا=Jonas and Martha/مارثا ويوناس;أولريش وهانا=Ulrich and Hannah/هانا واولريش;أولريش وكاتارينا=Ulrich and Katharina/كاتارينا واولريش;ماغنوس وفرانشيسكا=Magnus and Franziska/فرانزيسكا وماغنوس/ماغنوس وفرانزيسكا;شارلوت وبيتر=Charlotte and Peter/بيتر وشارلوت;ميكل وهانا=Mikkel and Hannah/هانا وميكل/ميخائيل وهانا;نوح وإليزابيث=Noah and Elisabeth/اليزابيث ونوح;بارتوش ومارثا=Bartosz and Martha/مارثا وبارتوش;ريجينا وأليكسندر=Regina and Aleksander/اليكسندر وريجينا;تورنته وكلوديا=Tronte and Claudia/كلوديا وترونته/ترونته وكلوديا;هانا وإيغون=Hannah and Egon/ايغون وهانا;تورنته ويانا=Tronte and Jana/يانا وترونته;بارتوش وسيليا=Bartosz and Silja/سيليا وبارتوش;إيغون ودوريس=Egon and Doris/دوريس وايغون
+? كلمة توصف فيها دارك
+معقد=Complicated/تعقيد/صعب;غامض=Mysterious/غموض;مظلم=Dark (gloomy)/سوداوي;ذكي=Smart/عبقري;زمن=Time/السفر عبر الزمن;متشابك=Tangled/متداخل;كئيب=Depressing/حزين;محير=Confusing/يضيعك;ألماني=German;عميق=Deep/فلسفي;مشوق=Thrilling/تشويق;مخيف=Creepy/رعب;يبيله تركيز=Needs focus/تركيز;أسطوري=Legendary/تحفة

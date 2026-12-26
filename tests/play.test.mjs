@@ -76,3 +76,33 @@ test("facts and drawing words are enough, and the house lies are not true", () =
   for (const k in FIB_NAMES) assert.ok(FACTS[k].length >= 12, k); for (const k in DRAW_NAMES) assert.equal(new Set(DRAW[k]).size, DRAW[k].length, k);
   for (const l of Object.values(FACTS)) for (const f of l) { assert.equal(f[0].split("___").length, 2, f[0]); assert.ok(!f[3].some(x => [f[1], ...f[2]].includes(x)), f[0]); }
 });
+
+// ---------- Friends over the bank ----------
+const seated = (n, local) => newTable(Array.from({ length: n }, (_, i) => ({ id: "p" + i, name: "ل" + i })), local);
+const NOPE = "زقنبوطية";
+test("rarity: the friends can accept an answer the bank does not have, once, and it is kept for review", async () => {
+  const T = seated(2, true); await begin(T, "rare", "animals");
+  act(T, null, "say", NOPE); assert.ok(view(T, "p0").btns.some(b => b[0] === "agree"));
+  act(T, null, "agree"); assert.equal(T.g.phase, "show"); assert.equal(T.g.raw.p0, 50); assert.equal(T.flags.length, 1); assert.deepEqual(T.flags[0].slice(0, 1).concat(T.flags[0][2]), ["animals", NOPE]);
+  act(T, null, "agree"); assert.equal(T.g.raw.p0, 50);
+});
+test("rarity in a room: another player says yes, never the one who wrote it", async () => {
+  const T = seated(3, false); await begin(T, "rare", "animals");
+  act(T, "p1", "say", NOPE); act(T, "p1", "skip"); act(T, "p0", "skip"); act(T, "p2", "skip"); assert.equal(T.g.phase, "show");
+  act(T, "p1", "yes:p1"); assert.equal(T.g.raw.p1, 0);
+  assert.ok(view(T, "p2").btns.some(b => b[0] === "yes:p1")); assert.ok(!view(T, "p1").btns.length);
+  act(T, "p2", "yes:p1"); act(T, "p0", "yes:p1"); assert.equal(T.g.raw.p1, 50); assert.equal(T.flags.length, 1);
+});
+test("the bomb and the auction: an accepted answer counts, and cannot be said again", async () => {
+  const T = seated(3, false); await begin(T, "bomb", "animals"); const a = T.g.order[0], b = T.g.order[1];
+  act(T, a, "say", NOPE); act(T, a, "agree"); assert.equal(T.g.said.length, 0); act(T, b, "agree"); assert.equal(T.g.said.length, 1); assert.deepEqual(need(T), [b]);
+  act(T, b, "say", NOPE); assert.match(view(T, b).warn, /انقالت/); assert.ok(view(T, b).chips.includes(NOPE));
+  const B = seated(2, true); await begin(B, "bid", "animals"); act(B, null, "bid", 1); act(B, null, "show"); act(B, null, "say", NOPE); act(B, null, "agree"); assert.equal(B.g.phase, "res"); assert.ok(B.g.ok); assert.ok(view(B, null).chips.includes(NOPE));
+});
+test("the outsider and the forehead deal things, not facts or deeds", async () => {
+  const { ofThings } = await import("../js/play.js");
+  const q = (q, ...a) => ({ q, a: a.map(x => [x, x, 5, []]) });
+  assert.ok(!ofThings(q("اذكر شيئًا تعرفه عن غوكو", "سايان", "بدلة", "شعر", "قتال", "أكل", "طيران")));
+  assert.ok(!ofThings(q("لو انقطع النت، وش بتعمل؟", "أنام", "أطلع", "أقرأ", "أكلم أخوي", "كتاب", "لعبة")));
+  assert.ok(ofThings(q("اذكر حيوانًا يعيش في البحر", "حوت", "قرش", "دلفين", "أخطبوط", "سلحفاة", "نجم البحر")));
+});

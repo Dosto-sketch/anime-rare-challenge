@@ -20,3 +20,27 @@
 + البيتزا=Pizza
 @95
 @128
+
+// 27 December: broad questions anyone who watched it can answer
+? شيئًا تعرفه عن توني سوبرانو
+زعيم مافيا=A mob boss/مافيا/زعيم;يروح لدكتورة نفسية=Sees a therapist/دكتورة نفسية/ميلفي/طبيب نفسي;نوبات هلع=Has panic attacks/الهلع/هلع;سمين=Heavy/كبير الجسم/ضخم;يخون زوجته=Cheats on his wife/خيانة/خاين;يدخن سيجار=Smokes cigars/سيجار;يحب البط=Loves ducks/البط;زوجته كارميلا=Carmela's husband/كارميلا;عصبي=Short-tempered/العصبية;عنده ولد وبنت=A son and a daughter/عياله/ميدو;أمه ليفيا=Livia's son/أمه;روب البيت=The bathrobe/الروب;يحب الأكل=Loves food/ياكل كثير/الأكل;من نيوجيرسي=From New Jersey/نيوجيرسي;قتل كريستوفر=Killed Christopher;أصلع=Bald/صلعة
+? شيئًا تعرفه عن كارميلا سوبرانو
+زوجة توني=Tony's wife/توني;ربة بيت=A housewife/ست بيت;أم ميدو وإيه جيه=The kids' mother/أم/عيالها;تطبخ=Cooks/الطبخ/أكلها;شقراء=Blonde/شعر أصفر;أظافرها طويلة=Long nails/الأظافر;تحب الذهب والهدايا=Loves gifts/الذهب/الهدايا/مجوهرات;متدينة=Religious/الكنيسة;تعرف إن زوجها يخونها=Knows he cheats/الخيانة;انفصلت عن توني=Separated from Tony/الطلاق/انفصلت;ساكتة عن شغل زوجها=Ignores his business/ساكتة;بنت بيت=Built a house/بيت;قوية=Strong/شخصيتها قوية
+? شيئًا تعرفه عن كريستوفر مولتيسانتي
+مدمن=An addict/مخدرات/الإدمان;قريب توني=Tony's relative/ولد أخت توني/ابن أخت توني;خطيبته أدريانا=Adriana's fiancé/أدريانا;يبي يصير كاتب أفلام=Wants to write films/أفلام/سينما;قتله توني=Killed by Tony/مات/توني قتله;عصبي=Hot-headed;مافيا=A mobster/عضو مافيا;ضاع في الغابة مع بولي=Lost in the woods/الغابة/بولي;سوى فيلم=Made a movie/كليفر;خشمه كبير=A big nose/خشمه;شاب=Young/أصغر واحد;متهور=Reckless;دخل علاج إدمان=Went to rehab/العلاج
+? شيئًا تعرفه عن بولي
+شعره أبيض من الجوانب=White wings in his hair/شعره/الشيب/شعر أبيض;يؤمن بالخرافات=Superstitious/خرافات;يخاف من القطة=Scared of the cat/القطة/القطط;كبير في السن=Old/شايب;بخيل=Cheap/البخل/يحب الفلوس;مضحك=Funny;ضاع في الغابة=Lost in the woods/الغابة;أمه=His mother/يحب أمه;ما تزوج=Never married/عزابي;موسوس نظافة=A clean freak/النظافة/وسواس;بدلات رياضة=Tracksuits/بدلة رياضية;مع توني من زمان=With Tony for years/يد توني/توني;نجا للنهاية=Survived/ما مات;سلسلة ذهب=A gold chain/خاتم
+? امرأة في السوبرانوز
+Carmela Soprano;Meadow Soprano;Dr. Jennifer Melfi;Adriana La Cerva;Livia Soprano;Janice Soprano;Charmaine Bucco;Rosalie Aprile;Angie Bonpensiero;Gloria Trillo;Irina Peltsin;Svetlana Kirilenko;Ginny Sacrimoni;Karen Baccalieri;Gabriella Dante;Tracee;Barbara Soprano;Julianna Skiff;Valentina La Paz;Lorraine Calluzzo;Marie Spatafore
+? شخصية ما ماتت قبل المشهد الأخير
+Tony Soprano;Carmela Soprano;Paulie Gualtieri;Meadow Soprano;A.J. Soprano;Corrado 'Junior' Soprano;Dr. Jennifer Melfi;Janice Soprano;Silvio Dante;Artie Bucco;Patsy Parisi;Hesh Rabkin;Little Carmine;Butch DeConcini;Furio Giunta;Charmaine Bucco;Rosalie Aprile;Benny Fazio;Dwight Harris
+? شيئًا ياكلونه أو يشربونه في السوبرانوز
+مكرونة=Pasta/باستا/سباغيتي/زيتي;بيتزا=Pizza slices/بيتزا;قهوة=Coffee/إسبريسو;كانولي=Cannoli pastry/كانولي;حلقات بصل=Onion rings/البصل;خبز=Bread;جبن=Cheese/موزاريلا;لازانيا=Lasagna;آيسكريم=Ice cream;عصير برتقال=Orange juice/عصير;سمك=Fish;ستيك=Steak/لحم;فلفل وبيض=Peppers and eggs/بيض;ساندويتش=Sandwich;كيك=Cake/حلا;سلطة=Salad
+? شيئًا تشوفه على رجال المافيا في المسلسل أو يسوونه
+سيجار=Cigar/يدخنون/دخان;بدلة=Suit/بدلات;سلسلة ذهب=Gold chain/ذهب/سلاسل;خاتم=Ring/خواتم;بدلة رياضة=Tracksuit/بدلة رياضية;مسدس=Gun/سلاح;ظرف فلوس=Envelope of cash/فلوس/كاش;يقتلون=Kill/القتل;يلعبون ورق=Play cards/ورق/قمار;ياكلون=Eat together/الأكل/عزايم;يسلمون بالبوس=Kiss on the cheek/البوس;يهددون=Threaten/التهديد;ياخذون خاوة=Take protection money/خاوة/إتاوة;سيارة كبيرة=Big car/سيارات;قميص مزخرف=Patterned shirt/قميص;يجلسون قدام المحل=Sit outside the shop/المحل
+? سببًا يتهاوشون عليه رجال المافيا
+فلوس=Money/المال;احترام=Respect/قلة احترام;خيانة=Betrayal/خاين;امرأة=A woman/حريم/بنت;منصب=Rank/الزعامة/السلطة;مخبر=An informant/واشي/جاسوس;نكتة=A joke/مزح/كلمة;دين=A debt/ديون;ثأر=Revenge/انتقام;منطقة=Territory/مناطق/أرض;كذب=Lies;عائلة=Family/العائلة;مخدرات=Drugs;غيرة=Jealousy;قمار=Gambling debts
+? شيئًا يتكلم عنه توني مع دكتورته
+أمه=His mother/ليفيا;نوبات الهلع=The panic attacks/الهلع;أحلامه=His dreams/الأحلام/حلم;زوجته=His wife/كارميلا;شغله=His work/الشغل;عياله=His kids/ولده/بنته;البط=The ducks;الاكتئاب=Depression/حزين;أبوه=His father;عمه=His uncle/جونيور;الموت=Death;طفولته=His childhood/الطفولة;عصبيته=His anger/الغضب;الأدوية=His medication/الدواء;الحب=Love/حريم;أصحابه=His friends
+? كلمة توصف فيها السوبرانوز
+مافيا=Mafia/عصابات;واقعي=Realistic;نفسي=Psychological;عميق=Deep;عائلي=Family/عائلة;كلاسيكي=Classic/قديم;بطيء=Slow;دموي=Bloody/عنيف;مضحك=Funny;مظلم=Dark/سوداوي;أسطوري=Legendary/تحفة;إيطالي=Italian;نهايته غامضة=An open ending/النهاية;طويل=Long

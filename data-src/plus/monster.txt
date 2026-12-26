@@ -26,3 +26,23 @@
 قصة «الوحش بلا اسم»=The Nameless Monster picture book/الوحش بلا اسم/الكتاب/قصة الأطفال;إصبع يوهان على جبينه=Johan pointing at his forehead/الاشارة للجبين/اصبع يوهان;حلوى السم في المستشفى=The poisoned candy/الحلوى المسمومة/الحلاوة;مكعبات السكر=Sugar cubes/السكر;حركة أصابع المفتش رونغه=Lunge typing with his fingers/أصابع لونغه/الكتابة في الهواء;قصر الوردة الحمراء=Red Rose Mansion/الوردة الحمراء;رسالة «الوحش اللي جواي كبر»=Message: the monster inside me/الرسالة على الجدار/انظر الي;السرير الفاضي في النهاية=The empty bed/السرير الفارغ;لعبة المشي على حافة السطح=The rooftop game/لعبة السطح
 ? شيئًا صار للدكتور تينما أو خسره
 اتهموه بالقتل=Accused of murder/الاتهام بالقتل/متهم;تركته خطيبته=His fiancée left him/خطيبته/ايفا تركته;نزلوه من منصبه=Lost his position/خسر منصبه/وظيفته;صار هاربًا من الشرطة=Became a fugitive/الهروب/مطارد;أنقذ ولد طلع قاتل=Saved a boy who became a killer/أنقذ يوهان;تعلم الرماية=Learned to shoot/السلاح/اطلاق النار;انسجن وهرب=Arrested and escaped/السجن/انسجن;صار رئيس قسم الجراحة=Became chief of surgery/رئيس الجراحة
+
+// 27 December: broad questions anyone who watched it can answer
+? شيئًا تعرفه عن يوهان ليبرت
+قاتل=A killer/مجرم/سفاح;أشقر=Blond/شعر أصفر/شعره ذهبي;عنده أخت توأم=Has a twin sister/توأم/أخته آنا/آنا;ذكي=Smart/عبقري/داهية;يلعب بعقول الناس=Manipulates people/يتلاعب بالناس/تلاعب;وسيم=Handsome/جميل;هادي=Calm/بارد/هدوء;تينما أنقذه=Tenma saved him/أنقذه تينما;من كيندرهايم=From Kinderheim/كيندرهايم 511/الميتم;انصاب براسه=Shot in the head/طلقة في راسه/رصاصة;بلا اسم=Has no name/ماله اسم/الوحش بدون اسم;كاريزما=Charisma;يتنكر=Disguises himself/لبس زي أخته;ما عنده مشاعر=No feelings/بلا رحمة;يبي يموت=Wants to die
+? شيئًا تعرفه عن الدكتور تينما
+جراح مخ=A brain surgeon/دكتور/طبيب/جراح;ياباني=Japanese/من اليابان;هارب=On the run/مطارد/هارب من الشرطة;أنقذ يوهان=Saved Johan/عالج يوهان;طيب=Kind/إنساني/قلبه طيب;متهم بالقتل=Accused of murder/متهم;شعره طويل=Long hair/شعر طويل;يطارد يوهان=Hunts Johan/يدور يوهان;خطيبته إيفا=Engaged to Eva/إيفا;يساعد الناس=Helps people/يعالج الناس;عايش في ألمانيا=Lives in Germany/ألمانيا;ندمان=Feels guilty/تأنيب ضمير;تعلم السلاح=Learned to shoot/قناص;معه ديتر=Travels with Dieter/ديتر;ما يقدر يقتل=Can't kill
+? شيئًا تعرفه عن المفتش لونغه
+يكتب بأصابعه=Types in the air/حركة أصابعه/أصابعه;يطارد تينما=Chases Tenma/تينما;ذاكرته قوية=Strong memory/الذاكرة/يحفظ كل شي;شرطي=A detective/محقق/مفتش;بارد=Cold/ما يبتسم/بلا مشاعر;ذكي=Smart;مدمن شغل=Workaholic/يحب شغله;خسر عائلته=Lost his family/عائلته/زوجته تركته;ما يصدق تينما=Doesn't believe Tenma/عنيد;نحيف=Thin/وجهه نحيف;ألماني=German;يتقمص المجرم=Thinks like the killer/يتخيل الجريمة;بدلة=Wears a suit/رسمي
+? قاتلًا أو شخصًا شريرًا في مونستر
+Johan Liebert;Roberto;Franz Bonaparta;Akanbou;Peter Čapek;Udo Heinemann;Christof Sievernich;Helmut Wolf;Adolf Junkers;Hartmann;Eva Heinemann;Martin Reest
+? دكتورًا أو طبيبًا في مونستر
+Kenzou Tenma;Julius Reichwein;Udo Heinemann;Dr. Becker;Rudy Gillen;Dr. Boyer;Dr. Oppenheim;الدكتور شومان=Dr. Schumann/شومان
+? شيئًا يوترك أو يخوفك في مونستر
+يوهان=Johan himself/وجه يوهان/ابتسامة يوهان;قصة الوحش بدون اسم=The picture book/القصة/كتاب الأطفال/الوحش;كيندرهايم 511=The orphanage/كيندرهايم/الميتم;روبرتو=The bodyguard Roberto;قصر الورد الأحمر=The Red Rose Mansion/القصر;الأطفال على السطح=Kids on the roof/لعبة السطح;الهدوء=The silence/الصمت;الموسيقى=The music/الشارة;القتل بدون سبب=Killing for no reason/القتل/الجرايم;الغموض=The mystery;الحلوى المسمومة=The poisoned candy/الحلوى;ما تعرف مين القاتل=Not knowing who is next;الذكريات=The memories/الماضي
+? كلمة توصف فيها مونستر
+غامض=Mysterious/غموض;نفسي=Psychological/نفسية;بطيء=Slow/طويل;واقعي=Realistic/واقعية;ذكي=Smart/عبقري;مخيف=Scary/رعب;عميق=Deep/فلسفي;مظلم=Dark/سوداوي;مشوق=Thrilling/تشويق;جريمة=Crime/بوليسي;تحفة=A masterpiece/أسطوري;هادي=Quiet;للكبار=Mature/ناضج;حزين=Sad
+? سببًا يخلي تينما يكمل مطاردة يوهان
+يحس إنه السبب=He feels responsible/الذنب/تأنيب ضمير/هو اللي أنقذه;يوقف القتل=To stop the killing/يوقفه/ينقذ الناس;يثبت براءته=To clear his name/البراءة/براءته;يحمي نينا=To protect Nina/نينا/آنا;يصلح غلطته=To fix his mistake/غلطته;العدالة=Justice/العدل;يفهم ليش=To understand him/يعرف السبب/يفهمه;ضميره=His conscience/الضمير;ما أحد يصدقه=Nobody believes him/الشرطة ما تصدق;ينتقم للضحايا=For the victims/الضحايا
+? شخصًا حياته تغيّرت بسبب يوهان
+Kenzou Tenma;Anna Liebert;Eva Heinemann;Richard Braun;Heinrich Lunge;Karl Neumann;Hans Georg Schuwald;Wolfgang Grimmer;Dieter;Martin Reest;Jan Suk;The Fortners;Adolf Junkers;Rudy Gillen
