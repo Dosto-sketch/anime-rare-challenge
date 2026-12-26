@@ -29,10 +29,10 @@ export const PAGES = {
     body: `
     <p class="lead">الصور حقوقها لأصحابها، وأودو مشروع معجبين ما له علاقة رسمية فيهم.</p>
     <h2>صور الأعمال</h2>
-    <p>صور من الأعمال نفسها، بعضها عبر TMDB.</p>
+    <p>لقطات وصور رسمية من الأعمال نفسها ومن ألعابها، عبر Steam وFandom وTMDB.</p>
     <p dir="ltr">Toei Animation · Madhouse · Wit Studio · MAPPA · Studio Pierrot · David Production · Bones · OLM · Twin Engine · HBO · AMC · Netflix · NBC · Showtime · Sony Pictures Television · Marvel Studios · Warner Bros. · DC Studios · New Line Cinema · 20th Century Studios · Capcom · Rockstar Games · Naughty Dog · FromSoftware · Konami · Santa Monica Studio · Czech Games Edition</p>
-    <h2>رسومات المعجبين</h2>
-    <p>عبر wallhaven: المطبخ (Omorphia)، مالينيا (WLOP)، غوكو (5002 bus)، الأفنجرز (Ryan Meinerding).</p>
+    <h2>الرسومات</h2>
+    <p>المطبخ (Omorphia)، مكتب المحقق (Ulex)، وملصق الأفنجرز الرسمي (Ryan Meinerding).</p>
     <h2>صور لعبة «من قريب»</h2>
     <p>لقطات من داخل الأعمال نفسها، عبر Fandom، وصور الألعاب الرسمية من Steam وويكي ماينكرافت. حقوقها لأصحابها. بعض صور الحيوانات والمعالم عبر wallhaven، والباقي من ويكيميديا كومنز، مصغّرة:</p>
     <ul>
