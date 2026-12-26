@@ -11,7 +11,7 @@ test("an answer leaves the device locked, with readable names inside, and the pl
   await ctx.addInitScript(t => { try { localStorage.setItem("oddo-log-to", JSON.stringify(t)); localStorage.setItem("rare-profile-v1", JSON.stringify({ name: "سعد", pic: "" })); } catch {} }, { url: URL_, topic: "t/x", key });
   await ctx.routeWebSocket(URL_, ws => ws.onMessage(m => { const b = Buffer.from(m); if (b[0] === 0x10) return ws.send(Buffer.from([0x20, 2, 0, 0])); if (b[0] !== 0x33) return; const p = publish(b); got.push(p); ws.send(Buffer.from([0x40, 2, ...p.id])); }));
   const page = await ctx.newPage(), errors = watchErrors(page);
-  await page.goto("/"); await openGame(page, "op"); await page.locator("#go").click();
+  await page.goto("/"); await openGame(page, "op"); await expect(page.locator(".own-note")).toBeVisible(); await page.locator("#go").click();
   const Q = question(await page.locator(".qtext").textContent()), a = commonest(Q)[0].split(" / ")[0];
   await page.fill("#ans", a); await page.click("#f button[type=submit]");
   await expect.poll(() => got.length, { timeout: 20_000 }).toBe(1);

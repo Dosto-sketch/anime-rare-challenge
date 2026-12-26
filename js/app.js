@@ -254,6 +254,8 @@ const POOL = {}; const poolOf = c => POOL[c] ||= [...new Set([...Object.values(S
 const deckShot = (k, id) => { const own = SECTION[k]?.[id]; if (own) return shot(own); const c = deckSec(id), l = poolOf(c), at = Object.keys(DECKS).indexOf(k); return l.length ? shot(l[(at * 3 + 7 + DECKS[k].indexOf(id)) % l.length]) : shot(null, GAMES[id] ? `img/bg/${id}-md.jpg` : `img/cat/${c}.jpg?v=3`); };
 const insidePic = (k, id) => (DECKS[k] ? deckShot(k, id) : shot(SECTION[k]?.[id], `img/cat/${id}.jpg?v=3`)).src;
 const secShot = id => shot(SECTION[MODE]?.[id], `img/cat/${id}.jpg?v=3`);
+// A theme about the whole section («أشهر الأنميات») takes a picture no other door of this game shows.
+const wholeShot = id => { const n = WITH_WORKS.indexOf(MODE), out = Object.values(SECTION).map(s => s[id]), l = worksIn(id).flatMap(g => (WORK[g.id] || []).filter((_, i) => i !== n && i !== n % 2)).filter(p => !out.includes(p)); return l.length ? shot(l[(n * 7 + 3) % l.length]) : secShot(id); };
 const doorHTML = ({ src, x }, name, small, i, data) => `
       <button class="door" ${data} style="--i:${i}" type="button"><span class="door__p"><img src="${src}" style="object-position:${x}% 50%" alt=""${i > 9 ? ` loading="lazy"` : ""}></span><span class="door__b"><b>${name}</b>${small ? `<small>${small}</small>` : ""}</span></button>`;
 const tileHTML = ([cat, label], i, all) => doorHTML(secShot(cat), label, MODE === "pic" ? `${PICS.filter(p => p.cat === cat).length} صورة` : themes(MODE === "rare" ? all.filter(g => g.cat === cat).length : themesIn(MODE, cat).length), i, `data-cat="${cat}"`);
@@ -308,7 +310,7 @@ function catScreen(cat) {
     delete document.body.dataset.sec; document.body.dataset.in = cat; const p = secShot(cat);
     app.innerHTML = `<div class="hub"><button class="sec-back" id="to-cats" type="button">${ICONS.back}<span>كل الأقسام</span></button>
       <header class="sec-top" data-cat="${cat}"><img src="${p.src}" width="1280" height="720" alt=""><div class="sec-top__b"><h1 class="sec-top__h">${label}</h1><p>اختر الثيم اللي تبيه</p></div></header>
-      <div class="cat-tiles">${themesIn(MODE, cat).map((id, i) => doorHTML(GAMES[id] ? workShot(id) : secShot(id), esc(themeName(MODE, id)), MODE === "out" ? "سرّي" : "", i, `data-id="${id}"`)).join("")}</div></div>`;
+      <div class="cat-tiles">${themesIn(MODE, cat).map((id, i) => doorHTML(GAMES[id] ? workShot(id) : wholeShot(id), esc(themeName(MODE, id)), MODE === "out" ? "سرّي" : "", i, `data-id="${id}"`)).join("")}</div></div>`;
     app.querySelector("#to-cats").onclick = hubScreen;
     app.querySelectorAll(".door").forEach(b => b.onclick = e => enter(e, () => openPlay(b.dataset.id)));
     return;
@@ -520,6 +522,7 @@ function home() {
         <label class="switch">${ICONS.clock}<span class="grow">مؤقت ${TIME_LIMIT} ثانية لكل سؤال</span><input type="checkbox" id="tmr" ${setup.timer ? "checked" : ""}><span class="track"></span></label>
       </div>
     </div>
+    ${noteHTML()}
     <div class="actions"><button class="link-btn" id="to-hub">رجوع للقسم</button><button class="btn lg" id="go">${pairs ? "جهّزوا الفرق" : G.start}${ICONS.forward}</button></div>`)}
   </section>`;
   app.querySelector("#to-hub").onclick = backToList;

@@ -113,7 +113,7 @@ export function startScreen(kind, theme, solo) {
     ${segs("where", where, list)}<div id="who"></div>
     <div class="actions"><button class="link-btn" id="p-back" type="button">رجوع</button>${btn("go", "يلا")}</div></div></section>`;
   let names;
-  const put = () => { $("#who").innerHTML = where === "solo" ? "" : where === "net" ? `${meHTML()}<p class="hint">نفتح لك غرفة، وترسل رمزها لربعك.</p>` : namesHTML(Math.max(2, R.min)); names = where === "one" ? bindNames(Math.max(2, R.min), R.max) : null; };
+  const put = () => { $("#who").innerHTML = where === "solo" ? noteHTML() : where === "net" ? `${meHTML()}<p class="hint">نفتح لك غرفة، وترسل رمزها لربعك.</p>` : namesHTML(Math.max(2, R.min)); names = where === "one" ? bindNames(Math.max(2, R.min), R.max) : null; };
   put();
   $$("#where .seg2").forEach(b => b.onclick = () => { where = b.dataset.v; sfx("click"); $$("#where .seg2").forEach(x => x.setAttribute("aria-pressed", x === b)); put(); });
   $("#p-back").onclick = C.back;

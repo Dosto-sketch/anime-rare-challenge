@@ -8,7 +8,7 @@ import { GAMES, CATS, loadGame } from "./games.js";
 import { findAnswer, prepGame, severalNames, syncScore, SYNC_PTS } from "./match.js";
 import { sfx } from "./sound.js";
 import { countAnswer } from "./stats.js";
-import { logAnswer } from "./log.js";
+import { logAnswer, noteHTML } from "./log.js";
 import { loadSeen, clearSeen, markSeen, orderUnseen } from "./seen.js";
 import { pickRound } from "./pick.js";
 import { profile, cleanName } from "./profile.js";
@@ -126,6 +126,7 @@ export function teamsScreen(ctx, opts = {}) {
       <label class="switch">${C.ICONS.clock}<span class="grow">مؤقت ${TIME} ثانية لكل سؤال</span><input type="checkbox" id="tm-timer" ${draft.timer ? "checked" : ""}><span class="track"></span></label>
       ${"speechSynthesis" in window ? `<label class="switch">${C.ICONS.mic}<span class="grow">المقدّم يقرأ الأسئلة بصوت${voice ? "" : " (إذا جهازك فيه صوت عربي)"}</span><input type="checkbox" id="tm-voice" ${draft.voice ? "checked" : ""}><span class="track"></span></label>` : ""}
     </div>
+    ${noteHTML()}
     <div class="actions"><span class="msg" id="tm-msg" aria-live="polite"></span><button class="btn lg" id="tm-go" type="button">${room ? "افتحوا الغرفة" : "ابدأوا"}${C.ICONS.forward}</button></div>
   </section>`;
   const readNames = () => C.app.querySelectorAll(".tm-name input").forEach(inp => { draft.names[+inp.dataset.i] = inp.value; });
@@ -232,6 +233,7 @@ function pairsScreen(opts) {
     <div class="tm-block tm-opts">
       <label class="switch">${C.ICONS.clock}<span class="grow">مؤقت ${TIME} ثانية لكل عضو</span><input type="checkbox" id="tm-timer" ${pdraft.timer !== false ? "checked" : ""}><span class="track"></span></label>
     </div>
+    ${noteHTML()}
     <div class="actions"><span class="msg" id="tm-msg" aria-live="polite"></span><button class="btn lg" id="tm-go" type="button">ابدأوا${C.ICONS.forward}</button></div>
   </section>`;
   const readNames = () => C.app.querySelectorAll(".tm-name input").forEach(inp => { pdraft.names[+inp.dataset.i] = inp.value; });

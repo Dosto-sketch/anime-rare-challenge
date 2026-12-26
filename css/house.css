@@ -449,3 +449,4 @@ button.plate { cursor: pointer; transition: transform .2s cubic-bezier(.2, .8, .
 .plainp:has(.at-play) { justify-content: flex-start; gap: 22px; }
 @media (min-width: 900px) { .in-pic.at-play { height: clamp(160px, 27vh, 300px); } }
 .plainp:has(.lens) { justify-content: flex-start; }
+.own-note { margin: 0; font-size: .9rem; line-height: 1.6; } .own-note a { color: inherit; font-weight: 700; text-underline-offset: 4px; }
