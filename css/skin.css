@@ -19,6 +19,7 @@
 [data-cat="mystery"], [data-sec="mystery"] { --m: #cdb98c; --t: #2a241a; --k: #665638; --f: "IBM Plex Sans Arabic"; --x: var(--grain); }
 [data-cat="survive"], [data-sec="survive"] { --m: #44505e; --t: #eef2f6; --k: #b7c4d1; --f: "Alexandria"; --x: linear-gradient(180deg, rgba(220, 232, 245, .14), transparent 46%); }
 [data-cat="whatif"], [data-sec="whatif"] { --m: #514d70; --t: #f1edfb; --k: #c6bfe0; --f: "Baloo Bhaijaan 2"; --s: 1.08; --x: radial-gradient(circle at 18% 22%, rgba(255, 255, 255, .4) 0 1px, transparent 1.7px), radial-gradient(circle at 74% 64%, rgba(255, 255, 255, .3) 0 1px, transparent 1.7px); --xs: 90px 90px; }
+[data-cat="islam"], [data-sec="islam"] { --m: #f0e6cb; --t: #1f4a33; --k: #4d6b52; --f: "El Messiri"; --x: var(--grain); }
 [data-cat="ours"], [data-sec="ours"] { --m: #e2d3b9; --t: #65231f; --k: #85594a; --f: "El Messiri"; --x: var(--grain); }
 [data-cat="villain"], [data-sec="villain"] { --m: #383046; --t: #e6ebd2; --k: #b5c08f; --f: "Changa"; --x: radial-gradient(80% 60% at 50% 0, rgba(120, 100, 160, .3), transparent 70%); }
 [data-cat="daily"], [data-sec="daily"] { --m: #e6d9a6; --t: #463a17; --k: #726131; --f: "Playpen Sans Arabic"; --s: .92; --x: linear-gradient(170deg, rgba(255, 255, 255, .35), transparent 40%); }

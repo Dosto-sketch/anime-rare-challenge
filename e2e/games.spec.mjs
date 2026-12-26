@@ -2,10 +2,13 @@
 import { test, expect } from "@playwright/test";
 import { openMode, watchErrors } from "./helpers.mjs";
 
-const KINDS = ["rare", "mafia", "out", "who", "bomb", "fib", "bid", "draw", "fame", "pic"];
+globalThis.addEventListener ||= () => {}; globalThis.document ||= { addEventListener() {} };
+const { themesIn } = await import("../js/table.js");
+const KINDS = ["rare", "mafia", "out", "who", "bomb", "fib", "bid", "draw", "fame", "pic", "quiz", "mute", "taboo", "order", "num", "emoji", "link", "most", "herd", "dare"];
 
-for (const [width, height] of [[390, 844], [834, 1112], [1440, 900]]) test(`the front at ${width}: ten games in sight, each opens its own page in its own colour`, async ({ page }) => {
+for (const [width, height] of [[390, 844], [834, 1112], [1440, 900]]) test(`the front at ${width}: all twenty games, each opens its own page in its own colour`, async ({ page }) => {
   const errors = watchErrors(page);
+  test.setTimeout(90_000);
   await page.setViewportSize({ width, height });
   await page.goto("/");
   await expect(page.locator(".gt")).toHaveCount(KINDS.length);
@@ -112,11 +115,11 @@ test("every game shows its sections, and the works inside them, with pictures of
     if (["rare", "pic"].includes(k)) continue;
     await page.click(".door[data-cat=anime]");
     await expect(page.locator(".sec-top h1")).toHaveText("أنميات");
-    await expect(page.locator(".door[data-id]")).toHaveCount(15);
+    await expect(page.locator(".door[data-id]")).toHaveCount(themesIn(k, "anime").length);
     outside[k + " inside"] = [(await src())[0]];
     expect(await page.locator(".door img").first().evaluate(async i => { await i.decode(); return i.naturalWidth; })).toBeGreaterThan(1000);
   }
-  const all = Object.values(outside).flat().filter(x => !/cat\/(old|mystery|survive|ours|daily)\./.test(x)); // these five show one picture in every game
+  const all = Object.values(outside).flat().filter(x => !/cat\/(old|mystery|survive|ours|daily|islam|general)\./.test(x)); // these five show one picture in every game
   expect(all.filter((s, i) => all.indexOf(s) !== i)).toEqual([]);
 });
 
@@ -134,11 +137,11 @@ test("a section's picture is shown whole, and a section with one theme opens it 
   }
 });
 
-test("who is more famous, alone: the two shares add up to 100", async ({ page }) => {
+test("who is more famous, alone: the numbers behind the answer are shown, and the bigger one leads", async ({ page }) => {
   const errors = watchErrors(page);
   await page.goto("/"); await openMode(page, "fame"); await page.click(".door[data-cat=food]"); await page.click(".door[data-id]"); await page.click("#where [data-v=solo]"); await page.click("#go");
-  await page.locator(".vs").first().click(); const n = (await page.locator(".vs-pct").allTextContents()).map(x => parseInt(x));
-  expect(n[0] + n[1]).toBe(100); expect(errors).toEqual([]);
+  await page.locator(".vs").first().click(); const n = await page.locator(".vs-pct").allTextContents();
+  expect(n.length).toBe(2); expect(n.join(" ")).toMatch(/\d.*\d/); expect(n.join(" ")).not.toContain("%"); await expect(page.locator(".vs.more")).toHaveCount(1); expect(errors).toEqual([]);
 });
 test("a gathering that chose one work plays only that work", async ({ page }) => {
   const errors = watchErrors(page);

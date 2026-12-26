@@ -8,6 +8,7 @@ import { GAMES, CATS, loadGame } from "./games.js";
 import { findAnswer, prepGame, severalNames, syncScore, SYNC_PTS } from "./match.js";
 import { sfx } from "./sound.js";
 import { countAnswer } from "./stats.js";
+import { logAnswer } from "./log.js";
 import { loadSeen, clearSeen, markSeen, orderUnseen } from "./seen.js";
 import { pickRound } from "./pick.js";
 import { profile, cleanName } from "./profile.js";
@@ -382,6 +383,7 @@ function resolve(text, timedOut) {
   }
   if (!cur.steal) t.locked = false; // a lock lasts one question
   countAnswer(cat.id, Q.q, idx >= 0 ? Q.a[idx][1] : "");
+  logAnswer({ who: t.name, game: "teams", theme: cat.id, q: Q.q, a: text, ok: r.why === "ok", pts: r.pts });
   markSeen(cat.id, Q.q);
   if (idx >= 0 && !taken) cur.taken.push(ent); // nobody after them can use it on this question
   const canSteal = r.why !== "ok" && !cur.steal && T.teams.length > 1;

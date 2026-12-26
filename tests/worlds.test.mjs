@@ -13,7 +13,7 @@ test("every game has its own world: a material, a panel and a way to land", () =
     assert.ok(w, `${id}: no world`);
     assert.ok(w.hit && w.miss, `${id}: no headings`);
     assert.ok(tokens(id), `${id}: no colours`);
-    assert.ok(css.includes(`.paper[data-world="${id}"]`), `${id}: no panel`);
+    assert.ok(new RegExp(`\\.paper(?:\\[|:is\\([^)]*\\[)data-world="${id}"\\]`).test(css), `${id}: no panel`);
     assert.ok(css.includes(`@keyframes m-${w.move} `), `${id}: no move ${w.move}`);
   }
 });

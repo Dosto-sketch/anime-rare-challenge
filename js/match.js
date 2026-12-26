@@ -50,7 +50,7 @@ function otherName(Q, input, x, ans, al) {
   const tokens = String(input).split(/[\s،,؛;/&+._-]+/).map(norm).filter(Boolean);
   const grams = new Set([...tokens, ...tokens.slice(1).map((t, i) => tokens[i] + t), ...tokens.slice(2).map((t, i) => tokens[i] + tokens[i + 1] + t)]); // up to three, for "U.S.S"
   // words that are part of one of this answer's own names ("بيغ" in "بيغ مام") don't count
-  const mine = g => ans.aliases.some(n => n.includes(g));
+  const mine = g => g.length > 1 && ans.aliases.some(n => n.includes(g)); // («ق» is a surah of its own, not a piece of «القصص»)
   for (const o of Q.names || []) if (o.ans.ent !== ans.ent && (o.n.length >= 2 || Q.a.includes(o.ans)) && grams.has(o.n) && !mine(o.n)) return "word";
   if (!al) return null;
   const rest = x.split(al).join(" ");
@@ -100,7 +100,8 @@ function plainer(Q, input) {
   // (a left-out word that is an answer by itself makes it two guesses)
   const cut = w.filter(x => !a.includes(x)).map(norm).join("");
   if (a.length && cut && !Q.a.some(y => y.aliases.some(n => cut.includes(bare(n))))) out.push(a.join(" "));
-  if (TITLES.has(norm(w[0])) && !Q.a.some(y => y.aliases.includes(norm(w[0])))) out.push(w.slice(1).join(" "));
+  const lead = w.map((_, i) => norm(w.slice(0, i + 1).join(""))); // («جزيرة آي» is a whole answer: its first word is not a title)
+  if (TITLES.has(norm(w[0])) && !Q.a.some(y => y.aliases.some(n => lead.includes(n)))) out.push(w.slice(1).join(" "));
   return out;
 }
 // Everyday answers come as a sentence («أشرب بندول»): right when exactly one answer is in it, word for word.

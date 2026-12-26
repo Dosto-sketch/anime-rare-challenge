@@ -6,6 +6,7 @@ import { pctText } from "./rarity.js";
 import { THEMES } from "./mafia-themes.js";
 import { FACTS, DRAW } from "./content.js";
 import { forTable } from "./pick.js";
+import { logAnswer } from "./log.js";
 
 export const mix = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 export const any = a => a[Math.floor(Math.random() * a.length)];
@@ -23,20 +24,21 @@ const things = l => { const t = l.filter(ofThings); return t.length > 7 ? t : l.
 
 // ---------- The table ----------
 export const newTable = (ps, local) => ({ local, ps: ps.map(p => ({ on: true, score: 0, ...p })), kind: null, theme: null, g: null, until: 0 });
-const P = (T, id) => T.ps.find(p => p.id === id);
-const nm = (T, id) => P(T, id)?.name || "؟";
-const live = T => T.g.ps.filter(id => P(T, id)?.on);
-const boss = (T, id) => id == null || id === T.ps[0].id;
+export const P = (T, id) => T.ps.find(p => p.id === id);
+export const nm = (T, id) => P(T, id)?.name || "؟";
+export const live = T => T.g.ps.filter(id => P(T, id)?.on);
+export const boss = (T, id) => id == null || id === T.ps[0].id;
 const sec = s => Date.now() + s * 1000;
 // Enter a phase. wait: it moves on by itself once everyone who had to act did. The clock is only kept on one phone when it is part of the game.
-function to(T, phase, secs = 0, { wait = false, clock = false } = {}) { const g = T.g; g.phase = phase; g.wait = wait; g.done = {}; T.until = secs && (!T.local || clock) ? sec(secs) : 0; }
+export function to(T, phase, secs = 0, { wait = false, clock = false } = {}) { const g = T.g; g.phase = phase; g.wait = wait; g.done = {}; T.until = secs && (!T.local || clock) ? sec(secs) : 0; }
 const rule = T => RULES[T.kind];
 export const need = T => T.g && T.g.phase !== "end" ? rule(T).need(T).filter(id => P(T, id)?.on) : [];
 export const secret = T => !!rule(T).secret;
 export async function begin(T, kind, theme) {
-  const world = RULES[kind].world ? theme : null;
-  if (GAMES[theme] && !world && kind !== "pic") { await loadGame(theme); prepGame(GAMES[theme]); }
-  if (kind === "fame") await loadDuels();
+  const R = RULES[kind];
+  if (R.load) await R.load(); // its own questions (js/decks)
+  else if (GAMES[theme] && !R.world && kind !== "pic" && kind !== "fame") { await loadGame(theme); prepGame(GAMES[theme]); }
+  if (kind === "fame") await loadFame();
   T.kind = kind; T.theme = theme; T.ink = [];
   T.g = { ps: T.ps.filter(p => p.on).map(p => p.id), raw: {}, done: {}, k: 0 };
   T.g.ps.forEach(id => { T.g.raw[id] = 0; });
@@ -45,7 +47,21 @@ export async function begin(T, kind, theme) {
 function settle(T) { let n = 0; while (T.g && T.g.wait && T.g.phase !== "end" && !need(T).length && n++ < 40) rule(T).time(T); }
 export function act(T, id, a, v) {
   if (!T.g || T.g.phase === "end" || (id != null && !T.g.ps.includes(id))) return false;
-  const r = rule(T).act(T, id, a, v) !== false; settle(T); return r;
+  const told = answered(T, id, a, v), r = rule(T).act(T, id, a, v) !== false; if (r && told) logAnswer(told());
+  settle(T); return r;
+}
+// The answer an act carries, for the log (js/log.js): read before the act, judged after it. Only games of questions: roles, secret votes, lies and drawings are never logged.
+export function answered(T, id, a, v) {
+  const g = T.g, k = T.kind, line = (who, q, ans, ok, pts) => () => ({ who: nm(T, who), game: k, theme: T.theme, q, a: ans, ok: !!ok(), pts: pts?.() });
+  if (g.phase === "show" || g.phase === "res" || g.phase === "boom") return null;
+  if (k === "bomb" || k === "bid") { if (a !== "say") return null; const who = need(T)[0], n = g.said.length, said = g.said; return line(who, g.Q.q, word(v), () => said.length > n); }
+  const who = T.local ? asked(T)[0] : id, was = g.raw[who];
+  if (k === "rare" && a === "say") return line(who, g.qs[g.k].q, word(v), () => g.ans[who] != null, () => g.raw[who] - was);
+  if (k === "fame" && a === "side" && g.pair[v]) return line(who, `${g.q} (${g.pair.map(x => x[0]).join(" أو ")})`, g.pair[v][0], () => g.raw[who] > was);
+  if (k === "pic" && a === "pick") return line(who, `صورة: ${g.order[g.k].name}`, v, () => g.raw[who] > was, () => g.raw[who] - was);
+  if (k === "herd" && a === "say") return line(id, g.l[g.k], word(v), () => true);
+  if (g.c && g.got && rule(T).tell) { const c = g.c; return line(who, rule(T).tell.q(c), rule(T).tell.a(c, v), () => g.got[who] > 0, () => g.got[who]); }
+  return null;
 }
 export function tick(T) {
   if (!T.g || T.g.phase === "end") return false;
@@ -55,14 +71,14 @@ export function tick(T) {
 }
 export function gone(T) { if (T.g && T.g.phase !== "end") { if (live(T).length < Math.min(2, rule(T).min)) return finish(T, null); rule(T).left?.(T); settle(T); } }
 // First, second and third take 3, 2 and 1 to the gathering's table.
-function finish(T, doc, list) {
+export function finish(T, doc, list) {
   const g = T.g, tops = [...new Set(Object.values(g.raw).filter(x => x > 0))].sort((a, b) => b - a);
   g.gain = {}; for (const id of g.ps) { const i = tops.indexOf(g.raw[id]); g.gain[id] = i >= 0 && i < 3 ? 3 - i : 0; const p = P(T, id); if (p) p.score += g.gain[id]; }
   g.end = { doc, list: list || rows(T) }; to(T, "end");
 }
 const rows = T => { const g = T.g, top = Math.max(...Object.values(g.raw)); return g.ps.slice().sort((a, b) => g.raw[b] - g.raw[a]).map(id => [nm(T, id), pts(g.raw[id]), g.raw[id] > 0 && g.raw[id] === top]); };
 const winners = T => { const g = T.g, top = Math.max(...Object.values(g.raw)); return top > 0 ? g.ps.filter(id => g.raw[id] === top).map(id => nm(T, id)).join(" و") : "محد فاز"; };
-const byPoints = T => finish(T, { win: true, big: winners(T), sub: `الأول بـ${pts(Math.max(...Object.values(T.g.raw)))}` });
+export const byPoints = T => finish(T, { win: true, big: winners(T), sub: `الأول بـ${pts(Math.max(...Object.values(T.g.raw)))}` });
 export function view(T, id) {
   const g = T.g; if (!g) return null;
   const v = g.phase === "end" ? { ...g.end, end: true, title: "النتيجة", gain: g.gain[id] || 0 } : rule(T).view(T, id);
@@ -76,12 +92,12 @@ const nameOf = (Q, x) => typeof x === "string" ? x : clean(Q.a[x][0]);
 const agree = (T, Q, w) => { (T.flags ||= []).push([T.theme, Q.q, w]); return w; };
 const same2 = (l, w) => l.some(x => typeof x === "string" && same(x, w));
 const AGREE = "ربعنا متفقين إنها صح", FRIENDS = 50;
-const waitFor = T => need(T).map(id => nm(T, id));
-const names = (T, ids) => ids.map(id => [id, nm(T, id)]);
-const word = v => String(v ?? "").trim().slice(0, 40);
+export const waitFor = T => need(T).map(id => nm(T, id));
+export const names = (T, ids) => ids.map(id => [id, nm(T, id)]);
+export const word = v => String(v ?? "").trim().slice(0, 40);
 // Whose go it is: on one phone the questions go round, in a room everyone answers together.
-const asked = T => T.local ? [T.g.ps[T.g.k % T.g.ps.length]] : live(T);
-const turnLine = (T, total) => `${T.local ? `الدور على ${nm(T, asked(T)[0])}. ` : ""}${T.g.k + 1} من ${total}`;
+export const asked = T => T.local ? [T.g.ps[T.g.k % T.g.ps.length]] : live(T);
+export const turnLine = (T, total) => `${T.local && T.g.ps.length > 1 ? `الدور على ${nm(T, asked(T)[0])}. ` : ""}${T.g.k + 1} من ${total}`;
 
 // A question long enough to go round and round.
 function longList(T, want) { const all = GAMES[T.theme].questions, big = all.filter(q => q.a.length >= 12); return forTable(T.theme, big.length >= want ? big : all.filter(q => q.a.length >= 8), 1)[0]; }
@@ -256,11 +272,11 @@ export const RULES = {
   // ---------- Which one is more famous ----------
   fame: { min: 2, max: 12,
     init(T) { const g = T.g; g.n = T.local ? g.ps.length * 3 : 10; g.seen = []; this.ask(T); },
-    ask(T) { const g = T.g, D = duel(T.theme, g.seen); g.q = D.q; g.pair = D.pair; g.ans = {}; to(T, "ask", 20, { wait: true }); },
+    ask(T) { const g = T.g, D = duel(T.theme, g.seen, T.local ? Math.floor(g.k / g.ps.length) * 3 : g.k); g.q = D.q; g.pair = D.pair; g.ans = {}; to(T, "ask", 20, { wait: true }); },
     need: T => T.g.phase === "ask" ? asked(T).filter(id => !T.g.done[id]) : [],
     act(T, id, a, v) { const g = T.g; if (a === "next" && g.phase === "show" && boss(T, id)) return this.time(T); if (T.local) id = asked(T)[0]; if (a !== "side" || g.phase !== "ask" || g.done[id] || !g.pair[v]) return false; g.ans[id] = +v; g.done[id] = 1; if (g.pair[v][1] > g.pair[1 - v][1]) g.raw[id]++; },
     time(T) { const g = T.g; if (g.phase === "ask") return to(T, "show", 10); g.k++; g.k >= g.n ? byPoints(T) : this.ask(T); },
-    view(T, id) { const g = T.g, me = T.local ? asked(T)[0] : id, on = g.phase === "show"; return { lead: turnLine(T, g.n), h: g.q, text: on ? FAME_TEXT : "أي وحدة يقولها ناس أكثر؟", duel: { a: g.pair.map(x => x[0]), pct: on ? g.pair.map(x => x[1]) : null, mine: g.ans[me] ?? -1, can: !on && !g.done[me] && asked(T).includes(me), by: on && !T.local ? [0, 1].map(s => live(T).filter(p => g.ans[p] === s).map(p => nm(T, p)).join("، ")) : null }, wait: !on && g.done[me] ? waitFor(T) : null, next: on ? (g.k + 1 >= g.n ? "النتيجة" : "اللي بعده") : null }; } },
+    view(T, id) { const g = T.g, me = T.local ? asked(T)[0] : id, on = g.phase === "show"; return { lead: turnLine(T, g.n), h: g.q, text: on ? FAME_TEXT[FAME[T.theme].src] : "", duel: { a: g.pair.map(x => x[0]), pct: on ? g.pair.map(x => x[1]) : null, num: on ? g.pair.map(x => count(x[1])) : null, mine: g.ans[me] ?? -1, can: !on && !g.done[me] && asked(T).includes(me), by: on && !T.local ? [0, 1].map(s => live(T).filter(p => g.ans[p] === s).map(p => nm(T, p)).join("، ")) : null }, wait: !on && g.done[me] ? waitFor(T) : null, next: on ? (g.k + 1 >= g.n ? "النتيجة" : "اللي بعده") : null }; } },
 
   // ---------- Up close ----------
   pic: { min: 2, max: 12, STEP: 5,
@@ -375,17 +391,22 @@ export const badCount = n => n >= 10 ? 3 : n >= 7 ? 2 : 1;
 const ROLE_DO = { bad: "اختر كل ليلة واحد يطلع، ولا تخليهم يشكون فيك.", doc: "احمِ كل ليلة لاعب واحد. تقدر تحمي نفسك، بس مو نفس الشخص ليلتين ورا بعض.", det: "اكشف كل ليلة لاعب واحد: معكم ولا عليكم؟", civ: "ما عندك قدرة، بس عندك صوت. راقب وناقش." };
 const IN_ASK = "هذي مكتوبة في السؤال، جيب غيرها";
 // The same words, near enough: with or without «ال», one letter off when the word is long.
-const same = (a, b) => { const f = s => norm(s).replace(/^ال(?=..)/, ""), x = f(a), y = f(b); return x === y || (x.length > 4 && y.length > 4 && lev(x, y, 1) <= 1); };
-// ---------- «مين الأشهر؟»: a well-known answer against a clearly lesser one, from the checked list in duels.js ----------
-let DUELS = null;
-export const loadDuels = async () => { DUELS ||= (await import("./duels.js")).DUELS; };
-export const FAME_TEXT = "لو خيّرنا 100 شخص بينهم، هذا تقديرنا.";
-// Of a hundred people who choose between the two: always 100 together, never a tie, never a certainty.
-export function split(a, b) { const r = Math.sqrt(Math.max(a, b) / Math.min(a, b)), top = Math.max(58, Math.min(92, Math.round(100 * r / (1 + r)))); return a >= b ? [top, 100 - top] : [100 - top, top]; }
-export function duel(theme, seen) {
-  const all = DUELS[theme]; let l = all.filter(d => !seen.includes(d[0])); if (!l.length) { seen.length = 0; l = all; }
-  const [q, big, small] = any(l); seen.push(q); const two = mix([any(big), any(small)]), p = split(two[0][1], two[1][1]);
-  return { q, pair: two.map((x, i) => [x[0], p[i]]) };
+export const same = (a, b) => { const f = s => norm(s).replace(/^ال(?=..)/, ""), x = f(a), y = f(b); return x === y || (x.length > 4 && y.length > 4 && lev(x, y, 1) <= 1); };
+// ---------- «مين الأشهر؟»: two of one kind, and a count anyone can look up decides (js/fame.js, scripts/build-fame.mjs) ----------
+export let FAME = null;
+export const loadFame = async () => { FAME ||= (await import("./fame.js")).FAME; };
+export const FAME_TEXT = { ani: "عدد اللي حاطينها في مفضلتهم على موقع AniList.", pop: "عدد اللي يتابعونه على موقع AniList.", wiki: "زيارات صفحته في ويكيبيديا في الشهر العادي." };
+export const count = n => n >= 1e6 ? `${+(n / 1e6).toFixed(1)} مليون` : n >= 1e4 ? `${Math.round(n / 1e3)} ألف` : n.toLocaleString("en-US");
+// The first pairs are far apart, then they close in: how many times the bigger count is the smaller one. Never nearer than twice as much.
+const GAP = [[6, 1e9], [6, 1e9], [4, 40], [3, 15], [3, 10], [2.2, 6], [2, 5], [2, 4], [2, 3]];
+export function duel(theme, seen, n = 0) {
+  const F = FAME[theme], l = F.l, top = Math.ceil(l.length / 3);
+  for (let t = Math.min(n, GAP.length - 1), wide = 1; ; wide *= 1.25) {
+    const [lo, hi] = GAP[t], fit = [];
+    for (let i = 0; i < (n < 3 ? top : l.length); i++) for (let j = i + 1; j < l.length; j++) { const r = l[i][1] / l[j][1], k = l[i][0] + "|" + l[j][0]; if (r >= Math.max(2, lo / wide) && r <= hi * wide && !seen.includes(k)) fit.push([i, j, k, seen.filter(s => s.split("|").some(x => x === l[i][0] || x === l[j][0])).length]); }
+    if (fit.length) { const few = Math.min(...fit.map(x => x[3])), [i, j, k] = any(fit.filter(x => x[3] === few)); seen.push(k); return { q: F.ask, src: F.src, pair: mix([l[i], l[j]]) }; }
+    if (wide > 40) { seen.length = 0; wide = 1; }
+  }
 }
 // n pictures, and no work twice in a row while others are left.
 export function spreadPics(all, n) { const l = mix(all), out = []; while (l.length && out.length < n) { const i = l.findIndex(p => p.name !== out.at(-1)?.name); out.push(...l.splice(Math.max(0, i), 1)); } return out; }

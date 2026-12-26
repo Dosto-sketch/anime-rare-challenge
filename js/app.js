@@ -8,6 +8,7 @@ import { profile, setName, setPic, picFromFile, cleanName, cleanPic, initial, NA
 import { smoothScroll, toTop, rollNumbers, tilt, splitFlap } from "./fx.js";
 import { countVisit, countPlay, readStats, countAnswer, readAnswers, readCounts } from "./stats.js";
 import { report, sendReports } from "./report.js";
+import { logAnswer, noteHTML, collects, nameWith } from "./log.js";
 import { dailyScreen, dailyState, dailyLive, stopDaily, dayOf } from "./daily.js";
 import { RULES } from "./play.js";
 import { blend, cleanRates, pctText } from "./rarity.js";
@@ -19,7 +20,8 @@ import { PAGES } from "./pages.js";
 import { setupParty, partyLive, stopParty, fameStart, picStart, PIC_CATS } from "./party.js";
 import { THEMES } from "./mafia-themes.js";
 import { PICS } from "./pics.js";
-import { setupTable, tableLive, isJam, leaveTable, startScreen, playAs, jamScreen, SHOW, KINDS, WORKS, themesOf, themeName } from "./table.js";
+import { setupTable, tableLive, isJam, leaveTable, startScreen, playAs, jamScreen, SHOW, KINDS, WORKS, themesOf, themesIn, catOf, themeName } from "./table.js";
+import { DECKS, deckSec } from "./play2.js";
 import { AVATARS } from "./avatars.js";
 import { SECTION, WORK } from "./doors.js";
 import { WORLDS, loadFaces, loadCardFaces, cardAt, framing } from "./worlds.js";
@@ -67,7 +69,7 @@ async function selectGame(id) {
 // Each game is its own world: its scene behind everything, its colours and material on the panels (see style.css).
 const art = (id, small) => `img/bg/${id}${small ? "-sm" : ""}.jpg`;
 // Scenes that exist in real 4K (never upscaled): a 3840px file for big or sharp screens.
-const XL = new Set(["op", "hxh", "aot", "got", "hotd", "bb", "fb", "monster", "sopranos", "dexter", "dark", "aksk", "lotr", "words", "naruto", "jjk", "jojo", "mcu", "dc", "re", "rdr", "tlou", "souls", "sh", "gow", "daily", "homealone", "bcs", "st", "spl", "ucl", "epl", "clasico", "db", "conan", "pb", "disney", "mc", "geo", "ksa", "animals", "science", "brands", "tech", "web", "hist", "arab", "old", "crime", "survive", "whatif", "ours", "villain", "cars"]);
+const XL = new Set(["mha", "friends", "twd", "bab", "potc", "jp", "ac", "cod", "quran", "seerah", "prophets", "worship", "op", "hxh", "aot", "got", "hotd", "bb", "fb", "monster", "sopranos", "dexter", "dark", "aksk", "lotr", "words", "naruto", "jjk", "jojo", "mcu", "dc", "re", "rdr", "tlou", "souls", "sh", "gow", "daily", "homealone", "bcs", "st", "spl", "ucl", "epl", "clasico", "db", "conan", "pb", "disney", "mc", "geo", "ksa", "animals", "science", "brands", "tech", "web", "hist", "arab", "old", "crime", "survive", "whatif", "ours", "villain", "cars"]);
 const artXL = id => XL.has(id) ? `img/bg/${id}-xl.jpg` : art(id);
 // A real picture element, not a CSS background: browsers' night modes repaint backgrounds and would wipe the scene.
 function setScene(back, id) {
@@ -130,10 +132,8 @@ const CAT_INFO = {
   old: { sub: "سبيستون، المقصف، الماسنجر، وبيت الجدة" },
   mystery: { sub: "كل سؤال قضية، وأنت اللي تحلها" },
   survive: { sub: "جزيرة، زومبي، غرزت في البر. بتنجو؟" },
-  whatif: { sub: "لو صرت مخفي؟ لو وقف الزمن؟ تخيل وجاوب" },
-  ours: { sub: "العزايم، الأعراس، رمضان، وقروب العايلة" },
-  villain: { sub: "وكر سري، قطة، وخطة تحكم فيها العالم" },
-  daily: { sub: "جيعان وش تاكل؟ صحيت وش أول شي تسويه؟" },
+  ours: { sub: "عزايمنا، يومك العادي، ماذا لو، وأنت الشرير" },
+  islam: { sub: "القرآن، السيرة، قصص الأنبياء والعبادات" },
   general: { sub: "كلمات مرتبطة، اسم حيوان جماد، كود نيمز" },
 };
 let lastCat = null;
@@ -175,13 +175,13 @@ const bestOf = g => { try { return +localStorage.getItem(bestKey(g)) || 0; } cat
 // ---------- The house: every game is a room with its own colour ----------
 // solo / group says who can play it; cats: which sections it has questions for.
 const MODES = SHOW; // name, one line, who can play, how it goes (table.js)
-const catsOf = k => k === "pic" ? PIC_CATS : WORKS.filter(c => themesOf(k).some(id => GAMES[id]?.cat === c));
+const catsOf = k => k === "pic" ? PIC_CATS : WORKS.filter(c => themesIn(k, c).length);
 let MODE = "rare";
 const themes = n => n === 1 ? "ثيم واحد" : n === 2 ? "ثيمين" : n <= 10 ? `${n} ثيمات` : `${n} ثيم`;
 const stopAll = () => { stopTimer(); leaveOnline(); leaveTeams(); stopParty(); stopDaily(); leaveTable(); S = null; };
 // The front: how many are you, one game on stage, today's challenge and a friend's code, then all ten games.
 let onStage = "";
-const SOLO = ["rare", "fame", "pic"], CROWD = [[1, "لحالي"], [2, "اثنين"], [3, "3 أو 4"], [5, "5 وأكثر"]], HOW_MANY = "oddo-many", LAST_GAME = "oddo-last-game";
+const SOLO = ["rare", "quiz", "fame", "pic", "order", "emoji", "link", "num"], CROWD = [[1, "لحالي"], [2, "اثنين"], [3, "3 أو 4"], [5, "5 وأكثر"]], HOW_MANY = "oddo-many", LAST_GAME = "oddo-last-game";
 const howMany = () => { try { return +localStorage.getItem(HOW_MANY) || 0; } catch { return 0; } };
 const suits = (k, n) => !n || (n === 1 ? SOLO.includes(k) : RULES[k].min <= n);
 const lastGame = () => { try { const [k, t] = localStorage.getItem(LAST_GAME).split(":"); return KINDS.includes(k) && themesOf(k).includes(t) ? [k, t] : null; } catch { return null; } };
@@ -190,10 +190,10 @@ function launchScreen() {
   toTop(); applyTheme("hub"); hud.innerHTML = ""; delete document.body.dataset.sec; delete document.body.dataset.in;
   let n = howMany(); const last = lastGame(), day = dailyState();
   const line = () => KINDS.filter(k => suits(k, n));
-  if (!onStage) onStage = last?.[0] || ["out", "bomb", "fib", "bid", "who", "draw"][dayOf() % 6]; // somebody new meets a different game each day
+  if (!onStage) onStage = last?.[0] || ["quiz", "out", "bomb", "mute", "bid", "emoji", "who", "taboo", "draw", "most"][dayOf() % 10]; // somebody new meets a different game each day
   if (!suits(onStage, n)) onStage = line()[0];
   app.innerHTML = `<div class="launch">
-    <div class="intro"><p>عشر ألعاب لك ولربعك، على جوال واحد أو كل واحد بجواله.</p><div class="many" role="group" aria-labelledby="many-q"><span id="many-q">كم أنتم؟</span>${CROWD.map(([v, t]) => `<button type="button" data-n="${v}" aria-pressed="${v === n}">${t}</button>`).join("")}</div></div>
+    <div class="intro"><p>عشرين لعبة لك ولربعك، على جوال واحد أو كل واحد بجواله.</p><div class="many" role="group" aria-labelledby="many-q"><span id="many-q">كم أنتم؟</span>${CROWD.map(([v, t]) => `<button type="button" data-n="${v}" aria-pressed="${v === n}">${t}</button>`).join("")}</div></div>
     <div class="stage" id="stage"></div>
     <div class="quick"><button class="plate" id="q-today" type="button"><img class="cut" src="img/cover/rare-s.webp" alt=""><span><b>تحدي اليوم</b><small>${day.done ? `جبت ${day.score} من 500${day.streak > 1 ? `، وسلسلتك ${day.streak}` : ""}` : day.started ? "كمّل من وين وقفت" : day.streak ? `لا تقطع سلسلتك: ${day.streak}` : "5 أسئلة، نفسها لكل الناس"}</small></span>${ICONS.forward}</button>
       <form class="plate join" id="q-join"><label for="q-code">عندك رمز غرفة؟</label><input type="text" id="q-code" maxlength="${CODE_LEN + 2}" placeholder="ABC234" autocapitalize="characters" autocomplete="off" spellcheck="false" dir="ltr"><button class="btn" type="submit">ادخل</button><span class="join__m" id="q-msg" role="status" aria-live="polite"></span></form></div>
@@ -227,9 +227,9 @@ const heroHTML = (m, go) => `<section class="hub-hero front"><div class="front__
       <img class="cut front__o" src="img/cover/${MODE}.webp" alt=""></section>`;
 // A game's own page: how it goes, a quick start, then its themes.
 function gamePage() {
-  const m = MODES[MODE], all = Object.values(GAMES), byCat = !["mafia", "fib", "draw"].includes(MODE);
+  const m = MODES[MODE], all = Object.values(GAMES), byCat = !["mafia", "fib", "draw"].includes(MODE) && !DECKS[MODE];
   const cards = byCat ? `<div class="cat-tiles">${CATS.filter(c => catsOf(MODE).includes(c[0])).map((c, i) => tileHTML(c, i, all)).join("")}</div>`
-    : `<div class="cat-tiles">${themesOf(MODE).map((id, i) => { const t = MODE === "mafia" && THEMES.find(x => x.id === id); return doorHTML(shot(SECTION[MODE]?.[id], GAMES[id] ? `img/bg/${id}-md.jpg` : `img/cat/${id}.jpg?v=3`), t ? t.ask : themeName(MODE, id), t ? t.name : "", i, `data-id="${id}"`); }).join("")}</div>`;
+    : `<div class="cat-tiles">${themesOf(MODE).map((id, i) => { const t = MODE === "mafia" && THEMES.find(x => x.id === id); return doorHTML(DECKS[MODE] ? deckShot(MODE, id) : shot(SECTION[MODE]?.[id], GAMES[id] ? `img/bg/${id}-md.jpg` : `img/cat/${id}.jpg?v=3`), t ? t.ask : themeName(MODE, id), t ? t.name : "", i, `data-id="${id}"`); }).join("")}</div>`;
   app.innerHTML = `<div class="hub">${heroHTML(m, `<button class="btn lg" id="hub-play" type="button"><span>أي ثيم، يلا<small>${m.who}</small></span>${ICONS.forward}</button>`)}
     <section class="cat"><h2 class="cat-title">${byCat ? "اختر القسم" : "اختر الثيم"}</h2>${cards}</section>
     ${installHTML()}</div>`;
@@ -240,7 +240,7 @@ function gamePage() {
   app.querySelectorAll(".door[data-cat]").forEach(b => b.onclick = e => enter(e, () => MODE === "pic" ? openPlay(b.dataset.cat) : catScreen(b.dataset.cat)));
 }
 function openPlay(id) {
-  lastCat = ["mafia", "fib", "draw", "pic"].includes(MODE) || worksIn(GAMES[id].cat).length < 2 ? null : GAMES[id].cat; loadSectionFaces(); // back goes to the works of the section, or to the sections
+  const c = catOf(MODE, id); lastCat = !WITH_WORKS.includes(MODE) || themesIn(MODE, c).length < 2 ? null : c; loadSectionFaces(); // back goes to the works of the section, or to the sections
   startScreen(MODE, id, MODE === "fame" ? () => fameStart(id) : MODE === "pic" ? () => picStart(id) : null);
 }
 // A way into a section or a theme, made of the game's own material (house.css, .door): a stone, a role card, a sticky note...
@@ -249,10 +249,14 @@ const shot = (p, usual) => { const [f, x] = (p || "").split("@"); return f ? { s
 const worksIn = cat => Object.values(GAMES).filter(g => g.cat === cat);
 const WITH_WORKS = ["out", "who", "bomb", "bid", "fame"];
 const workShot = id => { const l = WORK[id] || [], n = WITH_WORKS.indexOf(MODE); return shot(l.length > n ? l[n] : n % 2 ? l[n % l.length] : null, `img/bg/${id}-md.jpg`); };
+// The new games borrow from every picture their section has, each starting at another place in the list.
+const POOL = {}; const poolOf = c => POOL[c] ||= [...new Set([...Object.values(SECTION).map(s => s[c]), ...worksIn(c).flatMap(g => WORK[g.id] || [])].filter(Boolean))];
+const deckShot = (k, id) => { const own = SECTION[k]?.[id]; if (own) return shot(own); const c = deckSec(id), l = poolOf(c), at = Object.keys(DECKS).indexOf(k); return l.length ? shot(l[(at * 3 + 7 + DECKS[k].indexOf(id)) % l.length]) : shot(null, GAMES[id] ? `img/bg/${id}-md.jpg` : `img/cat/${c}.jpg?v=3`); };
+const insidePic = (k, id) => (DECKS[k] ? deckShot(k, id) : shot(SECTION[k]?.[id], `img/cat/${id}.jpg?v=3`)).src;
 const secShot = id => shot(SECTION[MODE]?.[id], `img/cat/${id}.jpg?v=3`);
 const doorHTML = ({ src, x }, name, small, i, data) => `
       <button class="door" ${data} style="--i:${i}" type="button"><span class="door__p"><img src="${src}" style="object-position:${x}% 50%" alt=""${i > 9 ? ` loading="lazy"` : ""}></span><span class="door__b"><b>${name}</b>${small ? `<small>${small}</small>` : ""}</span></button>`;
-const tileHTML = ([cat, label], i, all) => doorHTML(secShot(cat), label, MODE === "pic" ? `${PICS.filter(p => p.cat === cat).length} صورة` : themes(all.filter(g => g.cat === cat).length), i, `data-cat="${cat}"`);
+const tileHTML = ([cat, label], i, all) => doorHTML(secShot(cat), label, MODE === "pic" ? `${PICS.filter(p => p.cat === cat).length} صورة` : themes(MODE === "rare" ? all.filter(g => g.cat === cat).length : themesIn(MODE, cat).length), i, `data-cat="${cat}"`);
 function hubScreen() {
   stopTimer(); leaveOnline(); leaveTeams(); S = null; screen = "hub"; lastCat = null;
   toTop();
@@ -293,7 +297,7 @@ function hubScreen() {
 
 // One category: its works, each with its own picture.
 function catScreen(cat) {
-  if (WITH_WORKS.includes(MODE) && worksIn(cat).length === 1) return openPlay(worksIn(cat)[0].id); // nothing to choose from
+  if (WITH_WORKS.includes(MODE) && themesIn(MODE, cat).length === 1) return openPlay(themesIn(MODE, cat)[0]); // nothing to choose from
   stopTimer(); leaveOnline(); S = null; screen = "cat"; lastCat = cat; loadSectionFaces();
   toTop();
   applyTheme("hub"); hud.innerHTML = "";
@@ -304,7 +308,7 @@ function catScreen(cat) {
     delete document.body.dataset.sec; document.body.dataset.in = cat; const p = secShot(cat);
     app.innerHTML = `<div class="hub"><button class="sec-back" id="to-cats" type="button">${ICONS.back}<span>كل الأقسام</span></button>
       <header class="sec-top" data-cat="${cat}"><img src="${p.src}" width="1280" height="720" alt=""><div class="sec-top__b"><h1 class="sec-top__h">${label}</h1><p>اختر الثيم اللي تبيه</p></div></header>
-      <div class="cat-tiles">${list.map((g, i) => doorHTML(workShot(g.id), esc(g.name), MODE === "out" ? "سرّي" : "", i, `data-id="${g.id}"`)).join("")}</div></div>`;
+      <div class="cat-tiles">${themesIn(MODE, cat).map((id, i) => doorHTML(GAMES[id] ? workShot(id) : secShot(id), esc(themeName(MODE, id)), MODE === "out" ? "سرّي" : "", i, `data-id="${id}"`)).join("")}</div></div>`;
     app.querySelector("#to-cats").onclick = hubScreen;
     app.querySelectorAll(".door").forEach(b => b.onclick = e => enter(e, () => openPlay(b.dataset.id)));
     return;
@@ -315,7 +319,7 @@ function catScreen(cat) {
     <section class="hub-hero cat-head pop">
       <button class="link-btn" id="to-cats" type="button">${ICONS.back}<span>كل الأقسام</span></button>
       <h1 class="cat-name">${label}</h1>
-      <p class="lead">${["general", "daily", "places", "food", "nature", "tech", "history", "old", "mystery", "survive", "whatif", "ours", "villain", "cars", "travel"].includes(cat) ? "اختر الثيم اللي يعجبك." : "اختر العمل اللي تعرفه زين."}</p>
+      <p class="lead">${["general", "daily", "places", "food", "nature", "tech", "history", "old", "mystery", "survive", "ours", "islam", "cars", "travel"].includes(cat) ? "اختر الثيم اللي يعجبك." : "اختر العمل اللي تعرفه زين."}</p>
     </section>
     <div class="games">${list.map((g, i) => `
         <button class="game-card${g.how ? " has-how" : ""} obj" data-id="${g.id}" data-world="${g.id}" style="--i:${i};--at:${cardAt(g.id)}%;--l:${WORLDS[g.id]?.en?.length ?? 1}">
@@ -409,7 +413,7 @@ function profileScreen(back) {
   <section class="sheet narrow pop me-page">
     <button class="link-btn top-back" id="pf-back" type="button">${ICONS.back}<span>رجوع</span></button>
     <h1>ملفك</h1>
-    <p class="lead">اسمك وصورتك يطلعون على ورقة الفوز، وعند أصحابك في الأونلاين. محفوظين على هذا الجهاز بس.</p>
+    <p class="lead">اسمك وصورتك يطلعون على ورقة الفوز، وعند أصحابك في الأونلاين. ${collects() ? "" : "محفوظين على هذا الجهاز بس."}</p>${noteHTML()}
     <div class="me-top">
       <div class="me-card"><span class="me-card__p" id="pf-pic"></span><b id="pf-show"></b></div>
       <div class="field me-form"><label for="pf-name">اسمك</label><input type="text" id="pf-name" maxlength="${NAME_MAX}" placeholder="مثلًا: ${esc(G.ph[0])}" value="${esc(me.name)}" autocomplete="nickname" enterkeyhint="done"><button class="btn" id="pf-save" type="button">احفظ</button>
@@ -1153,6 +1157,7 @@ function record(p, text, idx, timedOut = false) {
   const rates = (S.rates ||= [])[S.qi] ||= ratesNow(Q); // first answer of the question fixes them for everyone in it
   const pts = idx >= 0 ? pointsFor(rates[idx], rates) : 0;
   if (!isSync()) countAnswer(G.id, Q.q, idx >= 0 ? Q.a[idx][1] : "");
+  logAnswer({ who: S.online ? profile().name : S.players.length > 1 ? S.players[p].name : profile().name, game: "rare", theme: G.id, q: Q.q, a: text, ok: idx >= 0 || isSync(), pts });
   if (S.online) { onlineRecord(text, timedOut); return; }
   S.players[p].score += pts;
   S.answers.push({ p, text, idx, pts, timedOut });
@@ -1538,7 +1543,7 @@ async function shareMine() {
 
 const partyBack = () => { const jam = isJam() || document.body.dataset.mode === "jam" || app.querySelector(".jam, .lounge"); leaveTable(); return jam ? launchScreen() : lastCat ? catScreen(lastCat) : hubScreen(); };
 setupParty({ app, hud, applyTheme, toTop, setScreen: s => { screen = s; }, back: () => { stopParty(); partyBack(); } });
-setupTable({ app, hud, applyTheme, toTop, setScreen: s => { screen = s; }, back: () => { stopParty(); partyBack(); } });
+setupTable({ pic: insidePic, app, hud, applyTheme, toTop, setScreen: s => { screen = s; }, back: () => { stopParty(); partyBack(); } });
 // Back: in a round (solo or online) ask first, then go to this game's menu; from a game's menu go to the game list.
 document.getElementById("nav-back").onclick = () => {
   if (screen === "launch") return;
@@ -1568,6 +1573,7 @@ const showSound = () => { const soundOn = isSoundOn(); soundBtn.innerHTML = soun
 soundBtn.onclick = () => { setSoundOn(!isSoundOn()); showSound(); sfx("click"); };
 showSound();
 smoothScroll();
+nameWith((k, th) => [{ today: "تحدي اليوم", teams: "لوحة الفرق" }[k] || SHOW[k]?.name || k, (SHOW[k] && k !== "rare" ? themeName(k, th) : GAMES[th]?.name) || ""]);
 countVisit();
 sendReports(); // any report that could not be sent last time
 if (location.hash === "#stats") statsScreen(); else if (location.hash === "#today") todayScreen(); else if (location.hash === "#teams") openTeams(); else if (location.hash.startsWith("#j=")) jamScreen(cleanCode(location.hash.slice(3)).slice(0, CODE_LEN)); else if (location.hash.startsWith("#tj=")) openTeams({ join: location.hash.slice(4) }); else if (PAGES[location.hash.slice(1)]) pageScreen(location.hash.slice(1)); else launchScreen();

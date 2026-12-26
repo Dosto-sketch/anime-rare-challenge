@@ -1,0 +1,2 @@
+// Written by scripts/build-fame.mjs: which themes «مين الأشهر؟» has counts for.
+export const FAME_IDS = ["op","aot","hxh","naruto","jjk","jojo","fma","berserk","monster","bleach","vinland","db","dn","ds","conan","captain","bluelock","mha","opm","anime","got","bb","st","office","sopranos","dexter","series","hp","mcu","dc","lotr","sw","disney","movies","re","games","fb","ucl","epl","spl","wwe","geo","ksa","food","brands","animals","science","tech","web","hist","arab","cars","travel"];

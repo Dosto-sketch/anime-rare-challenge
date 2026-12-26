@@ -9,6 +9,8 @@ import { pctText } from "./rarity.js";
 import { pickRound, seeded, shuffled } from "./pick.js";
 import { countAnswer, countPlay } from "./stats.js";
 import { report } from "./report.js";
+import { logAnswer } from "./log.js";
+import { profile } from "./profile.js";
 
 const KEY = "oddo-today", RIYADH = 3 * 3600e3, DAY = 864e5, TRIES = 3;
 export const N = 5;
@@ -64,7 +66,7 @@ function ask(day, list, got) {
     <form class="sayrow" id="f"><input type="text" id="say" maxlength="40" placeholder="إجابتك" aria-label="إجابتك" autocomplete="off" enterkeyhint="send"><button class="btn lg" type="submit" aria-label="أرسل">${ICONS.send}</button></form>
     <div class="actions"><button class="link-btn" id="claim" type="button" hidden>متأكد إنها صح؟ بلّغنا وخذ محاولتك</button><button class="link-btn" id="skip" type="button">تخطى</button></div></div></section>`;
   const inp = $("#say"), msg = $("#msg"), claim = $("#claim"); inp.focus({ preventScroll: true });
-  const done = j => { const p = j < 0 ? 0 : pointsFor(rates[j], rates), item = [id, p, j < 0 ? "" : tierOf(rates[j], rates).id]; countAnswer(id, Q.q, j < 0 ? "" : Q.a[j][1]); got.push(item); keepAnswer(day, item); shown(day, list, got, Q, id, j, p); };
+  const done = j => { const p = j < 0 ? 0 : pointsFor(rates[j], rates), item = [id, p, j < 0 ? "" : tierOf(rates[j], rates).id]; countAnswer(id, Q.q, j < 0 ? "" : Q.a[j][1]); logAnswer({ who: profile().name, game: "today", theme: id, q: Q.q, a: j < 0 ? tried.at(-1) : Q.a[j][0], ok: j >= 0, pts: p }); got.push(item); keepAnswer(day, item); shown(day, list, got, Q, id, j, p); };
   const left = () => TRIES - x === 1 ? "محاولة وحدة" : `${TRIES - x === 2 ? "محاولتين" : `${TRIES - x} محاولات`}`;
   inp.oninput = () => { msg.textContent = ""; };
   $("#skip").onclick = () => done(-1);

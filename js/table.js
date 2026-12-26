@@ -9,6 +9,9 @@ import { profile, setName, cleanName } from "./profile.js";
 import { THEMES } from "./mafia-themes.js";
 import { FIB_NAMES, DRAW_NAMES } from "./content.js";
 import { RULES, newTable, begin, act, tick, gone, view, need, secret, any, pts } from "./play.js";
+import { noteHTML } from "./log.js";
+import { DECKS, deckName, deckSec, deckCat } from "./play2.js";
+import { FAME_IDS } from "./fame-ids.js";
 import { PICS } from "./pics.js";
 import { report } from "./report.js";
 import { CODE_LEN, secureOK, newCode, cleanCode, validCode, roomSecrets, newIdentity, connect } from "./net.js";
@@ -24,7 +27,8 @@ const attr = id => `data-world="${id}"${WORLDS[id]?.dark ? " data-dark" : ""}`;
 const btn = (id, label, cls = "") => `<button class="btn lg ${cls}" id="${id}" type="button">${label}${cls.includes("ghost") ? "" : ICONS.forward}</button>`;
 export const canOnline = () => secureOK;
 // The sections with real answers to argue about (the "what if" ones are for the rarity game alone).
-export const WORKS = ["anime", "series", "movies", "games", "sports", "places", "food", "nature", "tech", "history", "cars", "travel", "old", "ours", "daily", "mystery", "survive"];
+export const WORKS = ["anime", "series", "movies", "games", "sports", "places", "food", "nature", "tech", "history", "cars", "travel", "old", "ours", "mystery", "survive", "islam"];
+const ALONE = ["whatif", "villain"]; // imagined answers: nothing to count, defend or point at, so only the rarity game asks them
 
 // ---------- The games ----------
 export const SHOW = {
@@ -36,20 +40,35 @@ export const SHOW = {
   fib:   { name: "الكذبة", line: "جاوب صح أول، وبعدها اكذب عليهم.", who: "2 إلى 10 لاعبين", steps: ["معلومة ناقصها كلمة، وتجاوب عليها", "صح؟ لك نقطة وتكتب كذبة. غلط؟ جوابك هو الكذبة", "تختارون الصدق من بين الكذبات، ولك نقطة على كل واحد صدّقك"] },
   bid:   { name: "المزاد", line: "تقدر تعد كم؟ زايد، ولا قل ورّنا.", who: "2 إلى 10 لاعبين", steps: ["سؤال، وكل واحد يزايد كم إجابة يقدر يعد", "اللي ما يصدق يقول ورّنا", "تعدّها في دقيقة ولا تروح النقاط لغيرك"] },
   draw:  { name: "ارسمها", line: "واحد يرسم، والباقي يتسابقون يعرفون.", who: "2 إلى 10 لاعبين", steps: ["تختار كلمة من ثلاث", "ترسمها في ثمانين ثانية", "الأول 5 نقاط، والثاني 4، وكذا لين آخر واحد"] },
-  fame:  { name: "مين الأشهر؟", line: "إجابتين. أي وحدة يقولها ناس أكثر؟", who: "لحالك أو مع ربعك", steps: ["يطلع لك سؤال وإجابتين", "تختار اللي يقولها ناس أكثر", "لحالك: غلطة وحدة وتنتهي السلسلة"] },
+  fame:  { name: "مين الأشهر؟", line: "اثنين من نفس النوع، وأرقام حقيقية تحكم بينهم.", who: "لحالك أو مع ربعك", steps: ["يطلع لك اثنين: شخصيتين، مدينتين، أكلتين", "تختار الأشهر، ويطلع لك كم واحد فتح صفحته أو حطه في مفضلته", "تبدأ سهلة وتتقارب. لحالك: غلطة وحدة وتنتهي السلسلة"] },
   pic:   { name: "من قريب", line: "صورة مقرّبة مرة، وتبعد شوي شوي.", who: "لحالك أو مع ربعك", steps: ["تبدأ الصورة قريبة جدًا", "كل ما انتظرت، بعدت ونقصت نقاطها", "لك محاولة وحدة على كل صورة"] },
+  quiz:  { name: "السباق", line: "أربع خيارات، والأسئلة تصعب كل شوي.", who: "لحالك أو مع ربعك", steps: ["سؤال بأربع خيارات، وعشرين ثانية", "السهل بـ100، والوسط بـ200، والصعب بـ300", "كل واحد بجواله؟ أول من يجاوب صح ياخذ 50 زيادة"] },
+  order: { name: "رتّبها", line: "الأقدم، الأكبر، الأطول. حط كل شي في مكانه.", who: "لحالك أو مع ربعك", steps: ["يطلع لك سؤال وأشياء ملخبطة", "تضغطها بالترتيب من الأول للأخير", "كل وحدة في مكانها لها نقاطها"] },
+  emoji: { name: "وش الإيموجي؟", line: "فيلم كامل في ثلاث إيموجيات.", who: "لحالك أو مع ربعك", steps: ["تطلع لك إيموجيات تحكي اسم", "تختار الجواب من أربعة", "كل جواب صح بـ100"] },
+  link:  { name: "وش الرابط؟", line: "أربع أشياء بينها شي واحد. وش هو؟", who: "لحالك أو مع ربعك", steps: ["تبدأ بأصعب وحدة، والباقي يطلع كل سبع ثواني", "تختار الرابط متى ما عرفته", "من أول وحدة بـ100، ومن الرابعة بـ25"] },
+  num:   { name: "كم الرقم؟", line: "محد يعرفه بالضبط. الأقرب يكسب.", who: "لحالك أو مع ربعك", steps: ["سؤال جوابه رقم", "تكتب توقعك", "كل ما قرّبت زادت نقاطك، والأقرب بينكم له 50 زيادة"] },
+  mute:  { name: "ولا كلمة", line: "مثّلها لهم وفمك مقفول.", who: "3 إلى 12 لاعب، وأنتم سوا", steps: ["تاخذ الجوال وتشوف كلمة ما يشوفها غيرك", "تمثّلها بدون كلام ولا صوت، ومعك ستين ثانية", "اللي يعرفها له نقطة ولك نقطة، وتجيك كلمة جديدة"] },
+  taboo: { name: "الكلمة الممنوعة", line: "اشرح البيتزا بدون ما تقول جبن.", who: "3 إلى 12 لاعب", steps: ["تطلع لك كلمة وتحتها خمس كلمات ممنوعة", "تشرحها لهم في ستين ثانية بدون ما تقول الممنوع", "اللي يعرفها له نقطة ولك نقطة"] },
+  most:  { name: "مين فينا؟", line: "مين فينا ينام أول واحد؟ كلكم تعرفون.", who: "3 إلى 12 لاعب", steps: ["يطلع لكم سؤال عن واحد منكم", "جوال واحد: أشّروا كلكم مع بعض. كل واحد بجواله: صوّتوا بالسر", "اللي عليه الأغلبية يطلع اسمه، وعليه يبرر"] },
+  herd:  { name: "نفس الفكرة", line: "لا تصير ذكي. اكتب اللي بيكتبه الكل.", who: "3 إلى 12 لاعب", steps: ["يطلع لكم شي واحد، مثل: فاكهة صيفية", "كل واحد يكتب جوابه بالسر", "أكبر مجموعة كتبت نفس الجواب لها 3 نقاط، واللي لحاله ما له شي"] },
+  dare:  { name: "لو خيّروك", line: "واحد يختار، والباقي يحاولون يقرونه.", who: "2 إلى 12 لاعب", steps: ["واحد منكم يختار بين شيئين بالسر", "الباقي يخمّنون وش اختار", "عرفتوه؟ لكم نقطة. محد عرفه؟ له نقطتين"] },
 };
 export const KINDS = Object.keys(SHOW);
 const PIC_NAMES = { anime: "أنمي", series: "مسلسلات", movies: "أفلام", games: "ألعاب", nature: "حيوانات", places: "معالم" };
 // theme id → the world it is played in, and its name
-export const worldOf = (kind, th) => kind === "pic" || !WORLDS[th] ? null : th; // no world: the section's own look
-export const themeName = (kind, th) => kind === "mafia" ? THEMES.find(t => t.id === th)?.name : kind === "fib" ? FIB_NAMES[th] : kind === "draw" ? DRAW_NAMES[th] : kind === "pic" ? PIC_NAMES[th] : GAMES[th]?.name;
-// «مين الأشهر؟» asks only about what has a better known answer; these two are about what you yourself would do.
-const NO_FAME = ["ours", "daily"];
-export const themesOf = kind => kind === "mafia" ? THEMES.map(t => t.id) : kind === "fib" ? Object.keys(FIB_NAMES) : kind === "draw" ? Object.keys(DRAW_NAMES) : kind === "pic" ? Object.keys(PIC_NAMES) : Object.values(GAMES).filter(g => WORKS.includes(g.cat) && !(kind === "fame" && NO_FAME.includes(g.id))).map(g => g.id);
+const PLACE = { places: "geo", nature: "science", animals: "animals", tech: "tech", things: "brands", history: "hist", cars: "cars", old: "old", proverbs: "old", food: "food", sports: "fb", travel: "travel", survive: "survive", daily: "daily", ours: "ours", jobs: "daily", work: "tech", islam: "quran" };
+export const worldOf = (kind, th) => { const w = DECKS[kind] ? PLACE[th] : th; return kind === "pic" || !WORLDS[w] ? null : w; }; // no world: the section's own look
+export const secOf = (kind, th) => DECKS[kind] ? deckSec(th) : th;
+export const themeName = (kind, th) => kind === "mafia" ? THEMES.find(t => t.id === th)?.name : kind === "fib" ? FIB_NAMES[th] : kind === "draw" ? DRAW_NAMES[th] : kind === "pic" ? PIC_NAMES[th] : DECKS[kind] ? deckName(th) : kind === "fame" && WIDE[th] ? WIDE[th] : GAMES[th]?.name;
+// «مين الأشهر؟» sets whole works against each other too, one list for each of these sections.
+const WIDE = { anime: "أشهر الأنميات", series: "أشهر المسلسلات", movies: "أشهر الأفلام", games: "أشهر الألعاب" };
+export const themesOf = kind => kind === "mafia" ? THEMES.map(t => t.id) : kind === "fib" ? Object.keys(FIB_NAMES) : kind === "draw" ? Object.keys(DRAW_NAMES) : kind === "pic" ? Object.keys(PIC_NAMES) : DECKS[kind] || (kind === "fame" ? FAME_IDS.filter(id => WIDE[id] || GAMES[id]) : Object.values(GAMES).filter(g => WORKS.includes(g.cat) && (g.cat !== "islam" || kind === "bid") && !ALONE.includes(g.id)).map(g => g.id));
+// The themes of a game inside one section, the wide list first.
+export const themesIn = (kind, c) => themesOf(kind).filter(t => catOf(kind, t) === c).sort((a, b) => !!WIDE[b] - !!WIDE[a]);
 const okTheme = (kind, th) => !!RULES[kind] && themesOf(kind).includes(th);
 const cover = (k, s) => `img/cover/${k}${s ? "-s" : ""}.webp`;
-const thumb = (kind, th) => kind === "pic" ? `img/cat/${th}.jpg?v=3` : GAMES[th] ? `img/bg/${th}-th.jpg` : `img/cat/${th}.jpg?v=3`;
+const thumb = (kind, th) => DECKS[kind] ? C.pic(kind, th) : kind === "pic" || !GAMES[th] ? `img/cat/${th}.jpg?v=3` : `img/bg/${th}-th.jpg`;
+const BEST = "oddo-best-", solos = kind => RULES[kind].min === 1;
 
 // ---------- Leaving ----------
 export function leaveTable() {
@@ -62,7 +81,7 @@ export function leaveTable() {
 const NAMES = "oddo-names";
 function saved() { try { const n = JSON.parse(localStorage.getItem(NAMES)); if (Array.isArray(n)) return n.map(x => String(x).slice(0, 14)); } catch {} return profile().name ? [profile().name] : []; }
 const nameRow = (v, i) => `<span class="nm"><input type="text" maxlength="14" value="${esc(v)}" placeholder="لاعب ${i + 1}" aria-label="اسم اللاعب ${i + 1}" autocomplete="off"><button type="button" class="nm-x" aria-label="احذف اللاعب ${i + 1}">${ICONS.x}</button></span>`;
-function namesHTML(min) { const n = saved(), l = Array.from({ length: Math.max(min, n.length) }, (_, i) => n[i] || ""); return `<fieldset class="names"><legend>اللاعبين</legend><div class="names__in" id="names">${l.map(nameRow).join("")}</div><button class="link-btn" id="n-add" type="button">زيد لاعب</button></fieldset>`; }
+function namesHTML(min) { const n = saved(), l = Array.from({ length: Math.max(min, n.length) }, (_, i) => n[i] || ""); return `<fieldset class="names"><legend>اللاعبين</legend><div class="names__in" id="names">${l.map(nameRow).join("")}</div><button class="link-btn" id="n-add" type="button">زيد لاعب</button></fieldset>${noteHTML()}`; }
 function bindNames(min, max) {
   const box = $("#names"), read = () => [...box.querySelectorAll("input")].map(i => i.value.trim());
   const upd = () => { $("#n-add").hidden = box.children.length >= max; box.classList.toggle("few", box.children.length <= min); };
@@ -74,7 +93,7 @@ function bindNames(min, max) {
   return () => { const seen = {}, t = read(); try { localStorage.setItem(NAMES, JSON.stringify(t)); } catch {} return t.map((v, i) => { v ||= `لاعب ${i + 1}`; seen[v] = (seen[v] || 0) + 1; return seen[v] > 1 ? `${v} ${seen[v]}` : v; }); };
 }
 const segs = (id, cur, list) => `<div class="segs" id="${id}" role="group">${list.map(([v, t, s, off]) => `<button type="button" class="seg2" data-v="${v}" aria-pressed="${v === cur}"${off ? " disabled" : ""}><b>${t}</b><small>${s}</small></button>`).join("")}</div>`;
-const meHTML = () => `<label class="onename"><span>اسمك</span><input type="text" id="my" maxlength="14" value="${esc(profile().name || "")}" placeholder="وش يسمونك؟" autocomplete="off"></label>`;
+const meHTML = () => `<label class="onename"><span>اسمك</span><input type="text" id="my" maxlength="14" value="${esc(profile().name || "")}" placeholder="وش يسمونك؟" autocomplete="off"></label>${noteHTML()}`;
 function myName() { const n = cleanName($("#my")?.value || "").slice(0, 14); if (n) { try { setName(n); } catch {} } return n || profile().name || "ضيف"; }
 
 // ---------- One game, from its page: where do you play? ----------
@@ -82,17 +101,19 @@ let where = "one";
 export const playAs = n => { if (n) where = n === 1 ? "solo" : where === "solo" ? "one" : where; }; // what the front was told
 const LAST_GAME = "oddo-last-game";
 export function startScreen(kind, theme, solo) {
+  const alone = !solo && solos(kind); if (alone) solo = () => { S = { local: true, solo: true, jam: false, T: newTable([{ id: "p0", name: profile().name || "أنت" }], true) }; run(kind, theme); };
   leaveTable(); const R = RULES[kind], m = SHOW[kind], M = kind === "mafia" ? THEMES.find(t => t.id === theme) : null, w = worldOf(kind, theme);
-  if (w) { C.applyTheme(w); loadFaces(WORLDS[w]); } else { C.applyTheme("hub"); document.body.dataset.sec = theme; }
-  C.hud.innerHTML = ""; C.setScreen("party"); C.toTop();
+  if (w) { C.applyTheme(w); loadFaces(WORLDS[w]); } else { C.applyTheme("hub"); document.body.dataset.sec = secOf(kind, theme); }
+  C.hud.innerHTML = ""; C.setScreen("party"); C.toTop(); if (R.near && where === "net") where = "one";
   if (!solo && where === "solo") where = "one"; if (!canOnline() && where === "net") where = "one";
-  const list = [...(solo ? [["solo", "لحالك", "تكسر رقمك"]] : []), ["one", "جوال واحد", "يلف عليكم"], ["net", "كل واحد بجواله", canOnline() ? "أونلاين برمز" : "يحتاج اتصال", !canOnline()]];
-  C.app.innerHTML = `<section class="sheet home party pop${w ? "" : " cat-page plainp"}"${w ? "" : ` data-sec="${theme}"`}><div class="paper" ${w ? attr(w) : ""}><div class="home-head"><h1>${M ? M.ask : `${m.name}${w ? `: ${esc(themeName(kind, theme))}` : ""}`}</h1>
+  const list = [...(solo ? [["solo", "لحالك", "تكسر رقمك"]] : []), ["one", "جوال واحد", "يلف عليكم"], ...(R.near ? [] : [["net", "كل واحد بجواله", canOnline() ? "أونلاين برمز" : "يحتاج اتصال", !canOnline()]])];
+  const eg = kind === "pic" && any(PICS.filter(p => p.cat === theme));
+  C.app.innerHTML = `<section class="sheet home party pop${w ? "" : " cat-page plainp"}"${w ? "" : ` data-sec="${secOf(kind, theme)}"`}><div class="paper" ${w ? attr(w) : ""}>${eg ? `<div class="lens lens--eg"><img src="img/pic/${encodeURIComponent(eg.f)}.webp" alt="" style="transform-origin:${eg.at}"></div>` : w ? "" : `<img class="in-pic" src="${C.pic(kind, theme)}" alt="">`}<div class="home-head"><h1>${M ? M.ask : `${m.name}${m.name.endsWith("؟") ? "" : ":"} ${esc(themeName(kind, theme))}`}</h1>
     ${M ? `<p class="lead how-line">${M.rule ? `خاصية هالثيم: ${M.ruleText}` : M.how}</p>` : ""}<ol class="steps">${m.steps.map(s => `<li>${s}</li>`).join("")}</ol>${""}</div>
     ${segs("where", where, list)}<div id="who"></div>
     <div class="actions"><button class="link-btn" id="p-back" type="button">رجوع</button>${btn("go", "يلا")}</div></div></section>`;
   let names;
-  const put = () => { $("#who").innerHTML = where === "solo" ? "" : where === "net" ? `${meHTML()}<p class="hint">نفتح لك غرفة، وترسل رمزها لربعك.</p>` : namesHTML(R.min); names = where === "one" ? bindNames(R.min, R.max) : null; };
+  const put = () => { $("#who").innerHTML = where === "solo" ? "" : where === "net" ? `${meHTML()}<p class="hint">نفتح لك غرفة، وترسل رمزها لربعك.</p>` : namesHTML(Math.max(2, R.min)); names = where === "one" ? bindNames(Math.max(2, R.min), R.max) : null; };
   put();
   $$("#where .seg2").forEach(b => b.onclick = () => { where = b.dataset.v; sfx("click"); $$("#where .seg2").forEach(x => x.setAttribute("aria-pressed", x === b)); put(); });
   $("#p-back").onclick = C.back;
@@ -121,9 +142,9 @@ export function jamScreen(code = "", err = "") {
 // What tonight is made of: the games, the sections their questions come from, the works inside them if anyone cares, and how many games.
 // Every gathering starts with nothing chosen: a choice left over from another night would play things nobody asked for.
 const mix = { kinds: [], cats: [], works: [], n: 5 };
-const OTHER = { fib: { animals: "nature", hist: "history", food: "food", geo: "places", tech: "tech", anime: "anime", movies: "movies", games: "games", sports: "sports", ours: "ours" }, draw: { animals: "nature", food: "food", geo: "places", disney: "movies", ours: "ours", anime: "anime", games: "games", sports: "sports", tech: "tech", cars: "cars", old: "old" } };
+const OTHER = Object.assign(Object.fromEntries(Object.entries(DECKS).map(([k, l]) => [k, Object.fromEntries(l.map(t => [t, deckCat(t)]))])), { fib: { animals: "nature", hist: "history", food: "food", geo: "places", tech: "tech", anime: "anime", movies: "movies", games: "games", sports: "sports", ours: "ours" }, draw: { animals: "nature", food: "food", geo: "places", disney: "movies", ours: "ours", anime: "anime", games: "games", sports: "sports", tech: "tech", cars: "cars", old: "old" } });
 // The section a theme belongs to; "" for a mafia table that belongs to none (a family dinner).
-const catOf = (k, t) => { const c = OTHER[k] ? OTHER[k][t] : k === "pic" ? t : GAMES[t]?.cat; return WORKS.includes(c) ? c : ""; };
+export const catOf = (k, t) => { const c = OTHER[k] ? OTHER[k][t] : k === "pic" || (k === "fame" && WIDE[t]) ? t : GAMES[t]?.cat; return WORKS.includes(c) ? c : ""; };
 const picNames = (c, works) => new Set(PICS.filter(p => p.cat === c && (!works.length || works.includes(p.work))).map(p => p.name)).size;
 // Only what was chosen. Once works are picked in a section, a theme about the section as a whole no longer fits, and the
 // pictures need three of the picked works to have something to choose between. A mafia night that finds none of its own
@@ -157,14 +178,14 @@ function shelf() {
   const T = S.T, guest = !S.local && !S.host, ps = guest ? S.ps : people(T), pre = S.pre || (S.pre = { kind: "mafia", theme: "ours" }), m = SHOW[pre.kind], R = RULES[pre.kind], n = ps.length, few = n < R.min, y = scrollY;
   if (S.at !== "shelf") { C.toTop(); clearInterval(clock); }
   document.body.classList.remove("held"); C.applyTheme("hub"); delete document.body.dataset.sec; delete document.body.dataset.in; document.body.dataset.mode = pre.kind; C.setScreen("party");
-  const cats = CATS.filter(c => WORKS.includes(c[0])), byWork = !["mafia", "fib", "draw", "pic"].includes(pre.kind); if (byWork && GAMES[pre.theme]) cat = GAMES[pre.theme].cat;
-  const list = byWork ? Object.values(GAMES).filter(g => g.cat === cat).map(g => g.id) : themesOf(pre.kind);
+  const cats = CATS.filter(c => themesIn(pre.kind, c[0]).length), byWork = !["mafia", "fib", "draw", "pic"].includes(pre.kind) && !DECKS[pre.kind]; if (byWork) cat = catOf(pre.kind, pre.theme) || cat;
+  const list = byWork ? themesIn(pre.kind, cat) : themesOf(pre.kind);
   C.app.innerHTML = `<section class="lounge">
     ${S.local ? "" : `<div class="room-code"><span>رمز الغرفة</span><b dir="ltr" lang="en">${S.code}</b><button class="btn ghost" id="copy" type="button">${ICONS.copy}<span>انسخ الرابط</span></button></div>`}
     <ul class="seats" aria-label="اللاعبين">${medals(ps).map((p, i, a) => `<li class="${p.score && p.score === a[0].score ? "first" : ""}"><b>${esc(p.name)}</b><span>${p.score || 0}</span></li>`).join("")}</ul>
     <div class="next"><img class="cut" src="${cover(pre.kind)}" alt=""><div class="next__t"><h1>${m.name}</h1><p class="lead">${m.line}</p><p class="next__th">${esc(themeName(pre.kind, pre.theme) || "")}</p>
       ${guest ? `<p class="hint">المضيف يختار اللعبة ويبدأ.</p>` : `${few ? `<p class="hint">${S.local ? `تحتاج ${R.min} لاعبين على الأقل.` : `ننتظر ${R.min - n === 1 ? "لاعب واحد" : `${R.min - n} لاعبين`} زيادة.`}</p>` : n > R.max ? `<p class="hint">حدها ${R.max} لاعب.</p>` : ""}<button class="btn lg" id="go" type="button"${few || n > R.max ? " disabled" : ""}>ابدأوا${ICONS.forward}</button>`}</div></div>
-    ${guest ? "" : `${rail(pre.kind)}
+    ${guest ? "" : `${rail(pre.kind, S.local ? KINDS : KINDS.filter(k => !RULES[k].near))}
     ${byWork ? `<div class="chips" role="group" aria-label="القسم">${cats.map(([c, l]) => `<button type="button" class="chipb" data-cat="${c}" aria-pressed="${c === cat}">${l}</button>`).join("")}</div>` : ""}
     <div class="picker" role="group" aria-label="الثيم">${list.map(t => `<button type="button" class="th" data-th="${t}" aria-pressed="${t === pre.theme}"><img src="${thumb(pre.kind, t)}" alt="" loading="lazy"><b>${esc(themeName(pre.kind, t))}</b></button>`).join("")}</div>`}
   </section>`;
@@ -173,7 +194,7 @@ function shelf() {
   if (guest) return;
   const set = p => { S.pre = p; sfx("click"); shelf(); push(); };
   bindRail(k => { const th = themesOf(k); set({ kind: k, theme: th.includes(S.pre.theme) ? S.pre.theme : any(th) }); });
-  $$(".chipb").forEach(b => b.onclick = () => { cat = b.dataset.cat; set({ kind: pre.kind, theme: Object.values(GAMES).find(g => g.cat === cat).id }); });
+  $$(".chipb").forEach(b => b.onclick = () => { cat = b.dataset.cat; set({ kind: pre.kind, theme: themesIn(pre.kind, cat)[0] }); });
   $$(".th").forEach(b => b.onclick = () => set({ kind: pre.kind, theme: b.dataset.th }));
   $("#go").onclick = () => run(S.pre.kind, S.pre.theme);
 }
@@ -186,7 +207,7 @@ function lobby() { hall(); C.app.innerHTML = `<section class="lounge">${codeHTML
 // The host of a gathering: which games, from which sections, and how many.
 function planner() {
   const ps = people(S.T), n = ps.length, y = scrollY, same = S.at === "shelf"; hall();
-  const cats = CATS.filter(c => WORKS.includes(c[0])), can = KINDS.filter(k => fits(k, n)), picked = mix.kinds.filter(k => can.includes(k));
+  const cats = CATS.filter(c => WORKS.includes(c[0])), can = KINDS.filter(k => fits(k, n) && (S.local || !RULES[k].near)), picked = mix.kinds.filter(k => can.includes(k));
   const empty = mix.cats.length ? picked.filter(k => !mixThemes(k).length) : [], ok = picked.length > empty.length && mix.cats.length && n > 1;
   const say = n < 2 ? "ننتظر لاعب ثاني يدخل." : !picked.length ? "اختاروا لعبة وحدة على الأقل." : !mix.cats.length ? "اختاروا قسم واحد على الأقل." : empty.length ? `نتخطى ${empty.map(k => `«${SHOW[k].name}»`).join(" و")}${empty.length === 1 && empty[0] === "pic" && mix.works.length ? "، تبيلها 3 أعمال من نفس القسم." : "، ما لها شي هنا."}` : "";
   const got = mix.cats.map(c => { const w = mix.works.filter(x => GAMES[x].cat === c); return w.length ? w.map(x => GAMES[x].name).join("، ") : `${CATS.find(x => x[0] === c)[1]} كلها`; }).join("، ");
@@ -195,7 +216,7 @@ function planner() {
   C.app.innerHTML = `<section class="lounge plan">${codeHTML()}${seatsHTML(ps)}
     <div class="plan__h"><h1>وش نلعب؟</h1><p class="lead">اختاروا الألعاب والأقسام اللي تبونها، وحنا نخلطها لكم لعبة ورا لعبة.</p></div>
     <div class="plan__b"><div class="plan__t"><h2>الألعاب</h2>${all("all-k", can.every(k => mix.kinds.includes(k)))}</div>
-      <div class="kinds" role="group" aria-label="الألعاب">${KINDS.map(k => `<button type="button" class="kd" data-k="${k}" aria-pressed="${picked.includes(k)}"${can.includes(k) ? "" : " disabled"}><img class="cut" src="${cover(k, 1)}" alt=""><b>${SHOW[k].name}</b>${can.includes(k) ? "" : `<small>${n < RULES[k].min ? `من ${RULES[k].min} لاعبين` : `حدها ${RULES[k].max}`}</small>`}</button>`).join("")}</div></div>
+      <div class="kinds" role="group" aria-label="الألعاب">${KINDS.map(k => `<button type="button" class="kd" data-k="${k}" aria-pressed="${picked.includes(k)}"${can.includes(k) ? "" : " disabled"}><img class="cut" src="${cover(k, 1)}" alt=""><b>${SHOW[k].name}</b>${can.includes(k) ? "" : `<small>${!S.local && RULES[k].near ? "لازم تكونون سوا" : n < RULES[k].min ? `من ${RULES[k].min} لاعبين` : `حدها ${RULES[k].max}`}</small>`}</button>`).join("")}</div></div>
     <div class="plan__b"><div class="plan__t"><h2>الأقسام</h2>${all("all-c", cats.every(c => mix.cats.includes(c[0])))}</div>
       <div class="picker" role="group" aria-label="الأقسام">${cats.map(([c, l]) => `<button type="button" class="th" data-c="${c}" aria-pressed="${mix.cats.includes(c)}"><img src="img/cat/${c}-sm.jpg?v=3" alt=""><b>${l}</b></button>`).join("")}</div>
       ${deep.map(([c, l]) => { const g = Object.values(GAMES).filter(g => g.cat === c), some = g.some(x => mix.works.includes(x.id)); return `<div class="works"><h3>${l}: ${some ? "اللي اخترتوه بس" : "كلها، أو اختاروا منها"}</h3><div class="chips" role="group" aria-label="${l}">${g.map(x => `<button type="button" class="chipb" data-w="${x.id}" aria-pressed="${mix.works.includes(x.id)}">${esc(x.name)}</button>`).join("")}</div></div>`; }).join("")}</div>
@@ -213,7 +234,7 @@ function planner() {
   $("#go").onclick = () => { const plan = planOf(mix, people(S.T).length); if (!plan.length) return; $("#go").disabled = true; S.plan = plan; S.step = 0; S.T.only = [...mix.works]; run(plan[0].kind, plan[0].theme); };
 }
 // All the games in one row of things: used on the front and in the gathering.
-export const rail = cur => `<nav class="rail" aria-label="الألعاب">${KINDS.map(k => `<button type="button" class="rl" data-k="${k}" aria-pressed="${k === cur}"><img class="cut" src="${cover(k, 1)}" alt=""><span>${SHOW[k].name}</span></button>`).join("")}</nav>`;
+export const rail = (cur, l = KINDS) => `<nav class="rail" aria-label="الألعاب">${l.map(k => `<button type="button" class="rl" data-k="${k}" aria-pressed="${k === cur}"><img class="cut" src="${cover(k, 1)}" alt=""><span>${SHOW[k].name}</span></button>`).join("")}</nav>`;
 export const bindRail = go => $$(".rl").forEach(b => b.onclick = e => go(b.dataset.k, e));
 
 // ---------- Playing ----------
@@ -228,12 +249,12 @@ const pass = T => { for (const [th, q, w] of T?.flags?.splice(0) || []) report(t
 function after() { if (!S) return; if (S.T) pass(S.T); S.local ? localStep() : (push(), paint(view(S.T, S.me))); }
 const VOTE = "دورك تصوّت. صوتك سري.";
 const noteOf = T => (T.kind === "mafia" && T.g.phase === "day") || (T.kind === "out" && T.g.phase === "vote") ? VOTE : T.kind === "fib" && T.g.phase === "pick" ? "دورك تختار الصدق." : NOTE[T.kind];
-const NOTE = { mafia: "لا أحد يطالع معك.", out: "لا أحد يطالع معك.", who: "حطه على جبهتك، والشاشة عليهم. الوقت يبدأ من ضغطتك.", fib: "لا أحد يطالع معك.", draw: "أنت اللي ترسم. اختر كلمتك لحالك، وبعدها تختفي ويشوفون الرسمة بس." };
+const NOTE = { mafia: "لا أحد يطالع معك.", out: "لا أحد يطالع معك.", who: "حطه على جبهتك، والشاشة عليهم. الوقت يبدأ من ضغطتك.", fib: "لا أحد يطالع معك.", draw: "أنت اللي ترسم. اختر كلمتك لحالك، وبعدها تختفي ويشوفون الرسمة بس.", mute: "أنت اللي تمثّل. الكلمة لك لحالك.", taboo: "أنت اللي تشرح. واحد من اللي ما يخمّنون يراقب الكلمات الممنوعة معك.", herd: "اكتب جوابك ولا تورّيه أحد.", dare: "اختر بالسر، وبعدها حط الجوال قدامهم." };
 function localStep() {
   const T = S.T, id = need(T)[0];
   if (id && secret(T)) {
     if (S.open !== id) { S.open = null; if (S.passing === id) return; S.passing = id; clearInterval(clock); C.toTop(); world(T.kind, T.theme); S.sig = "";
-      C.app.innerHTML = `<section class="sheet home party pop is-pass${worldOf(T.kind, T.theme) ? "" : " cat-page plainp"}"${worldOf(T.kind, T.theme) ? "" : ` data-sec="${T.theme}"`}><div class="paper" ${worldOf(T.kind, T.theme) ? attr(T.theme) : ""}><div class="pass"><p class="lead">عط الجوال</p><h1>${esc(T.ps.find(p => p.id === id).name)}</h1><p class="lead">${noteOf(T)}</p>${btn("mine", "أنا، وريني")}</div></div></section>`;
+      C.app.innerHTML = `<section class="sheet home party pop is-pass${worldOf(T.kind, T.theme) ? "" : " cat-page plainp"}"${worldOf(T.kind, T.theme) ? "" : ` data-sec="${secOf(T.kind, T.theme)}"`}><div class="paper" ${worldOf(T.kind, T.theme) ? attr(worldOf(T.kind, T.theme)) : ""}><div class="pass"><p class="lead">عط الجوال</p><h1>${esc(T.ps.find(p => p.id === id).name)}</h1><p class="lead">${noteOf(T)}</p>${btn("mine", "أنا، وريني")}</div></div></section>`;
       $("#mine").onclick = () => { sfx("click"); S.passing = null; S.open = id; act(T, id, "open"); localStep(); }; return; }
     S.passing = null; return paint(view(T, id), id);
   }
@@ -245,13 +266,16 @@ function send(a, v) {
   else if (S.host) { act(S.T, S.me, a, v); after(); }
   else { S.pend = { t: "act", a, v, n: ++S.n }; S.net.send("up", S.pend); }
 }
-function world(kind, theme) { const w = worldOf(kind, theme); if (w) { if (document.body.dataset.game !== w) { C.applyTheme(w); loadFaces(WORLDS[w]); } } else { C.applyTheme("hub"); document.body.dataset.sec = theme; } C.hud.innerHTML = ""; C.setScreen("party"); }
+function world(kind, theme) { const w = worldOf(kind, theme); if (w) { if (document.body.dataset.game !== w) { C.applyTheme(w); loadFaces(WORLDS[w]); } } else { C.applyTheme("hub"); document.body.dataset.sec = secOf(kind, theme); } C.hud.innerHTML = ""; C.setScreen("party"); }
 
 // ---------- One player's screen, from what the rules say ----------
 const headOf = (id, win) => { const W = WORLDS[id]; if (!W) return ""; const h = win ? W.hit : W.miss; return typeof h === "function" ? h("legendary") : h; };
 const docHTML = (d, w) => w ? `<article class="result-banner bounty ok" ${attr(w)} data-doc="poster" style="--move:m-${WORLDS[w].move}"><span class="by-head">${esc(headOf(w, d.win))}</span><span class="ans${d.big.length > 14 ? " long" : ""}">${esc(d.big)}</span><span class="sub">${esc(d.sub)}</span></article>` : `<div class="plain-win"><h1>${esc(d.big)}</h1><p class="lead">${esc(d.sub)}</p></div>`;
 const listHTML = l => `<ul class="who-was">${l.map(([a, b, w]) => `<li class="${w ? "won" : ""}"><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join("")}</ul>`;
-const Z = [7, 5, 3.4, 2, 1], PEEK = "نسيت الكلمة؟ اضغط مطوّل";
+const Z = [6, 4.4, 3, 1.9, 1], PEEK = "نسيت الكلمة؟ اضغط مطوّل";
+// A section with no world of its own still shows its picture while it is played (one for the whole round).
+let shot = [];
+function scene(kind, theme) { const k = kind + theme; if (shot[0] !== k || shot[2] !== S?.T?.g?.ps) shot = [k, C.pic(kind, theme), S?.T?.g?.ps]; return shot[1]; }
 function paint(v, actor) {
   if (!S || !v) return; S.actor = actor; S.at = "game";
   const { kind, theme } = S.local || S.host ? S.T : S.game, w = worldOf(kind, theme), { left, ...rest } = v, sig = JSON.stringify([kind, theme, rest]), due = left != null ? Date.now() + left : v.sum ? 0 : 0;
@@ -262,37 +286,41 @@ function paint(v, actor) {
   S.sig = sig; S.last = v; if (left == null && !v.sum) S.due = 0; else if (due) S.due = due; else if (v.sum && fresh) S.due = Date.now() + v.sum * 1000;
   const y = scrollY; world(kind, theme); document.body.classList.toggle("held", !!v.fore);
   if (fresh) { if (v.boom || v.tone === "bad") sfx("lose"); else if (v.end) sfx("win"); else if (v.doc) sfx("rare"); }
-  if (v.warn && v.warn !== old.warn) sfx("wrong");
+  if (v.warn && v.warn !== old.warn) sfx("wrong"); if (v.hit != null && old.hit == null) sfx(v.hit ? "correct" : "wrong");
   const keep = v.pad && old.pad && !fresh ? $(".pad") : v.pic && old.pic?.f === v.pic.f ? $(".lens") : null;
   const H = v.end ? "" : `${v.lead || v.left != null || S.due ? `<div class="talk"><p class="lead">${esc(v.lead || "")}</p>${S.due && !v.fore ? `<b class="clock" id="clock" role="timer"></b>` : ""}</div>` : ""}`;
-  const optList = v.opts && v.opts.list.map(([x, t]) => `<button type="button" class="pick" data-v="${esc(x)}" aria-pressed="false">${esc(t)}</button>`).join("");
+  const told = v.opts && "right" in v.opts, optList = v.opts && v.opts.list.map(([x, t]) => `<button type="button" class="pick${told ? x === v.opts.right ? " yes" : x === v.opts.mine ? " no" : "" : ""}" data-v="${esc(x)}" aria-pressed="false"${told ? " disabled" : ""}>${esc(t)}</button>`).join("");
   const body = `
     ${v.doc && w ? "" : ""}${v.fuse ? `<div class="fuse" aria-hidden="true"><img class="cut" src="${cover("bomb")}" alt=""></div>` : ""}
-    ${H}${v.h ? `<h1 class="${v.ask || v.h.length > 34 ? "ask" : ""}">${esc(v.h)}</h1>` : ""}${v.text ? `<p class="lead">${esc(v.text)}</p>` : ""}
+    ${H}${v.emo ? `<p class="emo" role="img" aria-label="إيموجي">${esc(v.emo)}</p>` : ""}${v.h ? `<h1 class="${v.ask || v.h.length > 34 ? "ask" : ""}">${esc(v.h)}</h1>` : ""}${v.text ? `<p class="lead">${esc(v.text)}</p>` : ""}
     ${v.bar ? `<div class="bar" role="img" aria-label="${v.bar.log.length} من ${v.bar.n}">${Array.from({ length: v.bar.n }, (_, i) => `<i class="${v.bar.log[i] === true ? "y" : v.bar.log[i] === false ? "n" : ""}"></i>`).join("")}</div>` : ""}
     ${v.price ? `<p class="price"><b>${esc(v.price[0])}</b><span>${esc(v.price[1])}</span></p>` : ""}
     ${v.pic ? `<div class="slot" data-s="pic"></div>` : ""}${v.pad ? `<div class="slot" data-s="pad"></div>` : ""}
     ${v.peek ? `<button class="peek" id="peek" type="button">${PEEK}</button>` : ""}
     ${v.mates ? `<p class="mates">${esc(v.mates)}</p>` : ""}
     ${v.clues?.length ? `<ul class="clues">${v.clues.map(c => `<li>${esc(c)}</li>`).join("")}</ul>` : ""}
-    ${v.duel ? `<div class="versus">${v.duel.a.map((a, i) => { const p = v.duel.pct, top = p && Math.max(...p); return `<button type="button" class="vs${v.duel.mine === i ? " mine" : ""}${p ? (p[i] === top ? " more" : " less") : ""}" data-i="${i}"${v.duel.can ? "" : " disabled"}><b>${esc(a)}</b>${p ? `<span class="vs-bar"><i style="transform:scaleX(${p[i] / 100})"></i></span><span class="vs-pct">${p[i]}٪</span>${v.duel.by ? `<small>${esc(v.duel.by[i])}</small>` : ""}` : ""}</button>`; }).join("")}</div>` : ""}
+    ${v.ban ? `<ul class="ban" aria-label="كلمات ممنوعة">${v.ban.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+    ${v.open ? `<ul class="open">${v.open.map(x => `<li class="${x ? "" : "shut"}">${x ? esc(x) : "؟"}</li>`).join("")}</ul>` : ""}
+    ${v.sort ? `<ol class="sort${v.sort.l[0].length > 2 ? " told" : ""}" id="sort">${v.sort.l.map(([i, t, why, ok], k) => why != null ? `<li class="${ok == null ? "" : ok ? "y" : "n"}"><b>${k + 1}</b><span>${esc(t)}</span><small>${esc(why)}</small></li>` : `<li><button type="button" data-o="${i}"${v.sort.can ? "" : " disabled"}><b></b><span>${esc(t)}</span></button></li>`).join("")}</ol>` : ""}
+    ${v.duel ? `<div class="versus">${v.duel.a.map((a, i) => { const p = v.duel.pct, top = p && Math.max(...p); return `<button type="button" class="vs${v.duel.mine === i ? " mine" : ""}${p ? (p[i] === top ? " more" : " less") : ""}" data-i="${i}"${v.duel.can ? "" : " disabled"}><b>${esc(a)}</b>${p ? `<span class="vs-bar"><i style="transform:scaleX(${p[i] / top})"></i></span><span class="vs-pct">${esc(v.duel.num[i])}</span>${v.duel.by ? `<small>${esc(v.duel.by[i])}</small>` : ""}` : ""}</button>`; }).join("")}</div>` : ""}
     ${v.say ? `<ul class="talks">${v.say.map(([n, t]) => `<li><b>${esc(n)}</b> ${esc(t)}</li>`).join("") || (v.empty ? `<li class="mut">${esc(v.empty)}</li>` : "")}</ul>` : ""}
     ${v.chips?.length ? `<p class="said">${v.chips.map(c => `<span>${esc(c)}</span>`).join("")}</p>` : ""}
     <p class="warn" aria-live="polite">${esc(v.warn || "")}</p>
-    ${v.inp ? `<form class="sayrow" id="sf"><input type="text" id="say" maxlength="40" placeholder="${esc(v.inp.ph)}" aria-label="${esc(v.inp.ph)}" autocomplete="off" enterkeyhint="send"><button class="btn lg" type="submit" aria-label="أرسل">${ICONS.send}</button></form>` : ""}
+    ${v.inp ? `<form class="sayrow" id="sf"><input type="text" id="say" maxlength="40"${v.inp.num ? ` inputmode="numeric"` : ""} placeholder="${esc(v.inp.ph)}" aria-label="${esc(v.inp.ph)}" autocomplete="off" enterkeyhint="send"><button class="btn lg" type="submit" aria-label="أرسل">${ICONS.send}</button></form>` : ""}
     ${v.opts ? `${v.opts.title ? `<h3>${esc(v.opts.title)}</h3>` : ""}<div class="picks${v.opts.list.some(o => String(o[1]).length > 16) ? " wide" : ""}" role="group">${optList}</div>${v.opts.sw ? `<label class="switch"><span class="grow">${esc(v.opts.sw)}</span><input type="checkbox" id="sw"><span class="track"></span></label>` : ""}` : ""}
     ${v.hearts ? `<ul class="hearts">${v.hearts.map(([n, l, m, on]) => `<li class="${on ? "on" : ""}${l ? "" : " dead"}"><b>${esc(n)}</b><span role="img" aria-label="${l} من ${m}">${Array.from({ length: m }, (_, i) => `<i class="${i < l ? "" : "off"}"></i>`).join("")}</span></li>`).join("")}</ul>` : ""}
     ${v.list && !v.end ? listHTML(v.list) : ""}
     ${v.wait?.length ? `<p class="hint">ننتظر ${esc(v.wait.slice(0, 4).join("، "))}${v.wait.length > 4 ? ` و${v.wait.length - 4} غيرهم` : ""}</p>` : ""}
     ${v.chat ? `<div class="chat"><ul class="talks" id="chat">${v.chat.map(([n, t]) => `<li><b>${esc(n)}</b> ${esc(t)}</li>`).join("") || `<li class="mut">اكتبوا هنا، أو تكلموا بالمكالمة.</li>`}</ul>${v.talk ? `<form class="sayrow" id="cf"><input type="text" id="chat-in" maxlength="120" placeholder="قل شي" aria-label="رسالة للكل" autocomplete="off"><button class="btn" type="submit" aria-label="أرسل">${ICONS.send}</button></form>` : ""}</div>` : ""}
     ${v.note ? `<p class="hint">${esc(v.note)}</p>` : ""}
-    ${v.btns?.length || v.next || v.opts?.go || v.opts?.alt ? `<div class="actions">${v.opts?.alt ? `<button class="link-btn" id="alt" type="button">${esc(v.opts.alt[1])}</button>` : ""}${(v.btns || []).map(([a, l, main]) => `<button class="${main ? "btn lg" : "link-btn"}" data-a="${a}" type="button">${esc(l)}</button>`).join("")}${v.opts?.go ? `<button class="btn lg" id="ok" type="button" disabled>${esc(v.opts.go)}${ICONS.forward}</button>` : ""}${v.next ? `<button class="btn lg" id="next" type="button">${esc(v.next)}${ICONS.forward}</button>` : ""}</div>` : ""}`;
+    ${v.btns?.length || v.next || v.opts?.go || v.opts?.alt || v.sort?.can ? `<div class="actions">${v.opts?.alt ? `<button class="link-btn" id="alt" type="button">${esc(v.opts.alt[1])}</button>` : ""}${(v.btns || []).map(([a, l, main]) => `<button class="${main ? "btn lg" : "link-btn"}" data-a="${a}" type="button">${esc(l)}</button>`).join("")}${v.opts?.go ? `<button class="btn lg" id="ok" type="button" disabled>${esc(v.opts.go)}${ICONS.forward}</button>` : ""}${v.sort?.can ? `<button class="btn lg" id="s-ok" type="button" disabled>ثبّت الترتيب${ICONS.forward}</button>` : ""}${v.next ? `<button class="btn lg" id="next" type="button">${esc(v.next)}${ICONS.forward}</button>` : ""}</div>` : ""}`;
   const sc = v.end ? endHTML(v) : "", d = v.doc ? docHTML(v.doc, w) : "", pop = fresh ? " pop" : "";
   if (keep) keep.remove();
   if (v.fore) C.app.innerHTML = `<section class="forehead paper" ${attr(w)}><div class="fh-top"><b class="clock" id="clock" role="timer"></b><span>عرف ${v.got}</span></div><div class="bar">${Array.from({ length: v.bar.n }, (_, i) => `<i class="${v.bar.log[i] === true ? "y" : v.bar.log[i] === false ? "n" : ""}"></i>`).join("")}</div><p class="fh-topic">${esc(v.text)}</p><h1 style="--len:${Math.max(4, ...v.h.split(" ").map(x => x.length))}">${esc(v.h)}</h1><div class="fh-go">${v.btns.map(([a, l, m]) => `<button class="btn lg${m ? "" : " ghost"}" data-a="${a}" type="button">${esc(l)}</button>`).join("")}</div></section>`;
-  else C.app.innerHTML = `<section class="sheet home party${pop}${w ? "" : " cat-page plainp"}"${w ? "" : ` data-sec="${theme}"`}>${d}<div class="paper${v.center ? " center" : ""}${v.pad ? " haspad" : ""}" ${w ? attr(w) : ""} data-tone="${v.tone || ""}">${v.end ? sc : body}</div></section>`;
+  else C.app.innerHTML = `<section class="sheet home party${pop}${w ? "" : " cat-page plainp"}"${w ? "" : ` data-sec="${secOf(kind, theme)}"`}>${d}${w || v.pic || v.end ? "" : `<img class="in-pic at-play" src="${scene(kind, theme)}" alt="">`}<div class="paper${v.center ? " center" : ""}${v.pad ? " haspad" : ""}" ${w ? attr(w) : ""} data-tone="${v.tone || ""}">${v.end ? sc : body}</div></section>`;
   const slot = $(".slot");
   if (slot) { if (keep) slot.replaceWith(keep); else if (slot.dataset.s === "pic") { slot.outerHTML = `<div class="lens"><img src="img/pic/${encodeURIComponent(v.pic.f)}.webp" alt="" style="transform-origin:${v.pic.at};transform:scale(${Z[v.pic.step]})"><b class="lens__p"></b></div>`; } else slot.outerHTML = padHTML(v.pad === "draw"); }
+  if (v.pic && !keep) { const im = $(".lens img"); im.onerror = () => { if (!im.dataset.again) { im.dataset.again = 1; im.src += "?again"; } else im.closest(".lens").classList.add("lost"); }; }
   if (v.pic) { const p = $(".lens__p"); p.textContent = v.pic.worth || ""; p.hidden = !v.pic.worth; }
   if (v.pad) { const p = $(".pad"); p.classList.toggle("can", v.pad === "draw"); wirePad(p, v.pad === "draw"); redraw(); }
   if (fresh && !v.pic) C.toTop(); else scrollTo(0, y);
@@ -303,6 +331,7 @@ function paint(v, actor) {
     const choose = b => { n = raw[b.dataset.v]; $$(".pick").forEach(x => x.setAttribute("aria-pressed", x === b)); if (ok) ok.disabled = false; if (alt) alt.disabled = false; };
     $$(".pick").forEach(b => { b.onclick = () => { sfx("click"); if (!v.opts.go) { $$(".pick").forEach(x => { x.disabled = true; }); return send(v.opts.a, raw[b.dataset.v]); } choose(b); }; if (v.opts.go && !fresh && sel != null && b.dataset.v === sel) choose(b); });
     if (ok) ok.onclick = () => { ok.disabled = true; send(v.opts.a, pack(n)); }; if (alt) alt.onclick = () => { alt.disabled = true; send(v.opts.alt[0], v.opts.alt[2] ?? pack(n)); }; }
+  if (v.sort?.can) { const got = [], ok = $("#s-ok"), bs = $$("#sort button"), upd = () => { bs.forEach(b => { const i = got.indexOf(b.dataset.o); b.classList.toggle("on", i >= 0); b.setAttribute("aria-pressed", i >= 0); b.querySelector("b").textContent = i < 0 ? "" : i + 1; }); ok.disabled = got.length < bs.length; }; bs.forEach(b => b.onclick = () => { sfx("click"); const i = got.indexOf(b.dataset.o); i < 0 ? got.push(b.dataset.o) : got.splice(i, 1); if (got.length === bs.length - 1) got.push(bs.find(x => !got.includes(x.dataset.o)).dataset.o); upd(); }); ok.onclick = () => { ok.disabled = true; send("sort", got.join("")); }; upd(); }
   $$("[data-a]").forEach(b => b.onclick = () => { sfx("click"); send(b.dataset.a); });
   $$(".vs").forEach(b => b.onclick = () => { $$(".vs").forEach(x => { x.disabled = true; }); send("side", +b.dataset.i); });
   const pk = $("#peek"); if (pk) { // one phone: everyone is looking at the drawing, so the word shows only while the drawer holds this
@@ -319,8 +348,9 @@ function runClock() {
 }
 function endHTML(v) {
   const guest = !S.local && !S.host, ps = guest ? S.ps : people(S.T), jam = S.jam || !S.local, turn = guest ? S.turn : turnOf(), last = turn && !turn[2];
+  if (S.solo) { const k = `${BEST}${S.T.kind}-${S.T.theme}`, got = S.T.g.raw.p0 || 0; let was = 0; try { was = +localStorage.getItem(k) || 0; if (got > was) localStorage.setItem(k, got); } catch {} S.beat = [was, got]; }
   const top = medals(ps), won = top.filter(p => p.score && p.score === top[0].score).map(p => p.name);
-  return `${listHTML(v.list)}${jam ? `<h3>${last ? won.length ? `خلصت الجَمعة. ${won.length > 1 ? "الفايزين" : "الفايز"}: ${esc(won.join(" و"))}` : "خلصت الجَمعة، ومحد فاز" : turn ? `بعد اللعبة ${turn[0]} من ${turn[1]}` : "مجموع الجَمعة"}</h3>${seatsHTML(ps)}` : ""}
+  return `${S.solo ? `<p class="lead">${S.beat[1] > S.beat[0] ? S.beat[0] ? `كسرت رقمك القديم: ${S.beat[0]}` : "هذا أول رقم لك هنا، ارجع واكسره." : `أفضل نتيجة لك هنا: ${S.beat[0]}`}</p>` : ""}${listHTML(v.list)}${jam ? `<h3>${last ? won.length ? `خلصت الجَمعة. ${won.length > 1 ? "الفايزين" : "الفايز"}: ${esc(won.join(" و"))}` : "خلصت الجَمعة، ومحد فاز" : turn ? `بعد اللعبة ${turn[0]} من ${turn[1]}` : "مجموع الجَمعة"}</h3>${seatsHTML(ps)}` : ""}
     <div class="actions">${guest ? `<p class="hint">${turn?.[2] ? `الجاية: ${esc(turn[2])}. ننتظر المضيف.` : "المضيف يختار اللعبة الجاية."}</p>` : last ? btn("other", "جَمعة جديدة") : turn ? `<button class="link-btn" id="other" type="button">غيّروا الألعاب</button>${btn("again", `<span>الجاية<small>${esc(turn[2])}</small></span>`)}` : `<button class="link-btn" id="other" type="button">${jam ? "لعبة ثانية" : "ثيم ثاني"}</button>${btn("again", "مرة ثانية")}`}</div>`;
 }
 function wireEnd() {

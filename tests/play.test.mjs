@@ -3,28 +3,27 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 globalThis.addEventListener ||= () => {}; globalThis.document ||= { addEventListener() {} };
-const { newTable, begin, act, view, need, RULES, split, duel, loadDuels } = await import("../js/play.js");
+const { newTable, begin, act, view, need, RULES, duel, loadFame } = await import("../js/play.js");
 const { themesOf } = await import("../js/table.js");
 const { PICS } = await import("../js/pics.js");
-const { DUELS } = await import("../js/duels.js");
 const { GAMES, loadGame } = await import("../js/games.js");
 const { inAsk } = await import("../js/match.js");
 const { FACTS, DRAW, FIB_NAMES, DRAW_NAMES } = await import("../js/content.js");
 const table = (n, local) => newTable(Array.from({ length: n }, (_, i) => ({ id: "p" + i, name: "ل" + i })), local);
 
-test("who is more famous: the two shares always make 100 and the better known one leads", async () => {
-  await loadDuels();
-  for (const [a, b] of [[4, 1], [50, 1], [3, 1.4], [1, 9]]) { const [x, y] = split(a, b); assert.equal(x + y, 100); assert.ok(a > b ? x > y : y > x); assert.ok(Math.max(x, y) <= 92 && Math.max(x, y) >= 58); }
+test("who is more famous: the gap is never a coin toss, and never a pair that asks two different things", async () => {
+  await loadFame(); const { FAME } = await import("../js/fame.js");
   for (const id of themesOf("fame")) {
-    assert.ok(DUELS[id]?.length >= 10, id);
-    for (const [q, big, small] of DUELS[id]) for (const b of big) for (const s of small) { assert.ok(b[1] > s[1], q); assert.ok(!inAsk(q, b[0]) && !inAsk(q, s[0]), `${q}: ${b[0]} / ${s[0]}`); }
-    const seen = [], d = duel(id, seen); assert.equal(d.pair[0][1] + d.pair[1][1], 100);
+    const F = FAME[id]; assert.ok(F?.l.length >= 8, id); assert.ok(F.ask && F.src, id);
+    assert.equal(new Set(F.l.map(x => x[0])).size, F.l.length, id); assert.ok(F.l.every((x, i) => x[1] > 0 && (!i || x[1] <= F.l[i - 1][1])), id);
+    if (F.src !== "pop" && F.l.length) { const big = F.l.filter(x => x[1] > 1000).map(x => x[1]); assert.equal(new Set(big).size, big.length, `${id}: two of them share one page's count`); }
+    for (let k = 0; k < 20; k++) { const seen = []; for (let n = 0; n < 8; n++) { const d = duel(id, seen, n), v = d.pair.map(x => x[1]); assert.ok(Math.max(...v) / Math.min(...v) >= 2, `${id}: ${d.pair}`); } assert.ok(seen.length === new Set(seen).size, id); }
   }
 });
 test("nothing about tribes anywhere", async () => {
   const T = /قبيل|قبائل|عشير/;
   for (const id in GAMES) { await loadGame(id); for (const q of GAMES[id].questions) { assert.doesNotMatch(q.q, T); if (id !== "letters") for (const a of q.a) assert.doesNotMatch(a[0], T); } }
-  assert.doesNotMatch(JSON.stringify([DUELS, FACTS, DRAW]), T);
+  assert.doesNotMatch(JSON.stringify([(await import("../js/fame.js")).FAME, FACTS, DRAW]), T);
 });
 test("an answer written in the question is caught, its neighbours are not", () => {
   assert.ok(inAsk("اذكر شخصية من مزرعة كيتيل", "كيتيل")); assert.ok(inAsk("اذكر مكانًا في فينلاند ساغا", "فينلاند"));

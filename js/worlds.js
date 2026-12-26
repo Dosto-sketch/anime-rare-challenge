@@ -17,6 +17,22 @@ const by = (...list) => t => list[TIERS.findIndex(x => x.id === t)] ?? "";   // 
 const stars = by("★★★★★", "★★★★", "★★★", "★★", "★");
 
 export const WORLDS = {
+  bluelock: { en: "BLUE LOCK", at: 0.5, dark: 1, doc: "id", move: "slash", ar: "Kufam:wght@800", la: "Anton", hit: "GOAL", miss: "LOCK OFF", mark: by("1", "6", "22", "99", "300") },
+  captain: { en: "CAPTAIN TSUBASA", at: 0.62, up: 14, doc: "poster", move: "fly", ar: "Lalezar", la: "Oswald:wght@700", hit: "GOAL!", miss: "OFFSIDE", mark: by("10", "9", "7", "11", "12") },
+  mha: { en: "MY HERO ACADEMIA", at: 0.6, up: 14, doc: "id", move: "punch", ar: "Lalezar", la: "Bangers", hit: "PLUS ULTRA!", miss: "QUIRKLESS", mark: by("S", "A", "B", "C", "D") },
+  opm: { en: "ONE PUNCH MAN", at: 0.57, up: 16, doc: "poster", move: "punch", ar: "Lalezar", la: "Bangers", hit: "ONE PUNCH!", miss: "OK.", mark: by("S", "A", "B", "C", "-") },
+  pokemon: { en: "POKÉMON", at: 0.42, up: 24, doc: "tile", move: "flip", ar: "Baloo+Bhaijaan+2:wght@800", la: "Baloo+Bhaijaan+2:wght@800", hit: "Gotcha!", miss: "It got away", mark: by("★★★", "★★", "★", "◆", "●") },
+  friends: { en: "F·R·I·E·N·D·S", at: 0.5, up: 3, doc: "poster", move: "flip", ar: "Playpen+Sans+Arabic:wght@700", la: "Permanent+Marker", hit: "How you doin'?", miss: "We were on a break!" },
+  squid: { en: "SQUID GAME", at: 0.5, dark: 1, doc: "id", move: "snap", ar: "Handjet:wght@700", la: "Oswald:wght@700", hit: "PASS", miss: "ELIMINATED", mark: by("□", "△", "○", "○", "○") },
+  twd: { en: "THE WALKING DEAD", at: 0.7, dark: 1, doc: "poster", move: "scan", ar: "El+Messiri:wght@700", la: "Special+Elite", hit: "STILL ALIVE", miss: "BITTEN" },
+  bab: { en: "BAB AL-HARA", at: 0.45, doc: "poster", move: "unroll", ar: "Aref+Ruqaa:wght@700", la: "IM+Fell+English+SC", hit: "كفو يا زلمة الحارة", miss: "مو من حارتنا" },
+  ff: { en: "FAST & FURIOUS", at: 0.85, up: 22, dark: 1, doc: "id", move: "slide", ar: "Alexandria:wght@800", la: "Racing+Sans+One", hit: "FAMILY", miss: "BUSTED" },
+  potc: { en: "Pirates of the Caribbean", at: 0.5, doc: "poster", move: "unroll", ar: "Aref+Ruqaa:wght@700", la: "Pirata+One", hit: "Savvy?", miss: "Walk the plank" },
+  jp: { en: "JURASSIC PARK", at: 0.6, up: 10, doc: "id", move: "drop", ar: "El+Messiri:wght@700", la: "Black+Ops+One", hit: "ACCESS GRANTED", miss: "ACCESS DENIED" },
+  ac: { en: "ASSASSIN'S CREED", at: 0.76, doc: "title", move: "scan", ar: "El+Messiri:wght@700", la: "Cinzel:wght@800", hit: "SYNCHRONIZED", miss: "DESYNCHRONIZED" },
+  cod: { en: "CALL OF DUTY", at: 0.44, up: 14, dark: 1, doc: "id", move: "shot", ar: "IBM+Plex+Sans+Arabic:wght@700", la: "Black+Ops+One", hit: "MISSION COMPLETE", miss: "K.I.A.", mark: by("★★★★★", "★★★★", "★★★", "★★", "★") },
+  mario: { en: "SUPER MARIO", at: 0.5, up: 30, doc: "tile", move: "snap", ar: "Baloo+Bhaijaan+2:wght@800", la: "Press+Start+2P", hit: "COURSE CLEAR!", miss: "GAME OVER", mark: by("★", "★", "★", "?", "?") },
+  wwe: { en: "WRESTLING", at: 0.45, dark: 1, doc: "poster", move: "slam", ar: "Kufam:wght@800", la: "Anton", hit: "1! 2! 3!", miss: "TAPPED OUT", mark: by("★★★★★", "★★★★", "★★★", "★★", "★") },
   // anime
   op:       { en: "ONE PIECE", at: .71, up: 9, doc: "poster", move: "slam", la: "Abril+Fatface", hit: "WANTED", miss: "ESCAPED" },
   aot:      { en: "ATTACK ON TITAN", at: .59, up: 6, doc: "id", move: "drop", ar: "El+Messiri:wght@700", la: "Black+Ops+One", hit: "SURVEY CORPS", miss: "MISSING IN ACTION", mark: by("S", "A", "B", "C", "D") },
@@ -93,6 +109,10 @@ export const WORLDS = {
   villain:  { en: "THE LAIR", at: .5, up: 3, dark: 1, doc: "poster", move: "flicker", ar: "Changa:wght@800", la: "Creepster", hit: "MUAHAHA", miss: "FOILED" },
   cars:     { en: "FULL THROTTLE", at: .54, push: .29, up: 3, dark: 1, doc: "poster", move: "slide", ar: "Changa:wght@800", la: "Racing+Sans+One", hit: "POLE POSITION", miss: "STALLED" },
   travel:   { en: "BOARDING PASS", at: .46, up: 3, doc: "poster", move: "slide", ar: "Rubik:wght@800", la: "Space+Mono:wght@700", hit: "CLEARED FOR TAKEOFF", miss: "FLIGHT DELAYED" },
+  quran: { en: "THE QURAN", at: 0.45, doc: "poster", move: "unroll", ar: "Scheherazade+New:wght@700", la: "IM+Fell+English+SC", hit: "ما شاء الله", miss: "نراجعها سوا" },
+  seerah: { en: "THE SEERAH", at: 0.5, doc: "poster", move: "unroll", ar: "Scheherazade+New:wght@700", la: "IM+Fell+English+SC", hit: "أحسنت", miss: "نراجعها سوا" },
+  prophets: { en: "THE PROPHETS", at: 0.6, doc: "poster", move: "unroll", ar: "Scheherazade+New:wght@700", la: "IM+Fell+English+SC", hit: "أحسنت", miss: "نراجعها سوا" },
+  worship: { en: "WORSHIP", at: 0.5, doc: "poster", move: "unroll", ar: "Scheherazade+New:wght@700", la: "IM+Fell+English+SC", hit: "بارك الله فيك", miss: "نراجعها سوا" },
   arab:     { en: "ARAB HISTORY", at: .62, up: 3, doc: "poster", move: "unroll", ar: "Scheherazade+New:wght@700", la: "IM+Fell+English+SC", hit: "أحسنت", miss: "ضاع الأثر" },
 };
 

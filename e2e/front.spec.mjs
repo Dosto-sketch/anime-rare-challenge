@@ -6,10 +6,10 @@ test("how many are you: games that fit come first, the choice is kept, and alone
   const errors = watchErrors(page);
   await page.goto("/");
   await page.click('.many [data-n="2"]');
-  await expect(page.locator(".gt[data-off]")).toHaveCount(2); // mafia and the outsider
-  expect(await page.locator(".gt").evaluateAll(l => l.slice(-2).map(x => x.dataset.k).sort())).toEqual(["mafia", "out"]);
+  await expect(page.locator(".gt[data-off]")).toHaveCount(6); // they need three
+  expect(await page.locator(".gt").evaluateAll(l => l.slice(-6).map(x => x.dataset.k).sort())).toEqual(["herd", "mafia", "most", "mute", "out", "taboo"]);
   await page.click('.many [data-n="1"]');
-  await expect(page.locator(".gt:not([data-off])")).toHaveCount(3); await expect(page.locator("#st-jam")).toHaveCount(0);
+  await expect(page.locator(".gt:not([data-off])")).toHaveCount(8); await expect(page.locator("#st-jam")).toHaveCount(0);
   await page.reload(); await expect(page.locator('.many [data-n="1"]')).toHaveAttribute("aria-pressed", "true");
   await openMode(page, "fame"); await page.click(".door[data-cat=food]"); await page.locator(".door[data-id]").first().click();
   await expect(page.locator("#where [data-v=solo]")).toHaveAttribute("aria-pressed", "true");
@@ -68,7 +68,7 @@ test("sure it is right: alone the try comes back once; with friends their word c
 
 test("something that would not load says so", async ({ browser }) => {
   const page = await (await browser.newContext({ serviceWorkers: "block" })).newPage();
-  await page.goto("/"); await page.route("**/js/duels.js*", r => r.abort());
+  await page.goto("/"); await page.route("**/js/fame.js*", r => r.abort());
   await openMode(page, "fame"); await page.click(".door[data-cat=food]"); await page.locator(".door[data-id]").first().click(); await page.click("#where [data-v=one]"); await page.click("#go");
   await expect(page.locator("#oops")).toBeVisible();
 });

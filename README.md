@@ -1,6 +1,6 @@
 # ODDO · أودو
 
-عشر ألعاب بثيمات أنمي ومسلسلات وأفلام وألعاب: الندرة، المافيا، الدخيل، مين أنا؟، القنبلة، الكذبة، المزاد، ارسمها، مين الأشهر؟، من قريب.
+عشرين لعبة بثيمات أنمي ومسلسلات وأفلام وألعاب: الندرة، المافيا، الدخيل، مين أنا؟، القنبلة، الكذبة، المزاد، ارسمها، مين الأشهر؟، من قريب.
 
 كلها على جوال واحد أو أونلاين برمز غرفة، وتقدر تجمعها في جَمعة وحدة. سوّ ملفك (اسم وصورة) ويطلع على ورقة الفوز: ملصق مطلوب، رخصة هنتر، مرسوم ملكي...
 
@@ -25,6 +25,8 @@ npm install && npm run test:e2e   # Playwright end-to-end tests (uses installed 
 | `js/data/<game>.js` | question bank per game: `[Arabic name, English name, pick rate %, aliases]` |
 | `js/play.js` | rules of the group games (no DOM): state machines and what each player may see |
 | `js/table.js` | one phone, online rooms, the gathering, and the screens of the group games |
+| `js/play2.js`, `js/decks/` | ten more games (quiz, order, number, emoji, link, acting, taboo, who among us, same idea, would you rather) and their questions |
+| `js/fame.js` | counts behind «مين الأشهر؟», written by `node scripts/build-fame.mjs` from AniList and Wikipedia |
 | `js/content.js`, `js/mafia-themes.js`, `js/pics.js` | facts and drawing words, mafia themes, close-up pictures |
 | `css/skin.css`, `css/house.css` | sections' materials; the front, game pages and group games |
 | `js/games.js` | game settings, ranks, and the winner's document (`poster.kind`: wanted, license, file, decree, case, card) |

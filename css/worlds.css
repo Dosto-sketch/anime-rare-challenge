@@ -128,6 +128,26 @@ body:has(.front) .backdrop { position: absolute; inset: 0 0 auto; height: 100vh;
 [data-world="villain"] { --sheet: #170f26; --ink: #f4efff; --muted: #b6a6d6; --accent: #a6f03c; --accent-ink: #14210a; --fd: "Changa"; --fw: 800; --fl: "Creepster"; --tex: radial-gradient(90% 60% at 50% 0, rgba(130, 70, 230, .38), transparent 70%), radial-gradient(80% 45% at 50% 110%, rgba(166, 240, 60, .16), transparent 70%); }
 [data-world="cars"] { --sheet: #1d2126; --ink: #f2f5f8; --muted: #aeb8c2; --accent: #8fb8ff; --accent-ink: #0b1626; --fd: "Changa"; --fw: 800; --fl: "Racing Sans One"; --tex: linear-gradient(170deg, rgba(143, 184, 255, .13), transparent 45%); --lane: repeating-linear-gradient(90deg, #f0ead6 0 34px, transparent 34px 62px); }
 [data-world="travel"] { --sheet: #f4f1ea; --ink: #1d2a38; --muted: #586574; --accent: #1f5673; --accent-ink: #f2f8fb; --fd: "Rubik"; --fw: 800; --fl: "Space Mono"; --tex: linear-gradient(200deg, rgba(31, 86, 115, .1), transparent 50%); --pass: linear-gradient(#1f5673, #1f5673); }
+[data-world="bluelock"] { --sheet: #0b1526; --ink: #eef5ff; --muted: #a9bdd8; --accent: #4f9dff; --accent-ink: #04101f; --fd: "Kufam"; --fw: 800; --fl: "Anton"; --fs: 1; --tex: linear-gradient(135deg, rgba(79, 157, 255, .2), transparent 45%); }
+[data-world="captain"] { --sheet: #f6f7f2; --ink: #14243c; --muted: #4d5d73; --accent: #1d4f9c; --accent-ink: #ffffff; --fd: "Lalezar"; --fw: 400; --fl: "Oswald"; --fs: 1.08; --tex: repeating-linear-gradient(90deg, rgba(40, 120, 70, .07) 0 38px, transparent 38px 76px); }
+[data-world="mha"] { --sheet: #eef2ee; --ink: #16262b; --muted: #4c5d60; --accent: #1f6a4c; --accent-ink: #ffffff; --fd: "Lalezar"; --fw: 400; --fl: "Bangers"; --fs: 1.08; --tex: radial-gradient(rgba(22, 38, 43, .09) 1.3px, transparent 1.6px) 0 0 / 9px 9px; }
+[data-world="opm"] { --sheet: #f3e9c4; --ink: #2a1c10; --muted: #6a5636; --accent: #a5281f; --accent-ink: #fff8e4; --fd: "Lalezar"; --fw: 400; --fl: "Bangers"; --fs: 1.08; --tex: var(--grain); }
+[data-world="pokemon"] { --sheet: #f7f1df; --ink: #25283a; --muted: #5b5d6b; --accent: #b3312c; --accent-ink: #ffffff; --fd: "Baloo Bhaijaan 2"; --fw: 800; --fl: "Baloo Bhaijaan 2"; --fs: 1; --tex: radial-gradient(60% 70% at 100% 0, rgba(241, 207, 99, .3), transparent 70%); }
+[data-world="friends"] { --sheet: #e8dff0; --ink: #2d1f3d; --muted: #655576; --accent: #6b3f8f; --accent-ink: #fff7e2; --fd: "Playpen Sans Arabic"; --fw: 700; --fl: "Permanent Marker"; --fs: 0.96; --tex: var(--grain); }
+[data-world="squid"] { --sheet: #12302d; --ink: #f1f6f3; --muted: #a9c4bd; --accent: #f0648f; --accent-ink: #22060f; --fd: "Handjet"; --fw: 700; --fl: "Oswald"; --fs: 1.2; --tex: linear-gradient(90deg, transparent calc(100% - 34px), rgba(255, 255, 255, .1) calc(100% - 34px) calc(100% - 26px), transparent calc(100% - 26px)); }
+[data-world="twd"] { --sheet: #23211b; --ink: #efe8d6; --muted: #b9af98; --accent: #c98a4a; --accent-ink: #1a1006; --fd: "El Messiri"; --fw: 700; --fl: "Special Elite"; --fs: 1.05; --tex: var(--grain); }
+[data-world="bab"] { --sheet: #efe0c4; --ink: #33200f; --muted: #6b5236; --accent: #7a3b1c; --accent-ink: #fff4de; --fd: "Aref Ruqaa"; --fw: 700; --fl: "IM Fell English SC"; --fs: 1.1; --tex: var(--grain); }
+[data-world="ff"] { --sheet: #1b1a1d; --ink: #f6f1ea; --muted: #bcb2a8; --accent: #ef8f3f; --accent-ink: #1d0e02; --fd: "Alexandria"; --fw: 800; --fl: "Racing Sans One"; --fs: 0.94; --tex: repeating-linear-gradient(45deg, rgba(255, 255, 255, .03) 0 3px, transparent 3px 7px); }
+[data-world="potc"] { --sheet: #dcc79c; --ink: #2a1a0c; --muted: #654c2c; --accent: #6b2416; --accent-ink: #fbeecb; --fd: "Aref Ruqaa"; --fw: 700; --fl: "Pirata One"; --fs: 1.1; --tex: var(--grain); }
+[data-world="jp"] { --sheet: #e9dcb4; --ink: #24281a; --muted: #5d5d40; --accent: #8c2a1b; --accent-ink: #fff6dc; --fd: "El Messiri"; --fw: 700; --fl: "Black Ops One"; --fs: 1.05; --tex: var(--grain); }
+[data-world="ac"] { --sheet: #eceae4; --ink: #24262a; --muted: #5f6268; --accent: #96231f; --accent-ink: #ffffff; --fd: "El Messiri"; --fw: 700; --fl: "Cinzel"; --fs: 1.02; --tex: linear-gradient(120deg, transparent 60%, rgba(150, 35, 31, .08) 60% 74%, transparent 74%); }
+[data-world="cod"] { --sheet: #22261d; --ink: #eef0e2; --muted: #b0b69c; --accent: #c3cf8d; --accent-ink: #161a0c; --fd: "IBM Plex Sans Arabic"; --fw: 700; --fl: "Black Ops One"; --fs: 1; --tex: repeating-linear-gradient(0deg, rgba(255, 255, 255, .025) 0 2px, transparent 2px 5px); }
+[data-world="mario"] { --sheet: #f6ead0; --ink: #3a2114; --muted: #6f523a; --accent: #b23a2a; --accent-ink: #fff6e0; --fd: "Baloo Bhaijaan 2"; --fw: 800; --fl: "Press Start 2P"; --fs: 1; --tex: radial-gradient(circle, rgba(178, 58, 42, .08) 6px, transparent 7px) 0 0 / 44px 44px; }
+[data-world="wwe"] { --sheet: #19161a; --ink: #f7f1e6; --muted: #bfb4a4; --accent: #dcb04c; --accent-ink: #1c1302; --fd: "Kufam"; --fw: 800; --fl: "Anton"; --fs: 1; --tex: radial-gradient(80% 60% at 50% 0, rgba(220, 176, 76, .16), transparent 70%); }
+[data-world="quran"] { --sheet: #f3ead2; --ink: #22301f; --muted: #5c6246; --accent: #2f5d3a; --accent-ink: #fffaf0; --fd: "Scheherazade New"; --fw: 700; --fl: "IM Fell English SC"; --fs: 1.16; --tex: var(--grain); }
+[data-world="seerah"] { --sheet: #e6eee6; --ink: #1b2c24; --muted: #4c6358; --accent: #1f6b4d; --accent-ink: #fffaf0; --fd: "Scheherazade New"; --fw: 700; --fl: "IM Fell English SC"; --fs: 1.16; --tex: var(--grain); }
+[data-world="prophets"] { --sheet: #efdcc2; --ink: #35220f; --muted: #6d5230; --accent: #8a4b1c; --accent-ink: #fffaf0; --fd: "Scheherazade New"; --fw: 700; --fl: "IM Fell English SC"; --fs: 1.16; --tex: var(--grain); }
+[data-world="worship"] { --sheet: #e6ebf0; --ink: #1c2733; --muted: #4d5d6e; --accent: #2b557d; --accent-ink: #fffaf0; --fd: "Scheherazade New"; --fw: 700; --fl: "IM Fell English SC"; --fs: 1.16; --tex: var(--grain); }
 [data-world="arab"] { --sheet: #f0dfb8; --ink: #33200d; --muted: #6d5230; --accent: #8a3b12; --accent-ink: #fff5e6; --fd: "Scheherazade New"; --fw: 700; --fl: "IM Fell English SC"; --fs: 1.16; --tex: var(--grain); }
 
 /* ---------- What every panel and document shares ---------- */
@@ -608,6 +628,23 @@ body:has(.front) .backdrop { position: absolute; inset: 0 0 auto; height: 100vh;
 .paper[data-world="tech"], .bounty[data-world="tech"] { border-radius: 6px; box-shadow: inset 0 0 0 2px #4fe3a5, inset 0 0 40px rgba(79, 227, 165, .16) !important; }
 .paper[data-world="web"], .bounty[data-world="web"] { border-radius: 26px; box-shadow: inset 0 0 0 4px #231826, 0 18px 30px rgba(0, 0, 0, .45) !important; }
 .paper[data-world="hist"], .bounty[data-world="hist"] { border-radius: 2px; box-shadow: inset 0 0 0 3px #efc477, inset 0 0 0 9px #2b1a12, inset 0 0 0 10px rgba(239, 196, 119, .6) !important; }
+.paper[data-world="bluelock"], .bounty[data-world="bluelock"] { border-radius: 2px; clip-path: polygon(0 0, calc(100% - 30px) 0, 100% 30px, 100% 100%, 30px 100%, 0 calc(100% - 30px)); border-top: 6px solid #4f9dff; }
+.paper[data-world="captain"], .bounty[data-world="captain"] { border-radius: 10px; border-top: 12px solid #1d4f9c; box-shadow: inset 0 5px 0 #d8483c, 0 18px 30px rgba(0, 0, 0, .45) !important; }
+.paper[data-world="mha"], .bounty[data-world="mha"] { border-radius: 6px; border: 4px solid #16262b; box-shadow: 7px 7px 0 #1f6a4c !important; }
+.paper[data-world="opm"], .bounty[data-world="opm"] { border-radius: 2px; border: 5px solid #2a1c10; box-shadow: inset 0 -12px 0 #a5281f, 0 18px 30px rgba(0, 0, 0, .45) !important; }
+.paper[data-world="pokemon"], .bounty[data-world="pokemon"] { border-radius: 22px; border: 9px solid #e4c25a; box-shadow: inset 0 0 0 2px rgba(37, 40, 58, .3), 0 18px 30px rgba(0, 0, 0, .45) !important; }
+.paper[data-world="friends"], .bounty[data-world="friends"] { border-radius: 6px; box-shadow: inset 0 0 0 9px #d9a93f, inset 0 0 0 12px #a87a24, 0 18px 30px rgba(0, 0, 0, .5) !important; }
+.paper[data-world="squid"], .bounty[data-world="squid"] { border-radius: 4px; border-top: 8px solid #f0648f; }
+.paper[data-world="twd"], .bounty[data-world="twd"] { border-radius: 2px; box-shadow: inset 0 0 50px rgba(0, 0, 0, .6), inset 0 0 0 1px #6d604a, 0 18px 30px rgba(0, 0, 0, .5) !important; clip-path: polygon(0 6px, 22% 0, 48% 5px, 77% 1px, 100% 7px, 100% calc(100% - 5px), 71% 100%, 39% calc(100% - 6px), 12% 100%, 0 calc(100% - 4px)); }
+.paper[data-world="bab"], .bounty[data-world="bab"] { border-radius: 3px; border-block: 16px solid; border-image: repeating-linear-gradient(90deg, #33200f 0 18px, #d9b983 18px 36px) 16; }
+.paper[data-world="ff"], .bounty[data-world="ff"] { border-radius: 12px 40px 12px 12px; border-bottom: 5px solid #ef8f3f; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14), 0 18px 30px rgba(0, 0, 0, .55) !important; }
+.paper[data-world="potc"], .bounty[data-world="potc"] { border-radius: 2px; box-shadow: inset 0 0 55px rgba(90, 50, 10, .55), 0 18px 30px rgba(0, 0, 0, .5) !important; clip-path: polygon(0 1%, 9% 0, 31% 1.2%, 58% 0, 83% 1%, 100% 0, 99% 34%, 100% 66%, 98.6% 100%, 74% 98.8%, 45% 100%, 17% 99%, 0 100%, 1.2% 60%, 0 28%); }
+.paper[data-world="jp"], .bounty[data-world="jp"] { border-radius: 8px; border-inline-start: 16px solid; border-image: repeating-linear-gradient(-45deg, #24281a 0 12px, #d9a52c 12px 24px) 16; }
+.paper[data-world="ac"], .bounty[data-world="ac"] { border-radius: 0; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 34px), calc(100% - 34px) 100%, 0 100%); border-top: 4px solid #96231f; }
+.paper[data-world="cod"], .bounty[data-world="cod"] { border-radius: 3px; box-shadow: inset 0 0 0 1px #59614a, inset 0 0 0 6px #22261d, inset 0 0 0 7px rgba(195, 207, 141, .35), 0 18px 30px rgba(0, 0, 0, .55) !important; }
+.paper[data-world="mario"], .bounty[data-world="mario"] { border-radius: 14px; border-bottom: 18px solid; border-image: linear-gradient(#5f9b45 0 40%, #a4632f 40%) 18; box-shadow: 0 18px 30px rgba(0, 0, 0, .4) !important; }
+.paper[data-world="wwe"], .bounty[data-world="wwe"] { border-radius: 30px 30px 12px 12px; box-shadow: inset 0 0 0 2px #dcb04c, inset 0 0 0 8px #19161a, inset 0 0 0 9px rgba(220, 176, 76, .5), 0 18px 30px rgba(0, 0, 0, .55) !important; }
+.paper:is([data-world="quran"], [data-world="seerah"], [data-world="prophets"], [data-world="worship"]), .bounty:is([data-world="quran"], [data-world="seerah"], [data-world="prophets"], [data-world="worship"]) { border-radius: 4px; box-shadow: inset 0 0 0 3px var(--accent), inset 0 0 0 8px var(--sheet), inset 0 0 0 9px var(--accent), 0 18px 30px rgba(0, 0, 0, .5) !important; }
 .paper[data-world="arab"], .bounty[data-world="arab"] { border-radius: 4px; box-shadow: inset 0 0 0 3px #8a3b12, inset 0 0 0 7px #f0dfb8, inset 0 0 0 8px rgba(27, 90, 97, .7), 0 18px 30px rgba(0, 0, 0, .5) !important; }
 /* a video tape's label with its color bars · a case file under police tape · snow on the roof and the fire below */
 .paper[data-world="old"], .bounty[data-world="old"] { border-radius: 8px; border-top: 22px solid; border-image: none; border-top-color: transparent; background: var(--bars) border-box top / 100% 22px no-repeat, var(--tex) padding-box, linear-gradient(var(--sheet), var(--sheet)) padding-box !important; box-shadow: 0 0 0 3px #221c18, 0 18px 30px rgba(0, 0, 0, .5) !important; }
@@ -720,16 +757,17 @@ body:has(.front) .backdrop { position: absolute; inset: 0 0 auto; height: 100vh;
 }
 
 /* geography: postcards with a stamp edge · food: menu boards · science and nature: museum plates */
-.cat-page:is([data-sec="places"], [data-sec="food"], [data-sec="nature"], [data-sec="tech"], [data-sec="history"]) .games { grid-template-columns: minmax(0, 1fr); gap: 26px; }
-.cat-page:is([data-sec="places"], [data-sec="food"], [data-sec="nature"], [data-sec="tech"], [data-sec="history"]) .obj { aspect-ratio: 4 / 3; background: var(--tex) var(--sheet); background-size: var(--tex-size, auto); }
-.cat-page:is([data-sec="places"], [data-sec="food"], [data-sec="nature"], [data-sec="tech"], [data-sec="history"]) .gc-body { flex-flow: row wrap; align-items: center; justify-content: space-between; }
-.cat-page:is([data-sec="places"], [data-sec="food"], [data-sec="nature"], [data-sec="tech"], [data-sec="history"]) .gc-en { color: var(--accent); font-size: clamp(1rem, calc(96cqw / var(--l)), 2rem); text-align: center; padding: 10px 6px 2px; }
-.cat-page:is([data-sec="places"], [data-sec="food"], [data-sec="nature"], [data-sec="tech"], [data-sec="history"]) .gc-body { background: none; padding: 8px 10px 4px; }
+.cat-page:is([data-sec="places"], [data-sec="food"], [data-sec="nature"], [data-sec="tech"], [data-sec="history"], [data-sec="islam"]) .games { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+.cat-page:is([data-sec="places"], [data-sec="food"], [data-sec="nature"], [data-sec="tech"], [data-sec="history"], [data-sec="islam"]) .obj { aspect-ratio: 4 / 3; background: var(--tex) var(--sheet); background-size: var(--tex-size, auto); }
+.cat-page:is([data-sec="places"], [data-sec="food"], [data-sec="nature"], [data-sec="tech"], [data-sec="history"], [data-sec="islam"]) .gc-body { flex-flow: row wrap; align-items: center; justify-content: space-between; }
+.cat-page:is([data-sec="places"], [data-sec="food"], [data-sec="nature"], [data-sec="tech"], [data-sec="history"], [data-sec="islam"]) .gc-en { color: var(--accent); font-size: clamp(1rem, calc(96cqw / var(--l)), 2rem); text-align: center; padding: 10px 6px 2px; }
+.cat-page:is([data-sec="places"], [data-sec="food"], [data-sec="nature"], [data-sec="tech"], [data-sec="history"], [data-sec="islam"]) .gc-body { background: none; padding: 8px 10px 4px; }
 .cat-page[data-sec="places"] .obj { padding: 14px; border-radius: 0; outline: 5px dotted #14161a; outline-offset: -3px; }
 .cat-page[data-sec="food"] .obj { padding: 16px 16px 12px; border-radius: 20px; box-shadow: inset 0 0 0 4px var(--accent), 0 18px 28px rgba(0, 0, 0, .5); }
 .cat-page[data-sec="food"] .gc-art { border-radius: 12px; }
+.cat-page[data-sec="islam"] .obj { padding: 18px; border-radius: 4px; box-shadow: inset 0 0 0 3px var(--accent), inset 0 0 0 7px var(--sheet), inset 0 0 0 8px var(--accent), 0 18px 28px rgba(0, 0, 0, .5); }
 .cat-page[data-sec="nature"] .obj { padding: 18px; border-radius: 4px; box-shadow: 0 0 0 10px #4c3a25, 0 0 0 12px #2a1f12, 0 24px 34px rgba(0, 0, 0, .6); margin: 12px; }
-@media (min-width: 700px) { .cat-page:is([data-sec="places"], [data-sec="food"], [data-sec="nature"], [data-sec="tech"], [data-sec="history"]) .games { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 700px) { .cat-page:is([data-sec="places"], [data-sec="food"], [data-sec="nature"], [data-sec="tech"], [data-sec="history"], [data-sec="islam"]) .games { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* (the game on that old screen has its own title: it steps back behind ours) */
 body:has(.cat-page[data-sec="old"]) .backdrop img { opacity: .3; }

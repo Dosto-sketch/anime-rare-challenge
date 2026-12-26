@@ -22,7 +22,8 @@ test("a game with too few players or nothing in the sections is left out", () =>
   assert.deepEqual([...new Set(planOf({ kinds: ["mafia", "bid"], cats: ["sports"], works: [], n: 3 }, 2).map(p => p.kind))], ["bid"]);
   assert.deepEqual(mixThemes("fib", { cats: ["travel"], works: [] }), []);
   assert.deepEqual(planOf({ kinds: ["fib"], cats: ["travel"], works: [], n: 3 }, 4), []);
-  for (const k of KINDS) assert.ok(mixThemes(k, { cats: ["nature", "movies", "anime"], works: [] }).length, k);
+  for (const k of KINDS) assert.ok(mixThemes(k, { cats: ["nature", "movies", "anime", "ours"], works: [] }).length, k);
+  assert.deepEqual(mixThemes("most", { cats: ["movies"], works: [] }), []); // no film section in «مين فينا؟»: it is left out, not swapped for another section
 });
 test("one chosen work: every game that is played is that work, and nothing else gets in", () => {
   const m = { kinds: [...KINDS], cats: ["anime"], works: ["op"], n: 8 };
