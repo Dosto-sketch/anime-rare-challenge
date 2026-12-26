@@ -40,3 +40,18 @@
 أمريكا;كندا;أستراليا;نيوزيلندا;سنغافورة;جامايكا;فيجي;باهاماس;ناميبيا;ليبيريا;بربادوس;ترينيداد وتوباغو
 ? دولة عملتها دينار أو درهم
 الكويت;العراق;الأردن;البحرين;الجزائر;تونس;ليبيا;الإمارات;المغرب;صربيا
+// the 26 December round: more to auction and to name
+? دولة اسمها يبدأ بحرف الألف (بدون ال التعريف)
+أمريكا=United States/الولايات المتحدة; ألمانيا=Germany; إيطاليا=Italy; إسبانيا=Spain; أستراليا=Australia; إيران=Iran; إندونيسيا=Indonesia; أوكرانيا=Ukraine; أيرلندا=Ireland/ايرلندا; آيسلندا=Iceland/ايسلندا; أفغانستان=Afghanistan; إثيوبيا=Ethiopia/اثيوبيا; أذربيجان=Azerbaijan; أرمينيا=Armenia; أوزبكستان=Uzbekistan; ألبانيا=Albania; أنغولا=Angola; أوغندا=Uganda; إستونيا=Estonia; إريتريا=Eritrea; أندورا=Andorra; إسواتيني=Eswatini/سوازيلاند
+? دولة علمها فيه نجمة أو نجوم
+أمريكا=United States; الصين=China; تركيا=Turkey; المغرب=Morocco; باكستان=Pakistan; تونس=Tunisia; الجزائر=Algeria; سوريا=Syria; الأردن=Jordan; البرازيل=Brazil; أستراليا=Australia; نيوزيلندا=New Zealand; فيتنام=Vietnam; كوريا الشمالية=North Korea; الصومال=Somalia; غانا=Ghana; السنغال=Senegal; الكاميرون=Cameroon; كوبا=Cuba; تشيلي=Chile; سنغافورة=Singapore; ماليزيا=Malaysia; بنما=Panama; فنزويلا=Venezuela; أذربيجان=Azerbaijan; ليبيا=Libya; الفلبين=Philippines
+? دولة علمها أزرق وأبيض وأحمر
+فرنسا=France; أمريكا=United States; بريطانيا=United Kingdom/المملكة المتحدة; روسيا=Russia; هولندا=Netherlands; أستراليا=Australia; نيوزيلندا=New Zealand; كرواتيا=Croatia; صربيا=Serbia; سلوفاكيا=Slovakia; سلوفينيا=Slovenia; التشيك=Czech Republic; النرويج=Norway; آيسلندا=Iceland; تايلاند=Thailand; كوبا=Cuba; تشيلي=Chile; بنما=Panama; لوكسمبورغ=Luxembourg; باراغواي=Paraguay; كوستاريكا=Costa Rica; كوريا الشمالية=North Korea; ليبيريا=Liberia; لاوس=Laos; كمبوديا=Cambodia; نيبال=Nepal
+? دولة عدد سكانها أكثر من 100 مليون
+الهند=India; الصين=China; أمريكا=United States; إندونيسيا=Indonesia; باكستان=Pakistan; نيجيريا=Nigeria; البرازيل=Brazil; بنغلاديش=Bangladesh; روسيا=Russia; المكسيك=Mexico; اليابان=Japan; مصر=Egypt; الفلبين=Philippines; إثيوبيا=Ethiopia; الكونغو الديمقراطية=DR Congo/الكونغو; فيتنام=Vietnam
+? مدينة في السعودية أو الخليج فيها أبراج معروفة
+دبي=Dubai; الرياض=Riyadh; الدوحة=Doha; الكويت=Kuwait City; جدة=Jeddah; أبوظبي=Abu Dhabi/ابو ظبي; المنامة=Manama; مكة=Mecca/مكه; الخبر=Khobar; الشارقة=Sharjah; الدمام=Dammam; عجمان=Ajman
+? مدينة في فرنسا أو ألمانيا
+باريس=Paris; برلين=Berlin; ميونخ=Munich/ميونيخ; مارسيليا=Marseille; ليون=Lyon; نيس=Nice; فرانكفورت=Frankfurt; هامبورغ=Hamburg/هامبورق; دورتموند=Dortmund; كولن=Cologne/كولونيا; ليل=Lille; بوردو=Bordeaux; كان=Cannes; شتوتغارت=Stuttgart; ليفركوزن=Leverkusen; نانت=Nantes; ستراسبورغ=Strasbourg; تولوز=Toulouse; دوسلدورف=Dusseldorf; لايبزيغ=Leipzig; بريمن=Bremen
+? مدينة في اليابان أو كوريا أو الصين
+طوكيو=Tokyo; سيول=Seoul; بكين=Beijing; شنغهاي=Shanghai; أوساكا=Osaka; هونغ كونغ=Hong Kong; كيوتو=Kyoto; هيروشيما=Hiroshima; ناغازاكي=Nagasaki; ووهان=Wuhan; بوسان=Busan; غوانزو=Guangzhou/جوانزو/قوانزو; شنزن=Shenzhen/شينزين; ناغويا=Nagoya; يوكوهاما=Yokohama; فوكوكا=Fukuoka; سابورو=Sapporo; كوبي=Kobe; إنتشون=Incheon/انشون; نارا=Nara; شيان=Xi'an; ماكاو=Macau; تشنغدو=Chengdu

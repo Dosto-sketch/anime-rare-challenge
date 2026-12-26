@@ -81,3 +81,6 @@
 رحالة=A traveler/مسافر;مغربي=Moroccan/المغرب;من طنجة=From Tangier/طنجة;راح للحج=Went on Hajj/الحج/مكة;وصل الصين=Reached China/الصين;وصل الهند=Reached India/الهند;كتاب الرحلة=His book/كتب كتاب;سافر قريب 30 سنة=Traveled about 30 years/30 سنة/ثلاثين سنة;صار قاضي=Worked as a judge/قاضي;جزر المالديف=Maldives/المالديف;راح أفريقيا=Visited Africa/مالي
 ? شيئًا تعرفه عن فتح القسطنطينية أو محمد الفاتح
 سحب السفن على البر=Ships dragged over land/السفن;سنة 1453=The year 1453/1453;عمره 21 سنة=He was 21/21 سنة/صغير;مدافع ضخمة=Giant cannons/المدفع;آيا صوفيا;صارت إسطنبول=Became Istanbul/اسطنبول;نهاية البيزنطيين=End of the Byzantines/البيزنطيين/الروم;سلطان عثماني=Ottoman sultan/العثمانيين;أسوار قوية=Strong walls/الأسوار;حديث النبي=The Prophet's hadith/الحديث;السلسلة بالبحر=The harbor chain/السلسلة
+// the 26 December round: more to auction and to name
+? أداة أو شيئًا كان عند البدوي زمان
+خيمة=Tent/بيت شعر; جمل=Camel/ناقة/ابل; دلة=Dallah; سيف=Sword; حصان=Horse/خيل; غنم=Sheep; قربة موية=Waterskin/قربة; صقر=Falcon; فنجال=Coffee Cup/فنجان; خنجر=Dagger; شداد=Camel Saddle; ربابة=Rababa; رحى=Millstone; نجر=Mortar/هاون; سدو=Sadu; تمر=Dates; كلب سلوقي=Saluki/سلوقي; حطب=Firewood; عصا=Stick; بشت=Bisht/مشلح

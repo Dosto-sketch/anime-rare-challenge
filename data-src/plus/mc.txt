@@ -48,3 +48,10 @@
 إم إل جي بالموية=MLG water bucket/MLG/سطل الموية;الكريتيكال وأنت تنط=Critical hits/كريت;السبيد بريدج=Speed bridging/بريدج;الحفر على مستوى الألماس=Strip mining/مستوى الألماس/Y11;النوم يتخطى الليل=Skipping the night/النوم;الشيلد=Blocking with a shield/الدرع;مضاعفة المصادر بالفورتشن=Fortune/فورتشن;إشارة F3=The F3 screen/F3;الشفت عند الحافة=Sneaking at edges/الشفت;تفجير النذرايت بالأسرة=Bed mining/السرير;علاج الزومبي القروي=Curing a zombie villager/علاج الزومبي;ستراتيجية سبيدرن الإند=One-cycling the dragon/ون سايكل
 ? شخصية أو شيئًا من فيلم ماينكرافت
 ستيف=Steve;تشيكن جوكي=Chicken Jockey/تشكن جوكي;غاريت=Garrett;هنري=Henry;ناتالي=Natalie;داون=Dawn;دينيس الذئب=Dennis/الذئب;مالغوشا=Malgosha;النيتويت (بلا شغل);لافا تشيكن=Lava Chicken/الدجاجة;الأورب (الكرة)=The Orb of Dominion/الاورب
+// the 26 December round: more to auction and to name
+? وحشًا أو كائنًا يهاجمك في ماينكرافت
+كريبر=Creeper; زومبي=Zombie; سكيليتون=Skeleton/هيكل; عنكبوت=Spider; إندرمان=Enderman/اندرمان; تنين الإندر=Ender Dragon/التنين; ويذر=Wither; بليز=Blaze; غاست=Ghast/قاست; ساحرة=Witch; سلايم=Slime; وردن=Warden/واردن; دراوند=Drowned/الغريق; فانتوم=Phantom; بيليجر=Pillager; رافيجر=Ravager; شولكر=Shulker; بيقلن=Piglin; هوقلن=Hoglin; قارديان=Guardian; سيلفرفش=Silverfish; ماجما كيوب=Magma Cube; هسك=Husk; فيكس=Vex
+? شيئًا تصنعه بالكرافتنق في ماينكرافت
+سيف=Sword; بيكاكس=Pickaxe/فأس تعدين; طاولة الصنع=Crafting Table/كرافتنق تيبل; مشعل=Torch; صندوق=Chest; فرن=Furnace; سرير=Bed; فأس=Axe; مجرفة=Shovel; قوس=Bow; درع=Armor; سلم=Ladder; باب=Door; قارب=Boat; تي إن تي=TNT; خبز=Bread; دلو=Bucket; أنفل=Anvil/سندان; سهم=Arrow; طاولة التطوير=Enchanting Table; رايلز=Rails/سكة; صنارة=Fishing Rod; مقص=Shears; كيك=Cake; إندر تشست=Ender Chest
+? بلوكًا مشهورًا في ماينكرافت
+تراب=Dirt; حجر=Stone/كوبل ستون; خشب=Wood; دايموند=Diamond Block/الماس; عشب=Grass Block; زجاج=Glass; أوبسيديان=Obsidian; رمل=Sand; ذهب=Gold Block; حديد=Iron Block; تي إن تي=TNT; بيدروك=Bedrock; صوف=Wool; نذرراك=Netherrack; ردستون=Redstone; إسفنج=Sponge; سلايم بلوك=Slime Block; جلوستون=Glowstone; طين=Clay; إند ستون=End Stone; قرافل=Gravel/حصى; طوب=Bricks; كوارتز=Quartz; مكتبة=Bookshelf; ثلج=Ice

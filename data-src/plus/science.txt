@@ -9,7 +9,7 @@
 ? غازًا تعرفه
 أكسجين=Oxygen/اوكسجين;ثاني أكسيد الكربون=Carbon dioxide/CO2;هيدروجين=Hydrogen;هيليوم=Helium;نيتروجين=Nitrogen;أوزون=Ozone;ميثان=Methane;أول أكسيد الكربون=Carbon monoxide;نيون=Neon;أرغون=Argon;كلور=Chlorine;غاز الضحك=Nitrous oxide;أمونيا=Ammonia/نشادر;بروبان=Propane;بخار الماء=Water vapor;زينون=Xenon
 ? معدنًا أو فلزًا
-ذهب=Gold;حديد=Iron;فضة=Silver;نحاس=Copper;ألمنيوم=Aluminum;رصاص=Lead;زئبق=Mercury;بلاتين=Platinum;نيكل=Nickel;زنك=Zinc/خارصين;ليثيوم=Lithium;يورانيوم=Uranium;تيتانيوم=Titanium;قصدير=Tin;صوديوم=Sodium;مغنيسيوم=Magnesium;كالسيوم=Calcium;كروم=Chromium
+ذهب=Gold;حديد=Iron;فضة=Silver;نحاس=Copper;ألمنيوم=Aluminum;رصاص=Lead;زئبق=Mercury Metal;بلاتين=Platinum;نيكل=Nickel;زنك=Zinc/خارصين;ليثيوم=Lithium;يورانيوم=Uranium;تيتانيوم=Titanium;قصدير=Tin;صوديوم=Sodium;مغنيسيوم=Magnesium;كالسيوم=Calcium;كروم=Chromium
 ? حجرًا كريمًا أو صخرًا
 ألماس=Diamond;ياقوت=Ruby;زمرد=Emerald;لؤلؤ=Pearl;عقيق=Agate;فيروز=Turquoise;رخام=Marble;غرانيت=Granite;جمشت=Amethyst;بازلت=Basalt;زفير=Sapphire;حجر جيري=Limestone;كوارتز=Quartz;أوبال=Opal;رملي=Sandstone;مرجان=Coral;يشم=Jade;توباز=Topaz
 ? فيتامينًا أو عنصرًا يحتاجه جسمك
@@ -39,7 +39,7 @@
 ? شيئًا ينجذب للمغناطيس أو فيه مغناطيس
 حديد;مسمار=Nail;دبوس=Pin;بوصلة=Compass;نيكل;ثلاجة=Fridge;سماعة=Speaker/السماعات;برادة حديد=Iron filings;مقص=Scissors;مفاتيح=Keys;ستيل=Steel/فولاذ;كوبالت=Cobalt;مشبك ورق=Paper clip;موتور=Electric motor;قرص صلب=Hard disk;جوال=Phone
 ? شيئًا يطفو على الماء
-خشب=Wood;قارب=Boat/سفينة;فلين=Cork;كرة;زيت=Oil;بلاستيك=Plastic/علبة فاضية;ثلج;إسفنج=Sponge;ورقة شجر=Leaf;بطة=Duck;تفاح=Apple;عوامة=Float/سترة نجاة;ريشة=Feather;جبل جليدي=Iceberg;بالون=Balloon;شمع=Wax
+خشب=Wood;قارب=Boat/سفينة;فلين=Cork;كرة;زيت=Cooking Oil;بلاستيك=Plastic/علبة فاضية;ثلج;إسفنج=Sponge;ورقة شجر=Leaf;بطة=Duck;تفاح=Apple;عوامة=Float/سترة نجاة;ريشة=Feather;جبل جليدي=Iceberg;بالون=Balloon;شمع=Wax
 ? عالمًا أو مخترعًا واشتهر باختراع أو اكتشاف
 إديسون=Thomas Edison/اديسون;نيوتن=Isaac Newton;أينشتاين=Albert Einstein;غراهام بيل=Alexander Graham Bell/جراهام بيل;تسلا=Nikola Tesla;فليمنغ=Alexander Fleming;الأخوان رايت=Wright brothers;ماري كوري=Marie Curie;جيمس واط=James Watt;غاليليو=Galileo Galilei;باستور=Louis Pasteur;داروين=Charles Darwin;ماركوني=Guglielmo Marconi;نوبل=Alfred Nobel;تيم بيرنرز لي=Tim Berners-Lee;غوتنبرغ=Johannes Gutenberg;أرخميدس=Archimedes;فاراداي=Michael Faraday;الجزري=Al-Jazari;ابن الهيثم=Ibn al-Haytham
 ? شيئًا يلوث البيئة
@@ -52,7 +52,7 @@
 ? جزءًا من العين أو الأذن أو القلب
 بؤبؤ=Pupil;قرنية=Cornea;شبكية=Retina;قزحية=Iris;طبلة الأذن=Eardrum/الطبلة;قوقعة=Cochlea;صيوان=Outer ear;مطرقة=Malleus;أذين=Atrium;بطين=Ventricle;صمام=Valve;عدسة=Lens;جفن;رمش;شريان=Artery;وريد=Vein;عصب بصري=Optic nerve;شمع=Earwax
 ? شيئًا تستخدم فيه الكهرباء ولو انقطعت تتضايق
-مكيف=Air conditioner;إنترنت;إضاءة=Lights/لمبات/النور;ثلاجة;جوال;تلفزيون=TV;غسالة=Washing machine;كمبيوتر=Computer;مصعد=Elevator/الاصنصير;مايكرويف=Microwave;سخان=Water heater;مكنسة=Vacuum;غلاية=Kettle;بلايستيشن=PlayStation
+مكيف=Air conditioner;إنترنت;إضاءة=Lights/لمبات/النور;ثلاجة;جوال;تلفزيون=TV;غسالة=Washing machine;كمبيوتر=Computer;مصعد=Elevator/الاصنصير;مايكرويف=Microwave;سخان=Water heater;مكنسة=Vacuum Cleaner;غلاية=Kettle;بلايستيشن=PlayStation
 ? ظاهرة أو شيئًا يصير بسبب دوران الأرض أو حركتها
 الليل والنهار=Day and night/الليل/النهار;الفصول الأربعة=The four seasons/الفصول;الشروق=Sunrise;الغروب=Sunset;السنة=The year/365 يوم;الكسوف=Solar eclipse;الخسوف=Lunar eclipse;اختلاف التوقيت=Time zones/التوقيت;حركة النجوم=Star trails/النجوم;المد والجزر=Tides
 
@@ -64,3 +64,10 @@
 كيلوغرام=Kilogram/كيلو;متر=Meter;سنتيمتر=Centimeter/سم;كيلومتر=Kilometer;غرام=Gram/جرام;طن=Ton;مليمتر=Millimeter/ملي;ميل=Mile;قدم=Foot;بوصة=Inch/انش;رطل=Pound/باوند;ملليغرام=Milligram;سنة ضوئية=Light year;ياردة=Yard;أونصة=Ounce;ذراع=Cubit;شبر=Handspan;عقدة بحرية=Nautical mile/ميل بحري;نانومتر=Nanometer
 ? مرضًا يعدي من شخص لشخص
 زكام=Cold/رشح;إنفلونزا=Influenza/فلونزا;كورونا=COVID-19;جدري=Smallpox/الجدري المائي/العنقز;حصبة=Measles;سل=Tuberculosis/الدرن;إيدز=AIDS;الكبد الوبائي=Hepatitis;إيبولا=Ebola;كوليرا=Cholera;التهاب العين=Pink eye/الرمد;نكاف=Mumps/ابو كعب;طاعون=Plague;التهاب الحلق=Strep throat/اللوز;سعال ديكي=Whooping cough;جرب=Scabies;جدري القردة=Mpox
+// the 26 December round: more to auction and to name
+? عضلة أو جزءًا من الجسم تشوفه من برا
+يد=Hand/ايد; رجل=Leg; راس=Head; بطن=Belly/كرش; وجه=Face; ظهر=Back; كتف=Shoulder; رقبة=Neck; ركبة=Knee; أصابع=Fingers/اصبع; صدر=Chest; كوع=Elbow; قدم=Foot; ذراع=Arm; أظافر=Nails/ظفر; شعر=Hair; فخذ=Thigh; معصم=Wrist/رسغ; كعب=Heel; كاحل=Ankle; بايسبس=Biceps/باي; ترايسبس=Triceps/تراي; ساق=Calf/سمانة; سرة=Belly Button
+? لونًا (اسم اللون)
+أحمر=Red; أزرق=Blue; أخضر=Green; أصفر=Yellow; أسود=Black; أبيض=White; برتقالي=Orange; بنفسجي=Purple/موف; وردي=Pink/زهري; بني=Brown; رمادي=Gray/رصاصي; سماوي=Sky Blue; ذهبي=Gold; فضي=Silver; كحلي=Navy; بيج=Beige; تركواز=Turquoise/تركوازي/فيروزي; زيتي=Olive; عنابي=Maroon/خمري; كريمي=Cream/اوف وايت; نيلي=Indigo; فوشي=Fuchsia/فوشيا; نحاسي=Bronze/برونزي; مشمشي=Peach/خوخي
+? شيئًا يقيس أو أداة قياس
+مسطرة=Ruler; ساعة=Clock; ميزان=Scale; ترمومتر=Thermometer/ميزان حرارة; متر=Tape Measure/شريط قياس; عداد السرعة=Speedometer/طبلون; جهاز الضغط=Blood Pressure Monitor; جهاز السكر=Glucose Meter; بوصلة=Compass; مؤقت=Stopwatch/تايمر; منقلة=Protractor; كوب قياس=Measuring Cup; عداد الكهرباء=Electricity Meter; ميزان موية=Spirit Level; مقياس الزلازل=Seismograph/ريختر; ساعة رملية=Hourglass; مقياس المطر=Rain Gauge; ملعقة قياس=Measuring Spoon

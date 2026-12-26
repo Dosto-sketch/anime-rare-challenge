@@ -54,3 +54,6 @@
 ألفريد;روبن;لوسيوس فوكس;كات وومن;سوبرمان;ريتشل=Rachel Dawes;راس الغول=Ra's al Ghul;بين;تاليا الغول;وندر وومن;باربرا غوردون=Barbara Gordon/باتقيرل;هاش=Hush;جون بليك
 ? مكانًا داخل مدينة غوثام
 مصحة أركهام=Arkham Asylum/اركام/اركهام;كهف باتمان=Batcave/الكهف;قصر وين=Wayne Manor/بيت بروس;قسم شرطة غوثام=GCPD/مركز الشرطة;برج وين=Wayne Tower/شركة وين;زقاق الجريمة=Crime Alley/الزقاق;مصنع إيس للكيماويات=Ace Chemicals/مصنع الكيماويات;آيسبرغ لاونج=Iceberg Lounge/نادي البطريق;سجن بلاكغيت=Blackgate Penitentiary/السجن
+// the 26 December round: more to auction and to name
+? شخصية من مدينة غوثام
+باتمان=Batman; الجوكر=Joker; هارلي كوين=Harley Quinn; ألفريد=Alfred; روبن=Robin; كات وومان=Catwoman; البطريق=Penguin/ذا بنقوين; المفوض غوردون=James Gordon/جوردن; ذا ريدلر=Riddler/ريدلر; تو فيس=Two-Face/ذو الوجهين/هارفي دنت; بين=Bane; سكيركرو=Scarecrow/الفزاعة; بويزن آيفي=Poison Ivy; نايت وينق=Nightwing; باتجيرل=Batgirl; راس الغول=Ra's al Ghul; فالكوني=Carmine Falcone; لوشيوس فوكس=Lucius Fox; مستر فريز=Mr. Freeze; ريد هود=Red Hood; كيلر كروك=Killer Croc

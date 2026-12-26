@@ -245,6 +245,11 @@ async function build(id) {
   }
   for (const s of plus.stop) { const k = questions.findIndex(([q]) => q.replace("اذكر ", "").startsWith(s)); if (k < 0) bad.push(`${id}: nothing to stop: ${s}`); else questions.splice(k, 1); }
   if (bad.length) { console.log(bad.join("\n")); process.exitCode = 1; }
+  // Nothing about tribes or clans, in any bank (the owner's rule): no question about them, no answer that is one.
+  const TRIBE = /قبيل|قبائل|عشير|عشائر/;
+  for (let k = questions.length - 1; k >= 0; k--) if (TRIBE.test(questions[k][0])) questions.splice(k, 1);
+  for (const e of ents) { e[0] = e[0].replace(/^(?:عشيرة|قبيلة) (?=.)/, ""); e[3] = e[3].filter(x => !TRIBE.test(x)); }
+  for (const Q of questions) { const n = Q[1].length; Q[1] = Q[1].filter(([i]) => !TRIBE.test(ents[i][0])); if (Q[1].length < n) { const w = shares(Q[1].map(x => x[1])); Q[1].forEach((x, k) => { x[1] = w[k]; }); } }
   const seen = new Set();
   for (const [q] of questions) { if (seen.has(q)) throw new Error(`${id}: question repeated: ${q}`); seen.add(q); }
   // A second name two answers of one question share («المستشفى» for both hospitals) stays with the one whose real

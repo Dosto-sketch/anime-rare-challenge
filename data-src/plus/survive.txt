@@ -24,7 +24,7 @@
 ? !وش تحط في شنطة الإسعافات الأولية؟
 لزق جروح=Plasters/لزق/لصق جروح/لصقات/بلاستر/لصقة/ضماد;شاش=Gauze;معقم=Antiseptic/ديتول/مطهر;مقص=Scissors;بنادول=Painkillers/مسكن;قفازات=Gloves;قطن=Cotton;ملقط=Tweezers;مرهم حروق=Burn cream/مرهم;رباط ضاغط=Bandage/رباط;ميزان حرارة=Thermometer/مقياس حرارة;محلول جروح=Saline/يود;بخاخ تبريد=Cold pack/كمادات/ثلج
 ? !عندك عشر دقايق تجهز شنطة وتطلع من البيت. وش تاخذ؟
-الجوال=Phone/جوالي/جوالي;موية;أكل معلب=Canned food/أكل/معلبات;الفلوس=Money/كاش/محفظة;الجواز والأوراق=Passport and papers/الأوراق الرسمية/جواز/هوية;الشاحن=Charger/باور بانك;ملابس=Clothes;أدوية=Medicine/دواء;كشاف;مفتاح السيارة=Car keys/المفاتيح;ذهب أمي=Mom's gold/الذهب;اللابتوب=Laptop/لابتوب;القطة=The cat/حيواني الأليف;صور العايلة=Family photos/صور;بطانية
+الجوال=Phone/جوالي/جوالي;موية;أكل معلب=Canned food/أكل/معلبات;الفلوس=Money/كاش/محفظة;الجواز والأوراق=Passport and papers/الأوراق الرسمية/جواز/هوية;الشاحن=Phone Charger/باور بانك;ملابس=Clothes;أدوية=Medicine/دواء;كشاف;مفتاح السيارة=Car keys/المفاتيح;ذهب أمي=Mom's gold/الذهب;اللابتوب=Laptop/لابتوب;القطة=The cat/حيواني الأليف;صور العايلة=Family photos/صور;بطانية
 ? !تمشي في الغابة. وش الحيوان اللي تخاف يطلع لك؟
 أسد=Lion;دب=Bear;ثعبان=Snake/حية;ذئب=Wolf;نمر=Tiger;تمساح=Crocodile;عنكبوت=Spider;غوريلا=Gorilla;فيل=Elephant;عقرب=Scorpion;ضبع=Hyena;فهد=Cheetah/ليوبارد;وحيد القرن=Rhino;فرس النهر=Hippo;بعوض=Mosquitoes/ناموس;أناكوندا=Anaconda
 ? !طلع لك دب فجأة. وش بتسوي؟
@@ -62,7 +62,7 @@
 ? !ضعت في الصحراء في عز الصيف. وش بتسوي؟
 أدور ظل=Find shade/ظل/الظل/أقعد في الظل;أوفر الموية=Save my water/موية;أغطي راسي=Cover my head/شماغ/راسي;أمشي بالليل=Travel at night/الليل;أقعد عند سيارتي=Stay by my car/السيارة;أتصل بالنجدة=Call for help/اتصال/911;ما أتحرك كثير=Move little/أرتاح;ألبس فاتح وطويل=Wear light clothing/ملابس فاتحة;أسوي علامة كبيرة=Make a big sign/علامة/SOS;أدور طريق معبد=Look for a road/طريق;أحفر وأدور موية=Dig for water/أحفر;ألحق الأبل=Follow camels/البدو/الإبل;أرش على نفسي=Wet my clothes/أبلل ملابسي
 ? !طالع البر وما عندك إلا أغراض المطبخ. وش تاخذ منها؟
-سكين;قدر=A pot/قدور;كبريت=Kitchen matches/ولاعة;ملح=Salt;ترمس=A flask/ثلاجة شاي;معلبات=Canned food/تونة;قصدير=Foil/ورق قصدير;ملاعق=Spoons/ملعقة;تمر=Dates;أكياس=Bags/كيس زبالة;زيت=Oil;قهوة ودلة=Coffee pot/دلة/قهوة;فتاحة علب=Can opener/فتاحة;كاسات=Cups/كوب;رز=Rice;دافور=Gas burner/غاز
+سكين;قدر=A pot/قدور;كبريت=Kitchen matches/ولاعة;ملح=Salt;ترمس=A flask/ثلاجة شاي;معلبات=Canned food/تونة;قصدير=Foil/ورق قصدير;ملاعق=Spoons/ملعقة;تمر=Dates;أكياس=Bags/كيس زبالة;زيت=Cooking Oil;قهوة ودلة=Coffee pot/دلة/قهوة;فتاحة علب=Can opener/فتاحة;كاسات=Cups/كوب;رز=Rice;دافور=Gas burner/غاز
 ? !تبي واحد معك في جزيرة. وش تكون شغلته؟
 دكتور=Doctor/طبيب/ممرض;عسكري=Soldier/جندي;صياد=Fisherman/صياد سمك;طباخ=Cook/شيف;مهندس=Engineer;نجار=Carpenter;مزارع=Farmer;سباح=Swimmer/غواص;كشاف=Scout;بحار=Sailor/قبطان;ميكانيكي=Mechanic;كوميدي=Comedian/شخص يضحك;مدرب بقاء=Survival expert/خبير بقاء;طيار=Pilot;حداد=Blacksmith
 ? !طايح في جزيرة وتقدر تنادي شخصية خيالية أو مشهورة تنقذك. مين؟
@@ -78,8 +78,15 @@
 ? !لحالك في غابة بالليل. وش أكثر شي يخوفك؟
 الظلام=The dark/ظلام;الأصوات=The noises/أصوات/صوت/صوت غريب;الحيوانات المفترسة=Wild animals/حيوانات/ذيب;الثعابين=Snakes/ثعبان/حيات/ثعابين;الوحدة;الضياع;الحشرات=Insects/عناكب;البرد;شخص غريب=A stranger/إنسان;الجوال يطفي=My phone dies/الشحن;الجوع;الضباب=Fog/ضباب;المطر
 ? !وش العلامة اللي تقول لك إن فيه ناس قريبين؟
-دخان=Smoke;أنوار=Lights/نور;أصوات=Voices/صوت;طريق=A road/شارع;آثار أقدام=Footprints/آثار;بيوت=Houses/بيت;سيارات=Cars/سيارة;زبالة=Trash/قمامة;أبراج الكهرباء=Power lines/أعمدة كهرباء/أبراج;غنم أو إبل=Sheep or camels/غنم/إبل;مزرعة=A farm/زرع;نار=A campfire/ضو/أولع نار;قارب;صوت كلب=A barking dog/كلب;أذان=The call to prayer/مسجد;إشارة الجوال=Phone signal/شبكة
+دخان=Smoke;أنوار=Lights/نور;أصوات=Voices/صوت;طريق=A road/شارع;آثار أقدام=Footprints/آثار;بيوت=Houses/بيت;سيارات=Other Cars/سيارة;زبالة=Trash/قمامة;أبراج الكهرباء=Power lines/أعمدة كهرباء/أبراج;غنم أو إبل=Sheep or camels/غنم/إبل;مزرعة=A farm/زرع;نار=A campfire/ضو/أولع نار;قارب;صوت كلب=A barking dog/كلب;أذان=The call to prayer/مسجد;إشارة الجوال=Phone signal/شبكة
 ? !صحيت ولقيت نفسك آخر إنسان على الأرض. وش بتسوي؟
 أدور على ناس=Look for people/ناس;أدخل المول وآخذ اللي أبي=Loot the mall/المول;أسوق سيارة فخمة=Drive a luxury car/سيارة/فيراري/اسوق سيارات/أسوق سيارة;أرجع أنام=Go back to sleep/أنام;أسكن في قصر=Live in a palace/قصر;أبكي=Cry/بكاء/أنهار;أجمع أكل=Gather food/أكل;أسافر=Travel/سفر;أربي حيوان=Keep an animal/كلب/قطة;ألعب=Play/بلايستيشن;أزرع=Grow food/زراعة;أصلي=Pray/أدعي;أدخل الأماكن الممنوعة=Enter forbidden places/الأماكن السرية
 ? !قالوا حظر شهر كامل. وش بتخزن في البيت؟
 رز=Rice;موية;معلبات;خبز=Bread/طحين;حليب=Milk;أدوية;مناديل;بيض=Eggs;قهوة=Coffee/شاي;شيبس وسناك=Snacks/شيبس/حلاوة;دجاج ولحم=Chicken and meat/دجاج/لحم;معقم;إندومي=Instant noodles/اندومي;زيت;صابون=Soap/منظفات;سكر=Sugar;اشتراك نتفلكس=A streaming subscription/نتفلكس/نت
+// the 26 December round: more to auction and to name
+? !لقيت بيت مهجور وأنت ضايع. وش أول شي تدوره داخله؟
+أكل=Food; موية=Water/ماء; ناس=People/احد; كشاف=Flashlight/نور; سلاح=Weapon/سكين; بطانية=Blanket; تلفون=Phone/جوال; سرير=Bed/مكان انام فيه; خريطة=Map; مخرج ثاني=Back Door/باب ثاني/مخرج; ولاعة=Lighter/كبريت; ملابس=Clothes; شاحن=Phone Charger/كهرب; مفتاح سيارة=Car Key/سيارة; راديو=Radio; صيدلية=First Aid/اسعافات/دواء; حطب=Firewood
+? !بتدخل كهف مظلم. وش لازم يكون معك؟
+كشاف=Flashlight/نور/ليت; حبل=Rope; موية=Water/ماء; جوال=Phone; سكين=Knife; خوذة=Helmet; أكل=Food; صاحب=Friend/خوي; بطاريات=Batteries/بطارية; ولاعة=Lighter; إسعافات أولية=First Aid; عصا=Stick; جزمة قوية=Boots/جزمة; طباشير أو علامات=Chalk/طباشير; خريطة=Map; قفازات=Gloves; صافرة=Whistle; أكسجين=Oxygen; جاكيت=Jacket
+? !وش شي في بيتكم ينفع سلاح وهو مو سلاح؟
+سكين مطبخ=Kitchen Knife/سكين; مكنسة=Broom/عصا المكنسة; مقلاة=Frying Pan/طاوة; نعال=Slipper/شبشب; مفك=Screwdriver; مطرقة=Hammer/شاكوش; كرسي=Chair; قدر=Pot; طفاية حريق=Fire Extinguisher; عصا بيسبول=Baseball Bat/مضرب; مقص=Scissors; بخاخ حشرات=Bug Spray/بف باف/بخاخ; مزهرية=Vase/فازة; مكواة=Iron; مظلة=Umbrella/شمسية; دمبل=Dumbbell/اثقال; موية حارة=Boiling Water; مفتاح إنجليزي=Wrench/مفتاح; شوكة=Fork; كشاف ثقيل=Heavy Flashlight/كشاف

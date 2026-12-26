@@ -1,5 +1,5 @@
 // homealone: source of js/data/homealone.js (build: node scripts/build-data.mjs homealone)
-// E: key: [Arabic, English, fame, aliases]. Q: [question, "answer keys"]. Pick rates: data-src/ai/homealone.json.
+// E: key: [Arabic, English, fame, aliases]. The questions are all in data-src/plus/homealone.txt (rewritten 2026-12-26).
 
 export const E = {
   "kevin": ["كيفن","Kevin McCallister",50,["كيفن","kevin mccallister","kevin","كيفين","ماكاليستر"]],
@@ -73,18 +73,4 @@ export const E = {
   "treehouse": ["بيت الشجرة","Treehouse",50,["بيت الشجرة","treehouse","بيت الشجره"]],
 };
 
-export const Q = [
-  ["اذكر شخصية من فيلم «وحيد في المنزل»","kevin harry marv kate buzz peter marley frank fuller megan"],
-  ["اذكر فخًا نصبه كيفن للصوص","t_paint t_iron t_torch t_tarantula t_cars t_ornaments t_tar t_bricks t_doorknob t_ice t_electric t_feathers t_staple"],
-  ["اذكر فردًا من عائلة ماكاليستر","kevin buzz kate peter frank fuller megan linnie jeff leslie"],
-  ["اذكر مكانًا يظهر في أفلام «وحيد في المنزل»","newyork house plaza chicago paris toystore centralpark airport church miami carnegie"],
-  ["اذكر شيئًا يرتبط بأفلام «وحيد في المنزل»","christmas aftershave pizza t_paint keepchange t_tarantula talkboy mac doves mannequins"],
-  ["اذكر شيئًا اشتراه كيفن لما كان وحده","toothbrush milk tvdinner mac detergent cheesepizza"],
-  ["اذكر شيئًا يرتبط بالجزء الثاني (نيويورك)","plaza pigeon talkboy creditcard toystore hector doves centralpark"],
-  ["اذكر شخصًا كان مع العائلة في رحلة باريس","kate peter buzz frank fuller megan leslie linnie"],
-  ["اذكر فخًا من الجزء الأول (البيت في شيكاغو)","t_paint t_iron t_torch t_tarantula t_cars t_ornaments t_tar t_doorknob t_ice t_feathers"],
-  ["اذكر فخًا من الجزء الثاني (البيت في نيويورك)","t_bricks t_electric t_torch t_toilet t_staple t_paint t_ladder t_pipe"],
-  ["اذكر شيئًا أكله كيفن في الأفلام","pizza mac icecream tvdinner milk cheesepizza"],
-  ["اذكر شيئًا استمتع به كيفن في فندق بلازا","roomservice icecream limo creditcard elevator snakes"],
-  ["اذكر شيئًا يرتبط بهاري ومارف","t_paint t_tarantula t_iron t_torch t_bricks house toystore kevin t_feathers"],
-];
+export const Q = [];

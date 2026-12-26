@@ -1,0 +1,78 @@
+// The rules of the group games, as the owner asked for them on 26 December 2026.
+import test from "node:test";
+import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
+globalThis.addEventListener ||= () => {}; globalThis.document ||= { addEventListener() {} };
+const { newTable, begin, act, view, need, RULES, split, duel, loadDuels } = await import("../js/play.js");
+const { themesOf } = await import("../js/table.js");
+const { PICS } = await import("../js/pics.js");
+const { DUELS } = await import("../js/duels.js");
+const { GAMES, loadGame } = await import("../js/games.js");
+const { inAsk } = await import("../js/match.js");
+const { FACTS, DRAW, FIB_NAMES, DRAW_NAMES } = await import("../js/content.js");
+const table = (n, local) => newTable(Array.from({ length: n }, (_, i) => ({ id: "p" + i, name: "ل" + i })), local);
+
+test("who is more famous: the two shares always make 100 and the better known one leads", async () => {
+  await loadDuels();
+  for (const [a, b] of [[4, 1], [50, 1], [3, 1.4], [1, 9]]) { const [x, y] = split(a, b); assert.equal(x + y, 100); assert.ok(a > b ? x > y : y > x); assert.ok(Math.max(x, y) <= 92 && Math.max(x, y) >= 58); }
+  for (const id of themesOf("fame")) {
+    assert.ok(DUELS[id]?.length >= 10, id);
+    for (const [q, big, small] of DUELS[id]) for (const b of big) for (const s of small) { assert.ok(b[1] > s[1], q); assert.ok(!inAsk(q, b[0]) && !inAsk(q, s[0]), `${q}: ${b[0]} / ${s[0]}`); }
+    const seen = [], d = duel(id, seen); assert.equal(d.pair[0][1] + d.pair[1][1], 100);
+  }
+});
+test("nothing about tribes anywhere", async () => {
+  const T = /قبيل|قبائل|عشير/;
+  for (const id in GAMES) { await loadGame(id); for (const q of GAMES[id].questions) { assert.doesNotMatch(q.q, T); if (id !== "letters") for (const a of q.a) assert.doesNotMatch(a[0], T); } }
+  assert.doesNotMatch(JSON.stringify([DUELS, FACTS, DRAW]), T);
+});
+test("an answer written in the question is caught, its neighbours are not", () => {
+  assert.ok(inAsk("اذكر شخصية من مزرعة كيتيل", "كيتيل")); assert.ok(inAsk("اذكر مكانًا في فينلاند ساغا", "فينلاند"));
+  assert.ok(!inAsk("اذكر لعبة من ألعاب ريزدنت إيفل", "ريزدنت إيفل 4")); assert.ok(!inAsk("اذكر بطلًا من مارفل", "مس مارفل"));
+});
+test("a picture for every entry, and plenty in every section", () => {
+  for (const p of PICS) { assert.ok(existsSync(new URL(`../img/pic/${p.f}.webp`, import.meta.url)), p.f); assert.ok(p.name); }
+  for (const c of ["anime", "series", "movies", "games", "nature", "places"]) assert.ok(PICS.filter(p => p.cat === c).length >= 20, c);
+});
+test("the outsider on one phone: everyone votes, then the outsider guesses the word", async () => {
+  const T = table(4, true); await begin(T, "out", "food"); const g = T.g;
+  while (g.phase === "give") act(T, need(T)[0], "ok");
+  act(T, null, "now"); assert.equal(g.phase, "vote");
+  const voters = []; while (g.phase === "vote") { const id = need(T)[0]; voters.push(id); act(T, id, "vote", id === g.out ? g.ps.find(p => p !== id) : g.out); }
+  assert.equal(voters.length, 4); assert.equal(g.phase, "last"); assert.equal(view(T, null).opts.list.length, 6);
+  act(T, null, "pick", g.word); assert.equal(g.raw[g.out], 2); for (const p of g.ps) if (p !== g.out) assert.equal(g.raw[p], 1);
+});
+test("the outsider guesses even when nobody caught them", async () => {
+  const T = table(3, false); await begin(T, "out", "food"); const g = T.g; g.ps.forEach(p => act(T, p, "ok"));
+  while (g.phase === "hint") act(T, need(T)[0], "say", "تلميح"); const wrong = g.ps.find(p => p !== g.out);
+  for (const p of g.ps) act(T, p, "vote", p === wrong ? g.ps.find(x => x !== p && x !== g.out) : wrong);
+  assert.equal(g.phase, "last"); act(T, g.out, "pick", g.word); assert.equal(g.raw[g.out], 4);
+});
+test("the lie: a right answer pays and then asks for a lie, a wrong one is the lie", async () => {
+  const T = table(3, true); await begin(T, "fib", "food"); const g = T.g, F = g.qs[0]; let id = need(T)[0];
+  act(T, id, "say", F[1]); assert.equal(g.raw[id], 1); assert.equal(need(T)[0], id); assert.match(view(T, id).lead, /صح/);
+  act(T, id, "say", F[1]); assert.equal(need(T)[0], id); // the truth is no lie
+  act(T, id, "say", "كذبة أولى"); const b = need(T)[0]; assert.notEqual(b, id);
+  act(T, b, "say", "جواب غلط"); assert.match(view(T, b).lead, /مو صح/); act(T, b, "ok"); assert.equal(g.lies[b], "جواب غلط");
+  const c = need(T)[0]; act(T, c, "idk"); assert.equal(need(T)[0], c); act(T, c, "say", "كذبة ثالثة");
+  assert.equal(g.phase, "pick"); assert.deepEqual(need(T), [b, c]); // whoever knew it has nothing to pick
+  const at = by => g.opts.findIndex(o => o.by === by); act(T, b, "pick", at(id)); act(T, c, "pick", at("truth"));
+  assert.equal(g.phase, "res"); assert.equal(g.raw[id], 2); assert.equal(g.raw[c], 1);
+});
+for (const local of [true, false]) test(`drawing, ${local ? "one phone" : "a room"}: the sooner you know it, the more it pays`, async () => {
+  const T = table(4, local); await begin(T, "draw", "animals"); const g = T.g, me = need(T)[0]; act(T, me, view(T, me).opts.a, view(T, me).opts.list[0][0]); assert.equal(g.phase, "draw");
+  const rest = g.ps.filter(p => p !== me), w = g.word;
+  if (local) { act(T, null, "who", rest[1]); act(T, null, "who", rest[0]); act(T, null, "done"); }
+  else { act(T, rest[1], "say", w); act(T, rest[0], "say", w); }
+  assert.equal(g.raw[rest[1]], 5); assert.equal(g.raw[rest[0]], 4); assert.equal(g.raw[me], 2);
+});
+test("mafia on one phone: a talk, then every living player votes alone", async () => {
+  const T = table(5, true); await begin(T, "mafia", "ours"); const g = T.g; let n = 0, v = 0;
+  while (g.phase !== "talk" && n++ < 60) { const id = need(T)[0] ?? null, s = view(T, id); if (s.opts) act(T, id, s.opts.a, s.opts.sw ? [s.opts.list[0][0], false] : s.opts.list[0][0]); else if (s.btns?.length) act(T, id, s.btns[0][0]); else act(T, id, "next"); if (g.phase === "end") return; }
+  assert.equal(g.phase, "talk"); act(T, null, "next"); assert.equal(g.phase, "day"); const alive = need(T).length;
+  while (g.phase === "day") { const id = need(T)[0]; act(T, id, "vote", "-"); v++; } assert.equal(v, alive);
+});
+test("facts and drawing words are enough, and the house lies are not true", () => {
+  for (const k in FIB_NAMES) assert.ok(FACTS[k].length >= 12, k); for (const k in DRAW_NAMES) assert.equal(new Set(DRAW[k]).size, DRAW[k].length, k);
+  for (const l of Object.values(FACTS)) for (const f of l) { assert.equal(f[0].split("___").length, 2, f[0]); assert.ok(!f[3].some(x => [f[1], ...f[2]].includes(x)), f[0]); }
+});

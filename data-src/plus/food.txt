@@ -59,3 +59,12 @@
 شوربة;هوت شوكليت=Hot chocolate;كرك=Karak;شاي;كستناء=Chestnuts/ابو فروة;سحلب=Sahlab;حنيني=Hanini;عصيدة;مرقوق=Margoog;بطاطا حلوة;جريش=Jareesh;مندي;زنجبيل;حليب;عدس;قهوة;فول;قرصان=Qursan;ذرة
 ? مشروبًا تطلبه باردًا مع الأكل
 بيبسي;كولا=Coca-Cola/كوكاكولا;سفن أب=7UP/سفن;موية;لبن;ميرندا=Mirinda;عصير برتقال=Orange juice/برتقال;حمضيات=Citrus soda;سبرايت=Sprite;ماونتن ديو=Mountain Dew/ديو;آيس تي=Iced tea;ليمون بالنعناع;فانتا=Fanta;سوبيا=Sobia;شعير=Malt drink;ميلك شيك=Milkshake;كينزا=Kinza;فيمتو=Vimto;مشروب طاقة=Energy drink/ريد بول
+// the 26 December round: more to auction and to name
+? شي أحمر ينوكل
+طماطم=Tomato/بندورة; فراولة=Strawberry; تفاح أحمر=Red Apple/تفاح/تفاحة; بطيخ=Watermelon/حبحب; فلفل أحمر=Red Pepper/فلفل; كرز=Cherry; رمان=Pomegranate; كاتشب=Ketchup; شمندر=Beetroot/بنجر; توت أحمر=Raspberry/توت; لحم=Meat/لحمة; شطة=Hot Sauce; عنب أحمر=Red Grapes/عنب; فجل=Radish; برقوق=Plum; فيمتو=Vimto
+? شي أخضر ينوكل
+خيار=Cucumber; خس=Lettuce; ملوخية=Molokhia; ورق عنب=Vine Leaves; أفوكادو=Avocado; كيوي=Kiwi; بقدونس=Parsley; نعناع=Mint; فلفل بارد=Green Pepper/فلفل أخضر/فلفل; جرجير=Arugula; بروكلي=Broccoli; زيتون=Olives; سبانخ=Spinach; بازلاء=Peas/بازيلا; بامية=Okra; كوسا=Zucchini; عنب أخضر=Green Grapes/عنب; فاصوليا=Green Beans; كزبرة=Coriander; ليمون أخضر=Lime; فستق=Pistachio; تفاح أخضر=Green Apple/تفاح
+? أكلة أساسها البيض أو البطاطس
+بيض مقلي=Fried Egg; بطاطس مقلية=French Fries/بطاطس/فرنش فرايز; أومليت=Omelette/اومليت; شكشوكة=Shakshuka; بيض مسلوق=Boiled Egg; بطاطس مهروسة=Mashed Potatoes/بيوريه; شيبس=Chips; بطاطس ودجز=Potato Wedges/ودجز; سلطة بطاطس=Potato Salad; بيض عيون=Sunny Side Up; هاش براون=Hash Browns; بطاطس بالفرن=Baked Potato/بطاطس مشوية; كفتة بطاطس=Potato Kofta; إيغ بنديكت=Eggs Benedict/بنديكت; مفركة=Mfaraka/مفركة بطاطس; سندويتش بيض=Egg Sandwich
+? شي ينوكل بالملعقة
+رز=Rice; شوربة=Soup; آيسكريم=Ice Cream; كورن فليكس=Corn Flakes/سيريال; زبادي=Yogurt/روب; مهلبية=Muhallabia; كريم كراميل=Creme Caramel; جريش=Jareesh; مكرونة=Pasta; شوفان=Oatmeal; جلي=Jelly/جيلي; أم علي=Umm Ali; كاسترد=Custard; فول=Ful; عدس=Lentils; رز بحليب=Rice Pudding; ملوخية=Molokhia; هريس=Harees; عسل=Honey

@@ -55,3 +55,6 @@
 ~ شخصية من حرب النجوم (ستار وورز)
 ? شيئًا يميز الجيداي عن الناس العاديين
 السيف الضوئي=Lightsaber/سيف الليزر;القوة=The Force;الرداء البني=Brown robes/الرداء;يحرك الأشياء من بعيد=Moving things with the Force/التحريك;خدعة العقل=Jedi mind trick/التحكم بالعقل;ممنوع يتزوج=Not allowed to marry/الزواج;يتدرب من صغره=Trained from childhood/التدريب;عنده بادوان=Has a Padawan/بادوان/تلميذ;يقفز عالي=Force jump/القفز;يتوقع الخطر=Senses danger/الإحساس;يصير شبح بعد موته=Becomes a Force ghost/شبح;ضفيرة المتدرب=Padawan braid/الضفيرة
+// the 26 December round: more to auction and to name
+? مركبة أو سفينة أو آلة من حرب النجوم
+نجم الموت=Death Star/ديث ستار; ميلينيوم فالكون=Millennium Falcon/فالكون; إكس وينج=X-wing; تاي فايتر=TIE Fighter/تاي; ستار ديسترويير=Star Destroyer/المدمرة; إيه تي إيه تي=AT-AT; ستار كيلر=Starkiller Base; سليف ون=Slave I; لاند سبيدر=Landspeeder; سبيدر بايك=Speeder Bike; رايزور كريست=Razor Crest; بود ريسر=Podracer; إيه تي إس تي=AT-ST; واي وينج=Y-wing; مقاتلة نابو=Naboo Starfighter; الإكزكيوتر=Executor

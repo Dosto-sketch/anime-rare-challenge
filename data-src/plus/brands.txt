@@ -62,3 +62,10 @@
 هاينز=Heinz;قودي=Goody;أمريكان جاردن=American Garden;هيلمانز=Hellmann's;تاباسكو=Tabasco;العلالي=Al Alali;ديل مونتي=Del Monte;لويزيانا=Louisiana Hot Sauce
 ? ماركة رز أو تونة أو معلبات
 أبو كاس=Abu Kass/رز ابو كاس;قودي;الوليمة=Al Walimah/رز الوليمة;الشعلان=Al Shalan/رز الشعلان;المهيدب=Al Muhaidib;العلالي;ريو ماري=Rio Mare;كاليفورنيا جاردن=California Garden;ديل مونتي;صن وايت=SunWhite;بنده
+// the 26 December round: more to auction and to name
+? ماركة شعارها حيوان
+لاكوست=Lacoste; بوما=Puma; فيراري=Ferrari; لمبورغيني=Lamborghini; جاكوار=Jaguar; بيجو=Peugeot; رد بول=Red Bull/ريد بول; تويتر=Twitter; موزيلا فايرفوكس=Firefox/فايرفوكس; دولينجو=Duolingo/دولينقو; فورد موستنج=Mustang/موستنج; بورش=Porsche; نستله=Nestle; بنغوين=Penguin; رالف لورين=Ralph Lauren/بولو; هوليستر=Hollister; تريب أدفايزر=TripAdvisor; لونجين=Longines
+? ماركة لونها المعروف أحمر
+كوكاكولا=Coca-Cola/كولا/كوكا; كنتاكي=KFC; نتفلكس=Netflix; يوتيوب=YouTube; ماكدونالدز=McDonald's/ماك; جرير=Jarir; فيراري=Ferrari; هاينز=Heinz; كيت كات=KitKat/كتكات; نينتندو=Nintendo; ليغو=LEGO; كانون=Canon; بيتزا هت=Pizza Hut; كولجيت=Colgate; هواوي=Huawei; تويوتا=Toyota; هاردييز=Hardee's; بينتريست=Pinterest; ليفايز=Levi's; سوبريم=Supreme; أوريدو=Ooredoo
+? ماركة لونها المعروف أزرق
+فيسبوك=Facebook; بيبسي=Pepsi; سامسونج=Samsung; إكيا=IKEA/ايكيا; فورد=Ford; تويتر=Twitter; نيفيا=Nivea; أوريو=Oreo; الراجحي=Al Rajhi; فيزا=Visa; باي بال=PayPal; إنتل=Intel; لينكدإن=LinkedIn; بلايستيشن=PlayStation; فيليبس=Philips; إتش بي=HP; ناسا=NASA; تيليجرام=Telegram/تلجرام; سكايب=Skype; دومينوز=Domino's; بوينغ=Boeing; أمريكان إكسبرس=American Express

@@ -1,7 +1,7 @@
 import { GAMES, CATS, loadGame } from "./games.js";
 import { tierOf, ICONS, LOGO, esc } from "./ui.js";
 import { drawLeaderboard } from "./board.js";
-import { findAnswer, pointsFor, prepGame, severalNames, norm, syncScore, SYNC_PTS } from "./match.js";
+import { findAnswer, pointsFor, prepGame, severalNames, norm, syncScore, SYNC_PTS, inAsk } from "./match.js";
 import { sfx, isSoundOn, setSoundOn } from "./sound.js";
 import { installHTML, bindInstall } from "./install.js";
 import { profile, setName, setPic, picFromFile, cleanName, cleanPic, initial, NAME_MAX } from "./profile.js";
@@ -15,7 +15,8 @@ import { teamsScreen, teamsBack, leaveTeams } from "./teams.js";
 import { PAGES } from "./pages.js";
 import { setupParty, partyLive, stopParty, fameStart, picStart, PIC_CATS } from "./party.js";
 import { THEMES } from "./mafia-themes.js";
-import { setupTable, tableLive, isJam, leaveTable, startScreen, jamScreen, rail, bindRail, SHOW, KINDS, themesOf, themeName } from "./table.js";
+import { PICS } from "./pics.js";
+import { setupTable, tableLive, isJam, leaveTable, startScreen, jamScreen, rail, bindRail, SHOW, KINDS, WORKS, themesOf, themeName } from "./table.js";
 import { AVATARS } from "./avatars.js";
 import { SECTION, WORK } from "./doors.js";
 import { WORLDS, loadFaces, loadCardFaces, cardAt, framing } from "./worlds.js";
@@ -170,9 +171,8 @@ const bestKey = g => g.store + ":2";
 const bestOf = g => { try { return +localStorage.getItem(bestKey(g)) || 0; } catch { return 0; } };
 // ---------- The house: every game is a room with its own colour ----------
 // solo / group says who can play it; cats: which sections it has questions for.
-const WORKS = ["anime", "series", "movies", "games", "sports", "places", "food", "nature", "tech", "history", "cars", "travel"];
 const MODES = SHOW; // name, one line, who can play, how it goes (table.js)
-const catsOf = k => k === "pic" ? PIC_CATS : WORKS;
+const catsOf = k => k === "pic" ? PIC_CATS : WORKS.filter(c => themesOf(k).some(id => GAMES[id]?.cat === c));
 let MODE = "rare";
 const themes = n => n === 1 ? "ثيم واحد" : n === 2 ? "ثيمين" : n <= 10 ? `${n} ثيمات` : `${n} ثيم`;
 const stopAll = () => { stopTimer(); leaveOnline(); leaveTeams(); stopParty(); leaveTable(); S = null; };
@@ -205,7 +205,7 @@ const heroHTML = (m, go) => `<section class="hub-hero front"><div class="front__
 function gamePage() {
   const m = MODES[MODE], all = Object.values(GAMES), byCat = !["mafia", "fib", "draw"].includes(MODE);
   const cards = byCat ? `<div class="cat-tiles">${CATS.filter(c => catsOf(MODE).includes(c[0])).map((c, i) => tileHTML(c, i, all)).join("")}</div>`
-    : `<div class="cat-tiles">${themesOf(MODE).map((id, i) => { const t = MODE === "mafia" && THEMES.find(x => x.id === id); return doorHTML(shot(SECTION[MODE]?.[id], `img/bg/${id}-md.jpg`), t ? t.ask : themeName(MODE, id), t ? t.name : "", i, `data-id="${id}"`); }).join("")}</div>`;
+    : `<div class="cat-tiles">${themesOf(MODE).map((id, i) => { const t = MODE === "mafia" && THEMES.find(x => x.id === id); return doorHTML(shot(SECTION[MODE]?.[id], GAMES[id] ? `img/bg/${id}-md.jpg` : `img/cat/${id}.jpg?v=3`), t ? t.ask : themeName(MODE, id), t ? t.name : "", i, `data-id="${id}"`); }).join("")}</div>`;
   app.innerHTML = `<div class="hub">${heroHTML(m, `<button class="btn lg" id="hub-play" type="button"><span>أي ثيم، يلا<small>${m.who}</small></span>${ICONS.forward}</button>`)}
     <section class="cat"><h2 class="cat-title">${byCat ? "اختر القسم" : "اختر الثيم"}</h2>${cards}</section>
     ${installHTML()}</div>`;
@@ -228,7 +228,7 @@ const workShot = id => { const l = WORK[id] || [], n = WITH_WORKS.indexOf(MODE);
 const secShot = id => shot(SECTION[MODE]?.[id], `img/cat/${id}.jpg?v=3`);
 const doorHTML = ({ src, x }, name, small, i, data) => `
       <button class="door" ${data} style="--i:${i}" type="button"><span class="door__p"><img src="${src}" style="object-position:${x}% 50%" alt=""${i > 9 ? ` loading="lazy"` : ""}></span><span class="door__b"><b>${name}</b>${small ? `<small>${small}</small>` : ""}</span></button>`;
-const tileHTML = ([cat, label], i, all) => doorHTML(secShot(cat), label, MODE === "pic" ? "7 صور" : themes(all.filter(g => g.cat === cat).length), i, `data-cat="${cat}"`);
+const tileHTML = ([cat, label], i, all) => doorHTML(secShot(cat), label, MODE === "pic" ? `${PICS.filter(p => p.cat === cat).length} صورة` : themes(all.filter(g => g.cat === cat).length), i, `data-cat="${cat}"`);
 function hubScreen() {
   stopTimer(); leaveOnline(); leaveTeams(); S = null; screen = "hub"; lastCat = null;
   toTop();
@@ -1081,6 +1081,7 @@ function askScreen(p) {
       return record(p, v, -1);
     }
     const idx = findAnswer(Q, v);
+    if (idx >= 0 && inAsk(Q.q, Q.a[idx][0])) { msg.textContent = "هذي مكتوبة في السؤال، جيب غيرها."; input.select(); return; } // costs nothing
     if (idx >= 0) return record(p, v, idx);
     if (severalNames(Q, v)) { msg.textContent = "اكتب اسم واحد بس. الإجابة اللي فيها أكثر من اسم ما تنحسب."; return; }
     const key = v.replace(/\s+/g, " ");

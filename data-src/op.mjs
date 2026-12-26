@@ -582,7 +582,7 @@ export const Q = [
   ["اذكر تقنية أو معلومة عن بروك", "soul_king yohohoho yomi_yomi_no_mi laboon hanauta_sancho_yahazu_giri bink_s_sake soul_solid gavotte_bond_en_avant rumbar_pirates"],
   ["اذكر سيفًا مشهورًا في ون بيس", "wado_ichimonji enma shusui sandai_kitetsu yoru ame_no_habakiri murakumogiri gryphon soul_solid kikoku"],
   ["اذكر عضوًا في طاقم روكس القديم", "whitebeard big_mom kaido rocks_d_xebec shiki captain_john stussy wang_zhi gloriosa"],
-  ["اذكر شخصية من قوس زو (قبيلة المينك)", "carrot nekomamushi inuarashi pedro wanda bepo zunesha pekoms shishilian"],
+  ["اذكر شخصية من قوس زو (المينك)", "carrot nekomamushi inuarashi pedro wanda bepo zunesha pekoms shishilian"],
   ["اذكر شخصية من قوس بانك هازارد", "caesar_clown monet vergo smoker tashigi kin_emon momonosuke brownbeard smiley"],
   ["اذكر شخصية من قوس أرخبيل سابادي", "rayleigh kizaru camie shakky hatchan saint_charloss sentomaru pappag duval"],
   ["اذكر شخصية من ماضي روبن في أوهارا", "professor_clover jaguar_d_saul nico_olvia aokiji spandine akainu"],

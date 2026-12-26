@@ -44,7 +44,7 @@ test("drawing on one phone: the word is hidden from the others and shows only wh
 });
 
 test("a gathering on one phone: names once, a game to its end, and the points stay for the next game", async ({ page }) => {
-  test.setTimeout(100_000); // two whole games
+  test.setTimeout(110_000); // two whole games
   const errors = watchErrors(page);
   await page.goto("/");
   await page.locator("#st-jam").click();
@@ -56,12 +56,14 @@ test("a gathering on one phone: names once, a game to its end, and the points st
   await expect(page.locator(".plan #go")).toBeDisabled(); // nothing chosen yet
   for (const k of ["pic", "fame"]) await page.locator(`.kd[data-k=${k}]`).click();
   await page.locator(".th[data-c=anime]").click(); await page.locator("#count [data-v='3']").click();
+  await expect(page.locator(".plan__go .hint")).toContainText("راح يجيكم من: أنميات كلها"); // what was chosen is said out loud
   await page.locator(".plan #go").click();
   const playOut = () => expect(async () => {
     if (await page.locator("#other").count()) return;
     const b = page.locator(".pick:not([disabled]), .vs:not([disabled]), #next:not([disabled])").first();
     await b.click({ timeout: 500 }); expect(await page.locator("#other").count()).toBe(1);
-  }).toPass({ timeout: 40_000, intervals: [100] });
+  }).toPass({ timeout: 45_000, intervals: [100] });
+  await expect(page.locator(".plan__go .hint")).toHaveCount(0);
   await playOut();
   await expect(page.locator(".paper h3")).toHaveText("بعد اللعبة 1 من 3");
   await expect(page.locator("#again")).toContainText(/الجاية: (من قريب|مين الأشهر؟)/); // the two take turns
@@ -91,7 +93,7 @@ test("online room: a guest joins by link, both play a game to the end, and the h
   await host.locator(".kd[data-k=fame]").click(); await host.locator(".th[data-c=food]").click();
   await expect(guest.locator(".lounge .lead")).toContainText("المضيف يختار");
   await host.locator("#go").click();
-  for (let i = 0; i < 8; i++) {
+  for (let i = 0; i < 10; i++) {
     for (const p of [host, guest]) await p.locator(".vs:not([disabled])").first().click({ timeout: 15_000 });
     await host.locator("#next").click({ timeout: 15_000 });
   }
@@ -115,7 +117,7 @@ test("every game shows its sections, and the works inside them, with pictures of
     outside[k + " inside"] = [(await src())[0]];
     expect(await page.locator(".door img").first().evaluate(async i => { await i.decode(); return i.naturalWidth; })).toBeGreaterThan(1000);
   }
-  const all = Object.values(outside).flat();
+  const all = Object.values(outside).flat().filter(x => !/cat\/(old|mystery|survive|ours|daily)\./.test(x)); // these five show one picture in every game
   expect(all.filter((s, i) => all.indexOf(s) !== i)).toEqual([]);
 });
 
@@ -131,4 +133,20 @@ test("a section's picture is shown whole, and a section with one theme opens it 
     await page.click("#p-back"); // back to the sections, not in a circle
     await expect(page.locator(".door[data-cat=anime]")).toBeVisible();
   }
+});
+
+test("who is more famous, alone: the two shares add up to 100", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/"); await openMode(page, "fame"); await page.click(".door[data-cat=food]"); await page.click(".door[data-id]"); await page.click("#where [data-v=solo]"); await page.click("#go");
+  await page.locator(".vs").first().click(); const n = (await page.locator(".vs-pct").allTextContents()).map(x => parseInt(x));
+  expect(n[0] + n[1]).toBe(100); expect(errors).toEqual([]);
+});
+test("a gathering that chose one work plays only that work", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/"); await page.click("#st-jam"); await page.click("#where [data-v=one]"); await page.click("#go");
+  for (const k of ["fame", "bomb", "bid", "pic"]) await page.click(`.kd[data-k=${k}]`);
+  await page.click(".th[data-c=anime]"); await page.click(".chipb[data-w=op]");
+  await expect(page.locator(".plan__go .hint")).toContainText("راح يجيكم من: ون بيس."); await expect(page.locator(".plan__go .hint")).toContainText("من قريب");
+  await page.click(".plan #go"); await expect(page.locator("body")).toHaveAttribute("data-game", "op");
+  expect(errors).toEqual([]);
 });

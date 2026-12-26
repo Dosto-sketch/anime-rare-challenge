@@ -48,3 +48,6 @@
 دراغون بول زد=Dragon Ball Z/زد;دراغون بول سوبر=Dragon Ball Super/سوبر;دراغون بول جي تي=Dragon Ball GT/جي تي;دراغون بول الأصلي=Dragon Ball/دراغون بول;دراغون بول دايما=Dragon Ball Daima/دايما;بودوكاي تينكايتشي=Budokai Tenkaichi;سباركينغ زيرو=Sparking! Zero;فايترز=Dragon Ball FighterZ;زينوفيرس=Xenoverse;كاكاروت=Dragon Ball Z: Kakarot;دوكان باتل=Dokkan Battle;ليجندز=Dragon Ball Legends;فيلم برولي=Dragon Ball Super: Broly;فيلم سوبر هيرو=Dragon Ball Super: Super Hero
 ? شخصية مضحكة أو كوميدية في دراغون بول
 هيركول;المعلم روشي;أولونغ;القائد جينيو;ماجين بو;بيروس;كينغ كاي;يامتشا;بيلاف;بوار;غوكو;زينو;ياجيروبي;غريت سايامان=Great Saiyaman
+// the 26 December round: more to auction and to name
+? شخصية حاربت مع غوكو أو ساعدته في دراغون بول
+كريلين=Krillin; فيجيتا=Vegeta; غوهان=Gohan; بيكولو=Piccolo; بولما=Bulma; ترانكس=Trunks; غوتين=Goten; السلحفاة العبقرية=Master Roshi/روشي/ناسك السلحفاة; يامتشا=Yamcha; تيان=Tien Shinhan/تين شين هان; ويس=Whis; بيروس=Beerus; مستر ساتان=Mr. Satan/هرقل/هيركليز; ماجين بو=Majin Buu/بوو; فيدل=Videl; الأندرويد 18=Android 18/18; الأندرويد 17=Android 17/17; ديندي=Dende; الكاي ملك الشمال=King Kai/كايو; تشاوزو=Chiaotzu; ياجيروبي=Yajirobe; كارين=Korin; فريزا=Frieza; باردوك=Bardock; هيت=Hit

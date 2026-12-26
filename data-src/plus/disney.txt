@@ -48,3 +48,14 @@
 الجني=Genie/جني علاء الدين;مالفيسنت=Maleficent;أورسولا;الجنية العرابة;تينكر بيل;الملكة الشريرة;الأم غوثيل;جعفر=Jafar;إلسا=Elsa;ماوي;ميرلين=Merlin;مدام ميم=Madam Mim;دكتور فاسيليه=Dr. Facilier;الجنية الزرقاء=Blue Fairy;فلورا=Flora;فونا=Fauna;ميريويذر=Merryweather
 ? شخصية من فيلم بيكسار «حياة حشرة» أو «لوكا» أو «إليمنتال»
 فليك=Flik;هوبر=Hopper;الأميرة أتا=Princess Atta;دوت=Dot;لوكا=Luca;ألبرتو=Alberto;جوليا=Giulia;إمبر=Ember;ويد=Wade;إيركولي=Ercole;هايمليخ=Heimlich
+// the 26 December round: more to auction and to name
+? شخصية من قصة لعبة (توي ستوري)
+وودي=Woody; باز يطير=Buzz Lightyear/باز/بز يطير; جيسي=Jessie; ريكس=Rex; بولزآي=Bullseye/الحصان; هام=Hamm; السيد بطاطا=Mr. Potato Head/سيد بطاطس; السيدة بطاطا=Mrs. Potato Head; سلينكي=Slinky Dog; بو بيب=Bo Peep; لوتسو=Lotso; فوركي=Forky; آندي=Andy; سيد=Sid; بوني=Bonnie; الرجل العجوز ستينكي بيت=Stinky Pete/ستينكي بيت; زورغ=Zurg/زورق; كين=Ken; باربي=Barbie; الفضائيين=Aliens/الكائنات الخضراء; دوق كابوم=Duke Caboom
+? شخصية من البحث عن نيمو أو دوري
+نيمو=Nemo; مارلين=Marlin; دوري=Dory; بروس القرش=Bruce/بروس; كراش السلحفاة=Crush/كراش; سكويرت=Squirt; غيل=Gill; دارلا=Darla; هانك الأخطبوط=Hank/هانك; المعلم راي=Mr. Ray/راي; نايجل=Nigel; طبيب الأسنان=Dentist/الدكتور; ديستني=Destiny; بيلي=Bailey; بلوت=Bloat; النوارس=Seagulls/نورس; كورال=Coral; جاك الروبيان=Jacques/جاك; بيتش=Peach; بابلز=Bubbles
+? شخصية من الأسد الملك
+سيمبا=Simba; موفاسا=Mufasa; سكار=Scar; تيمون=Timon; بومبا=Pumbaa; نالا=Nala; رفيقي=Rafiki; زازو=Zazu; سارابي=Sarabi; شنزي=Shenzi; بانزاي=Banzai; إد=Ed; كيارا=Kiara; كوفو=Kovu; زيرا=Zira
+? شخصية من فروزن أو موانا
+إلسا=Elsa; آنا=Anna; أولاف=Olaf; كريستوف=Kristoff; سفين=Sven; هانز=Hans; موانا=Moana; ماوي=Maui; هاي هاي الديك=Heihei/الديك; بوا=Pua; تي كا=Te Ka; تي فيتي=Te Fiti; تاماتوا=Tamatoa; الجدة تالا=Gramma Tala/تالا/الجدة; مارشميلو=Marshmallow; برونو=Bruni; الدوق=Duke of Weselton
+? شريرًا من كرتون ديزني أو بيكسار
+سكار=Scar; جعفر=Jafar; ماليفسنت=Maleficent; أورسولا=Ursula; الملكة الشريرة=Evil Queen; كابتن هوك=Captain Hook/هوك; كرويلا=Cruella de Vil/كرويلا دي فيل; لوتسو=Lotso; غاستون=Gaston; هانز=Hans; هيديس=Hades; سيندروم=Syndrome; راندل=Randall; الأم غوثل=Mother Gothel/غوثل; زوجة الأب=Lady Tremaine/زوجة الاب الشريرة; ملكة القلوب=Queen of Hearts; يزما=Yzma; هوبر=Hopper; شان يو=Shan Yu; شيرخان=Shere Khan; إرنستو=Ernesto de la Cruz; سيد=Sid; الدكتور فاسيليه=Dr. Facilier

@@ -61,3 +61,8 @@
 العليا=Olaya;الملقا=Al Malqa;النرجس=Al Narjis;الياسمين=Al Yasmin;النخيل=Al Nakheel;السليمانية=Al Sulaimaniyah;حطين=Hittin;الملز=Al Malaz;النسيم=Al Naseem;العقيق=Al Aqiq;البطحاء=Al Batha;الصحافة=Al Sahafah;قرطبة=Qurtubah;الربيع=Al Rabi;اليرموك=Al Yarmuk;الشفا=Al Shifa;السويدي=Al Suwaidi;غرناطة=Ghirnatah;العارض=Al Arid;إشبيلية=Ishbiliyah
 ? شركة سعودية كبيرة
 أرامكو=Aramco;سابك=SABIC;إس تي سي=STC/اس تي سي;المراعي=Almarai;موبايلي=Mobily;الراجحي=Al Rajhi Bank/بنك الراجحي;البيك=Albaik;الخطوط السعودية=Saudia/السعودية;البنك الأهلي=SNB/الأهلي;جرير=Jarir;زين=Zain;الكهرباء السعودية=Saudi Electricity/الكهرباء;بن لادن=Saudi Binladin Group;طيران ناس=flynas/ناس;روشن=Roshn;معادن=Ma'aden;بنده=Panda/باندا;طيران الرياض=Riyadh Air;نادك=Nadec
+// the 26 December round: more to auction and to name
+? محافظة أو مدينة تبعد عن الرياض أكثر من 500 كيلو
+جدة=Jeddah; مكة المكرمة=Mecca/مكة; المدينة المنورة=Medina/المدينة; أبها=Abha; تبوك=Tabuk; جازان=Jazan/جيزان; حائل=Hail/حايل; الطائف=Taif/الطايف; نجران=Najran; الباحة=Al Bahah; خميس مشيط=Khamis Mushait/خميس; ينبع=Yanbu; عرعر=Arar; سكاكا=Sakaka; العلا=AlUla; بيشة=Bisha; القنفذة=Al Qunfudhah; رابغ=Rabigh; القريات=Qurayyat; رفحاء=Rafha; ضباء=Duba; شرورة=Sharurah; الوجه=Al Wajh; أملج=Umluj
+? شيئًا مشهورًا في الرياض أو تشوفه فيها كثير
+أبراج=Towers/برج; زحمة=Traffic/ازدحام; غبار=Dust; سيارات=Other Cars/سيارة; مترو الرياض=Riyadh Metro/المترو/مترو; برج المملكة=Kingdom Tower/المملكة; البوليفارد=Boulevard/بوليفارد; نخل=Palm Trees/نخيل; رمل=Sand/طعوس; مولات=Malls/مول; كافد=KAFD/المركز المالي; برج الفيصلية=Faisaliah Tower/الفيصلية; الدرعية=Diriyah; شوارع=Streets/شارع; جسور=Bridges/جسر; إشارات=Traffic Lights/اشارة; المصمك=Masmak; كوفيات=Cafes/كوفي; وادي حنيفة=Wadi Hanifa

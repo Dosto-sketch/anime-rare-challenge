@@ -83,3 +83,8 @@
 جدار برلين;هتلر;خسرت الحرب العالمية=Lost the World Wars/الحرب العالمية;النازية=Nazism/النازيين;انقسمت شرقية وغربية=Split into East and West/ألمانيا الشرقية/الغربية;توحدت سنة 1990=Reunified in 1990/الوحدة;بسمارك;صناعة السيارات=Car industry/السيارات;الغستابو=Gestapo;معاهدة فرساي=Treaty of Versailles/فرساي;بروسيا;أينشتاين;غوتنبرغ
 ? سنة مهمة في التاريخ وكل الناس تعرفها
 1945=1945 (end of WWII)/١٩٤٥;1939=1939 (start of WWII)/١٩٣٩;1914=1914 (start of WWI)/١٩١٤;2001=2001 (September 11)/٢٠٠١;1932=1932 (Saudi unification)/١٩٣٢;1453=1453 (fall of Constantinople)/١٤٥٣;1492=1492 (Columbus)/١٤٩٢;1969=1969 (Moon landing)/١٩٦٩;1973=1973 (October War)/١٩٧٣;1990=1990 (invasion of Kuwait)/١٩٩٠;2020=2020 (pandemic)/٢٠٢٠;1989=1989 (Berlin Wall)/١٩٨٩;1789=1789 (French Revolution)/١٧٨٩;1912=1912 (Titanic)/١٩١٢;1918=1918 (end of WWI)/١٩١٨;2011=2011 (Arab Spring)/٢٠١١;1986=1986 (Chernobyl)/١٩٨٦
+// the 26 December round: more to auction and to name
+? مهنة من مهن زمان
+حداد=Blacksmith; نجار=Carpenter; راعي غنم=Shepherd/راعي; مزارع=Farmer/فلاح; غواص لؤلؤ=Pearl Diver/غواص; سقا=Water Carrier/السقا; خياط=Tailor; صياد=Fisherman/صياد سمك; تاجر=Merchant; فارس=Knight; جمّال=Camel Driver/راعي ابل; طحان=Miller; نساج=Weaver/حايك; صانع فخار=Potter/فخار; كاتب=Scribe; مسحراتي=Mesaharati/مسحر; حلاق=Barber; دباغ=Tanner; عطار=Herbalist; حطاب=Woodcutter
+? شيئًا تلقاه في قلعة قديمة
+سور=Wall/أسوار; برج=Tower/أبراج; بوابة=Gate/باب; حراس=Guards/حارس; سجن=Dungeon/زنزانة; خندق=Moat; عرش=Throne; مدفع=Cannon/مدافع; سيوف=Swords/سيف; ملك=King; خيول=Horses/حصان; جسر متحرك=Drawbridge/جسر; علم=Flag/راية; ممر سري=Secret Passage/سرداب; كنز=Treasure; مشاعل=Torches/مشعل; بئر=Well/بير; دروع=Armor/درع; سهام=Arrows/رماة; مخزن أكل=Food Store/مخزن; أميرة=Princess

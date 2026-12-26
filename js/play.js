@@ -1,7 +1,7 @@
 // The rules of every group game, with no page code. One table runs them all: on one phone that goes round,
 // or on the host's browser in a room (see table.js). A game is a small state machine; view() says what one player sees.
 import { GAMES, loadGame } from "./games.js";
-import { findAnswer, pointsFor, prepGame, norm, lev } from "./match.js";
+import { findAnswer, pointsFor, prepGame, norm, lev, inAsk } from "./match.js";
 import { pctText } from "./rarity.js";
 import { THEMES } from "./mafia-themes.js";
 import { FACTS, DRAW } from "./content.js";
@@ -10,8 +10,9 @@ export const mix = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) 
 export const any = a => a[Math.floor(Math.random() * a.length)];
 export const pts = n => !n ? "ولا نقطة" : n === 1 ? "نقطة" : n === 2 ? "نقطتين" : n <= 10 ? `${n} نقاط` : `${n} نقطة`;
 const clean = s => s.replace(/\s*[(\[].*?[)\]]/g, "").split(" / ")[0].trim();
-export const topic = q => q.replace(/^اذكر\s+/, "").replace(/\?|؟$/, "").replace(/ًا(?=\s|$)/g, "");
-export const words = (Q, n) => [...new Set(Q.a.slice().sort((x, y) => y[2] - x[2]).slice(0, n).map(a => clean(a[0])))].filter(w => w && w.length <= 22);
+export const topic = q => q.replace(/^اذكر\s+/, "").replace(/\?|؟$/, "").replace(/ًا(?=[\s)،]|$)/g, "").replace(/يئ(?=[\s)،]|$)/g, "يء");
+// The best known answers of a question, short enough to show, and none that the question itself gives away.
+export const words = (Q, n) => [...new Set(Q.a.slice().sort((x, y) => y[2] - x[2]).slice(0, n).map(a => clean(a[0])))].filter(w => w && w.length <= 22 && !inAsk(Q.q, w));
 
 // ---------- The table ----------
 export const newTable = (ps, local) => ({ local, ps: ps.map(p => ({ on: true, score: 0, ...p })), kind: null, theme: null, g: null, until: 0 });
@@ -28,6 +29,7 @@ export const secret = T => !!rule(T).secret;
 export async function begin(T, kind, theme) {
   const world = RULES[kind].world ? theme : null;
   if (GAMES[theme] && !world && kind !== "pic") { await loadGame(theme); prepGame(GAMES[theme]); }
+  if (kind === "fame") await loadDuels();
   T.kind = kind; T.theme = theme; T.ink = [];
   T.g = { ps: T.ps.filter(p => p.on).map(p => p.id), raw: {}, done: {}, k: 0 };
   T.g.ps.forEach(id => { T.g.raw[id] = 0; });
@@ -71,8 +73,8 @@ const turnLine = (T, total) => `${T.local ? `الدور على ${nm(T, asked(T)[
 export const RULES = {
   // ---------- Rarity, together ----------
   rare: { min: 2, max: 12,
-    init(T) { const g = T.g, qs = GAMES[T.theme].questions.filter(q => q.a.length >= 8); g.n = T.local ? Math.max(6, g.ps.length * 2) : 6; if (T.local) g.n -= g.n % g.ps.length; g.qs = mix(qs).slice(0, g.n); g.n = g.qs.length; this.ask(T); },
-    ask(T) { T.g.ans = {}; T.g.miss = {}; to(T, "ask", 40, { wait: true, clock: true }); },
+    init(T) { const g = T.g, qs = GAMES[T.theme].questions.filter(q => q.a.length >= 8); g.n = T.local ? Math.max(8, g.ps.length * 2) : 8; if (T.local) g.n -= g.n % g.ps.length; g.qs = mix(qs).slice(0, g.n); g.n = g.qs.length; this.ask(T); },
+    ask(T) { T.g.ans = {}; T.g.miss = {}; T.g.tip = null; to(T, "ask", 40, { wait: true, clock: true }); },
     need: T => T.g.phase === "ask" ? asked(T).filter(id => !T.g.done[id]) : [],
     act(T, id, a, v) { const g = T.g, Q = g.qs[g.k];
       if (a === "next" && g.phase === "show" && boss(T, id)) return this.time(T);
@@ -81,12 +83,13 @@ export const RULES = {
       if (a === "skip") { g.done[id] = 1; return; }
       if (a !== "say" || !word(v)) return false;
       const i = findAnswer(Q, word(v));
+      g.tip = null; if (i >= 0 && inAsk(Q.q, Q.a[i][0])) { g.tip = id; return; } // no try is lost
       if (i < 0) { g.miss[id] = [...(g.miss[id] || []), word(v)]; if (g.miss[id].length >= 3) g.done[id] = 1; return; }
       const rates = Q.a.map(x => x[2]); g.ans[id] = i; g.done[id] = 1; g.raw[id] += pointsFor(rates[i], rates); },
     time(T) { const g = T.g; if (g.phase === "ask") return to(T, "show", 20); g.k++; g.k >= g.n ? byPoints(T) : this.ask(T); },
     view(T, id) { const g = T.g, Q = g.qs[g.k], rates = Q.a.map(x => x[2]);
       if (g.phase === "ask") { const me = asked(T).includes(id) && !g.done[id], m = g.miss[id] || [];
-        return { lead: turnLine(T, g.n), h: Q.q, ask: true, inp: me ? { a: "say", ph: "اكتب أندر إجابة صحيحة" } : null, btns: me ? [["skip", "تخطى"]] : [], warn: m.length ? `«${m.at(-1)}» مو من الإجابات. باقي لك ${3 - m.length}` : "", wait: me ? null : waitFor(T) }; }
+        return { lead: turnLine(T, g.n), h: Q.q, ask: true, inp: me ? { a: "say", ph: "اكتب أندر إجابة صحيحة" } : null, btns: me ? [["skip", "تخطى"]] : [], warn: g.tip === id || (T.local && g.tip) ? IN_ASK : m.length ? `«${m.at(-1)}» مو من الإجابات. باقي لك ${3 - m.length}` : "", wait: me ? null : waitFor(T) }; }
       return { lead: Q.q, h: "وش جاوبتوا؟", list: asked(T).map(p => [nm(T, p), g.ans[p] == null ? "ما جاب شي" : `${clean(Q.a[g.ans[p]][0])}، ${pctText(rates[g.ans[p]])}، +${pointsFor(rates[g.ans[p]], rates)}`, g.ans[p] != null]), clues: [`أندر إجابة كانت: ${clean(Q.a.reduce((x, y) => y[2] < x[2] ? y : x)[0])}`], next: g.k + 1 >= g.n ? "النتيجة" : "السؤال الجاي" }; } },
 
   // ---------- Mafia ----------
@@ -99,7 +102,7 @@ export const RULES = {
       to(T, "deal", 45, { wait: true }); },
     M: T => THEMES.find(t => t.id === T.theme),
     in: (T, f = () => true) => T.g.ps.filter(id => T.g.alive[id] && f(id)),
-    need(T) { const g = T.g; return g.phase === "deal" ? g.ps.filter(id => !g.done[id]) : g.phase === "night" ? (g.line || g.ps).filter(id => g.alive[id] && !g.done[id]) : g.phase === "day" && !T.local ? this.in(T).filter(id => !g.done[id]) : []; },
+    need(T) { const g = T.g; return g.phase === "deal" ? g.ps.filter(id => !g.done[id]) : g.phase === "night" ? (g.line || g.ps).filter(id => g.alive[id] && !g.done[id]) : g.phase === "day" ? this.in(T).filter(id => !g.done[id]) : []; },
     targets(T, id) { const g = T.g, r = g.role[id]; return r === "bad" ? this.in(T, x => g.role[x] !== "bad") : r === "doc" ? this.in(T, x => x !== g.guard) : this.in(T, x => x !== id); },
     kick(T, id) { const g = T.g; g.alive[id] = 0; if (g.cap === id) { const l = this.in(T); if (l.length) g.cap = any(l); } },
     won(T) { const b = this.in(T, x => T.g.role[x] === "bad").length, a = this.in(T).length; return !b ? "team" : b >= a - b ? "bad" : null; },
@@ -119,20 +122,21 @@ export const RULES = {
         if (r === "civ") g.susp[n] = (g.susp[n] || 0) + 1;
         g.done[id] = 1; return;
       }
+      if (a === "truth" && ["talk", "day"].includes(g.phase) && boss(T, id) && M.rule === "truth" && !g.used.truth) { g.truth = !g.truth; return; }
       if (g.phase === "day") {
-        if (a === "truth" && boss(T, id) && M.rule === "truth" && !g.used.truth) { g.truth = !g.truth; return; }
-        if (a === "vote" && T.local) { g.votes = { all: v }; return this.time(T); }
         if (a === "vote" && g.alive[id] && (v === "-" || this.in(T).includes(v))) { g.votes[id] = v; g.done[id] = 1; return; }
         return false;
       }
       if (g.phase === "boom" && a === "pick" && (T.local || id === g.boom) && this.in(T, x => g.role[x] !== "bad").includes(v)) { this.kick(T, v); return this.tell(T, `${nm(T, v)} طلع مع الانفجار`, `كان ${M[g.role[v]]}.`); }
-      if (a === "next" && boss(T, id) && ["dawn", "said"].includes(g.phase)) return this.time(T);
+      if (a === "next" && boss(T, id) && ["dawn", "said", "talk"].includes(g.phase)) return this.time(T);
       return false; },
-    tell(T, h, sub) { T.g.said = { h, sub }; to(T, "said", 15); },
+    tell(T, h, sub) { const g = T.g, n = {}; Object.values(g.votes || {}).forEach(v => { n[v] = (n[v] || 0) + 1; });
+      g.said = { h, sub, list: g.phase === "day" ? Object.entries(n).sort((a, b) => b[1] - a[1]).map(([v, c], i) => [v === "-" ? "ما صوّتوا" : nm(T, v), c === 1 ? "صوت" : c === 2 ? "صوتين" : `${c} أصوات`, !i && v !== "-"]) : [] }; to(T, "said", 15); },
     time(T) { const g = T.g, M = this.M(T);
       if (g.phase === "deal" || g.phase === "said") { if (this.won(T)) return this.over(T); g.night++; Object.assign(g, { kill: {}, save: null, titan: false, susp: {}, seen: {}, eyes: null, line: mix(this.in(T)) }); return to(T, "night", 60, { wait: true }); }
       if (g.phase === "night") return this.dawn(T);
-      if (g.phase === "dawn") { if (this.won(T)) return this.over(T); Object.assign(g, { votes: {}, truth: false, chat: [] }); return to(T, "day", 150, { wait: !T.local, clock: false }); }
+      if (g.phase === "dawn") { if (this.won(T)) return this.over(T); Object.assign(g, { votes: {}, truth: false, chat: [] }); return T.local ? to(T, "talk") : to(T, "day", 150, { wait: true }); }
+      if (g.phase === "talk") return to(T, "day", 0, { wait: true });
       if (g.phase === "boom") { return this.act(T, g.boom, "pick", any(this.in(T, x => g.role[x] !== "bad"))); }
       if (g.phase === "day") { const n = {}; Object.values(g.votes).forEach(v => { if (v !== "-") n[v] = (n[v] || 0) + 1; });
         const s = Object.entries(n).sort((a, b) => b[1] - a[1]); let out = s.length && s[0][1] > (s[1]?.[1] || 0) ? s[0][0] : null, why = "تعادلت الأصوات، ما طلع أحد.";
@@ -150,7 +154,7 @@ export const RULES = {
       if (!v) { safe = true; why = "الليلة عدّت بهدوء."; }
       if (!safe) this.kick(T, v);
       const first = !safe && !g.used.body, bads = this.in(T, x => g.role[x] === "bad"); if (first) g.used.body = 1;
-      if (g.titan) cl.push("صوت انفجار من ورا السور: الخاين تحوّل لعملاق.");
+      if (g.titan) cl.push(`${M.bad} تحوّل لعملاق الليلة، فما نفعت حماية ${M.doc}. ما يقدر يعيدها.`);
       if (first && M.rule === "lab" && bads.length) { const o = mix(this.in(T, x => g.role[x] !== "bad")).slice(0, 2); if (o.length === 2) cl.push(`${M.labText || "عينة المعمل، والقاتل واحد منهم"}: ${mix([any(bads), ...o]).map(x => nm(T, x)).join("، ")}`); }
       if (first && M.rule === "message" && bads.length) { const b = any(bads); cl.push(`الضحية كتبت حرف من اسم المجرم: ${any([...nm(T, b).replace(/[\s\d]|لاعب/g, "")]) || nm(T, b).at(-1)}`); }
       const s = Object.entries(g.susp).sort((a, b) => b[1] - a[1]); if (s.length && s[0][1] > 1 && s[0][1] > (s[1]?.[1] || 0) && g.alive[s[0][0]]) cl.push(`همس الليل: أكثر اسم انشك فيه ${nm(T, s[0][0])}`);
@@ -162,35 +166,39 @@ export const RULES = {
         if (g.seen[id] && !g.done[id]) { const b = g.role[g.seen[id]] === "bad"; return { center: true, tone: b ? "bad" : "", lead: nm(T, g.seen[id]), h: b ? `هو ${M.bad}` : "بريء", text: b ? "أقنعهم بدون ما تنكشف." : "واحد أقل في قائمة الشك.", btns: [["ok", "خبّه", 1]] }; }
         if (g.done[id]) return { center: true, lead: `الليلة ${g.night}`, h: "سوّيت اللي عليك", text: M.night, wait: waitFor(T).length ? [`${waitFor(T).length} لسا يختارون`] : [] };
         const told = mates.filter(x => g.kill[x]).map(x => `${nm(T, x)} اختار ${nm(T, g.kill[x])}`), eyes = g.eyes?.by === id ? `${nm(T, g.eyes.n)} هو ${M[g.role[g.eyes.n]]}` : "";
-        return { lead: `${nm(T, id)}، أنت ${M[r]}`, h: { bad: "مين يطلع الليلة؟", doc: "مين تحمي الليلة؟", det: "مين تكشف الليلة؟", civ: "مين أكثر واحد تشك فيه؟" }[r], mates: [...told, eyes].filter(Boolean).join("، "), opts: { a: "pick", list: names(T, this.targets(T, id)), go: "تم", sw: r === "bad" && M.rule === "titan" && !g.used.titan ? "تحوّل لعملاق (مرة وحدة)" : "", alt: r === "bad" && M.rule === "eyes" && !g.used.eyes ? ["eyes", "صفقة العيون: اعرف دوره (مرة وحدة)"] : null } }; }
-      if (g.phase === "dawn") return { tone: g.news.bad ? "bad" : "", lead: `صباح اليوم ${g.night}`, h: g.news.h, text: g.news.sub, clues: g.news.clues, mates: cap, next: this.won(T) ? "شوفوا النهاية" : "ابدأوا النقاش" };
-      if (g.phase === "said") return { h: g.said.h, text: g.said.sub, next: this.won(T) ? "شوفوا النهاية" : "الليلة الجاية" };
+        return { lead: `الليلة ${g.night}. ${nm(T, id)}، أنت ${M[r]}`, text: { bad: `اللي تختاره يطلع الصبح، إلا إذا حماه ${M.doc}.`, doc: `إذا ${M.bad} اختار نفس الشخص، ينجو.`, det: "نعلّمك بدوره الحين، وأنت بس اللي تعرف.", civ: "شك سري بس، ما يطلّع أحد. التصويت الحقيقي الصبح." }[r], h: { bad: "مين يطلع الليلة؟", doc: "مين تحمي الليلة؟", det: "مين تكشف الليلة؟", civ: "مين تشك فيه؟" }[r], mates: [...told, eyes].filter(Boolean).join("، "), opts: { a: "pick", list: names(T, this.targets(T, id)), go: "تم", sw: r === "bad" && M.rule === "titan" && !g.used.titan ? `تحوّل لعملاق: حماية ${M.doc} ما تنفع الليلة (مرة وحدة)` : "", alt: r === "bad" && M.rule === "eyes" && !g.used.eyes ? ["eyes", "صفقة العيون: اعرف دوره (مرة وحدة)"] : null } }; }
+      if (g.phase === "dawn") return { tone: g.news.bad ? "bad" : "", lead: `صبح اليوم ${g.night}`, h: g.news.h, text: g.news.sub, clues: g.news.clues, mates: cap, next: this.won(T) ? "شوفوا النهاية" : "ابدأوا النقاش" };
+      if (g.phase === "said") return { h: g.said.h, text: g.said.sub, list: g.said.list?.length ? g.said.list : null, next: this.won(T) ? "شوفوا النهاية" : "الليلة الجاية" };
       if (g.phase === "boom") { const me = T.local || id === g.boom; return { h: `${nm(T, g.boom)} كان الكريبر، وبينفجر`, text: "يختار الحين واحد يطلع معه.", opts: me ? { a: "pick", list: names(T, this.in(T, x => g.role[x] !== "bad")), go: "انفجار" } : null, wait: me ? null : [nm(T, g.boom)] }; }
-      const can = T.local || (g.alive[id] && !g.done[id]), tr = M.rule === "truth" && !g.used.truth && boss(T, id);
-      return { h: "تناقشوا وصوّتوا", text: T.local ? "كل واحد يدافع عن نفسه، وبعدها ارفعوا أيديكم وسجلوا الاسم هنا." : g.alive[id] ? "دافعوا عن نفسكم هنا أو بالمكالمة، وكل واحد يصوّت." : "أنت طلعت. تقرأ بس ما تكتب.", mates: [cap, g.truth ? `${M.ruleName} شغّال: اللي عليه أكثر أصوات ينكشف وما يطلع.` : ""].filter(Boolean).join("، "),
-        opts: can ? { a: "vote", list: names(T, this.in(T)), go: T.local ? (g.truth ? "اكشفوه" : "يطلع") : "صوّت", alt: ["vote", T.local ? "ما اتفقنا، نكمل" : "ما أصوّت", "-"] } : null, btns: tr ? [["truth", g.truth ? `الغِ ${M.ruleName}` : `استخدموا ${M.ruleName}`]] : [], wait: can ? null : waitFor(T), chat: T.local ? null : g.chat, talk: !T.local && !!g.alive[id], sum: T.local ? 120 : 0 }; } },
+      const tr = M.rule === "truth" && !g.used.truth && boss(T, id), extra = [cap, g.truth ? `${M.ruleName} شغّال: اللي عليه أكثر أصوات ينكشف وما يطلع.` : ""].filter(Boolean).join("، "), btns = tr ? [["truth", g.truth ? `الغِ ${M.ruleName}` : `استخدموا ${M.ruleName}`]] : [];
+      if (g.phase === "talk") return { lead: `النقاش، اليوم ${g.night}`, h: "مين تشكون فيه؟", text: "كل واحد يدافع عن نفسه. إذا خلصتوا يلف الجوال، وكل واحد يصوّت لحاله.", mates: extra, btns, next: "نصوّت", sum: 120 };
+      const can = g.alive[id] && !g.done[id];
+      return { lead: `التصويت، اليوم ${g.night}`, h: T.local ? `${nm(T, id)}، مين يطلع؟` : "تناقشوا وصوّتوا", text: T.local ? "كل واحد له صوت، واللي عليه أكثر أصوات يطلع." : g.alive[id] ? "دافعوا عن نفسكم هنا أو بالمكالمة. كل واحد له صوت، والأكثر يطلع." : "أنت طلعت. تقرأ بس ما تكتب.", mates: extra,
+        opts: can ? { a: "vote", list: names(T, this.in(T).filter(x => x !== id)), go: "صوّت", alt: ["vote", "ما أصوّت", "-"] } : null, btns: T.local ? [] : btns, wait: can ? null : waitFor(T), chat: T.local ? null : g.chat, talk: !T.local && !!g.alive[id] }; } },
 
   // ---------- The outsider ----------
   out: { min: 3, max: 12, secret: true,
-    init(T) { T.g.n = 3; T.g.used = []; this.deal(T); },
+    init(T) { T.g.n = 4; T.g.used = []; this.deal(T); },
     deal(T) { const g = T.g, qs = GAMES[T.theme].questions.filter(q => words(q, 14).length >= 6 && !g.used.includes(q.q)), Q = any(qs); g.used.push(Q.q);
       g.list = mix(words(Q, 14)).slice(0, 6); g.word = any(g.list); g.about = topic(Q.q); g.out = any(live(T)); g.hints = []; g.votes = {}; g.turn = 0; g.ring = mix(live(T)); to(T, "give", 30, { wait: true }); },
-    need: T => { const g = T.g; return g.phase === "give" ? g.ps.filter(id => !g.done[id]) : g.phase === "hint" || (g.phase === "vote" && !T.local) ? live(T).filter(id => !g.done[id]) : g.phase === "last" && !T.local ? [g.out].filter(id => !g.done[id]) : []; },
+    need: T => { const g = T.g; return g.phase === "give" ? g.ps.filter(id => !g.done[id]) : g.phase === "hint" || g.phase === "vote" ? live(T).filter(id => !g.done[id]) : g.phase === "last" && !T.local ? [g.out].filter(id => !g.done[id]) : []; },
     act(T, id, a, v) { const g = T.g;
       if (g.phase === "give" && a === "ok") { g.done[id] = 1; return; }
       if (g.phase === "hint" && a === "say" && word(v) && !g.done[id]) { if (id !== g.out && norm(word(v)).includes(norm(g.word))) { g.bad = { ...g.bad, [id]: 1 }; return; } g.hints.push([nm(T, id), word(v)]); g.done[id] = 1; return; }
-      if (g.phase === "ring" && T.local) { if (a === "next") return this.time(T); if (a === "now") return to(T, "vote"); }
-      if (g.phase === "vote" && a === "vote" && g.ps.includes(v)) { if (T.local) { g.votes = { all: v }; return this.time(T); } if (g.done[id] || v === id) return false; g.votes[id] = v; g.done[id] = 1; return; }
-      if (g.phase === "last" && a === "pick" && (T.local || id === g.out)) { g.guess = v; g.done[g.out] = 1; return this.close(T, true); }
+      if (g.phase === "ring" && T.local) { if (a === "next") return this.time(T); if (a === "now") return to(T, "vote", 0, { wait: true }); }
+      if (g.phase === "vote" && a === "vote" && g.ps.includes(v)) { if (g.done[id] || v === id) return false; g.votes[id] = v; g.done[id] = 1; return; }
+      if (g.phase === "last" && a === "pick" && (T.local || id === g.out)) { g.guess = v; g.done[g.out] = 1; return this.close(T); }
       if (g.phase === "res" && a === "next" && boss(T, id)) return this.time(T);
       return false; },
-    close(T, hit) { const g = T.g; g.hit = hit; const ok = g.guess === g.word; if (!hit) g.raw[g.out] += 2; else { if (ok) g.raw[g.out] += 1; g.ps.forEach(id => { if (id !== g.out) g.raw[id] += 1; }); } to(T, "res", 15); },
+    // Whoever named the outsider gets a point; the outsider gets two for slipping by, and two for the word, caught or not.
+    close(T) { const g = T.g, won = {}; g.ps.forEach(id => { if (id !== g.out && g.votes[id] === g.out) won[id] = 1; }); const x = (g.hit ? 0 : 2) + (g.guess === g.word ? 2 : 0); if (x) won[g.out] = x;
+      g.won = won; for (const id in won) g.raw[id] += won[id]; to(T, "res", 15); },
     time(T) { const g = T.g;
       if (g.phase === "give") return T.local ? to(T, "ring") : (g.lap = 1, to(T, "hint", 45, { wait: true }));
       if (g.phase === "hint") { if (g.lap < 2) { g.lap++; g.bad = null; return to(T, "hint", 45, { wait: true }); } return to(T, "vote", 60, { wait: true }); }
-      if (g.phase === "ring") { g.turn++; if (g.turn >= g.ring.length) to(T, "vote"); return; }
-      if (g.phase === "vote") { const n = {}; Object.values(g.votes).forEach(v => { n[v] = (n[v] || 0) + 1; }); const s = Object.entries(n).sort((a, b) => b[1] - a[1]); g.guess = null; const hit = s.length && s[0][0] === g.out && s[0][1] > (s[1]?.[1] || 0); return hit ? to(T, "last", 25, { wait: !T.local }) : this.close(T, false); }
-      if (g.phase === "last") return this.close(T, true);
+      if (g.phase === "ring") { g.turn++; if (g.turn >= g.ring.length) to(T, "vote", 0, { wait: true }); return; }
+      if (g.phase === "vote") { const n = {}; Object.values(g.votes).forEach(v => { n[v] = (n[v] || 0) + 1; }); const s = Object.entries(n).sort((a, b) => b[1] - a[1]); g.guess = null; g.hit = s.length > 0 && s[0][0] === g.out && s[0][1] > (s[1]?.[1] || 0); return to(T, "last", 30, { wait: !T.local }); }
+      if (g.phase === "last") return this.close(T);
       g.k++; g.k >= g.n ? byPoints(T) : this.deal(T); },
     left(T) { if (!P(T, T.g.out)?.on && T.g.phase !== "res") this.deal(T); },
     view(T, id) { const g = T.g, me = id === g.out, lap = `الجولة ${g.k + 1} من ${g.n}. السالفة: ${g.about}`;
@@ -198,9 +206,10 @@ export const RULES = {
       if (g.phase === "ring") { const a = g.ring[g.turn], b = g.ring[(g.turn + 1) % g.ring.length]; return { lead: `سؤال ${g.turn + 1} من ${g.ring.length}. السالفة: ${g.about}`, h: `${nm(T, a)} يسأل ${nm(T, b)}`, text: "سؤال واحد عن الكلمة، بدون ما تنقال.", btns: [["now", "نصوّت الحين"]], next: g.turn + 1 === g.ring.length ? "التصويت" : "اللي بعده" }; }
       const top = !T.local && id != null ? (me ? "أنت الدخيل، الكلمة: ؟" : `الكلمة: ${g.word}`) : "";
       if (g.phase === "hint") return { lead: lap, h: `لمّح عن الكلمة، ${g.lap === 1 ? "أول" : "ثاني"} تلميح`, mates: top, warn: g.bad?.[id] ? "لا تكتب الكلمة نفسها" : "", say: g.hints, inp: g.done[id] ? null : { a: "say", ph: "كلمة أو كلمتين، لا تفضحها" }, wait: g.done[id] ? waitFor(T) : null };
-      if (g.phase === "vote") return { lead: lap, h: "مين الدخيل؟", mates: top, text: T.local ? "صوّتوا مع بعض وسجلوا اسم واحد." : "", say: g.hints, opts: T.local || !g.done[id] ? { a: "vote", list: names(T, T.local ? g.ps : live(T).filter(x => x !== id)), go: T.local ? "اكشفوه" : "صوّت" } : null, wait: g.done[id] ? waitFor(T) : null };
-      if (g.phase === "last") return { h: `صدتوه! ${nm(T, g.out)} هو الدخيل`, text: `${nm(T, g.out)}، عندك فرصة أخيرة: وش الكلمة؟`, opts: T.local || me ? { a: "pick", list: g.list.map(w => [w, w]) } : null, wait: T.local || me ? null : [nm(T, g.out)] };
-      return { doc: { win: true, big: g.word, sub: !g.hit ? `${nm(T, g.out)} هو الدخيل، وعدّاها عليكم` : g.guess === g.word ? `انكشف ${nm(T, g.out)}، بس عرف الكلمة` : `انكشف ${nm(T, g.out)} وما عرف الكلمة` }, list: rows(T), next: g.k + 1 >= g.n ? "النتيجة" : "كلمة ثانية" }; } },
+      if (g.phase === "vote") return { lead: lap, h: "مين الدخيل؟", mates: top, text: T.local ? `${nm(T, id)}، صوتك لك وحدك.` : "", say: g.hints, opts: !g.done[id] ? { a: "vote", list: names(T, live(T).filter(x => x !== id)), go: "صوّت" } : null, wait: g.done[id] ? waitFor(T) : null };
+      if (g.phase === "last") return { h: g.hit ? `صدتوه! ${nm(T, g.out)} هو الدخيل` : `عدّاها عليكم! ${nm(T, g.out)} هو الدخيل`, text: `${nm(T, g.out)}، وش الكلمة؟ لو عرفتها لك نقطتين.`, opts: T.local || me ? { a: "pick", list: g.list.map(w => [w, w]) } : null,
+        list: Object.entries(g.votes).map(([p, x]) => [nm(T, p), `صوّت على ${nm(T, x)}`, x === g.out]), wait: T.local || me ? null : [nm(T, g.out)] };
+      return { doc: { win: true, big: g.word, sub: `${g.hit ? `انكشف ${nm(T, g.out)}` : `${nm(T, g.out)} هو الدخيل، وعدّاها عليكم`}${g.guess === g.word ? `${g.hit ? "، بس" : "، و"}عرف الكلمة` : g.hit ? " وما عرف الكلمة" : "، بس ما عرف الكلمة"}` }, list: g.ps.slice().sort((a, b) => g.raw[b] - g.raw[a]).map(p => [nm(T, p), `${pts(g.raw[p])}${g.won[p] ? ` (+${g.won[p]})` : ""}`, !!g.won[p]]), next: g.k + 1 >= g.n ? "النتيجة" : "كلمة ثانية" }; } },
 
   // ---------- Who am I: ten words or sixty seconds, whichever comes first ----------
   who: { min: 2, max: 10, secret: true, WORDS: 10, SKIPS: 3,
@@ -227,16 +236,16 @@ export const RULES = {
 
   // ---------- Which one is more famous ----------
   fame: { min: 2, max: 12,
-    init(T) { const g = T.g; g.n = T.local ? g.ps.length * 3 : 8; g.seen = []; this.ask(T); },
-    ask(T) { const g = T.g, qs = GAMES[T.theme].questions.filter(q => q.a.length >= 6 && !g.seen.includes(q.q)); g.Q = any(qs.length ? qs : GAMES[T.theme].questions.filter(q => q.a.length >= 6)); g.seen.push(g.Q.q); g.pair = pair(g.Q, 1.5); g.ans = {}; to(T, "ask", 20, { wait: true }); },
+    init(T) { const g = T.g; g.n = T.local ? g.ps.length * 3 : 10; g.seen = []; this.ask(T); },
+    ask(T) { const g = T.g, D = duel(T.theme, g.seen); g.q = D.q; g.pair = D.pair; g.ans = {}; to(T, "ask", 20, { wait: true }); },
     need: T => T.g.phase === "ask" ? asked(T).filter(id => !T.g.done[id]) : [],
-    act(T, id, a, v) { const g = T.g; if (a === "next" && g.phase === "show" && boss(T, id)) return this.time(T); if (T.local) id = asked(T)[0]; if (a !== "side" || g.phase !== "ask" || g.done[id] || !g.pair[v]) return false; g.ans[id] = +v; g.done[id] = 1; if (g.pair[v][2] >= g.pair[1 - v][2]) g.raw[id]++; },
+    act(T, id, a, v) { const g = T.g; if (a === "next" && g.phase === "show" && boss(T, id)) return this.time(T); if (T.local) id = asked(T)[0]; if (a !== "side" || g.phase !== "ask" || g.done[id] || !g.pair[v]) return false; g.ans[id] = +v; g.done[id] = 1; if (g.pair[v][1] > g.pair[1 - v][1]) g.raw[id]++; },
     time(T) { const g = T.g; if (g.phase === "ask") return to(T, "show", 10); g.k++; g.k >= g.n ? byPoints(T) : this.ask(T); },
-    view(T, id) { const g = T.g, me = T.local ? asked(T)[0] : id, on = g.phase === "show"; return { lead: turnLine(T, g.n), h: topic(g.Q.q), text: "أي وحدة يقولها ناس أكثر؟", duel: { a: g.pair.map(x => x[0]), pct: on ? g.pair.map(x => x[2]) : null, mine: g.ans[me] ?? -1, can: !on && !g.done[me] && asked(T).includes(me), by: on && !T.local ? [0, 1].map(s => live(T).filter(p => g.ans[p] === s).map(p => nm(T, p)).join("، ")) : null }, wait: !on && g.done[me] ? waitFor(T) : null, next: on ? (g.k + 1 >= g.n ? "النتيجة" : "اللي بعده") : null }; } },
+    view(T, id) { const g = T.g, me = T.local ? asked(T)[0] : id, on = g.phase === "show"; return { lead: turnLine(T, g.n), h: g.q, text: on ? FAME_TEXT : "أي وحدة يقولها ناس أكثر؟", duel: { a: g.pair.map(x => x[0]), pct: on ? g.pair.map(x => x[1]) : null, mine: g.ans[me] ?? -1, can: !on && !g.done[me] && asked(T).includes(me), by: on && !T.local ? [0, 1].map(s => live(T).filter(p => g.ans[p] === s).map(p => nm(T, p)).join("، ")) : null }, wait: !on && g.done[me] ? waitFor(T) : null, next: on ? (g.k + 1 >= g.n ? "النتيجة" : "اللي بعده") : null }; } },
 
   // ---------- Up close ----------
   pic: { min: 2, max: 12, STEP: 5,
-    init(T) { const g = T.g, all = PICS.filter(p => p.cat === T.theme); g.n = Math.min(all.length, T.local ? Math.min(g.ps.length * 2, 12) : 7); if (T.local && g.n > g.ps.length) g.n -= g.n % g.ps.length; g.all = all; g.order = mix(all).slice(0, g.n); this.ask(T); },
+    init(T) { const g = T.g, cat = PICS.filter(p => p.cat === T.theme), some = T.only?.length ? cat.filter(p => T.only.includes(p.work)) : [], all = some.length ? some : cat; g.n = Math.min(all.length, T.local ? Math.max(8, Math.min(g.ps.length * 2, 16)) : 10); if (T.local && g.n > g.ps.length) g.n -= g.n % g.ps.length; g.all = all; g.order = spreadPics(all, g.n); this.ask(T); },
     ask(T) { const g = T.g, p = g.order[g.k]; g.opts = mix([p.name, ...mix([...new Set(g.all.map(x => x.name).filter(n => n !== p.name))]).slice(0, 3)]); g.step = 0; g.t0 = Date.now(); g.ans = {}; to(T, "ask", this.STEP * 5 + 5, { wait: true, clock: true }); },
     need: T => T.g.phase === "ask" ? asked(T).filter(id => !T.g.done[id]) : [],
     beat(T) { const g = T.g, s = Math.min(4, Math.floor((Date.now() - g.t0) / 1000 / this.STEP)); if (g.phase !== "ask" || s === g.step) return false; g.step = s; return true; },
@@ -252,7 +261,7 @@ export const RULES = {
     turn(T) { const g = T.g; for (let i = 0; i < g.order.length; i++) { const id = g.order[(g.at + i) % g.order.length]; if (g.lives[id] > 0 && P(T, id)?.on) { g.at = (g.at + i) % g.order.length; return id; } } return null; },
     need(T) { return T.g.phase === "burn" ? [this.turn(T)].filter(Boolean) : []; },
     act(T, id, a, v) { const g = T.g; if (a === "next" && g.phase === "boom" && boss(T, id)) return this.time(T); const me = this.turn(T); if (T.local) id = me; if (g.phase !== "burn" || id !== me || a !== "say" || !word(v)) return false;
-      const i = findAnswer(g.Q, word(v)); if (i < 0) { g.warn = `«${word(v)}» مو من الإجابات`; return; } if (g.said.some(s => s[0] === i)) { g.warn = `${clean(g.Q.a[i][0])} انقالت قبلك`; return; }
+      const i = findAnswer(g.Q, word(v)); if (i < 0) { g.warn = `«${word(v)}» مو من الإجابات`; return; } if (inAsk(g.Q.q, g.Q.a[i][0])) { g.warn = IN_ASK; return; } if (g.said.some(s => s[0] === i)) { g.warn = `${clean(g.Q.a[i][0])} انقالت قبلك`; return; }
       g.said.push([i, me]); g.warn = ""; g.at++; if (g.said.length >= g.Q.a.length) { const left = T.until; this.light(T); T.until = left; } },
     time(T) { const g = T.g; if (g.phase === "burn") { const id = this.turn(T); if (!id) return byPoints(T); g.hit = id; g.lives[id]--; g.at++; g.rest = mix(g.Q.a.map((x, i) => [clean(x[0]), i]).filter(x => !g.said.some(s => s[0] === x[1]))).slice(0, 4).map(x => x[0]); g.fell = g.fell || []; if (!g.lives[id]) g.fell.push(id); return to(T, "boom", 9); }
       const l = this.alive(T); if (l.length < 2) { const order = [...(g.fell || []), ...l]; g.ps.forEach(id => { g.raw[id] = Math.max(0, order.indexOf(id) + 1 - (order.length - 3)); }); return finish(T, { win: true, big: l.length ? nm(T, l[0]) : "محد نجا", sub: "آخر واحد واقف" }, order.reverse().map((id, i) => [nm(T, id), i ? `طلع رقم ${order.length - i}` : "الناجي", !i])); }
@@ -264,13 +273,13 @@ export const RULES = {
 
   // ---------- The auction ----------
   bid: { min: 2, max: 10,
-    init(T) { const g = T.g; g.n = Math.max(4, g.ps.length); g.seen = []; g.first = 0; this.open(T); },
-    open(T) { const g = T.g, qs = GAMES[T.theme].questions.filter(q => q.a.length >= 8 && !g.seen.includes(q.q)); g.Q = any(qs.length ? qs : GAMES[T.theme].questions.filter(q => q.a.length >= 8)); g.seen.push(g.Q.q); g.price = 0; g.lead = null; g.at = g.first++ % g.ps.length; g.said = []; g.warn = ""; this.turn(T); to(T, "bid", 25, { wait: true }); },
+    init(T) { const g = T.g; g.n = Math.max(6, g.ps.length); g.seen = []; g.first = 0; this.open(T); },
+    open(T) { const g = T.g, big = GAMES[T.theme].questions.filter(q => q.a.length >= 12), all = big.length >= g.n ? big : GAMES[T.theme].questions.filter(q => q.a.length >= 8), qs = all.filter(q => !g.seen.includes(q.q)); g.Q = any(qs.length ? qs : all); g.seen.push(g.Q.q); g.price = 0; g.lead = null; g.at = g.first++ % g.ps.length; g.said = []; g.warn = ""; this.turn(T); to(T, "bid", 25, { wait: true }); },
     turn(T) { const g = T.g; for (let i = 0; i < g.ps.length; i++) { const id = g.ps[(g.at + i) % g.ps.length]; if (P(T, id)?.on) { g.at = (g.at + i) % g.ps.length; return id; } } return g.ps[0]; },
     need(T) { const g = T.g; return g.phase === "bid" ? [this.turn(T)] : g.phase === "list" ? [g.lead] : []; },
     act(T, id, a, v) { const g = T.g; if (a === "next" && g.phase === "res" && boss(T, id)) return this.time(T); const me = need(T)[0]; if (T.local) id = me; if (id !== me) return false;
       if (g.phase === "bid") { if (a === "show" && g.price) { g.by = id; return to(T, "list", 60, { wait: true, clock: true }); } const n = +v; if (a !== "bid" || !Number.isInteger(n) || n <= g.price || n > Math.min(g.price + 3, g.Q.a.length)) return false; g.price = n; g.lead = id; g.at++; if (n >= g.Q.a.length || n >= 20) { g.by = this.turn(T); return to(T, "list", 60, { wait: true, clock: true }); } return to(T, "bid", 25, { wait: true }); }
-      if (g.phase === "list") { if (a === "quit") return this.time(T); if (a !== "say" || !word(v)) return false; const i = findAnswer(g.Q, word(v)); if (i < 0) { g.warn = `«${word(v)}» مو من الإجابات`; return; } if (g.said.includes(i)) { g.warn = "قلتها قبل"; return; } g.said.push(i); g.warn = ""; if (g.said.length >= g.price) this.time(T); return; }
+      if (g.phase === "list") { if (a === "quit") return this.time(T); if (a !== "say" || !word(v)) return false; const i = findAnswer(g.Q, word(v)); if (i < 0) { g.warn = `«${word(v)}» مو من الإجابات`; return; } if (inAsk(g.Q.q, g.Q.a[i][0])) { g.warn = IN_ASK; return; } if (g.said.includes(i)) { g.warn = "قلتها قبل"; return; } g.said.push(i); g.warn = ""; if (g.said.length >= g.price) this.time(T); return; }
       return false; },
     time(T) { const g = T.g;
       if (g.phase === "bid") { if (!g.price) { g.price = 1; g.lead = this.turn(T); g.at++; return to(T, "bid", 25, { wait: true }); } g.by = this.turn(T); return to(T, "list", 60, { wait: true, clock: true }); }
@@ -283,52 +292,80 @@ export const RULES = {
 
   // ---------- The lie ----------
   fib: { min: 2, max: 10, secret: true,
-    init(T) { const g = T.g; g.qs = mix(FACTS[T.theme]).slice(0, 5); g.n = g.qs.length; this.ask(T); },
-    ask(T) { Object.assign(T.g, { lies: {}, picks: {}, warn: {} }); to(T, "write", 75, { wait: true }); },
-    need: T => ["write", "pick"].includes(T.g.phase) ? live(T).filter(id => !T.g.done[id]) : [],
+    init(T) { const g = T.g; g.qs = mix(FACTS[T.theme]).slice(0, 6); g.n = g.qs.length; this.ask(T); },
+    ask(T) { Object.assign(T.g, { lies: {}, picks: {}, warn: {}, know: {}, pass: {}, told: {} }); to(T, "write", 90, { wait: true }); },
+    // First everyone answers for real. Right: a point, and now they write a lie. Wrong: what they wrote is their lie.
+    need: T => { const g = T.g; return g.phase === "write" ? live(T).filter(id => !g.done[id]) : g.phase === "pick" ? live(T).filter(id => !g.done[id] && !g.know[id]) : []; },
     act(T, id, a, v) { const g = T.g, F = g.qs[g.k];
-      if (g.phase === "write" && a === "say" && word(v) && !g.done[id]) { const x = norm(word(v)); if ([F[1], ...F[2]].some(t => norm(t) === x)) { g.warn[id] = "هذي الحقيقة! اكتب كذبة بدالها"; return; } if (Object.values(g.lies).some(l => norm(l) === x)) { g.warn[id] = "غيرك كتبها، جرّب ثانية"; return; } g.lies[id] = word(v); g.done[id] = 1; return; }
-      if (g.phase === "pick" && a === "pick" && !g.done[id]) { const i = +v; if (!g.opts[i] || g.opts[i].by === id) return false; g.picks[id] = i; g.done[id] = 1; return; }
+      if (g.phase === "write" && !g.done[id]) {
+        if (a === "idk" && !g.know[id] && !g.told[id]) { g.pass[id] = 1; g.warn[id] = ""; return; }
+        if (a === "ok" && g.told[id]) { g.done[id] = 1; return; }
+        if (a !== "say" || !word(v) || g.told[id]) return false;
+        const true_ = [F[1], ...F[2]].some(t => same(t, word(v)));
+        if (true_ && !g.know[id]) { g.know[id] = g.pass[id] ? 2 : 1; g.warn[id] = ""; if (!g.pass[id]) g.raw[id]++; else g.warn[id] = "هذي الحقيقة نفسها! اكتب كذبة بدالها"; return; }
+        if (true_) { g.warn[id] = "هذي الحقيقة! اكتب كذبة بدالها"; return; }
+        if (Object.values(g.lies).some(l => same(l, word(v)))) { g.warn[id] = "غيرك كتبها، جرّب ثانية"; return; }
+        g.lies[id] = word(v); if (g.know[id] || g.pass[id] || !T.local) g.done[id] = 1; else g.told[id] = 1; return; }
+      if (g.phase === "pick" && a === "pick" && !g.done[id] && !g.know[id]) { const i = +v; if (!g.opts[i] || g.opts[i].by === id) return false; g.picks[id] = i; g.done[id] = 1; return; }
       if (g.phase === "res" && a === "next" && boss(T, id)) return this.time(T);
       return false; },
     time(T) { const g = T.g, F = g.qs[g.k];
-      if (g.phase === "write") { const o = [{ t: F[1], by: "truth" }, ...Object.entries(g.lies).map(([by, t]) => ({ t, by }))]; for (const d of F[3]) if (o.length < 4 && !o.some(x => norm(x.t) === norm(d))) o.push({ t: d, by: "house" }); g.opts = mix(o); return to(T, "pick", 40, { wait: true }); }
-      if (g.phase === "pick") { for (const [id, i] of Object.entries(g.picks)) { const by = g.opts[i].by; if (by === "truth") g.raw[id] += 2; else if (by !== "house") g.raw[by]++; } return to(T, "res", 20); }
+      if (g.phase === "write") { const o = [{ t: F[1], by: "truth" }, ...Object.entries(g.lies).map(([by, t]) => ({ t, by }))]; for (const d of F[3]) if (o.length < 4 && !o.some(x => same(x.t, d))) o.push({ t: d, by: "house" }); g.opts = mix(o); return to(T, "pick", 40, { wait: true }); }
+      if (g.phase === "pick") { for (const [id, i] of Object.entries(g.picks)) { const by = g.opts[i].by; if (by === "truth") g.raw[id]++; else if (by !== "house") g.raw[by]++; } return to(T, "res", 20); }
       g.k++; g.k >= g.n ? byPoints(T) : this.ask(T); },
-    view(T, id) { const g = T.g, F = g.qs[g.k], q = F[0].replace("___", "ـــــــ"), lap = `الحقيقة ${g.k + 1} من ${g.n}`;
-      if (g.phase === "write") return { lead: lap, h: q, ask: true, text: "اكتب كذبة تنبلع، وخلهم يصدقونها.", warn: g.warn[id] || "", inp: g.done[id] ? null : { a: "say", ph: "كذبتك" }, wait: g.done[id] ? waitFor(T) : null };
-      if (g.phase === "pick") return { lead: `${lap}. وحدة منها صدق`, h: q, ask: true, opts: g.done[id] ? null : { a: "pick", list: g.opts.map((o, i) => [i, o.t]).filter(([i]) => g.opts[i].by !== id), go: "هذي الصدق" }, wait: g.done[id] ? waitFor(T) : null };
-      return { lead: q, h: F[1], text: "هذي هي الحقيقة.", list: g.opts.filter(o => o.by !== "truth").map(o => [o.t, `${o.by === "house" ? "من عندنا" : `كذبة ${nm(T, o.by)}`}${(n => n ? `، صدّقها ${n}` : "")(Object.entries(g.picks).filter(([, i]) => g.opts[i] === o).map(([p]) => nm(T, p)).join(" و"))}`, false]), clues: [(n => n ? `عرفها: ${n}` : "محد عرف الحقيقة")(Object.entries(g.picks).filter(([, i]) => g.opts[i].by === "truth").map(([p]) => nm(T, p)).join("، "))], next: g.k + 1 >= g.n ? "النتيجة" : "اللي بعدها" }; } },
+    view(T, id) { const g = T.g, F = g.qs[g.k], q = F[0].replace("___", "ـــــــ"), lap = `السؤال ${g.k + 1} من ${g.n}`;
+      if (g.phase === "write") {
+        if (g.told[id]) return { center: true, lead: "مو صح", h: g.lies[id], text: "ما ضاعت: صارت هذي كذبتك، وكل واحد يصدقها لك عليه نقطة.", btns: [["ok", "خبّه", 1]] };
+        if (g.done[id]) return { lead: lap, h: q, ask: true, text: g.know[id] === 1 ? `عرفتها، وكذبتك: ${g.lies[id]}` : `كذبتك: ${g.lies[id]}`, wait: waitFor(T) };
+        const lie = g.know[id] || g.pass[id];
+        return { lead: g.know[id] === 1 ? "صح عليك، +1" : lap, h: q, ask: true, text: lie ? `${g.know[id] === 1 ? `الجواب: ${F[1]}. ` : ""}يلا اكتب كذبة تنبلع وخرّب عليهم.` : "وش الجواب الصحيح؟ لو غلطت، جوابك يصير كذبة عليهم.", warn: g.warn[id] || "", inp: { a: "say", ph: lie ? "كذبتك" : "جوابك" }, btns: lie ? [] : [["idk", "ما عندي فكرة"]] }; }
+      if (g.phase === "pick") { const out = g.done[id] || g.know[id]; return { lead: `${lap}. وحدة منها صدق`, h: q, ask: true, text: g.know[id] ? "أنت عارفها، خلهم يحتارون." : "", opts: out ? null : { a: "pick", list: g.opts.map((o, i) => [i, o.t]).filter(([i]) => g.opts[i].by !== id), go: "هذي الصدق" }, wait: out ? waitFor(T) : null }; }
+      const first = g.ps.filter(p => g.know[p] === 1).map(p => nm(T, p)).join("، "), then = Object.entries(g.picks).filter(([, i]) => g.opts[i].by === "truth").map(([p]) => nm(T, p)).join("، ");
+      return { lead: q, h: F[1], text: "هذا الجواب الصحيح.", list: g.opts.filter(o => o.by !== "truth").map(o => [o.t, `${o.by === "house" ? "من عندنا" : `كذبة ${nm(T, o.by)}`}${(n => n ? `، صدّقها ${n}` : "")(Object.entries(g.picks).filter(([, i]) => g.opts[i] === o).map(([p]) => nm(T, p)).join(" و"))}`, false]), clues: [first && `عرفها من البداية: ${first}`, then && `طلّعها من بين الكذبات: ${then}`, !first && !then && "محد عرف الصدق"].filter(Boolean), next: g.k + 1 >= g.n ? "النتيجة" : "اللي بعدها" }; } },
 
   // ---------- Draw it ----------
   draw: { min: 2, max: 10, secret: true,
     init(T) { const g = T.g; g.n = g.ps.length * (g.ps.length < 5 ? 2 : 1); g.deck = mix(DRAW[T.theme]); g.d = 0; this.next(T); },
     who: T => T.g.ps[T.g.k % T.g.ps.length],
-    next(T) { const g = T.g; if (!P(T, this.who(T))?.on) { g.k++; if (g.k >= g.n) return byPoints(T); return this.next(T); } g.three = [0, 1, 2].map(() => g.deck[g.d++ % g.deck.length]); g.word = null; g.got = []; g.tries = []; T.ink = []; to(T, "choose", 20, { wait: true }); },
+    next(T) { const g = T.g; if (!P(T, this.who(T))?.on) { g.k++; if (g.k >= g.n) return byPoints(T); return this.next(T); } g.three = [0, 1, 2].map(() => g.deck[g.d++ % g.deck.length]); g.word = null; g.got = []; g.plus = {}; g.tries = []; T.ink = []; to(T, "choose", 20, { wait: true }); },
     need(T) { return T.g.phase === "choose" || (T.local && T.g.phase === "draw") ? [this.who(T)] : []; },
     act(T, id, a, v) { const g = T.g, me = this.who(T);
       if (g.phase === "choose" && id === me && a === "pick" && g.three.includes(v)) { g.word = v; return to(T, "draw", 80, { clock: true }); }
-      if (g.phase === "draw" && T.local && a === "who") { if (g.ps.includes(v) && v !== me) { g.got = [v]; g.raw[v] += 3; g.raw[me] += 2; } return to(T, "res"); }
+      if (g.phase === "draw" && T.local && a === "done") return to(T, "res");
+      if (g.phase === "draw" && T.local && a === "who") { if (!g.ps.includes(v) || v === me || g.got.includes(v)) return false; this.knew(T, v); return; } // tapped in the order they knew it
       if (g.phase === "draw" && id !== me && a === "say" && word(v) && !g.got.includes(id)) { const x = norm(word(v)).replace(/^ال(?=..)/, ""), w = norm(g.word).replace(/^ال(?=..)/, "");
-        if (x === w || (w.length > 4 && lev(x, w, 1) <= 1)) { g.got.push(id); g.raw[id] += [3, 2][g.got.length - 1] || 1; g.raw[me]++; if (g.got.length >= live(T).filter(p => p !== me).length) this.time(T); } else g.tries = [...g.tries, [nm(T, id), word(v)]].slice(-8); return; }
+        if (x === w || (w.length > 4 && lev(x, w, 1) <= 1)) this.knew(T, id); else g.tries = [...g.tries, [nm(T, id), word(v)]].slice(-8); return; }
       if (g.phase === "res" && a === "next" && boss(T, id)) return this.time(T);
       return false; },
+    // The first to know it gets five, the next four, and so on down to one; the drawer gets one for each of them.
+    knew(T, id) { const g = T.g, me = this.who(T), n = Math.max(1, 5 - g.got.length); g.got.push(id); g.plus[id] = n; g.plus[me] = (g.plus[me] || 0) + 1; g.raw[id] += n; g.raw[me]++; if (g.got.length >= live(T).filter(p => p !== me).length) to(T, "res", 9); },
     time(T) { const g = T.g; if (g.phase === "choose") { g.word = g.three[0]; return to(T, "draw", 80, { clock: true }); } if (g.phase === "draw") return to(T, "res", 9); g.k++; g.k >= g.n ? byPoints(T) : this.next(T); },
+    said: T => T.g.got.length ? [`عرفوها: ${T.g.got.map(x => `${nm(T, x)} +${T.g.plus[x]}`).join("، ")}`] : [],
     left(T) { if (["choose", "draw"].includes(T.g.phase) && !P(T, this.who(T))?.on) this.time(T); },
     view(T, id) { const g = T.g, me = this.who(T), mine = id === me, name = nm(T, me), lap = `الرسمة ${g.k + 1} من ${g.n}`, blanks = g.word?.replace(/\S/g, "_ ").trim();
       if (g.phase === "choose") return mine ? { lead: lap, h: "وش بترسم؟", opts: { a: "pick", list: g.three.map(w => [w, w]) } } : { center: true, lead: lap, h: `${name} يختار كلمة`, wait: [name] };
-      if (g.phase === "draw") { if (mine) return { slim: true, lead: T.local ? `${name} يرسم. وش هالرسمة؟` : `ارسم: ${g.word}`, peek: T.local ? g.word : null, pad: "draw", opts: T.local ? { a: "who", list: [...names(T, g.ps.filter(x => x !== me)), ["-", "محد عرفها"]], title: "مين عرفها أول؟" } : null, say: g.tries, clues: g.got.length ? [`عرفوها: ${g.got.map(x => nm(T, x)).join("، ")}`] : [] };
-        const ok = g.got.includes(id); return { slim: true, lead: ok ? `عرفتها: ${g.word}` : `${name} يرسم، ${g.word.replace(/\s/g, "").length} حروف`, pad: "see", inp: ok ? null : { a: "say", ph: "وش هالرسمة؟" }, say: g.tries, clues: g.got.length ? [`عرفوها: ${g.got.map(x => nm(T, x)).join("، ")}`] : [] }; }
-      return { lead: name, h: g.word, text: g.got.length ? `عرفها ${g.got.map(x => nm(T, x)).join(" و")}` : "محد عرفها!", pad: "see", list: rows(T), next: g.k + 1 >= g.n ? "النتيجة" : "الرسمة الجاية" }; } },
+      if (g.phase === "draw") { if (mine) return { slim: true, lead: T.local ? `${name} يرسم. وش هالرسمة؟` : `ارسم: ${g.word}`, peek: T.local ? g.word : null, pad: "draw", opts: T.local ? { a: "who", list: names(T, g.ps.filter(x => x !== me && !g.got.includes(x))), title: g.got.length ? "ومين بعده؟" : "مين عرفها أول؟" } : null, btns: T.local ? [["done", g.got.length ? "خلاص، الباقي ما عرفوها" : "محد عرفها"]] : [], say: T.local ? null : g.tries, clues: this.said(T) };
+        const ok = g.got.includes(id); return { slim: true, lead: ok ? `عرفتها: ${g.word}` : `${name} يرسم، ${g.word.replace(/\s/g, "").length} حروف`, pad: "see", inp: ok ? null : { a: "say", ph: "وش هالرسمة؟" }, say: g.tries, clues: this.said(T) }; }
+      return { lead: name, h: g.word, text: g.got.length ? `عرفها ${g.got.map(x => nm(T, x)).join("، ثم ")}` : "محد عرفها!", pad: "see", list: g.ps.slice().sort((a, b) => g.raw[b] - g.raw[a]).map(p => [nm(T, p), `${pts(g.raw[p])}${g.plus[p] ? ` (+${g.plus[p]})` : ""}`, !!g.plus[p]]), next: g.k + 1 >= g.n ? "النتيجة" : "الرسمة الجاية" }; } },
 };
 export const badCount = n => n >= 10 ? 3 : n >= 7 ? 2 : 1;
 const ROLE_DO = { bad: "اختر كل ليلة واحد يطلع، ولا تخليهم يشكون فيك.", doc: "احمِ كل ليلة لاعب واحد. تقدر تحمي نفسك، بس مو نفس الشخص ليلتين ورا بعض.", det: "اكشف كل ليلة لاعب واحد: معكم ولا عليكم؟", civ: "ما عندك قدرة، بس عندك صوت. راقب وناقش." };
-// Two answers whose shares are apart enough to be fair, closer as gap falls.
-export function pair(Q, gap) {
-  const all = Q.a.filter(a => a[2] >= 1);
-  for (let t = 0; t < 80; t++) { const [a, b] = mix(all); if (!a || !b) break; const r = Math.max(a[2], b[2]) / Math.min(a[2], b[2]); if (r >= gap && r < gap * 4) return [a, b]; }
-  return mix([Q.a.reduce((x, y) => y[2] > x[2] ? y : x), Q.a.reduce((x, y) => y[2] < x[2] ? y : x)]);
+const IN_ASK = "هذي مكتوبة في السؤال، جيب غيرها";
+// The same words, near enough: with or without «ال», one letter off when the word is long.
+const same = (a, b) => { const f = s => norm(s).replace(/^ال(?=..)/, ""), x = f(a), y = f(b); return x === y || (x.length > 4 && y.length > 4 && lev(x, y, 1) <= 1); };
+// ---------- «مين الأشهر؟»: a well-known answer against a clearly lesser one, from the checked list in duels.js ----------
+let DUELS = null;
+export const loadDuels = async () => { DUELS ||= (await import("./duels.js")).DUELS; };
+export const FAME_TEXT = "لو خيّرنا 100 شخص بينهم، هذا تقديرنا.";
+// Of a hundred people who choose between the two: always 100 together, never a tie, never a certainty.
+export function split(a, b) { const r = Math.sqrt(Math.max(a, b) / Math.min(a, b)), top = Math.max(58, Math.min(92, Math.round(100 * r / (1 + r)))); return a >= b ? [top, 100 - top] : [100 - top, top]; }
+export function duel(theme, seen) {
+  const all = DUELS[theme]; let l = all.filter(d => !seen.includes(d[0])); if (!l.length) { seen.length = 0; l = all; }
+  const [q, big, small] = any(l); seen.push(q); const two = mix([any(big), any(small)]), p = split(two[0][1], two[1][1]);
+  return { q, pair: two.map((x, i) => [x[0], p[i]]) };
 }
+// n pictures, and no work twice in a row while others are left.
+export function spreadPics(all, n) { const l = mix(all), out = []; while (l.length && out.length < n) { const i = l.findIndex(p => p.name !== out.at(-1)?.name); out.push(...l.splice(Math.max(0, i), 1)); } return out; }
 export let PICS = [];
 export const setPics = l => { PICS = l; };
 export const PIC_ASK = { anime: "وش هالأنمي؟", series: "وش هالمسلسل؟", movies: "وش هالفيلم؟", games: "وش هاللعبة؟", nature: "وش هالحيوان؟", places: "وين هالمكان؟" };

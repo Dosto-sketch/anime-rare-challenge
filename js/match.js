@@ -230,3 +230,8 @@ export function syncScore(Q, texts) {
   const all = keys.length > 1 && keys[0] && keys.every(k => k === keys[0]);
   return { all, pts: all ? SYNC_PTS : 0, keys };
 }
+
+// Is this answer written in the question itself («كيتيل» for a character of Ketil's farm)? Then it is never shown as a choice, and typing it doesn't count.
+// A number or a small word the question doesn't have («ريزدنت إيفل 4») makes it an answer of its own.
+const parts = s => s.replace(/[()\[\]]/g, " ").split(/[\s،,«»"'\-:/]+/).map(w => norm(w).replace(/^(?:وال|بال|لل|ال)(?=..)/, "")).filter(Boolean);
+export function inAsk(q, a) { const Q = parts(q), A = parts(a.replace(/\s*[(\[][^\d)\]]*[)\]]/g, "")); return A.some(w => w.length > 2) && A.every(w => Q.includes(w)); }

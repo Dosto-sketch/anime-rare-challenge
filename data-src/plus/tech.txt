@@ -81,3 +81,8 @@
 شاشة;كرسي قيمنق=Gaming chair/كرسي;كيبورد;ماوس;سماعة;إضاءة RGB=RGB lights/إضاءة/ليد;بي سي=Gaming PC/كمبيوتر;بلايستيشن=PlayStation/سوني;مايك;طاولة=Desk/مكتب;يد تحكم;كاميرا ويب;مكيف=AC;ستاند سماعات=Headset stand;مجسمات=Figures/فيقرز;بوسترات=Posters;ثلاجة صغيرة=Mini fridge;مشروب طاقة=Energy drink
 ? شيئًا ينشبك بالشاحن كل يوم
 الجوال=Phone;السماعات=Earbuds/ايربودز;اللابتوب=Laptop;الساعة=Smartwatch charging;الآيباد=Tablet/ايباد;يد البلايستيشن=PS controller/يد السوني;باور بانك=Power bank;سيارة كهربائية=Electric car/السيارة;السويتش=Switch console;فرشاة أسنان كهربائية=Electric toothbrush;مكينة الحلاقة=Shaver;سبيكر بلوتوث=Bluetooth speaker;سكوتر=Electric scooter/سكوتر كهربائي;المكنسة=Cordless vacuum
+// the 26 December round: more to auction and to name
+? تطبيقًا يجي جاهز في الجوال
+الكاميرا=Camera; الساعة=Clock/المنبه; الآلة الحاسبة=Calculator/حاسبة; الملاحظات=Notes; الصور=Photos/الاستديو/المعرض; الرسائل=Messages; الهاتف=Phone/الاتصال; التقويم=Calendar; الإعدادات=Settings; الطقس=Weather; الخرائط=Maps; المتصفح=Browser/سفاري/كروم; الإيميل=Mail/البريد; المتجر=App Store/ابستور/بلاي ستور; الصحة=Health; المحفظة=Wallet; الملفات=Files; البوصلة=Compass; المسجل=Voice Memos/مسجل الصوت; جهات الاتصال=Contacts/الاسماء; سيري=Siri; الموسيقى=Music
+? صوتًا أو تنبيهًا يطلع من جوالك أو جهازك
+المنبه=Alarm; رنة الاتصال=Ringtone/الرنة/اتصال; إشعار الواتساب=WhatsApp/واتساب/واتس; رسالة=Text Message/رسايل; شحن ضعيف=Low Battery/البطارية; توصيل الشاحن=Charging/الشاحن; قفل الشاشة=Lock; صوت الكاميرا=Camera Shutter/التصوير/الكاميرا; الأذان=Adhan/اذان; إشعار سناب=Snapchat/سناب; لوحة المفاتيح=Keyboard/الكيبورد; مؤقت=Timer/التايمر; الاهتزاز=Vibration/هزاز; رسالة البنك=Bank SMS/البنك; إيميل جديد=Email/ايميل; خطأ الويندوز=Windows Error; تشغيل الويندوز=Windows Startup

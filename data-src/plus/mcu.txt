@@ -42,3 +42,6 @@
 ريد سكل;باكي;كروس بونز;بيرس;زولا;سترَكر=Baron Strucker/ستركر;سيتويل=Jasper Sitwell;سكارليت ويتش;كويك سيلفر
 ? شخصًا ساعد سبايدر مان أو علّمه
 آيرون مان;نيد;إم جي;دكتور سترينج;هابي;العمة ماي;سبايدر مان توبي;سبايدر مان أندرو;كابتن أمريكا;نيك فيوري;مات مردوك (ديرديفل)
+// the 26 December round: more to auction and to name
+? شخصية لها قوى تخليها أقوى من البشر العاديين في مارفل
+هالك=Hulk; ثور=Thor; سبايدر مان=Spider-Man; كابتن أمريكا=Captain America; كابتن مارفل=Captain Marvel; فيجن=Vision; واندا=Scarlet Witch; ثانوس=Thanos; وولفرين=Wolverine; ديدبول=Deadpool; لوكي=Loki; كويك سيلفر=Quicksilver; هيلا=Hela; غروت=Groot; شي هالك=She-Hulk; فينوم=Venom; دراكس=Drax; وينتر سولدجر=Winter Soldier; فالكيري=Valkyrie; غامورا=Gamora; إيكاريس=Ikaris; ميس مارفل=Ms. Marvel; مون نايت=Moon Knight

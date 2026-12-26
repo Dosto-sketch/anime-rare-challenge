@@ -1,60 +1,81 @@
-@7
-@8
+// Half of it is the two films everybody saw, half is «you are Kevin»: things anyone can answer.
+? شخصية من الجزأين الأول والثاني
+كيفن;هاري;مارف;باز;كيت (أم كيفن);بيتر (أبو كيفن);سيدة الحمام;العجوز مارلي;العم فرانك;فولر;موظف الاستقبال (هيكتور);مستر دنكن;غاس (ملك البولكا);سيدريك (عامل الفندق);العمة ليزلي;ميغان;ليني;جيف;دونالد ترامب=Donald Trump/ترامب/ترمب
+? مقلبًا نصبه كيفن للحرامية في الجزء الأول
+علب الطلاء المتأرجحة;المكواة;موقد اللحام;السيارات الصغيرة;مقبض الباب الساخن;الدرج الجليدي;زينة الكريسماس;الريش;القطران والمسامير;العنكبوت (الترانتولا);الحبل المقصوص=Cut rope/الحبل/قص الحبل;مسدس الخرز=BB gun/المسدس/البندقية
+? مقلبًا نصبه كيفن للحرامية في نيويورك
+الطوب;الكهرباء;المرحاض المتفجر;الدباسة;السلم;الأنابيب;موقد اللحام;كيس الأسمنت=Bag of cement/الاسمنت/اسمنت;الرفوف الطايحة=Falling shelves/الرفوف/الدهان;الحبل المحروق=Burning rope/الحبل/الكيروسين;الصابون على الأرض=Slippery soap/الصابون;الثقب في الأرضية=Hole in the floor/الحفرة/الثقب
+? شخصًا كان المفروض يسافر معهم باريس
+كيفن;باز;كيت (أم كيفن);بيتر (أبو كيفن);العم فرانك;العمة ليزلي;فولر;ميغان;ليني;جيف;تريسي=Tracy;هيذر=Heather/هيذر;رود=Rod/رود;سوندرا=Sondra/سوندرا;بروك=Brooke/بروك
+? مكانًا تشوفه في الفيلمين
+البيت;نيويورك;المطار;فندق بلازا;الكنيسة;سنترال بارك;محل ألعاب دنكن;باريس;شيكاغو;ميامي (فلوريدا);السوبرماركت=Supermarket/البقالة/سوبرماركت;بيت الشجرة=Treehouse/بيت الشجره;القبو=The basement/البدروم/السرداب;قاعة كارنيغي;مركز الشرطة=Police station/الشرطة;بيت العم=Uncle's townhouse/بيت عمه
+? سببًا خلّى العايلة تنسى كيفن
+كان نايم فوق=He was upstairs in the attic/نايم/العلية;الكهرباء انقطعت=The power went out/الكهربا/انطفت الكهرباء;المنبه ما دق=The alarm didn't go off/المنبه/تأخروا في النوم;كانوا مستعجلين=They were in a hurry/مستعجلين/العجلة;عدوا ولد الجيران بداله=They counted the neighbour's boy/ولد الجيران/غلطوا في العد;العدد كبير=Too many people/زحمة/كثيرين;تهاوش معهم ليلتها=The fight the night before/الهوشة/زعلوا منه;تذكرته انرمت بالغلط=His ticket was thrown away/التذكرة/انرمت تذكرته
 ? شيئًا سواه كيفن لما صار البيت له وحده
-نط على السرير=Jumped on the bed/ينط على السرير;أكل آيسكريم=Ate ice cream/الايسكريم;شاف فيلم عصابات=Watched a gangster movie/فيلم/شاف أفلام;تزلج على الدرج=Sledded down the stairs/التزلج/الدرج;حط أفترشيف وصرخ=Used aftershave and screamed/الافترشيف/الحلاقة;فتش أغراض أخوه باز=Went through Buzz's stuff/أغراض باز;راح البقالة=Went shopping/تسوق/السوبرماركت;غسل الملابس=Did the laundry/الغسيل;طلب بيتزا=Ordered pizza/بيتزا;زيّن شجرة=Decorated a tree/الشجرة;رمى بالمسدس=Shot the BB gun/مسدس الخرز
-? إصابة أو موقفًا صار لهاري في بيت كيفن (الجزء الأول)
-احترق شعر رأسه=Blowtorch on his head/راسه احترق/النار;انحرقت يده من مقبض الباب=Burned his hand on the doorknob/مقبض الباب/يده;لصق الريش فيه=Got covered in feathers/الريش;طاح من الدرج المثلج=Slipped on the icy stairs/الدرج/الثلج;ضربته علبة الدهان=Hit by a paint can/الدهان/البوية;انصاب بمسدس الخرز=Shot by the BB gun/مسدس الخرز;تزحلق بالسيارات الصغيرة=Slipped on toy cars/السيارات;ضربه مارف بالعتلة=Marv hit him with a crowbar/العتلة/ضربه مارف;انضرب بمجرفة الجار=Hit by the neighbor's shovel/المجرفة
-? إصابة أو موقفًا صار لمارف في بيت كيفن (الجزء الأول)
-مكواة على وجهه=Iron on the face/المكواة;داس المسمار=Stepped on a nail/المسمار;العنكبوت على وجهه=Tarantula on his face/العنكبوت;داس كرات الزينة الزجاجية=Stepped on glass ornaments/الزجاج/كرات الزينة;لصقت جزمته بالقطران=Lost his shoes in the tar/القطران/الجزمة;انصاب بمسدس الخرز في وجهه=BB gun shot to the face/مسدس الخرز;ضربته علبة الدهان=Paint can to the face/الدهان/البوية;طاح من الدرج المثلج=Slipped down the basement stairs/الثلج/الدرج;تزحلق بالسيارات الصغيرة=Toy cars on the floor/السيارات;انضرب بمجرفة الجار=Knocked out with the shovel/المجرفة
-? سببًا خلّى أهل كيفن ينسونه
-الكهرباء انقطعت والمنبه ما اشتغل=The power went out and the alarms failed/انقطاع الكهرباء/المنبه/الساعة;انعد ولد الجيران بداله=The neighbor boy was counted instead/ولد الجيران/العد غلط;كان نايم في العلية=He slept in the attic/العلية/السقيفة;الاستعجال على الطيارة=They were late for the flight/مستعجلين/التأخير;زحمة العائلة=Too many people/كثرة الناس/الزحمة;تذكرته انرمت مع المناديل=His ticket was thrown away/التذكرة;ركبوا في سيارتين=They split into two vans/السيارات;الشجار ليلة السفر=The fight the night before/الهوشة/الشجار
-? شيئًا كان يخوّف كيفن
-الجار العجوز مارلي=Old Man Marley/مارلي/الجار;الفرن في القبو=The basement furnace/الفرن/القبو;اللصوص=The burglars/الحرامية/هاري ومارف;إنه ينام وحده=Sleeping alone/الوحدة/وحده;عنكبوت باز=Buzz's tarantula/العنكبوت;النوم مع فولر=Sharing a bed with Fuller/فولر;الظلام=The dark/الظلمة;سيدة الحمام=The Pigeon Lady/امرأة الحمام
-? حيلة خلّى فيها كيفن الناس يحسبون البيت فيه أحد
-مجسمات ترقص ورا الستارة=Moving cutouts at the window/المجسمات/الدمى/المانيكان;فيلم العصابات بصوت عالي=The gangster movie/الفيلم/صوت الفيلم;ألعاب نارية في القدر=Firecrackers in a pot/الالعاب النارية/الطراطيع;جوردان على القطار=The Michael Jordan cutout on a train/مايكل جوردان/القطار;الأنوار والموسيقى=Lights and music/الانوار/الموسيقى;قال للناس أهله موجودين=Told people his parents were there/كذب/أمي في السيارة;جهاز التسجيل=The tape recorder/المسجل/التسجيل
-? أخًا أو أختًا أو ابن عم لكيفن
-باز=Buzz;فولر=Fuller;ميغان=Megan;ليني=Linnie;جيف=Jeff;تريسي=Tracy;هيذر=Heather;رود=Rod;سوندرا=Sondra;بروك=Brooke;ستيفان=Steffan
-? مكانًا راح له كيفن في نيويورك
-فندق بلازا=Plaza Hotel/الفندق/بلازا;سنترال بارك=Central Park/الحديقة;محل ألعاب دنكان=Duncan's Toy Chest/محل الالعاب/دنكان;شجرة روكفلر=Rockefeller Center/روكفلر/الشجرة;برجي التجارة=World Trade Center/البرجين;بيت عمه الخالي=Uncle Rob's house/بيت عمه;قاعة كارنيغي=Carnegie Hall/كارنيجي;الحي الصيني=Chinatown;تمثال الحرية=Statue of Liberty view (Battery Park)/باتري بارك;راديو سيتي=Radio City Music Hall;مستشفى الأطفال=The children's hospital/المستشفى
-? غرضًا كان مع كيفن في نيويورك
-بطاقة ائتمان أبوه=His dad's credit card/البطاقة/الفيزا;المسجل توك بوي=Talkboy/التوك بوي/المسجل/جهاز التسجيل;شنطة أبوه=His dad's bag/الشنطة;الكاميرا=Camera/كاميرا;فلوس أبوه=His dad's cash/الفلوس/كاش;دفتر العناوين=Address book/الدفتر;خريطة نيويورك=Map of New York/الخريطة;الطاقية والجاكيت=Hat and coat/الطاقية;الألعاب النارية=Fireworks/طراطيع
-? شخصًا قابله كيفن برا عائلته (بالجزأين الأول والثاني)
-هاري=Harry;مارف=Marv;الجار العجوز مارلي;سيدة الحمام;السيد دنكان=Mr. Duncan/دنكان/صاحب محل الالعاب;بابا نويل=Santa Claus (the actor)/سانتا;كونسيرج الفندق=Mr. Hector the concierge/موظف الفندق/الكونسيرج;حامل الشنط سيدريك=Cedric the bellman/سيدريك;موصل البيتزا=The pizza delivery boy/راعي البيتزا;كاشيرة السوبرماركت=The checkout girl/الكاشيرة;دونالد ترمب=Donald Trump/ترمب;ولد الجيران ميتش=Mitch Murphy/ميتش
-? سببًا وصّل كيفن لنيويورك بالغلط
-لحق رجال لابس زي أبوه=Followed a man in the same coat/معطف أبوه/الرجال الغلط;كان يبدل بطاريات المسجل=Was changing the Talkboy batteries/البطاريات;طاحت التذاكر واختلطت=The boarding passes got mixed up/التذاكر/البطاقات اختلطت;الاستعجال في المطار=Rushing in the airport/الزحمة/مستعجلين;الموظفة دخلته الطيارة=The gate agent let him board/الموظفة;المنبه ما اشتغل=The alarm clock was unplugged/المنبه
+نط على السرير=Jumped on the bed/النط على السرير;أكل آيسكريم=Ate ice cream/ايسكريم/حلا;تزلج من الدرج=Sledded down the stairs/التزلج/الدرج;شاف فيلم عصابات=Watched a gangster film/شاف فيلم/التلفزيون;طلب بيتزا=Ordered a pizza/البيتزا;فتش غرفة باز=Went through Buzz's room/غرفة باز;حط عطر وصرخ=Aftershave scream/العطر/الصرخة/الكولونيا;تسوق من البقالة=Went shopping/التسوق/البقالة;غسل ملابسه=Did the laundry/الغسيل/غسيل;زيّن الشجرة=Decorated the tree/الشجرة;لعب بالبندقية=Shot the BB gun/البندقية;ركض وصرخ=Ran around screaming/يركض
+? أكلة أو شربة أكلها كيفن
+البيتزا;المكرونة بالجبن;آيس كريم=Ice cream/ايسكريم/الايس كريم;الحليب;شيبس=Crisps/بطاطس/الشيبس;كيك=Cake/الكيك/الحلى;شوكولاتة=Chocolate/شوكولاته;بيبسي=Pepsi/كولا/كوكاكولا;فشار=Popcorn/الفشار;مارشميلو=Marshmallow/المارشميلو
+? أحدًا ساعد كيفن
+العجوز مارلي;سيدة الحمام;مستر دنكن;سانتا المزيف=The Santa actor/سانتا/بابا نويل;كيت (أم كيفن);موظف الاستقبال (هيكتور);الشرطة=The police/شرطة;سيدريك (عامل الفندق)
 ? شيئًا سوته أم كيفن عشان ترجع له
-ركبت مع فرقة البولكا=Rode with the polka band/الفرقة الموسيقية/فان الفرقة;اتصلت بالشرطة=Called the police/الشرطة;عرضت مجوهراتها وفلوسها=Offered her jewelry and cash/الذهب/الساعة/باعت ذهبها;بدلت طيارات كثيرة=Took several flights/الطيارة/سافرت;انتظرت في المطار=Waited at the airport/المطار;اتصلت على الجيران=Called the neighbors/الجيران;راحت دالاس وسكرانتون=Went through Dallas and Scranton/سكرانتون/دالاس;دورته في نيويورك=Searched for him in New York/دورته في الشوارع
-? غرضًا من البيت استخدمه كيفن في فخ
-علبة دهان=Paint can/الدهان/البوية;مكواة=Iron/المكواة;سيارات صغيرة=Toy cars/السيارات/سيارات لعبة;كرات زينة زجاجية=Glass ornaments/الزجاج/كرات الزينة;مسمار=Nail/المسمار/مسامير;ريش=Feathers/الريش/مخدة;صمغ=Glue/الصمغ/الغراء;موية مجمدة=Water (ice)/الماء/الثلج;موقد لهب=Blowtorch/اللهب/النار;حبل=Rope/الحبال;قطران=Tar/القطران;مروحة=Fan/المروحة;مقبض باب ساخن=Hot doorknob/المقبض;شمع بلاستيك لاصق=Plastic wrap/النايلون/البلاستيك
-? شيئًا موجودًا عند باز (أخو كيفن)
-العنكبوت التارانتولا=The tarantula/العنكبوت;مسدس الخرز=BB gun/المسدس;صورة حبيبته=His girlfriend's photo/حبيبته;فلوس مخبية=Hidden savings/الفلوس/الحصالة;الألعاب النارية=Firecrackers/الطراطيع;حلاوة وأكل=Junk food/الأكل/الحلاوة;بطاقات بيسبول=Baseball cards/البطاقات;رف أغراض طاح=The shelf that collapsed/الرف
-? فيلمًا من سلسلة «وحيد في المنزل»
-الجزء الأول (1990)=Home Alone/الأول;الجزء الثاني (نيويورك)=Home Alone 2: Lost in New York/الثاني/نيويورك;الجزء الثالث=Home Alone 3/الثالث;الجزء الرابع=Home Alone 4: Taking Back the House/الرابع;الجزء الخامس=Home Alone: The Holiday Heist/الخامس;الجزء السادس=Home Sweet Home Alone/السادس
-? معلومة تعرفها عن اللصوص هاري ومارف
-اسم عصابتهم «اللصوص المبللون»=The Wet Bandits/وت بانديتس;يتركون الموية مفتوحة=They leave the water running/الموية/الماء;هاري سنه ذهب=Harry's gold tooth/السن الذهبي;هاري تنكر بلبس شرطي=Harry dressed as a cop/الشرطي/شرطي;عندهم فان سباكة=Their plumbing van/الفان/السباكة;يسرقون بيوت الناس المسافرين=They rob empty houses/يسرقون البيوت;انسجنوا وهربوا=They escaped prison/السجن/هربوا;صار اسمهم «اللصوص اللاصقون»=The Sticky Bandits/ستيكي بانديتس;أغبياء=They are clumsy/غبيين
-? مشهدًا مشهورًا من «وحيد في المنزل»
-كيفن يصرخ ويدينه على وجهه=Kevin screaming with hands on his face/الصرخة/الافترشيف;علبة الدهان على الدرج=The paint cans on the stairs/الدهان;المكواة تطيح على مارف=The iron falling on Marv/المكواة;عنكبوت على وجه مارف=The tarantula scene/العنكبوت;العائلة تركض في المطار=Running through the airport/المطار;الأم تتذكر وتصرخ «كيفن!»=The mom yelling "Kevin!"/الأم في الطيارة;راس هاري يحترق=Harry's head on fire/النار;اللقاء مع أمه=Kevin hugging his mom/رجعت أمه/الحضن;مارلي يضربهم بالمجرفة=Marley hitting them with a shovel/المجرفة;رمي الطوب في نيويورك=Throwing bricks in New York/الطوب
-? معلومة عن الجار العجوز مارلي
-ينظف الثلج ويرش الملح=He salts the sidewalk/الملح/الثلج;الأولاد يقولون إنه قاتل=The kids say he is a killer/قاتل;معه مجرفة=He carries a shovel/المجرفة;يده مجروحة=His bandaged hand/يده;زعلان مع ولده=He is estranged from his son/ولده;عنده حفيدة=His granddaughter/حفيدته;أنقذ كيفن من اللصوص=He saved Kevin/أنقذ كيفن
-? معلومة عن سيدة الحمام
-عندها حمام كثير=Covered in pigeons/الحمام;تعيش في سنترال بارك=Lives in Central Park/الحديقة;أنقذت كيفن=She saved Kevin/ساعدت كيفن;انكسر قلبها زمان=Her heart was broken/قلبها/الحب;أخذت كيفن لقاعة كارنيغي=Took Kevin to Carnegie Hall/كارنيغي/الموسيقى;رمت أكل الطيور على اللصوص=Threw birdseed at the burglars/الحب/أكل الطيور;أعطاها كيفن حمامة هدية=Kevin gave her a turtle dove/الهدية/الحمامة
-? شيئًا صار ليلة السفر في بداية الفيلم الأول
-كيفن ما لقى بيتزا الجبن=No cheese pizza for Kevin/البيتزا;تهاوش مع باز=Fight with Buzz/الهوشة مع باز;انكب الحليب والبيبسي=The milk and soda spilled/انسكب الحليب/الحليب;أرسلوه ينام في العلية=Sent to the attic/العلية/السقيفة;تمنى عائلته تختفي=Wished his family would disappear/الأمنية;شرطي مزيف في البيت=The fake cop/هاري/الشرطي;عمه سبه=Uncle Frank called him a jerk/العم فرانك;الكل يجهز الشنط=Everyone packing/الشنط
-? مكانًا داخل بيت كيفن أو حوله
-العلية=The attic/السقيفة;القبو=The basement;المطبخ=The kitchen;الدرج=The staircase/السلالم;غرفة باز=Buzz's room;بيت الشجرة=The treehouse/الشجرة;الصالة=The living room;غرفة أمه وأبوه=The parents' bedroom/غرفة النوم;الحديقة=The yard/الحوش;الحمام=The bathroom
-? شيئًا ضرب هاري أو مارف في فخاخ الجزء الثاني
-الطوب=Bricks/طوب/طوبة;صعقة كهرباء=Electric shock/الكهرباء/كهرباء;ماسورة حديد=The steel pipe/الماسورة;كيس أسمنت=Bag of cement/الاسمنت/الجبس;رف الدهان=The paint shelf/الدهان/البوية;نار في الراس=Fire on the head/النار/الحمام والكاز;صندوق الأدوات=The tool chest/صندوق العدة;مسدس الدبابيس=The staple gun/الدباسة;الفتحة في الأرض=The hole in the floor/الحفرة
-? شيئًا كانوا اللصوص يسرقونه أو يبون يسرقونه
-الفلوس=Cash/كاش;الذهب والمجوهرات=Jewelry/الذهب/المجوهرات;التلفزيون=TVs/تلفزيون;المسجل والستيريو=Stereos/الستيريو;فلوس محل الألعاب=The toy store money/فلوس الأطفال/محل الالعاب;الألعاب=Toys/ألعاب;التحف والفضة=Silverware/التحف
-? لعبة أو جهازًا استخدمه كيفن
-التوك بوي (المسجل)=Talkboy recorder/المسجل;مسدس الخرز;سيارات ماتشبوكس=Micro Machines/السيارات/سيارات لعبة;الزلاجة=Sled/السلد/المزلاج;جهاز الفيديو=VCR/الفيديو/التلفزيون;القطار اللعبة=Toy train/القطار;الألعاب النارية;السهام (الدارت)=Darts/الدارت;ريموت كنترول=Remote control/الريموت
-? شخصية من الجزء الثالث (بدون كيفن)
-أليكس (الولد)=Alex Pruitt/الولد;أليس=Alice Ribbons;بوبريه=Petr Beaupre;جيرنيغان=Burton Jernigan;أونغر=Earl Unger;السيدة هيس=Mrs. Hess/الجارة;الببغاء=The parrot/ببغاء;أخته مولي=Molly Pruitt
-? شيئًا سواه كيفن يدل إنه صار مسؤول
-نظف البيت=Cleaned the house/التنظيف;غسل ملابسه=Washed his clothes/الغسيل;تسوق بالكوبونات=Shopped with coupons/التسوق/السوبرماركت;حط خطة يحمي البيت=Planned the house's defense/الخطة/حمى البيت;واجه خوفه من القبو=Faced his basement fear/القبو;طبخ عشاه=Made his own dinner/العشاء/طبخ;اتصل بالشرطة=Called the police/الشرطة;نصح الجار يصالح ولده=Told Marley to call his son/نصح مارلي
-? وسيلة نقل ظهرت في الفيلمين الأول والثاني
-الطيارة=Airplane/طائرة;فان اللصوص=The burglars' van/الفان;فان فرقة البولكا=The polka band's van/شاحنة الفرقة;تاكسي نيويورك=New York taxi/التاكسي;الليموزين=Limousine/ليموزين;سيارات المطار=Airport shuttle vans/الباص/فان المطار;الزلاجة على الدرج=The sled/الزلاجة;سيارة الشرطة=Police car/الشرطة;عربة الخيل=Horse carriage/الخيل
-? وحدة من جمل كيفن أو كلام مشهور في الفيلم
-خلّ الباقي لك يا حيوان=Keep the change, ya filthy animal/خل الباقي لك/الباقي لك;كيفن!=Kevin!/كيفن;خليت عائلتي تختفي=I made my family disappear/عائلتي اختفت;هذا بيتي ولازم أدافع عنه=This is my house, I have to defend it/بيتي/ادافع عن بيتي;أنا مو خايف=I'm not afraid anymore/ما عاد أخاف;استسلمتوا ولا تبون زيادة؟=You guys give up, or are you thirsty for more?/تبون زيادة;عيد ميلاد سعيد يا حيوان=Merry Christmas, ya filthy animal/ميري كريسماس;باز! حبيبتك... يا ساتر=Buzz, your girlfriend... woof!/حبيبة باز
-? سببًا خلّى اللصوص يفشلون
-فخاخ كيفن=Kevin's traps/الفخاخ;غباءهم=They are not smart/أغبياء/الغباء;يتهاوشون مع بعض=They bicker/الهوشة;استهانوا بطفل=They underestimated a kid/استهانوا بكيفن;الموية المفتوحة كشفتهم=The running water exposed them/الموية;الجار ساعد كيفن=The neighbor helped/مارلي;الشرطة وصلت=The police arrived/الشرطة;عنادهم ورجوعهم للبيت=They kept coming back/العناد
+ركبت سيارة مع فرقة موسيقية=Rode with the polka band/الفرقة/مع فرقة/الباص;اتصلت على الشرطة=Called the police/الشرطة/اتصلت;باعت مجوهراتها=Gave away her jewellery/الذهب/المجوهرات/الحلق;طيارات كثيرة=Took flight after flight/طيارة/غيرت طيارات;ترجّت الموظفين=Begged the airport staff/ترجتهم/تهاوشت مع الموظفين;نامت في المطار=Waited at the airport/انتظرت/المطار;دفعت فلوس لوحدة عن تذكرتها=Bought a stranger's ticket/اشترت تذكرة/دفعت فلوس;دورته في الشوارع=Searched the streets/دورت عليه
+? إصابة صارت للحرامية
+احترق شعره=Burnt hair/شعره/حرق الراس;مكواة على وجهه=Iron to the face/المكواة;داس مسمار=Stepped on a nail/المسمار;داس زجاج=Stepped on glass ornaments/الزجاج;علبة دهان في وجهه=Paint can to the face/علبة الطلاء/الدهان;طوبة على راسه=Brick to the head/الطوب/طوبة;انحرقت يده=Burnt hand/يده/حرق اليد;طاح من الدرج=Fell down the stairs/الدرج/تزحلق;انصعق كهرباء=Electrocuted/الكهرباء/صعقة;لصق فيه الريش=Covered in feathers/الريش;ضلع مكسور=Cracked ribs/كسر
+? غرضًا كان مع كيفن في نيويورك
+جهاز التسجيل (توك بوي);بطاقة أبوه الائتمانية;كاميرا=Camera/الكاميرا;شنطة أبوه=His dad's bag/الشنطة/شنطة;فلوس كاش=Cash/فلوس/كاش;نظارة شمسية=Sunglasses/النظارة;خريطة=Map/الخريطة;حمامتا السلام;ألعاب نارية=Fireworks/الطراطيع/طراطيع
+? شيئًا سواه كيفن في فندق نيويورك
+طلب خدمة الغرف=Ordered room service/خدمة الغرف/طلب اكل;سبح في المسبح=Swam in the pool/المسبح/السباحة;دفع ببطاقة أبوه=Paid with dad's card/البطاقة/بطاقة ابوه;خدع الموظفين=Fooled the staff/كذب على الموظفين;ركب ليموزين=Rode in a limousine/ليموزين/الليموزين;أكل آيسكريم;شاف تلفزيون=Watched TV/التلفزيون;انحاش منهم=Ran away from them/هرب;شغّل فيلم العصابات=Played the gangster film/فيلم العصابات
+? شيئًا خوّف كيفن في البيت
+العجوز مارلي;الفرن في القبو=The furnace/الفرن/الدفاية;العنكبوت (الترانتولا);الحرامية=The burglars/اللصوص/هاري ومارف;القبو المظلم=The dark basement/القبو/السرداب;النوم مع فولر=Sleeping next to Fuller/فولر;صوت الباب=Noises at the door/الاصوات/الباب;يجلس لحاله=Being alone/الوحدة/لحاله
+? فيلمًا عائليًا يشتهر أيام الكريسماس
+وحيد في المنزل=Home Alone/هوم الون;القطار القطبي=The Polar Express/بولار اكسبريس;ذا غرينش=The Grinch/الغرينش/قرينش;إلف=Elf/ايلف;كابوس قبل الكريسماس=The Nightmare Before Christmas/كابوس ما قبل الكريسماس;ترنيمة الكريسماس=A Christmas Carol/سكروج;فروزن=Frozen/ملكة الثلج;هاري بوتر=Harry Potter;كلاوس=Klaus/كلوس;غريملينز=Gremlins/قريملنز;داي هارد=Die Hard;ذا هوليداي=The Holiday
+? فيلمًا بطله طفل
+وحيد في المنزل;هاري بوتر;تشارلي ومصنع الشوكولاتة=Charlie and the Chocolate Factory/تشارلي/مصنع الشوكولاته;كراتيه كيد=The Karate Kid/الكاراتيه كيد;ماتيلدا=Matilda;إي تي=E.T./اي تي;بيبيز داي أوت=Baby's Day Out/بيبي/يوم خروج الطفل;نارنيا=Narnia/سجلات نارنيا;جومانجي=Jumanji/جومانجى;ستيوارت ليتل=Stuart Little/ستيوارت;سباي كيدز=Spy Kids/اطفال جواسيس;الحاسة السادسة=The Sixth Sense;بيرسي جاكسون=Percy Jackson;ريتشي ريتش=Richie Rich/الولد الغني
+? أول شي تسويه لو أهلك سافروا ونسوك
+أنام=Sleep/نوم/النوم;أعزم ربعي=Invite friends/اصحابي/اعزم اصحابي;أطلب أكل=Order food/مطعم/اطلب;ألعب بلايستيشن=Play games/العب/سوني/قيمز;أتصل عليهم=Call them/اتصل/اكلمهم;أشغّل أغاني=Play music loud/اغاني/موسيقى;أبكي=Cry/بكي;أشوف فيلم=Watch a film/فيلم/نتفلكس/مسلسل;أسكّر الأبواب=Lock the doors/اقفل الباب/الابواب;أسهر=Stay up/سهر;أروح لبيت جدتي=Go to grandma's/جدتي/بيت جدي;أستانس=Celebrate/افرح
+? شيئًا من مطبخكم ينفع فخ لحرامي
+زيت=Cooking Oil/الزيت;سكين=Knife/السكاكين;قلاية=Frying pan/مقلاة/طاوة;قدر=Pot/القدور;فلفل=Pepper/شطة/بهارات;صابون=Soap/صابون صحون;بيض=Eggs/البيض;طحين=Flour/دقيق;موية حارة=Hot water/ماء حار/ماء مغلي;صحون=Plates/زجاج/كاسات;عسل=Honey/دبس;ملعقة=Spoon/ملاعق;ثلج=Ice/الثلج;ملح=Salt
+? شيئًا من غرفة أخوك الصغير ينفع فخ
+ليقو=Lego/لوقو/الليقو;سيارات=Toy cars/سيارات صغيرة/السيارات;كور=Balls/كورة/كرات;سكوتر=Scooter/سكيت/السكوتر;مسدس نيرف=Nerf gun/نيرف/مسدس;سلايم=Slime/السلايم;قطار=Toy train/القطار;دبدوب=Teddy bear/الدباديب/دمية;شراباته=His socks/شراب/الشرابات;مسدس موية=Water gun/مسدس ماء;مكعبات=Building blocks/المكعبات;حبل=Rope/الحبل;دراجته=His bike/دراجة/سيكل
+? طريقة تخلي الحرامي يحسب البيت فيه ناس
+أشغّل الأنوار=Lights on/الانوار/النور;صوت التلفزيون=TV on/التلفزيون;سيارة قدام البيت=Car outside/سيارة/السيارة;مجسمات عند الشباك=Cardboard figures/مجسمات/دمى;أغاني عالية=Loud music/اغاني/موسيقى;صوت كلب=Dog barking/كلب/نباح;جزم عند الباب=Shoes at the door/جزم/نعال;أكلم أحد بصوت عالي=Talk loudly/اتكلم/اصارخ;أتحرك ورا الستارة=Move behind the curtain/الستارة;ريحة أكل=Smell of cooking/طبخ/اطبخ;أرد من السماعة=Answer the intercom/الانتركم/السماعة
+? شيئًا يسرقه الحرامي من البيت
+ذهب=Gold/الذهب/مجوهرات;فلوس=Money/كاش/الفلوس;لابتوب=Laptop/كمبيوتر;تلفزيون=TV/التلفزيون;جوال=Phone/الجوال;ساعات=Watches/ساعة;بلايستيشن=PlayStation/سوني;مفتاح السيارة=Car keys/السيارة/سيارة;خزنة=Safe/الخزنة;عطور=Perfume/عطر/عود;شنط=Handbags/شنطة;لوحات=Paintings/لوحة;آيباد=iPad/ايباد;سلاح=Gun/مسدس
+? مكانًا تختبي فيه من حرامي
+تحت السرير=Under the bed/السرير;الدولاب=Wardrobe/دولاب/الكبت;الحمام=Bathroom/دورة المياه;ورا الستارة=Behind the curtain/الستارة;السطح=The roof/سطح;المستودع=Storeroom/المخزن;ورا الباب=Behind the door/الباب;المطبخ=Kitchen;تحت الطاولة=Under the table/الطاولة;بيت الجيران=The neighbours' house/الجيران;الحوش=The yard/حوش;سلة الغسيل=Laundry basket/الغسيل;ورا الكنب=Behind the sofa/الكنب/الكنبة;داخل السيارة=In the car/السيارة
+? شيئًا يحمي البيت من الحرامية
+كاميرات=Cameras/الكاميرا/كاميرا;كلب=Dog/كلب حراسة;قفل=Lock/اقفال/القفل;جرس إنذار=Alarm/انذار/جهاز انذار;حارس=Guard/سكيورتي/الحارس;سور عالي=High wall/سور/جدار;باب حديد=Iron door/الباب;شبك على الدرايش=Window bars/شبك/حديد الشباك;أنوار برا=Outdoor lights/انوار/كشافات;جيران=Neighbours/الجيران;جرس بكاميرا=Video doorbell/الجرس/جرس;أسلاك شائكة=Barbed wire/اسلاك/شبوك
+? شيئًا تنساه وأنت طالع للسفر
+الشاحن=Phone Charger/شاحن;الجواز=Passport/جواز/جواز السفر;فرشاة الأسنان;الجوال=Phone/جوال;المفتاح=Keys/المفاتيح;الأدوية=Medicine/دواء/الدواء;المحفظة=Wallet/البوك;السماعات=Headphones/سماعة;العطر=Perfume/عطر;ملابس داخلية=Underwear/فنايل/سروال;التذاكر=Tickets/تذكرة;أقفّل الغاز=Turning off the gas/الغاز;مخدتي=My pillow/المخدة;أخوي الصغير=My little brother/احد اخواني/واحد من العيال;نظارة شمسية;شراب=Socks/شرابات
+? سببًا يخليك تتأخر على الطيارة
+نوم=Overslept/النوم/المنبه;زحمة=Traffic/الزحمة/الطريق;نسيت الجواز=Forgot the passport/الجواز;طابور التفتيش=Security queue/التفتيش/الطابور;أهلي بطيئين=The family is slow/اهلي/تجهيز اهلي;ضيعت البوابة=Couldn't find the gate/البوابة;السوق الحرة=Duty free/السوق;الشنط=The bags/الوزن/وزن الشنط;غلطت في الوقت=Got the time wrong/الوقت;السيارة خربت=Car broke down/السيارة/بنشر;ما لقيت موقف=No parking/موقف/المواقف
+? شيئًا تشوفه في المطار
+طيارة=Plane/طيارات;شنط=Bags/شنطة/عفش;جوازات=Passport control/الجوازات;سوق حرة=Duty free/السوق الحرة;مقاهي=Cafes/كوفي/قهوة;بوابات=Gates/بوابة;شاشة الرحلات=Departures board/الشاشة/شاشات;مسافرين=Travellers/ناس;سير العفش=Baggage belt/السير/سير;تفتيش=Security/التفتيش;مضيفات=Cabin crew/مضيفة/مضيفين;كراسي انتظار=Waiting seats/كراسي;تاكسي=Taxi/سيارات اجرة;مصلى=Prayer room/مسجد;عربيات=Trolleys/عربية/عربة;طوابير=Queues/طابور
+? شيئًا تخاف منه وأنت لحالك في البيت
+حرامي=Burglar/الحرامي/حرامية;جن=Jinn/الجن;صوت غريب=A strange noise/صوت/اصوات;الظلام=The dark/ظلام;انقطاع الكهرباء=Power cut/الكهرباء;جرس الباب=The doorbell/الجرس/احد يدق الباب;صرصور=Cockroach/حشرة/الحشرات;فأر=Mouse/فار;ظل ورا الستارة=Shadow behind the curtain/ظل/الستارة;رقم غريب يتصل=An unknown caller/اتصال غريب;باب ينفتح لحاله=A door opening by itself/الباب;المراية=The mirror/مراية;حريق=Fire/الحريق
+? عذرًا يقوله الحرامي لو انمسك في البيت
+غلطت في البيت=Wrong house/غلطان/ضيعت البيت;الباب كان مفتوح=The door was open/لقيت الباب مفتوح;أنا السباك=I'm the plumber/سباك/كهربائي;جاي أصلح المكيف=Fixing the AC/المكيف/راعي المكيفات;أدوّر قطوتي=Looking for my cat/قطوتي/القطو;صديق ولدكم=Your son's friend/صديق ولدكم/اعرف ولدكم;مندوب توصيل=Delivery driver/مندوب/توصيل;كنت أبي أشرب موية=Wanted some water/عطشان/موية;أهرب من كلب=Running from a dog/كلب;جيرانكم الجدد=New neighbour/جاركم/جار;مقلب=A prank/مزح/امزح
+? شيئًا ينقال لك لو كسرت شي في البيت
+مين سوّاها؟=Who did this?/مين/مين اللي كسرها;حسبي الله=God help me/حسبي الله عليك;رح لغرفتك=Go to your room/غرفتك;ما تنتبه أنت؟=Can't you be careful?/انتبه/ما تشوف;بعلّم أبوك=I'll tell your dad/ابوك/اعلم ابوك;هاتوا الجوال=Hand over the phone/الجوال/اسحب الجوال;فداك=Never mind/فداك/انكسر الشر;من مصروفك=Out of your allowance/مصروفك/تدفع;كم مرة قلت لك=How many times did I tell you/قلت لك;الله يهديك=May God guide you/الله يهديك
+? عقابًا يعطونك إياه أهلك
+يسحبون الجوال=Phone taken away/الجوال/سحب الجوال;ما فيه طلعة=Grounded/ممنوع الطلعة/حبس;يقطعون المصروف=No allowance/المصروف;يفصلون النت=No internet/النت/الواي فاي;يهزؤونك=A telling off/تهزيء/صراخ;النعال=The slipper/نعال/الشبشب;ينومونك بدري=Early bed/نوم بدري;تنظف البيت=Clean the house/تنظيف/شغل البيت;يسحبون البلايستيشن=No PlayStation/السوني/البلايستيشن;ما يكلمونك=Silent treatment/يزعلون;تروح لغرفتك=Go to your room/الغرفة;واجبات زيادة=More homework/مذاكرة
+? شيئًا يصير دايم في سفر العايلة
+هوشة=A fight/هواش/مضاربة;أحد يضيع=Somebody gets lost/ضياع/نضيع;شنطة تضيع=Lost bag/الشنطة;أحد يتأخر=Somebody is late/تأخير;واحد يمرض=Somebody gets ill/مرض/استفراغ;صور كثيرة=Lots of photos/تصوير/صور;نختلف على المطعم=Arguing over food/المطعم/وين ناكل;بزر يبكي=A crying kid/بكي/بزران;نسينا شي=Something forgotten/نسيان;أمي شايلة أكل=Mum packed food/اكل;الوالد يسوق بدون وقفات=Dad won't stop driving/ابوي/ما نوقف;نوم في السيارة=Sleeping in the car/نوم;نتهاوش على الشباك=Fighting for the window seat/الشباك
+? غرضًا من عدة الحرامي
+قفازات=Gloves/القفازات;قناع=Mask/القناع/لثام;كشاف=Torch/الكشاف/كشافة;عتلة=Crowbar/عتله/حديدة;كيس كبير=Big sack/كيس/شنطة;مفك=Screwdriver/المفك;حبل;سلم=A ladder/السلم/درج;سيارة=Car/فان/سيارة هروب;أسود في أسود=Black clothes/ملابس سودا/لبس اسود;مفاتيح مضروبة=Skeleton keys/مفاتيح/مفتاح;خريطة البيت=Plan of the house/خريطة;سكين=Knife;جزم خفيفة=Quiet shoes/جزمة
+? شيئًا ما يقدر يسويه طفل عمره ثمان سنين لحاله
+يسوق سيارة=Drive/السواقة/سياقة;يطبخ=Cook/الطبخ;يسافر=Travel/السفر;يدفع الفواتير=Pay bills/الفواتير;ينام لحاله=Sleep alone/النوم;يشيل شي ثقيل=Lift heavy things/يشيل;يصلح المكيف=Fix the AC/التصليح;يشتغل=Get a job/شغل/وظيفة;يكوي ثوبه=Iron his clothes/الكوي/كوي;يسبح لحاله=Swim alone/السباحة;يفتح بنك=Open a bank account/حساب بنكي;يجلس في البيت=Stay home alone/يجلس لحاله;يستأجر شقة=Rent a flat/شقة/فندق
+? لعبة تلعبها مع إخوانك في البيت
+غميمة=Hide and seek/الغميمة/اختباء;بلايستيشن;أونو=Uno/اونو;مونوبولي=Monopoly/المونوبولي;كورة في الصالة=Indoor football/كورة/كرة;بلوت=Baloot/ورق;جاكارو=Jackaroo/جكارو;لودو=Ludo/اللودو;شطرنج=Chess/الشطرنج;حرب المخدات=Pillow fight/مخدات;كيرم=Carrom/الكيرم;مصارعة=Wrestling/المصارعة/مضاربة;ليقو;تنس طاولة=Table tennis/بينق بونق
+? شيئًا يخص الشتا
+برد=Cold/البرد;مطر=Rain/المطر;ثلج;فروة=Fur coat/الفروة;دفاية=Heater/الدفاية;شوربة=Soup/شوربه;حطب=Firewood/نار/شبة;جاكيت=Jacket/جاكيت شتوي;بطانية=Blanket/البطانية;زكام=A cold/انفلونزا/رشح;كشتة=Camping/بر/البر;قفازات;شراب صوف=Wool socks/شراب;سحلب=Sahlab/حليب وزنجبيل/زنجبيل;كستناء=Chestnuts/ابو فروة;ليل طويل=Long nights/الليل
+? شيئًا يخص الثلج
+رجل الثلج=Snowman/رجل ثلج;تزلج=Skiing/التزلج/سكي;كرات الثلج=Snowballs/كرة ثلج;أبيض=White/اللون الابيض;برد;جبال=Mountains/جبل;زحليقة=Sledge/زلاجة;بطريق=Penguin/البطريق;دب قطبي=Polar bear/الدب القطبي;قفازات;إلسا=Elsa/فروزن;سويسرا=Switzerland;تبوك=Tabuk/جبل اللوز;يذوب=It melts/ذوبان;إسكيمو=Igloo/بيت الثلج
+? نوع بيتزا تطلبه لو كنت لحالك
+بيتزا جبن=Cheese pizza/جبن/مارجريتا/الجبن;بيبروني=Pepperoni/ببروني;دجاج باربكيو=BBQ chicken/باربكيو/دجاج;خضار=Vegetarian/فيجي;سوبر سوبريم=Super supreme/سوبريم;رانش=Chicken ranch/دجاج رانش;ديناميت=Dynamite/روبيان;هاواي=Hawaiian/اناناس;أربع أجبان=Four cheese/اربع جبن;مشروم=Mushroom/فطر;لحم=Meat lovers/لحوم;كمأة=Truffle/ترافل;تونة=Tuna/تونا
+? شيئًا تلقاه في غرفة واحد مراهق
+كمبيوتر=Computer/بي سي/لابتوب;بلايستيشن;ملابس على الأرض=Clothes on the floor/ملابس/فوضى;بوستر=Poster/بوسترات/صور;سماعات=Headphones/سماعة;كرسي قيمنق=Gaming chair/كرسي;شاحن;عطور;أثقال=Weights/دمبل/حديد;كورة=Football/كرة;مكتب=Desk/طاولة;مراية=Mirror/المراية;صحون من أمس=Yesterday's plates/صحون/كاسات;إضاءة ليد=LED lights/ليد/اضاءة;مانجا=Manga/كتب;جزم رياضية=Trainers/جزم
+? شيئًا تشتريه أول ما يصير معك بطاقة أبوك
+جوال جديد=A new phone/ايفون/جوال;بلايستيشن;أكل=Food/مطعم/مطاعم;ملابس=Clothes/لبس;ألعاب=Toys/العاب/لعبة;جزمة=Trainers/جزم/نايك;سيارة;ساعة=A watch/ساعة;عطر=Perfume;تذكرة سفر=A flight/سفر/تذكرة;لابتوب;شدات ببجي=In-game currency/شدات/فورتنايت/شحن العاب;هدية لأمي=A present for mum/هدية;قهوة=Coffee/كوفي;سماعات;ذهب
+? مدينة تشوفها كثير في الأفلام
+نيويورك;لوس أنجلوس=Los Angeles/لوس انجلوس/هوليوود;لندن=London;باريس;طوكيو=Tokyo;شيكاغو;لاس فيغاس=Las Vegas/فيغاس/لاس فيقاس;ميامي (فلوريدا);روما=Rome;دبي=Dubai;سان فرانسيسكو=San Francisco;واشنطن=Washington;هونغ كونغ=Hong Kong/هونق كونق;موسكو=Moscow;إسطنبول=Istanbul/اسطنبول;البندقية=Venice/فينيسيا

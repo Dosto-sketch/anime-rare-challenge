@@ -33,3 +33,6 @@
 هاري;رون;هيرميون;جيني;لوبين;تونكس;بيل;فلور;آرثر ويزلي;مولي;جيمس بوتر=James Potter/جيمس;ليلي بوتر;لوسيوس;نارسيسا;فيرنون;بيتونيا
 ? شخصًا انسجن في أزكابان
 سيريوس;بيلاتريكس;هاغريد;لوسيوس;بارتي كراوتش الابن;كاركاروف=Igor Karkaroff/ايغور كاركاروف;دولوهوف=Antonin Dolohov;روكوود=Augustus Rookwood;أمبريدج;مندنغس فليتشر;ستان شانبايك=Stan Shunpike
+// the 26 December round: more to auction and to name
+? شخصية بنت أو امرأة في هاري بوتر
+هيرميون=Hermione Granger; جيني=Ginny Weasley; ماكغوناغل=Minerva McGonagall/مكغوناغال; لونا=Luna Lovegood; بيلاتريكس=Bellatrix Lestrange; أمبريدج=Dolores Umbridge; مولي ويزلي=Molly Weasley/ام رون; ليلي بوتر=Lily Potter; تشو تشانغ=Cho Chang; نارسيسا مالفوي=Narcissa Malfoy; تونكس=Nymphadora Tonks; فلور=Fleur Delacour; الخالة بيتونيا=Petunia Dursley; تريلوني=Sybill Trelawney; لافندر براون=Lavender Brown; ميرتل=Moaning Myrtle; ريتا سكيتر=Rita Skeeter; بارفاتي=Parvati Patil; بادما=Padma Patil; بانسي=Pansy Parkinson; السبراوت=Pomona Sprout; رووينا رافنكلو=Rowena Ravenclaw; هيلينا=Helena Ravenclaw; كيتي بيل=Katie Bell; مدام بومفري=Poppy Pomfrey

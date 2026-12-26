@@ -56,3 +56,12 @@
 
 // too wide to play (no closed set of answers): the narrower questions replace them
 ~ طائرًا
+// the 26 December round: more to auction and to name
+? حيوانًا أو طائرًا يطير
+حمام=Pigeon/حمامة; صقر=Falcon; نسر=Eagle; عصفور=Sparrow; غراب=Crow; بومة=Owl; ببغاء=Parrot; خفاش=Bat; نحلة=Bee; فراشة=Butterfly; نورس=Seagull; ذبابة=Fly; بعوضة=Mosquito/ناموسة; هدهد=Hoopoe; لقلق=Stork; فلامنجو=Flamingo/فلامنغو; جرادة=Locust; بطة=Duck; طائر الطنان=Hummingbird; يعسوب=Dragonfly; إوزة=Goose/وزة; كناري=Canary; دبور=Wasp
+? حيوانًا له ذيل طويل
+قرد=Monkey; قط=Cat/قطو/بس; فأر=Mouse/فار; تمساح=Crocodile; نمر=Tiger; أسد=Lion; كنغر=Kangaroo; حصان=Horse; طاووس=Peacock; فهد=Cheetah; سحلية=Lizard; ضب=Dhub; ثعلب=Fox; زرافة=Giraffe; سنجاب=Squirrel; إغوانا=Iguana; ليمور=Lemur; حرباء=Chameleon; بقرة=Cow; كلب=Dog
+? حيوانًا ينقز أو يقفز
+كنغر=Kangaroo; أرنب=Rabbit; ضفدع=Frog; قرد=Monkey; قط=Cat/قطو; جرادة=Locust; غزال=Gazelle; دلفين=Dolphin; سنجاب=Squirrel; برغوث=Flea; نمر=Tiger; حصان=Horse; فهد=Leopard; ماعز=Goat/تيس; جربوع=Jerboa/يربوع; صرصور الليل=Cricket
+? حيوانًا يتسلق الشجر
+قرد=Monkey; كوالا=Koala; سنجاب=Squirrel; قط=Cat/قطو; نمر=Leopard; كسلان=Sloth; دب=Bear; ثعبان=Snake/حية; نملة=Ant; سحلية=Lizard; حرباء=Chameleon; غوريلا=Gorilla; شمبانزي=Chimpanzee; نقار الخشب=Woodpecker; راكون=Raccoon; باندا=Panda; ليمور=Lemur; إغوانا=Iguana

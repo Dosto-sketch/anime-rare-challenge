@@ -20,7 +20,19 @@ test("only chosen games, chosen sections and chosen works are played", () => {
 });
 test("a game with too few players or nothing in the sections is left out", () => {
   assert.deepEqual([...new Set(planOf({ kinds: ["mafia", "bid"], cats: ["sports"], works: [], n: 3 }, 2).map(p => p.kind))], ["bid"]);
-  assert.deepEqual(mixThemes("fib", { cats: ["sports"], works: [] }), []);
-  assert.deepEqual(planOf({ kinds: ["fib"], cats: ["sports"], works: [], n: 3 }, 4), []);
+  assert.deepEqual(mixThemes("fib", { cats: ["travel"], works: [] }), []);
+  assert.deepEqual(planOf({ kinds: ["fib"], cats: ["travel"], works: [], n: 3 }, 4), []);
   for (const k of KINDS) assert.ok(mixThemes(k, { cats: ["nature", "movies", "anime"], works: [] }).length, k);
+});
+test("one chosen work: every game that is played is that work, and nothing else gets in", () => {
+  const m = { kinds: [...KINDS], cats: ["anime"], works: ["op"], n: 8 };
+  for (let i = 0; i < 30; i++) for (const p of planOf(m, 6)) assert.equal(p.theme, "op", p.kind);
+  assert.deepEqual(mixThemes("pic", m), []); // the answer would always be the same
+  assert.deepEqual(mixThemes("pic", { cats: ["anime"], works: ["op", "aot", "naruto"] }), ["anime"]);
+  assert.deepEqual(mixThemes("fib", m), []); assert.deepEqual(mixThemes("rare", { cats: [], works: [] }), []);
+});
+test("pictures in a gathering come from the chosen works only", async () => {
+  const { newTable, begin } = await import("../js/play.js");
+  const T = newTable([{ id: "a", name: "أ" }, { id: "b", name: "ب" }], true); T.only = ["op", "aot", "naruto"]; await begin(T, "pic", "anime");
+  assert.ok(T.g.order.length >= 6); for (const p of [...T.g.order, ...T.g.all]) assert.ok(T.only.includes(p.work));
 });
