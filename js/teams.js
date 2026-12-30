@@ -14,6 +14,7 @@ import { pickRound } from "./pick.js";
 import { profile, cleanName } from "./profile.js";
 import { CODE_LEN, secureOK, newCode, cleanCode, validCode, roomSecrets, newIdentity, connect, bankId } from "./net.js";
 import { splitFlap } from "./fx.js";
+import { tr, isEn, keepName, toArabic } from "./lang.js";
 import { drawLeaderboard } from "./board.js";
 import { pointsOf, pctText } from "./rarity.js";
 import {
@@ -56,12 +57,12 @@ let voice = null;
 function findVoice() {
   if (!("speechSynthesis" in window)) return null;
   const vs = speechSynthesis.getVoices();
-  return vs.find(v => /^ar[-_]SA/i.test(v.lang)) || vs.find(v => /^ar/i.test(v.lang)) || null;
+  const l = isEn() ? "en" : "ar"; return vs.find(v => (l === "en" ? /^en[-_]US/i : /^ar[-_]SA/i).test(v.lang)) || vs.find(v => v.lang.slice(0, 2).toLowerCase() === l) || null;
 }
-if ("speechSynthesis" in window) { voice = findVoice(); speechSynthesis.addEventListener?.("voiceschanged", () => { voice = findVoice(); }); }
+if ("speechSynthesis" in window) { voice = findVoice(); speechSynthesis.addEventListener?.("voiceschanged", () => { voice = findVoice(); }); globalThis.addEventListener("oddo-lang", () => { voice = findVoice(); }); }
 function speak(text) {
   if (!T?.voice || !voice || !authority() || !text) return;
-  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text.replace(/[«»]/g, "")); u.voice = voice; u.lang = voice.lang; speechSynthesis.speak(u); } catch {}
+  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(tr(text).replace(/[«»]/g, "")); u.voice = voice; u.lang = voice.lang; speechSynthesis.speak(u); } catch {}
 }
 
 // ----- small pieces of the screens -----
@@ -450,7 +451,7 @@ function brag(st) {
 // ======================= drawing: every device draws the same state =======================
 function render() {
   if (!P || !T) return;
-  C.setScreen("teams-" + P.part);
+  keepName(...T.teams.map(t => t.name)); C.setScreen("teams-" + P.part);
   if (P.snd && P.seq !== lastSnd) { lastSnd = P.seq; sfx(P.snd); }
   const key = `${P.part}:${P.cur ? `${P.cur.c}.${P.cur.k}.${P.cur.steal}` : ""}`;
   const same = key === shown; shown = key;
@@ -577,7 +578,7 @@ function drawPairAsk(same) {
     <div class="msg" id="msg" aria-live="polite"></div>`
     : wrote && canAct() ? `<p class="tm-wait">${C.ICONS.check}<span>وصلت كلمتك. ننتظر زميلك…</span></p>` : waitLine(cur.team)}
   </section>`;
-  runTimer(TIME * 1000, () => { if (mine && !sentTimeout) { sentTimeout = true; act({ type: "word", text: $("#ans")?.value || "", timeout: true }); } });
+  runTimer(TIME * 1000, () => { if (mine && !sentTimeout) { sentTimeout = true; act({ type: "word", text: toArabic($("#ans")?.value || ""), timeout: true }); } });
   if (!mine) return;
   const input = $("#ans"), msg = $("#msg");
   input.value = typed;
@@ -587,7 +588,7 @@ function drawPairAsk(same) {
     const v = input.value.trim();
     if (!v) { msg.textContent = "اكتب كلمة أولًا."; return; }
     if (v.split(/\s+/).length > 2) { msg.textContent = "كلمة وحدة بس."; return; }
-    input.value = ""; act({ type: "word", text: v });
+    input.value = ""; act({ type: "word", text: toArabic(v) });
   };
   input.oninput = () => { msg.textContent = ""; };
   if ($("#pair-show")) $("#pair-show").onclick = e => { const veiled = input.classList.toggle("veil"); e.target.setAttribute("aria-pressed", String(!veiled)); e.target.textContent = veiled ? "أظهر اللي أكتبه" : "أخفِ اللي أكتبه"; input.focus(); };

@@ -1,4 +1,5 @@
 import { COUNTS } from "./data/counts.js";
+import { bank } from "./lang.js";
 
 // ---------- Games: each game brings its own question bank, look and wording ----------
 export const CATS = [["anime", "أنميات"], ["series", "مسلسلات"], ["movies", "أفلام"], ["games", "ألعاب فيديو"], ["sports", "رياضة"], ["places", "جغرافيا"], ["food", "أكل وماركات"], ["nature", "علوم وطبيعة"], ["tech", "تقنية"], ["history", "تاريخ"], ["cars", "سيارات"], ["travel", "سفر"], ["old", "زمن الطيبين"], ["mystery", "غموض وتحقيق"], ["survive", "نجاة"], ["ours", "سوالف"], ["islam", "إسلامي"], ["general", "ألعاب كلمات"]];
@@ -746,6 +747,7 @@ for (const g of Object.values(GAMES)) g.count = COUNTS[g.id] || g.count || 0;
 export async function loadGame(id) {
   const g = GAMES[id];
   if (g && !g.questions) g.questions = (await import(`./data/${id}.js`)).QUESTIONS;
+  if (g) await bank(id, g); // a device in English gets the questions in English too (lang.js)
   return g;
 }
 export const loadAll = () => Promise.all(Object.keys(GAMES).map(loadGame));

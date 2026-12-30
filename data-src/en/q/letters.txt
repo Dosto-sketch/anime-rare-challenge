@@ -1,0 +1,53 @@
+Name an animal whose Arabic name starts with “Alif”
+Name an animal whose Arabic name starts with “Ba”
+Name an animal whose Arabic name starts with “Ta”
+Name an animal whose Arabic name starts with “Jim”
+Name an animal whose Arabic name starts with “Ha”
+Name an animal whose Arabic name starts with “Kha”
+Name an animal whose Arabic name starts with “Dal”
+Name an animal whose Arabic name starts with “Zay”
+Name an animal whose Arabic name starts with “Sin”
+Name an animal whose Arabic name starts with “Dad”
+Name an animal whose Arabic name starts with “Taa”
+Name an animal whose Arabic name starts with “Ayn”
+Name an animal whose Arabic name starts with “Ghayn”
+Name an animal whose Arabic name starts with “Fa”
+Name an animal whose Arabic name starts with “Qaf”
+Name an animal whose Arabic name starts with “Kaf”
+Name an animal whose Arabic name starts with “Nun”
+Name an animal whose Arabic name starts with “Waw”
+Name an animal whose Arabic name starts with “Ya”
+Name a country whose Arabic name starts with “Alif” (not counting “Al”)
+Name a country whose Arabic name starts with “Ba”
+Name a country whose Arabic name starts with “Ta”
+Name a country whose Arabic name starts with “Sin”
+Name a country whose Arabic name starts with “Kaf”
+Name a country whose Arabic name starts with “Mim”
+Name a country whose Arabic name starts with “Fa”
+Name a country whose Arabic name starts with “Ya”
+Name a country whose Arabic name starts with “Jim”
+Name an object whose Arabic name starts with “Ba”
+Name an object whose Arabic name starts with “Kaf”
+Name an object whose Arabic name starts with “Mim”
+Name an object whose Arabic name starts with “Sin”
+Name an object whose Arabic name starts with “Shin”
+Name an object whose Arabic name starts with “Qaf”
+Name an object whose Arabic name starts with “Taa”
+Name an object whose Arabic name starts with “Ha”
+Name a plant whose Arabic name starts with “Ta”
+Name a plant whose Arabic name starts with “Kha”
+Name a plant whose Arabic name starts with “Ba”
+Name a plant whose Arabic name starts with “Mim”
+Name a plant whose Arabic name starts with “Ra”
+Name a plant whose Arabic name starts with “Zay”
+Name a plant whose Arabic name starts with “Fa”
+Name a boy’s name whose Arabic name starts with “Alif”
+Name a boy’s name whose Arabic name starts with “Mim”
+Name a boy’s name whose Arabic name starts with “Ayn”
+Name a boy’s name whose Arabic name starts with “Sin”
+Name a girl’s name whose Arabic name starts with “Nun”
+Name a girl’s name whose Arabic name starts with “Ra”
+Name a girl’s name whose Arabic name starts with “Sin”
+Name a dish whose Arabic name starts with “Kaf”
+Name a dish whose Arabic name starts with “Mim”
+Name a dish whose Arabic name starts with “Shin”

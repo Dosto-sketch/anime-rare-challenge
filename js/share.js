@@ -1,5 +1,6 @@
 // "Share my score": a picture of the result (1080×1350, fits a phone story or a chat),
 // sent through the phone's own share sheet; on a computer it downloads and copies the link.
+import { tr, isEn } from "./lang.js";
 const W = 1080, H = 1350;
 
 function loadImg(src) {
@@ -12,6 +13,7 @@ function fit(ctx, text, max, size, weight = 800, family = "Changa") {
 }
 
 export async function renderCard(d) {
+  const side = isEn() ? "ltr" : "rtl";
   try { await Promise.all([document.fonts.load("800 80px Changa"), document.fonts.load("400 80px 'Abril Fatface'")]); } catch {}
   const c = document.createElement("canvas"); c.width = W; c.height = H;
   const ctx = c.getContext("2d");
@@ -33,24 +35,25 @@ export async function renderCard(d) {
   ctx.fillText("ODD", mx, 150);
   ctx.fillStyle = "#f2b84b"; ctx.beginPath(); ctx.arc(mx + mw + 46, 118, 36, 0, Math.PI * 2); ctx.fill();
 
-  ctx.direction = "rtl"; ctx.textAlign = "center"; const cx = W / 2;
+  ctx.direction = side; ctx.textAlign = "center"; const cx = W / 2;
   ctx.fillStyle = "#fff"; fit(ctx, d.name, W - 160, 80); ctx.fillText(d.name, cx, 760);
   ctx.fillStyle = "rgba(255,255,255,.72)"; ctx.font = "600 40px Changa, system-ui, sans-serif"; ctx.fillText(d.label, cx, 830);
   ctx.fillStyle = d.color; ctx.direction = "ltr"; fit(ctx, d.score, W - 140, d.unit ? 200 : 130); ctx.fillText(d.score, cx, 990);
-  ctx.direction = "rtl";
+  ctx.direction = side;
   if (d.unit) { ctx.fillStyle = d.color; ctx.font = "700 42px Changa, system-ui, sans-serif"; ctx.fillText(d.unit, cx, 1045); }
   ctx.fillStyle = "#fff"; fit(ctx, d.rank, W - 160, 54, 700); ctx.fillText(d.rank, cx, 1120);
   if (d.rare) { ctx.fillStyle = "rgba(255,255,255,.78)"; fit(ctx, d.rare, W - 160, 38, 600); ctx.fillText(d.rare, cx, 1180); }
 
   ctx.fillStyle = d.color; ctx.fillRect(0, H - 120, W, 120);
-  ctx.fillStyle = "#111214"; ctx.font = "800 46px Changa, system-ui, sans-serif"; ctx.fillText("جرّب تغلبني", cx, H - 64);
+  ctx.fillStyle = "#111214"; ctx.font = "800 46px Changa, system-ui, sans-serif"; ctx.fillText(tr("جرّب تغلبني"), cx, H - 64);
   ctx.direction = "ltr"; ctx.font = "600 28px Changa, system-ui, sans-serif"; ctx.fillText(d.host, cx, H - 22);
   return new Promise(res => c.toBlob(res, "image/png"));
 }
 
 // Returns what happened: "shared" | "cancel" | "copied" | "downloaded".
 export async function shareResult(d) {
-  const text = `جبت ${d.score} في تحدي ${d.name} على ODDO، جرّب تغلبني`;
+  for (const k of ["name", "label", "score", "unit", "rank", "rare"]) if (d[k]) d[k] = tr(d[k]); // drawn, not on the page: said in this device's language here
+  const text = tr(`جبت ${d.score} في تحدي ${d.name} على ODDO، جرّب تغلبني`);
   const blob = await renderCard(d);
   const file = blob && new File([blob], `oddo-${d.id}.png`, { type: "image/png" });
   const tryShare = async data => {

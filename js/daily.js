@@ -4,6 +4,7 @@ import { GAMES, loadGame } from "./games.js";
 import { WORLDS, loadFaces } from "./worlds.js";
 import { ICONS, esc, tierOf } from "./ui.js";
 import { sfx } from "./sound.js";
+import { isEn, tr } from "./lang.js";
 import { findAnswer, pointsFor, prepGame, severalNames, inAsk } from "./match.js";
 import { pctText } from "./rarity.js";
 import { pickRound, seeded, shuffled } from "./pick.js";
@@ -17,7 +18,7 @@ export const N = 5;
 // Sections everybody can answer from; a work is only for those who watched it.
 export const POOL = ["food", "animals", "geo", "brands", "daily", "old", "tech", "web", "cars", "travel", "ksa", "science", "survive", "crime"];
 export const dayOf = (t = Date.now()) => Math.floor((t + RIYADH) / DAY);
-const dateOf = d => new Date(d * DAY).toLocaleDateString("ar-SA-u-ca-gregory-nu-latn", { day: "numeric", month: "long", timeZone: "UTC" });
+const dateOf = d => new Date(d * DAY).toLocaleDateString(isEn() ? "en-GB" : "ar-SA-u-ca-gregory-nu-latn", { day: "numeric", month: "long", timeZone: "UTC" });
 // [theme, question index] × 5. The pool is dealt out over two days, so a pair of days shares no section.
 export function todays(day, banks) {
   const turn = Math.floor(day / 2), l = shuffled(POOL, seeded("oddo-pool-" + turn)), half = day % 2 ? l.slice(N, N * 2) : l.slice(0, N);
@@ -100,6 +101,6 @@ function end(day, got) {
   tick(); clock = setInterval(tick, 20000);
   $("#home").onclick = C.back;
   $("#share").onclick = async () => { const text = shareText(day, got, s.streak, location.origin + location.pathname), m = $("#smsg");
-    if (navigator.share) { try { await navigator.share({ text }); return; } catch (e) { if (e?.name === "AbortError") return; } }
-    try { await navigator.clipboard.writeText(text); m.textContent = "انتسخت، الصقها لربعك."; } catch { m.textContent = "ما قدرنا ننسخها من متصفحك."; } };
+    if (navigator.share) { try { await navigator.share({ text: tr(text) }); return; } catch (e) { if (e?.name === "AbortError") return; } }
+    try { await navigator.clipboard.writeText(tr(text)); m.textContent = "انتسخت، الصقها لربعك."; } catch { m.textContent = "ما قدرنا ننسخها من متصفحك."; } };
 }

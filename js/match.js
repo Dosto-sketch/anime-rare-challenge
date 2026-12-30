@@ -79,7 +79,7 @@ function partOf(Q, input) {
   if (!w.length || x.length < (/[a-z]/.test(x) ? 4 : 3)) return -1;
   const own = w.filter(y => !Q.words.has(y) && !TITLES.has(y) && !TITLES.has("ال" + y) && y.length > 2);
   if (!own.length) return -1;
-  Q.parts ||= Q.a.map(a => [a[0], a[1], ...a[3]].map(n => new Set(split(n))));
+  Q.parts ||= Q.a.map(a => ownNames(a).map(n => new Set(split(n))));
   const hit = Q.parts.flatMap((names, k) => names.some(n => w.every(y => n.has(y))) ? [k] : []);
   if (hit.length !== 1) return -1;
   const me = Q.a[hit[0]];
@@ -172,15 +172,21 @@ function withSynonyms(name) {
   return out;
 }
 
+// Every name of an answer: Arabic, English, the others, and its English when the bank's own second name is not (a[4]).
+const ownNames = a => a[4] ? [a[0], a[1], ...a[3], a[4]] : [a[0], a[1], ...a[3]];
+// How a player in English shortens one of those: «airport» for "The airport", «jonah» for "Jonah (Yunus)".
+const START = /^(?:the|an?|my|his|her|its|their|he's|she's|it's|they're|i'm|i was|i) /i;
+const shorts = a => { if (!a[4]) return []; const n = a[4].replace(/[“”"]/g, ""), out = n.replace(/\s*\(.*?\)/g, ""), inn = /\((.*?)\)/.exec(n)?.[1]; return [n, out, inn].filter(Boolean).flatMap(x => [x, x.replace(START, "")]).filter(x => x !== a[4]); };
 export function prepGame(g) {
   if (g.allNames) return;
   g.allNames = [];
-  const own = a => [a[0], a[1], ...a[3]], plain = n => norm(n).replace(/^ال(?=..)/, "");
+  const plain = n => norm(n).replace(/^ال(?=..)/, "");
   g.questions.forEach((Q, qi) => {
    // «الأدغال» is no second name for «الغابة» in a question where both are answers.
-   const said = new Map(); Q.a.forEach((a, i) => own(a).forEach(n => said.set(plain(n), said.has(plain(n)) ? said.get(plain(n)) : i)));
+   const said = new Map(); Q.a.forEach((a, i) => ownNames(a).forEach(n => said.set(plain(n), said.has(plain(n)) ? said.get(plain(n)) : i)));
+   Q.a.forEach((a, i) => shorts(a).forEach(n => said.has(plain(n)) || said.set(plain(n), i)));
    Q.a.forEach((ans, ai) => {
-    const names = own(ans), extra = names.flatMap(withSynonyms).filter(n => (said.get(plain(n)) ?? ai) === ai);
+    const names = ownNames(ans), extra = [...names.flatMap(withSynonyms), ...shorts(ans)].filter(n => (said.get(plain(n)) ?? ai) === ai);
     ans.aliases = [...new Set([...names, ...extra].map(norm).filter(Boolean))];
     ans.loose = [...new Set(ans.aliases.map(loose).filter(Boolean))];
     ans.aliases.forEach(al => g.allNames.push({ n: al, l: loose(al), qi, ans }));

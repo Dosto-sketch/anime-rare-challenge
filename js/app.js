@@ -24,6 +24,7 @@ import { setupTable, tableLive, isJam, leaveTable, startScreen, playAs, jamScree
 import { DECKS, deckSec } from "./play2.js";
 import { AVATARS } from "./avatars.js";
 import { SECTION, WORK } from "./doors.js";
+import { tr, isEn, setLang, keepName, toArabic } from "./lang.js";
 import { WORLDS, loadFaces, loadCardFaces, cardAt, framing } from "./worlds.js";
 import { PROTOCOL, CODE_LEN, secureOK, newCode, cleanCode, validCode, roomSecrets, newIdentity, connect, bankId } from "./net.js";
 
@@ -101,6 +102,7 @@ function showScene(id) {
 }
 // The profile button in the top bar.
 function avatar(p, cls = "avatar") {
+  keepName(p.name);
   return `<span class="${cls}">${p.pic ? `<img src="${p.pic}" alt="">` : p.name ? esc(initial(p.name)) : ICONS.user}</span>`;
 }
 function showMe() {
@@ -151,7 +153,7 @@ function loadSectionFaces() {
   if (sectionFaces) return; sectionFaces = true;
   const faces = ["Lalezar", "Amiri:wght@700", "Cairo:wght@700", "Kufam:wght@700", "Tajawal:wght@700", "El+Messiri:wght@700", "Changa:wght@700", "Rubik:wght@700", "Marhey:wght@700", "Lemonada:wght@700", "Readex+Pro:wght@700", "Aref+Ruqaa:wght@700", "IBM+Plex+Sans+Arabic:wght@700", "Baloo+Bhaijaan+2:wght@700", "Playpen+Sans+Arabic:wght@700"];
   const l = document.createElement("link");
-  l.rel = "stylesheet"; l.href = `https://fonts.googleapis.com/css2?${faces.map(f => "family=" + f).join("&")}&text=${encodeURIComponent([...new Set(CATS.map(c => c[1]).join("") + Object.values(GAMES).map(g => g.name).join(""))].join(""))}&display=swap`;
+  l.rel = "stylesheet"; l.href = `https://fonts.googleapis.com/css2?${faces.map(f => "family=" + f).join("&")}&text=${encodeURIComponent([...new Set(CATS.map(c => tr(c[1])).join("") + Object.values(GAMES).map(g => tr(g.name)).join(""))].join(""))}&display=swap`;
   document.head.append(l);
 }
 // Three real answers, drawn by the same function that draws yours.
@@ -220,7 +222,7 @@ function launchScreen() {
   app.querySelector("#q-today").onclick = e => enter(e, todayScreen);
   const code = app.querySelector("#q-code"), note = app.querySelector("#q-msg"); code.oninput = () => { note.textContent = ""; };
   app.querySelector("#q-join").onsubmit = e => { e.preventDefault(); const c = cleanCode(code.value); if (!validCode(c)) { note.textContent = c ? `الرمز ${CODE_LEN} حروف وأرقام.` : "اكتب الرمز اللي عند المضيف."; code.focus(); return; } jamScreen(c); };
-  let x0 = null; stage.onpointerdown = e => { x0 = e.pointerType === "mouse" ? null : e.clientX; }; stage.onpointerup = e => { if (x0 != null && Math.abs(e.clientX - x0) > 50) step(e.clientX > x0 ? 1 : -1); x0 = null; };
+  let x0 = null; stage.onpointerdown = e => { x0 = e.pointerType === "mouse" ? null : e.clientX; }; stage.onpointerup = e => { if (x0 != null && Math.abs(e.clientX - x0) > 50) step((e.clientX > x0) === isEn() ? -1 : 1); x0 = null; };
 }
 const todayScreen = () => { stopAll(); dailyScreen({ app, hud, applyTheme, toTop, setScreen: s => { screen = s; }, back: launchScreen }).catch(oops); };
 const heroHTML = (m, go) => `<section class="hub-hero front"><div class="front__txt"><h1>${m.name}</h1><ol class="steps">${m.steps.map(s => `<li>${s}</li>`).join("")}</ol><div class="front-go">${go}</div></div>
@@ -508,7 +510,7 @@ function home() {
   app.innerHTML = `
   <section class="sheet home pop">${paper(`
     <div class="home-head">
-      <h1>${G.hero.replace(G.work || G.name, w => `<em class="work">${w}</em>`)}</h1>
+      <h1>${isEn() ? esc(tr(G.hero)) : G.hero.replace(G.work || G.name, w => `<em class="work">${w}</em>`)}</h1>
       ${G.how ? `<p class="lead how-line">${G.how}</p>` : ""}
     </div>
     <div class="setup">
@@ -1113,7 +1115,7 @@ function askScreen(p) {
     if (!v) { msg.textContent = "اكتب إجابة أولًا."; return; }
     if (isSync()) {
       if (v.split(/\s+/).length > 2) { msg.textContent = "كلمة وحدة بس."; return; }
-      return record(p, v, -1);
+      return record(p, toArabic(v), -1);
     }
     const idx = findAnswer(Q, v);
     if (idx >= 0 && inAsk(Q.q, Q.a[idx][0])) { msg.textContent = "هذي مكتوبة في السؤال، جيب غيرها."; input.select(); return; } // costs nothing
@@ -1355,7 +1357,7 @@ function docHTML(p, pi, win = false) {
   return `<article class="doc result-card${win ? " win" : ""}" data-kind="${P.kind}" ${worldAttr()} data-pid="${pi}">
       ${win ? `<span class="crown">${ICONS.crown}${esc(G.crown)}</span>` : ""}
       <div class="d-paper">
-        <p class="d-t">${esc(P.t)}</p>
+        <p class="d-t" style="--tl:${Math.max(...P.t.split(" ").map(w => w.length))}">${esc(P.t)}</p>
         <div class="d-photo">${photoHTML(p)}</div>
         <p class="d-d">${esc(P.d)}</p>
         <p class="d-name">${esc(p.name)}</p>
@@ -1544,6 +1546,13 @@ async function shareMine() {
   msg.textContent = { shared: "", cancel: "", copied: "نزّلنا الصورة ونسخنا الرابط، الصقه لربعك.", downloaded: "نزّلنا الصورة، أرسلها لربعك." }[r] || "";
 }
 
+// ---------- The language ----------
+// One press changes this device only: nobody else in the room is touched, and the game goes on.
+const langBtn = document.getElementById("nav-lang");
+const showLang = () => { const en = isEn(); langBtn.textContent = en ? "عربي" : "English"; langBtn.lang = en ? "ar" : "en"; langBtn.setAttribute("aria-label", en ? "غيّر اللغة إلى العربية" : "Switch to English"); };
+langBtn.onclick = async () => { sfx("click"); langBtn.disabled = true; try { await setLang(isEn() ? "ar" : "en"); } catch { langBtn.textContent = "No connection"; setTimeout(showLang, 2500); return; } finally { langBtn.disabled = false; } showLang(); };
+addEventListener("oddo-lang", () => { sectionFaces = false; if (document.body.dataset.game === "hub") loadSectionFaces(); });
+showLang();
 const partyBack = () => { const jam = isJam() || document.body.dataset.mode === "jam" || app.querySelector(".jam, .lounge"); leaveTable(); return jam ? launchScreen() : lastCat ? catScreen(lastCat) : hubScreen(); };
 setupParty({ app, hud, applyTheme, toTop, setScreen: s => { screen = s; }, back: () => { stopParty(); partyBack(); } });
 setupTable({ pic: insidePic, app, hud, applyTheme, toTop, setScreen: s => { screen = s; }, back: () => { stopParty(); partyBack(); } });

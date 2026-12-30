@@ -5,7 +5,7 @@ test.use({ viewport: { width: 390, height: 844 } });
 async function start(page, kind, where) {
   await page.goto("/"); await openMode(page, kind); await page.locator(".door").first().click();
   if (await page.locator(`#where [data-v=${where}]`).count()) await page.click(`#where [data-v=${where}]`);
-  await page.click("#go"); if (await page.locator("#mine").count()) await page.click("#mine");
+  await page.click("#go"); await page.locator("#go").waitFor({ state: "detached" }); await page.waitForTimeout(300); if (await page.locator("#mine").count()) await page.click("#mine");
 }
 const fits = page => page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
 // One tap towards the end, whatever the screen asks for.

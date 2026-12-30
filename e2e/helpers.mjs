@@ -35,6 +35,7 @@ export async function openMode(page, k) {
 }
 // The rarity game lists categories; a work's card sits inside its category.
 export async function openGame(page, id) {
+  await page.locator(".launch, .door, .game-card").first().waitFor(); // the page draws itself a moment after it loads
   if (await page.locator(".launch").count()) await openMode(page, "rare");
   await page.locator(`.door[data-cat=${GAMES[id].cat}]`).click();
   await page.locator(`.game-card[data-id=${id}]`).click();

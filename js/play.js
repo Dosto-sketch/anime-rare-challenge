@@ -7,6 +7,7 @@ import { THEMES } from "./mafia-themes.js";
 import { FACTS, DRAW } from "./content.js";
 import { forTable } from "./pick.js";
 import { logAnswer } from "./log.js";
+import { keepName } from "./lang.js";
 
 export const mix = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 export const any = a => a[Math.floor(Math.random() * a.length)];
@@ -23,7 +24,7 @@ export const ofThings = Q => { if (TOLD.test(Q.q)) return false; const w = words
 const things = l => { const t = l.filter(ofThings); return t.length > 7 ? t : l.filter(q => words(q, 14).length >= 6); };
 
 // ---------- The table ----------
-export const newTable = (ps, local) => ({ local, ps: ps.map(p => ({ on: true, score: 0, ...p })), kind: null, theme: null, g: null, until: 0 });
+export const newTable = (ps, local) => ps.forEach(p => keepName(p.name)) || ({ local, ps: ps.map(p => ({ on: true, score: 0, ...p })), kind: null, theme: null, g: null, until: 0 });
 export const P = (T, id) => T.ps.find(p => p.id === id);
 export const nm = (T, id) => P(T, id)?.name || "؟";
 export const live = T => T.g.ps.filter(id => P(T, id)?.on);

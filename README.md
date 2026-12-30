@@ -23,6 +23,7 @@ npm install && npm run test:e2e   # Playwright end-to-end tests (uses installed 
 | `index.html` | page markup |
 | `css/style.css` | styles |
 | `js/data/<game>.js` | question bank per game: `[Arabic name, English name, pick rate %, aliases]` |
+| `js/lang.js`, `js/en/` | English: each device draws the Arabic texts in its own language, so one room can hold both. `js/en/` is built by `node scripts/build-en.mjs` from `data-src/en/` (rerun it after changing any text or question) |
 | `js/play.js` | rules of the group games (no DOM): state machines and what each player may see |
 | `js/table.js` | one phone, online rooms, the gathering, and the screens of the group games |
 | `js/play2.js`, `js/decks/` | ten more games (quiz, order, number, emoji, link, acting, taboo, who among us, same idea, would you rather) and their questions |

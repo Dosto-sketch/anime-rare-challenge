@@ -1,7 +1,9 @@
 // The table people sit at: one phone that goes round, or a room where everyone has their own. The rules live in play.js;
 // this file draws what a player sees, passes the phone, and carries messages. A gathering (جَمعة) is a table that stays
 // open: game after game, with one running score.
-import { GAMES, CATS } from "./games.js";
+import { GAMES, CATS, loadGame } from "./games.js";
+import { tr, isEn, keepName, toArabic, playing } from "./lang.js";
+import { norm } from "./match.js";
 import { WORLDS, loadFaces } from "./worlds.js";
 import { ICONS, esc } from "./ui.js";
 import { sfx } from "./sound.js";
@@ -262,11 +264,19 @@ function localStep() {
 }
 function send(a, v) {
   if (!S) return;
+  if (isEn() && typeof v === "string") v = inEnglish(a, v);
   if (S.local) { act(S.T, S.actor ?? null, a, v); after(); }
   else if (S.host) { act(S.T, S.me, a, v); after(); }
   else { S.pend = { t: "act", a, v, n: ++S.n }; S.net.send("up", S.pend); }
 }
-function world(kind, theme) { const w = worldOf(kind, theme); if (w) { if (document.body.dataset.game !== w) { C.applyTheme(w); loadFaces(WORLDS[w]); } } else { C.applyTheme("hub"); document.body.dataset.sec = secOf(kind, theme); } C.hud.innerHTML = ""; C.setScreen("party"); }
+// Typed in English. Where the game waits for one word, it goes out as the Arabic word it stands for, so it is the same word for everybody;
+// and a clue that says the word itself (or a forbidden one) is caught in English too.
+function inEnglish(a, v) {
+  const { kind } = S.local || S.host ? S.T : S.game || {}, see = S.last || {}, plain = s => norm(tr(s) || "");
+  if (["say", "hint"].includes(a) && ["out", "who", "mute", "taboo"].includes(kind)) { const x = norm(v), hit = [see.h, see.peek, see.text, ...(see.ban || [])].find(w => w && w.length < 26 && plain(w).length > 2 && !/[؟?]$/.test(w) && x.includes(plain(w))); if (hit && !/خمّن/.test(see.inp?.ph || "")) return hit; }
+  return a === "say" && ["who", "mute", "taboo", "draw", "herd", "fib"].includes(kind) || a === "guess" ? toArabic(v) : v;
+}
+function world(kind, theme) { playing(kind); const w = worldOf(kind, theme); if (w) { if (document.body.dataset.game !== w) { C.applyTheme(w); loadFaces(WORLDS[w]); } } else { C.applyTheme("hub"); document.body.dataset.sec = secOf(kind, theme); } C.hud.innerHTML = ""; C.setScreen("party"); }
 
 // ---------- One player's screen, from what the rules say ----------
 const headOf = (id, win) => { const W = WORLDS[id]; if (!W) return ""; const h = win ? W.hit : W.miss; return typeof h === "function" ? h("legendary") : h; };
@@ -316,7 +326,7 @@ function paint(v, actor) {
     ${v.btns?.length || v.next || v.opts?.go || v.opts?.alt || v.sort?.can ? `<div class="actions">${v.opts?.alt ? `<button class="link-btn" id="alt" type="button">${esc(v.opts.alt[1])}</button>` : ""}${(v.btns || []).map(([a, l, main]) => `<button class="${main ? "btn lg" : "link-btn"}" data-a="${a}" type="button">${esc(l)}</button>`).join("")}${v.opts?.go ? `<button class="btn lg" id="ok" type="button" disabled>${esc(v.opts.go)}${ICONS.forward}</button>` : ""}${v.sort?.can ? `<button class="btn lg" id="s-ok" type="button" disabled>ثبّت الترتيب${ICONS.forward}</button>` : ""}${v.next ? `<button class="btn lg" id="next" type="button">${esc(v.next)}${ICONS.forward}</button>` : ""}</div>` : ""}`;
   const sc = v.end ? endHTML(v) : "", d = v.doc ? docHTML(v.doc, w) : "", pop = fresh ? " pop" : "";
   if (keep) keep.remove();
-  if (v.fore) C.app.innerHTML = `<section class="forehead paper" ${attr(w)}><div class="fh-top"><b class="clock" id="clock" role="timer"></b><span>عرف ${v.got}</span></div><div class="bar">${Array.from({ length: v.bar.n }, (_, i) => `<i class="${v.bar.log[i] === true ? "y" : v.bar.log[i] === false ? "n" : ""}"></i>`).join("")}</div><p class="fh-topic">${esc(v.text)}</p><h1 style="--len:${Math.max(4, ...v.h.split(" ").map(x => x.length))}">${esc(v.h)}</h1><div class="fh-go">${v.btns.map(([a, l, m]) => `<button class="btn lg${m ? "" : " ghost"}" data-a="${a}" type="button">${esc(l)}</button>`).join("")}</div></section>`;
+  if (v.fore) C.app.innerHTML = `<section class="forehead paper" ${attr(w)}><div class="fh-top"><b class="clock" id="clock" role="timer"></b><span>عرف ${v.got}</span></div><div class="bar">${Array.from({ length: v.bar.n }, (_, i) => `<i class="${v.bar.log[i] === true ? "y" : v.bar.log[i] === false ? "n" : ""}"></i>`).join("")}</div><p class="fh-topic">${esc(v.text)}</p><h1 style="--len:${Math.max(4, ...tr(v.h).split(" ").map(x => x.length + (isEn() ? 1 : 0)))}">${esc(v.h)}</h1><div class="fh-go">${v.btns.map(([a, l, m]) => `<button class="btn lg${m ? "" : " ghost"}" data-a="${a}" type="button">${esc(l)}</button>`).join("")}</div></section>`;
   else C.app.innerHTML = `<section class="sheet home party${pop}${w ? "" : " cat-page plainp"}"${w ? "" : ` data-sec="${secOf(kind, theme)}"`}>${d}${w || v.pic || v.end ? "" : `<img class="in-pic at-play" src="${scene(kind, theme)}" alt="">`}<div class="paper${v.center ? " center" : ""}${v.pad ? " haspad" : ""}" ${w ? attr(w) : ""} data-tone="${v.tone || ""}">${v.end ? sc : body}</div></section>`;
   const slot = $(".slot");
   if (slot) { if (keep) slot.replaceWith(keep); else if (slot.dataset.s === "pic") { slot.outerHTML = `<div class="lens"><img src="img/pic/${encodeURIComponent(v.pic.f)}.webp" alt="" style="transform-origin:${v.pic.at};transform:scale(${Z[v.pic.step]})"><b class="lens__p"></b></div>`; } else slot.outerHTML = padHTML(v.pad === "draw"); }
@@ -409,7 +419,7 @@ async function hear(from, m) {
       let key; try { key = await lockWith(s.box.privateKey, m.x); } catch { return; } if (S !== s || s.guests.has(from)) return;
       let p = s.T.ps.find(p => p.tok && p.tok === m.tok); // back after a reload: the same seat
       if (p) { for (const [k, x] of s.guests) if (x.pid === p.id) s.guests.delete(k); p.on = true; }
-      else { if (people(s.T).length >= 12) return s.net.send("down", { t: "full", to: from }); const n = cleanName(m.name || "").slice(0, 14) || "ضيف"; let nm = n, i = 2; while (s.T.ps.some(q => q.name === nm)) nm = `${n} ${i++}`; p = { id: "p" + s.T.ps.length, name: nm, on: true, score: 0, tok: m.tok }; s.T.ps.push(p); sfx("correct"); }
+      else { if (people(s.T).length >= 12) return s.net.send("down", { t: "full", to: from }); const n = cleanName(m.name || "").slice(0, 14) || "ضيف"; let nm = n, i = 2; while (s.T.ps.some(q => q.name === nm)) nm = `${n} ${i++}`; p = { id: "p" + s.T.ps.length, name: nm, on: true, score: 0, tok: m.tok }; s.T.ps.push(p); keepName(p.name); sfx("correct"); }
       s.guests.set(from, g = { pid: p.id, key, last: 0, n: 0 });
       if (!s.T.g) shelf(); s.sent.clear(); push();
     }
@@ -454,12 +464,12 @@ async function joinRoom(code, name) {
       let o; try { s.key ||= await lockWith(D.box.privateKey, m.x); o = await openUp(s.key, m.c); } catch { return; }
       if (S !== s || !Array.isArray(o.ps) || o.ver < s.ver) return;
       if (!s.boss) { s.boss = from; clearTimeout(s.slow); sfx("correct"); } s.heard = Date.now(); s.ver = o.ver; if (s.pend && o.ack >= s.pend.n) s.pend = null;
-      s.ps = o.ps.slice(0, 12).map(p => ({ name: String(p.name).slice(0, 18), score: +p.score || 0, id: String(p.id) }));
+      s.ps = o.ps.slice(0, 12).map(p => ({ name: String(p.name).slice(0, 18), score: +p.score || 0, id: String(p.id) })); keepName(...s.ps.map(p => p.name));
       if (o.k !== s.k || !o.v) { if (o.k !== s.k) s.ink = []; s.k = o.k; }
       s.pre = o.pre && okTheme(o.pre.kind, o.pre.theme) ? { kind: o.pre.kind, theme: o.pre.theme } : null;
       s.turn = Array.isArray(o.turn) ? [+o.turn[0] || 1, +o.turn[1] || 1, String(o.turn[2] || "").slice(0, 50)] : null;
       if (!o.v) { s.sig = ""; s.last = null; s.view = null; return shelf(); }
-      if (!okTheme(o.kind, o.theme)) return; s.game = { kind: o.kind, theme: o.theme }; s.view = o.v; paint({ ...o.v, ...(o.left != null ? { left: Math.max(0, +o.left) } : {}) }, null); } });
+      if (!okTheme(o.kind, o.theme)) return; if (isEn() && GAMES[o.theme]) { await loadGame(o.theme).catch(() => {}); if (S !== s || o.ver < s.ver) return; } s.game = { kind: o.kind, theme: o.theme }; s.view = o.v; paint({ ...o.v, ...(o.left != null ? { left: Math.max(0, +o.left) } : {}) }, null); } });
 }
 addEventListener("pagehide", () => { if (S?.net) S.net.send(S.host ? "down" : "up", { t: S.host ? "closed" : "ping" }); });
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && S?.host) { for (const g of S.guests.values()) { g.last = Date.now(); g.dirty = true; } push(); } });

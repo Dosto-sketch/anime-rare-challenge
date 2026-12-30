@@ -2,6 +2,7 @@
 // No accounts and no server: the profile lives in localStorage. Online, the name and the small picture
 // travel inside the room's encrypted messages, so the other players see them on the posters.
 
+import { keepName, tr, isEn } from "./lang.js";
 const KEY = "rare-profile-v1";
 export const NAME_MAX = 18;
 export const PIC_SIZE = 160;          // px, square
@@ -10,7 +11,7 @@ export const PIC_MAX = 24000;         // characters of data URL we accept from a
 function load() {
   try {
     const p = JSON.parse(localStorage.getItem(KEY) || "{}");
-    return { name: cleanName(p.name), pic: cleanPic(p.pic) };
+    keepName(cleanName(p.name)); return { name: cleanName(p.name), pic: cleanPic(p.pic) };
   } catch { return { name: "", pic: "" }; }
 }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(me)); } catch {} }
@@ -22,7 +23,7 @@ export const cleanPic = s => typeof s === "string" && s.length <= PIC_MAX && /^d
 let me = load();   // after the cleaners above: load() uses them
 
 export const profile = () => ({ ...me });
-export function setName(name) { me.name = cleanName(name); save(); }
+export function setName(name) { me.name = cleanName(name); keepName(me.name); save(); }
 export function setPic(pic) { me.pic = cleanPic(pic); save(); }
 
 // A picked file → a square, small JPEG data URL (centre crop). Rejects files that aren't images.
@@ -43,4 +44,4 @@ export async function picFromFile(file) {
   } finally { URL.revokeObjectURL(url); }
 }
 
-export const initial = name => [...String(name).trim()][0] || "؟";
+export const initial = name => [...tr(String(name).trim())][0] || (isEn() ? "?" : "؟");

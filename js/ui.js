@@ -17,8 +17,8 @@ const svg = (body, extra = "") => `<svg viewBox="0 0 24 24" fill="none" stroke="
 
 export function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
 export const ICONS = {
-  back: svg(`<path d="M9 6l6 6-6 6"/>`),                       // points right: "back" in a right-to-left page
-  forward: svg(`<path d="M15 6l-6 6 6 6"/>`),
+  back: svg(`<path d="M9 6l6 6-6 6"/>`, "data-way"),                       // points right: "back" in a right-to-left page
+  forward: svg(`<path d="M15 6l-6 6 6 6"/>`, "data-way"),
   soundOn: svg(`<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 010 6M18 6.5a7.5 7.5 0 010 11"/>`),
   soundOff: svg(`<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/>`),
   user: svg(`<circle cx="12" cy="8.5" r="3.5"/><path d="M5 19.5c1.2-3.3 3.8-5 7-5s5.8 1.7 7 5"/>`),
@@ -33,7 +33,7 @@ export const ICONS = {
   door: svg(`<path d="M14 4.5H6.5v15H14"/><path d="M10.5 12H20M17 9l3 3-3 3"/>`),
   grid: svg(`<rect x="4.5" y="4.5" width="6" height="6" rx="1.5"/><rect x="13.5" y="4.5" width="6" height="6" rx="1.5"/><rect x="4.5" y="13.5" width="6" height="6" rx="1.5"/><rect x="13.5" y="13.5" width="6" height="6" rx="1.5"/>`),
   replay: svg(`<path d="M5 12a7 7 0 1 0 2.1-5"/><path d="M5 4.5V9h4.5"/>`),
-  send: svg(`<path d="M19.5 12H5M11 6l-6 6 6 6"/>`),
+  send: svg(`<path d="M19.5 12H5M11 6l-6 6 6 6"/>`, "data-way"),
   camera: svg(`<path d="M4.5 8.5h3l1.5-2.5h6l1.5 2.5h3v10h-15z"/><circle cx="12" cy="13" r="3.2"/>`),
   trash: svg(`<path d="M5.5 7.5h13M10 7.5V5.5h4v2M7 7.5l.8 11h8.4l.8-11"/>`),
   edit: svg(`<path d="M5 19l1-4 9.5-9.5 3 3L9 18z"/><path d="M13.5 7.5l3 3"/>`),

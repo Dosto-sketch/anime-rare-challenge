@@ -12,6 +12,7 @@
 //   hit / miss   its heading for a right answer and for a wrong one
 //   mark  a large sign on it: (tier, answer) => text
 import { TIERS } from "./ui.js";
+import { tr } from "./lang.js";
 
 const by = (...list) => t => list[TIERS.findIndex(x => x.id === t)] ?? "";   // legendary, epic, rare, uncommon, common
 const stars = by("★★★★★", "★★★★", "★★★", "★★", "★");
@@ -134,11 +135,12 @@ export function loadCardFaces(games) {
   if (!list.length) return;
   list.forEach(g => carded.add(g.id));
   const faces = [...new Set(list.flatMap(g => [WORLDS[g.id].ar, WORLDS[g.id].la]).filter(Boolean))];
-  const text = [...new Set(list.map(g => g.name + (WORLDS[g.id].en ?? "")).join(""))].sort().join("");
+  const text = [...new Set(list.map(g => g.name + tr(g.name) + (WORLDS[g.id].en ?? "")).join(""))].sort().join("");
   const l = document.createElement("link");
   l.rel = "stylesheet"; l.href = `https://fonts.googleapis.com/css2?${faces.map(f => "family=" + f).join("&")}&text=${encodeURIComponent(text)}&display=swap`;
   document.head.append(l);
 }
+globalThis.addEventListener?.("oddo-lang", () => carded.clear()); // the other language's letters
 // Which slice of a 16:9 picture an upright card shows, so its subject is in the middle (%).
 export const cardAt = id => Math.round(Math.min(1, Math.max(0, ((WORLDS[id]?.at ?? .5) * 1.78 - .4) / .98)) * 100);
 

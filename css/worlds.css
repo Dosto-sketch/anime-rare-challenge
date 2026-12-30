@@ -39,7 +39,7 @@ body:has(.front) .backdrop { position: absolute; inset: 0 0 auto; height: 100vh;
 }
 /* Wide screens: the picture's subject stands on the right, the words on the left. */
 @media (min-width: 1000px) {
-  .front { width: min(560px, 48%); margin-inline-start: auto; justify-content: center; }
+  .front { width: min(560px, 48%); margin-right: auto; justify-content: center; }
   .front .how-eg .q { flex-basis: 100%; background: none; padding: 0; min-height: 0; }
   .front .how-eg .eg { flex: 1; }
   .front .how-eg b { margin-inline-start: auto; }
@@ -794,8 +794,8 @@ body:has(.cat-page[data-sec="old"]) .backdrop img { opacity: .3; }
   body:has(.home .paper, .bounty) .backdrop img { translate: 0 var(--up, 0); }
 }
 @media (min-width: 1000px) {
-  .sheet:has(.paper) { width: min(600px, 54%); margin-inline: auto 0; }
-  body[data-side="right"] .sheet:has(.paper) { margin-inline: 0 auto; }
+  .sheet:has(.paper) { width: min(600px, 54%); margin-left: 0; margin-right: auto; }
+  body[data-side="right"] .sheet:has(.paper) { margin-left: auto; margin-right: 0; }
 }
 @media (max-width: 560px) {
   .sheet:has(.paper) { padding-bottom: 4px; }

@@ -1,0 +1,50 @@
+Name an Arab country
+Name a country in Europe
+Name a country in Asia
+Name a country in Africa
+Name a country in South America
+Name a country in North or Central America or the Caribbean
+Name a country on the Mediterranean Sea
+Name a country that borders Saudi Arabia
+Name a country with a crescent on its flag
+Name a country whose flag is only red and white
+Name the capital of an Arab country
+Name the capital of a European country
+Name the capital of a non-Arab Asian country
+Name a US state
+Name a country that uses the euro
+Name a country whose official language is Spanish
+Name a country that is an island or made of islands
+Name a country with a king, sultan or emir (a monarchy)
+Name a continent or ocean
+Name a famous river
+Name a sea or gulf
+Name a famous tourist landmark
+Name a country on the Arabian Gulf
+Name a country that borders China
+Name a country that borders Germany
+Name a country that borders Brazil
+Name a country the Nile flows through
+Name a country on the Black Sea
+Name a country in Southeast Asia
+Name an African country with no coast
+Name a country with French as an official language
+Name a country whose official language is Portuguese
+Name a city in Türkiye
+Name a city in Egypt
+Name a city in Italy or Spain
+Name a city in Britain
+Name a city in the USA (not a state)
+Name a famous mountain or mountain range
+Name a famous desert
+Name a tourist island or archipelago
+Name a famous strait or canal
+Name a country whose currency is called the dollar
+Name a country whose currency is the dinar or dirham
+Name a country whose Arabic name starts with “Alif” (not counting “Al”)
+Name a country with a star or stars on its flag
+Name a country whose flag is blue, white and red
+Name a country with more than 100 million people
+Name a city in Saudi Arabia or the Gulf with well-known towers
+Name a city in France or Germany
+Name a city in Japan, Korea or China

@@ -336,7 +336,7 @@ body[data-in][data-mode="out"] { --g: #2f4264; --gi: #edf2fa; } body[data-in][da
 .me-card__p { position: relative; display: grid; place-items: center; aspect-ratio: 1; border-radius: 9px; overflow: hidden; background: color-mix(in srgb, var(--gi) 78%, var(--g)); color: #dcbd72; font-size: 5.4rem; font-weight: 800; line-height: 1; }
 .me-card__p img { width: 100%; height: 100%; object-fit: cover; } .me-card__p::after { content: ""; position: absolute; inset: 8px; border: 1.5px solid #dcbd72; border-radius: 5px; }
 .me-card b { min-height: 1.5em; padding: 12px 4px 15px; color: #f3ead0; font-size: 1.5rem; font-weight: 800; line-height: 1.4; overflow-wrap: anywhere; }
-.me-form { display: grid; gap: 11px; } .me-form .btn { width: 100%; margin: 0; } .me-form label.btn { cursor: pointer; } .me-form .link-btn { justify-self: center; } .me-form .msg:empty { display: none; }
+.me-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 11px; } .me-form .btn { width: 100%; margin: 0; } .me-form label.btn { cursor: pointer; } .me-form .link-btn { justify-self: center; } .me-form .msg:empty { display: none; }
 body:is([data-game="page"], [data-game="teams"]) .sheet:is(.me-page, .tm-setup) input[type="text"] { background: color-mix(in srgb, #fff 55%, var(--g)); color: var(--gi); }
 body:is([data-game="page"], [data-game="teams"]) .sheet:is(.me-page, .tm-setup) input[type="text"]::placeholder { color: color-mix(in srgb, var(--gi) 68%, var(--g)); opacity: 1; }
 .av-picker { display: grid; gap: 16px; }
@@ -409,7 +409,7 @@ button.plate { cursor: pointer; transition: transform .2s cubic-bezier(.2, .8, .
 @media (max-width: 1100px) { .gts { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 900px) { .launch .stage { min-height: 0; } .launch .stage__o, .launch .stage__o img { height: min(27dvh, 300px); } .launch .stage__t h1 { font-size: clamp(2.5rem, 10vw, 4.6rem); } .stage__x { justify-content: center; } }
 @media (max-width: 700px) {
-  .launch { gap: 16px; } .intro { flex-direction: column; align-items: stretch; gap: 10px; text-align: center; } .intro p { font-size: .98rem; } .many { gap: 5px; } .many > span { margin-inline-end: 4px; font-size: .96rem; } .many button { flex: 1; min-height: 44px; padding: 6px 4px; font-size: .95rem; }
+  .launch { gap: 16px; } .intro { flex-direction: column; align-items: stretch; gap: 10px; text-align: center; } .intro p { font-size: .98rem; } .many { gap: 5px; } [dir="ltr"] .many { flex-wrap: wrap; } [dir="ltr"] .many > span { flex: 1 0 100%; } .many > span { margin-inline-end: 4px; font-size: .96rem; } .many button { flex: 1; min-height: 44px; padding: 6px 4px; font-size: .95rem; }
   .quick { grid-template-columns: minmax(0, 1fr); gap: 10px; } .plate { min-height: 76px; padding: 10px 16px; } .plate .cut { width: 56px; height: 56px; } .join label { flex-basis: 100%; font-size: 1.02rem; }
   .gts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .gt { padding: 12px 13px 15px; border-radius: 18px; } .gt .cut { height: 104px; } .gt b { font-size: 1.14rem; } .gt span span { font-size: .92rem; line-height: 1.55; } .gt small { font-size: .86rem; }
 }
@@ -437,9 +437,9 @@ button.plate { cursor: pointer; transition: transform .2s cubic-bezier(.2, .8, .
 .lens.lost::after { content: "الصورة ما وصلت، كمّلوا اللي بعدها"; position: absolute; inset: 0; display: grid; place-items: center; padding: 16px; text-align: center; font-weight: 700; background: var(--t, #333); color: var(--m, #fff); }
 .emo { margin: 0; font-size: clamp(3.4rem, 15vw, 6.4rem); line-height: 1.25; text-align: center; letter-spacing: .04em; text-shadow: none; }
 .pick.yes.yes.yes.yes { background: #2f6b47; color: #fff; box-shadow: none; } .pick.no.no.no.no { background: #8f332d; color: #fff; box-shadow: none; } .pick:disabled { cursor: default; }
-.ban, .open, .sort { margin: 0; padding: 0; list-style: none; }
+.ban, .open:not(.lb), .sort { margin: 0; padding: 0; list-style: none; }
 .ban { display: flex; flex-wrap: wrap; gap: 8px; } .ban li { padding: 9px 16px; border-radius: 8px; background: #8f332d; color: #fff; font-weight: 700; font-size: 1.1rem; }
-.open { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; } .open li { display: grid; place-items: center; min-height: 78px; padding: 10px; border-radius: 10px; background: var(--accent); color: var(--accent-ink); font-weight: 800; font-size: clamp(1.1rem, 4vw, 1.4rem); text-align: center; line-height: 1.4; } .open .shut { background: var(--block); color: var(--muted); box-shadow: inset 0 0 0 1.5px var(--line); }
+.open:not(.lb) { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; } .open:not(.lb) li { display: grid; place-items: center; min-height: 78px; padding: 10px; border-radius: 10px; background: var(--accent); color: var(--accent-ink); font-weight: 800; font-size: clamp(1.1rem, 4vw, 1.4rem); text-align: center; line-height: 1.4; } .open:not(.lb) .shut { background: var(--block); color: var(--muted); box-shadow: inset 0 0 0 1.5px var(--line); }
 .sort { display: grid; gap: 8px; } .sort button, .sort.told li { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 8px 12px; box-sizing: border-box; border: 0; border-radius: 10px; background: var(--block); box-shadow: inset 0 0 0 1.5px var(--line); color: var(--ink); font: inherit; font-weight: 700; text-align: start; }
 .sort button { cursor: pointer; } .sort button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; } .sort b { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--line); font-size: 1.1rem; } .sort .on { box-shadow: inset 0 0 0 2.5px var(--ink); } .sort .on b, .sort.told b { background: var(--accent); color: var(--accent-ink); box-shadow: none; }
 .sort.told .y b { background: #2f6b47; color: #fff; } .sort.told .n b { background: #8f332d; color: #fff; } .sort small { font-weight: 600; text-align: end; }
@@ -450,3 +450,23 @@ button.plate { cursor: pointer; transition: transform .2s cubic-bezier(.2, .8, .
 @media (min-width: 900px) { .in-pic.at-play { height: clamp(160px, 27vh, 300px); } }
 .plainp:has(.lens) { justify-content: flex-start; }
 .own-note { margin: 0; font-size: .9rem; line-height: 1.6; } .own-note a { color: inherit; font-weight: 700; text-underline-offset: 4px; }
+
+/* ---------- The language: one button in the bar, and the page the other way round in English ---------- */
+.lang-btn { flex: none; min-width: 46px; height: 46px; padding: 0 14px; border: 0; border-radius: 12px; background: var(--block); color: #fff; box-shadow: inset 0 0 0 1px var(--line); font: 600 .95rem/1 "Alexandria", var(--f-ui); cursor: pointer; transition: background .2s var(--ease), transform .16s var(--ease); }
+.lang-btn:active { transform: scale(.95); }
+.lang-btn:hover { background: #1b1d22; }
+body:is([data-game="hub"], [data-game="teams"], [data-game="page"]) .lang-btn { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line); }
+body:is([data-game="hub"], [data-game="teams"], [data-game="page"]) .lang-btn:hover { background: color-mix(in srgb, var(--ink) 10%, transparent); }
+[dir="ltr"] svg[data-way] { transform: scaleX(-1); }
+[dir="ltr"] .switch .track::after { right: auto; left: 4px; } [dir="ltr"] .switch input:checked + .track::after { transform: translateX(22px); }
+[dir="ltr"] .bounty:is([data-doc="id"], [data-doc="tile"]) .by-head { text-align: left; }
+[dir="ltr"] .lb.open :is(.lb-gain, .lb-move) { text-align: right; } [dir="ltr"] .lb.open .lb-row.top { background: linear-gradient(to right, rgba(255, 213, 74, .22), transparent 70%), var(--block); }
+[dir="ltr"] .me-form .btn { white-space: normal; }
+[dir="ltr"] .cat-page[data-sec="anime"] .gc-en { right: auto; left: 0; }
+/* A phone in the middle of a game has room for its name or this button, not both: the button is on every page outside. */
+@media (max-width: 560px) { .top:has(#brand:not(:empty)) .lang-btn { display: none; } [dir="ltr"] .paper .btn.lg { padding-inline: 20px; min-width: 0; white-space: normal; } }
+.doc:is([data-kind="file"], [data-kind="license"], [data-kind="case"]) .d-t.d-t { font-size: min(10cqw, calc(74cqw / var(--tl, 7))); overflow-wrap: anywhere; } /* a long title stays on its sheet */
+[dir="ltr"] .name > small { display: none; } /* in Arabic it is the English name */
+.result-banner :is(.ans, b) { overflow-wrap: anywhere; }
+.doc[data-kind="wanted"] .d-t.d-t { font-size: min(19.5cqw, calc(135cqw / var(--tl, 6))); }
+[dir="ltr"] .cat-page:not([data-sec="anime"]) .gc-en { display: none; } /* the name under the picture is already in English */
